@@ -80,8 +80,8 @@ class Server(Model):
     location = fields.CharField(max_length=255)
     server_id: fields.Field[int] = fields.BigIntField()
     messages: fields.ManyToManyRelation[ServerMessage] = (
-        fields.ManyToManyField('models.ServerMessage',
-                               related_name='servers'))
+        fields.ManyToManyField( # pyright: ignore[reportUnknownMemberType]
+            'models.ServerMessage', related_name='servers'))
     is_default = fields.BooleanField(default=False)
     failure_count = fields.IntField(default=0)
     last_failure = fields.CharEnumField(QueryFailure, null=True)
