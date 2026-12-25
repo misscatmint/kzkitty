@@ -49,10 +49,7 @@ async def _get_player(ctx: _Context, player_member: Member | None=None
         raise _PlayerNotFound
 
 async def _handle_error(ctx: _Context, exc: Exception) -> None:
-    """Turn certain exceptions into friendly error messages.
-
-    SteamError and APIError will still get raised.
-    """
+    """Turn certain exceptions into friendly error messages"""
     if isinstance(exc, _PlayerNotFound):
         await ctx.respond('Not registered', flags=MessageFlag.EPHEMERAL)
         return
@@ -77,11 +74,16 @@ async def _handle_error(ctx: _Context, exc: Exception) -> None:
                           flags=MessageFlag.EPHEMERAL)
         return
     elif isinstance(exc, SteamError):
+        _logger.error('Steam error during /%s', ctx.command.name,
+                      exc_info=exc)
         await ctx.respond("Couldn't access Steam API",
                           flags=MessageFlag.EPHEMERAL)
+        return
     elif isinstance(exc, APIError):
+        _logger.error('API error during /%s', ctx.command.name, exc_info=exc)
         await ctx.respond("Couldn't access global API",
                           flags=MessageFlag.EPHEMERAL)
+        return
     raise exc
 
 @slash_command('register', 'Register account',

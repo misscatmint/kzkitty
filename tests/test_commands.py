@@ -583,6 +583,16 @@ async def test_global_api_unavailable(command: str, mode: Mode,
         _assert_private(await bot.command(command, options),
                         "Couldn't access global API")
 
+async def test_only_friendly_error_is_sent() -> None:
+    async with _running() as bot:
+        followups = bot.followups()
+        bot.web.respond(_CSGO_RANKS, status=503)
+        await bot.command('profile')
+        followup = asyncio.create_task(followups.get())
+        done, _ = await asyncio.wait([followup], timeout=0.5)
+        followup.cancel()
+        assert not done
+
 async def test_slow_replies_are_deferred() -> None:
     async with _running() as bot:
         profile = _hold(bot, 'https://steamcommunity.com/id/cat',
