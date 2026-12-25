@@ -317,6 +317,14 @@ async def test_pb_of_another_player() -> None:
         reply = await bot.command('pb', {'map': _CSGO_MAP}, player=OTHER)
         assert '[Kitty](' in reply.text
 
+async def test_pb_of_another_player_without_name() -> None:
+    async with _running() as bot:
+        await _register(OTHER, _OTHER_STEAMID64)
+        bot.web.respond(_CSGO_RECORDS,
+                        _csgo_records('record_tp', player_name=None))
+        reply = await bot.command('pb', {'map': _CSGO_MAP}, player=OTHER)
+        assert f'[{OTHER.name}](' in reply.text
+
 @pytest.mark.parametrize(('mode', 'map_name', 'records', 'label'), [
     (Mode.KZT, _CS2_MAP, _CS2_RECORDS, '(CKZ)'),
     (Mode.SKZ, _CS2_MAP, _CS2_RECORDS, '(CKZ)'),
@@ -550,6 +558,14 @@ async def test_profile_without_steam_uses_discord_name() -> None:
         bot.web.respond(_PROFILE, status=503)
         reply = await bot.command('profile')
         assert f'## [{CALLER.name}](' in reply.text
+
+async def test_profile_of_another_player_without_steam() -> None:
+    async with _running() as bot:
+        await _register(OTHER, _OTHER_STEAMID64, Mode.CKZ)
+        bot.web.respond(f'https://steamcommunity.com/profiles/'
+                        f'{_OTHER_STEAMID64}', status=503)
+        reply = await bot.command('profile', player=OTHER)
+        assert f'## [{OTHER.name}](' in reply.text
 
 @pytest.mark.parametrize(('profile', 'text', 'status', 'expected'), [
     (_PROFILE, fixture('steam/not_found.xml'), 200,

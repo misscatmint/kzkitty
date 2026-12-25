@@ -139,7 +139,7 @@ async def _slash_pb(ctx: _Context, map_name: MapOption,
     if not pb:
         await ctx.respond('No times found', flags=MessageFlag.EPHEMERAL)
         return
-    component = await pb_component(pb, player, ctx.user)
+    component = await pb_component(pb, player, player_member or ctx.user)
     await ctx.respond(component=component)
 
 @slash_command('latest', 'Show most recent personal best', autodefer=True)
@@ -155,7 +155,7 @@ async def _slash_latest(ctx: _Context, type_name: TypeOption=Type.ANY,
         await ctx.respond('No times found', flags=MessageFlag.EPHEMERAL)
         return
 
-    component = await pb_component(pb, player, ctx.user)
+    component = await pb_component(pb, player, player_member or ctx.user)
     await ctx.respond(component=component)
 
 @slash_command('map', 'Show map info and world record times', autodefer=True)
@@ -195,7 +195,8 @@ async def _slash_profile(ctx: _Context, mode_name: MaybeModeOption=None,
     mode = player.mode if mode_name is None else Mode(mode_name)
     api = api_for_mode(mode)
     profile = await api.get_profile(player.steamid64, mode)
-    component = await profile_component(profile, player, ctx.user)
+    component = await profile_component(profile, player,
+                                        player_member or ctx.user)
     await ctx.respond(component=component)
 
 @slash_command('server', "Show server's current map and players",
