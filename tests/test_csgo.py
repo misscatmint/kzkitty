@@ -476,6 +476,14 @@ async def test_bad_response(url: str,
         with pytest.raises(error):
             await call(api)
 
+@pytest.mark.parametrize(('text', 'status', 'error'), _BAD_RESPONSES)
+async def test_get_latest_bad_response(text: str, status: int,
+                                       error: type[Exception]) -> None:
+    async with _running() as (api, web):
+        web.respond(_RECORDS_URL, text, status)
+        with pytest.raises(error):
+            await api.get_latest(_STEAMID64, Mode.KZT, Type.TP)
+
 async def test_timeout() -> None:
     async with _running(timeout=1) as (api, web):
         web.stall(_RANKS_URL)

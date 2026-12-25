@@ -1,6 +1,6 @@
 import logging
 import re
-from asyncio import TaskGroup
+from asyncio import gather
 from datetime import datetime, timedelta, UTC
 from typing import Annotated, override
 from urllib.parse import quote, quote_plus, urlencode
@@ -508,25 +508,13 @@ class CSGOAPI(API):
     @override
     async def get_latest(self, steamid64: int, mode: Mode,
                          tp_type: Type=Type.ANY) -> PersonalBest | None:
-        async with TaskGroup() as tg:
-            # For Type.ANY, we can't combine these into one HTTP request
-            # because the API omits random PBs in that case (no idea why).
-            if tp_type in {Type.TP, Type.ANY}:
-                tps_task = tg.create_task(
-                        self._records_for_steamid64(steamid64, mode, stage=0,
-                                                    tp_type=Type.TP))
-            else:
-                tps_task = None
-            if tp_type in {Type.PRO, Type.ANY}:
-                pros_task = tg.create_task(
-                        self._records_for_steamid64(steamid64, mode, stage=0,
-                                                    tp_type=Type.PRO))
-            else:
-                pros_task = None
-        records = tps_task.result() if tps_task is not None else []
-        pros = pros_task.result() if pros_task is not None else []
-
-        records += pros
+        # For Type.ANY, we can't combine these into one HTTP request because
+        # the API omits random PBs in that case (no idea why).
+        types = [Type.TP, Type.PRO] if tp_type == Type.ANY else [tp_type]
+        results = await gather(*(
+            self._records_for_steamid64(steamid64, mode, stage=0, tp_type=t)
+            for t in types))
+        records = [record for result in results for record in result]
         if records:
             records.sort(key=lambda r: r.created_on, reverse=True)
             record = records[0]
