@@ -101,15 +101,18 @@ def main(args: list[str]) -> None:
     steam_timeout = int(os.environ.get('KZKITTY_STEAM_TIMEOUT', 5))
     a2s_timeout = int(os.environ.get('KZKITTY_A2S_TIMEOUT', 5))
     public_url = os.environ.get('KZKITTY_URL', '').rstrip('/') or None
+    alert_channel = os.environ.get('KZKITTY_ALERT_CHANNEL')
+    alert_channel_id = int(alert_channel) if alert_channel else None
     rest = os.environ.get('KZKITTY_REST')
     if rest:
         host, port = _address(_DEFAULT_REST_ADDRESS if rest == '1' else rest)
         runrest(host, port, discord_token, db_url, refresh_db_hours,
                 refresh_server_mins, api_timeout, steam_timeout, a2s_timeout,
-                public_url)
+                public_url, alert_channel_id)
     else:
         run(discord_token, db_url, refresh_db_hours, refresh_server_mins,
-            api_timeout, steam_timeout, a2s_timeout, public_url)
+            api_timeout, steam_timeout, a2s_timeout, public_url,
+            alert_channel_id)
 
 if __name__ == '__main__':
     main(sys.argv[1:])

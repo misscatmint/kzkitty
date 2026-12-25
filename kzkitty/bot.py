@@ -31,7 +31,8 @@ from kzkitty.api.kz import (API, APIError, APIHTTPError, APIMap,
 from kzkitty.api.steam import (SteamError, SteamProfileNotFound,
                                SteamValueError, close_steam, get_steam,
                                init_steam)
-from kzkitty.components import (api_status_component,
+from kzkitty.components import (api_down_component, api_restored_component,
+                                api_status_component,
                                 connect_hint_component, map_component,
                                 pb_component, profile_component,
                                 server_component,
@@ -75,7 +76,8 @@ async def _refresh_map_db_loop() -> None:
 
 def _setup(client: _Client, db_url: str, refresh_db_hours: int,
            refresh_server_mins: int, api_timeout: int, steam_timeout: int,
-           a2s_timeout: int, public_url: str | None) -> None:
+           a2s_timeout: int, public_url: str | None,
+           alert_channel_id: int | None) -> None:
     """Register bot commands and hooks"""
     global _public_url
     _public_url = public_url
@@ -111,7 +113,8 @@ def _setup(client: _Client, db_url: str, refresh_db_hours: int,
         except Exception:
             _logger.exception('Importing defaults failed')
         refresh_db_loop.start()
-        refresh_servers_loop.start(client, refresh_server_mins * 60)
+        refresh_servers_loop.start(client, refresh_server_mins * 60,
+                                   alert_channel_id)
     client.add_startup_hook(startup)
 
     async def shutdown(_: _Client) -> None:
@@ -123,25 +126,27 @@ def _setup(client: _Client, db_url: str, refresh_db_hours: int,
 
 def run(discord_token: str, db_url: str, refresh_db_hours: int=24,
         refresh_server_mins: int=1, api_timeout: int=3, steam_timeout: int=5,
-        a2s_timeout: int=5, public_url: str | None=None) -> None:
+        a2s_timeout: int=5, public_url: str | None=None,
+        alert_channel_id: int | None=None) -> None:
     """Start the bot's main event loop (as a gateway bot)"""
     bot = GatewayBot(discord_token, intents=Intents.NONE, banner=None,
                      suppress_optimization_warning=True)
     client = GatewayClient(bot)
     _setup(client, db_url, refresh_db_hours, refresh_server_mins, api_timeout,
-           steam_timeout, a2s_timeout, public_url)
+           steam_timeout, a2s_timeout, public_url, alert_channel_id)
     bot.run(check_for_updates=False)
 
 def runrest(host: str, port: int, discord_token: str, db_url: str,
             refresh_db_hours: int=24, refresh_server_mins: int=1,
             api_timeout: int=3, steam_timeout: int=5, a2s_timeout: int=5,
-            public_url: str | None=None) -> None:
+            public_url: str | None=None,
+            alert_channel_id: int | None=None) -> None:
     """Start the bot's main event loop (as a REST bot)"""
     bot = RESTBot(discord_token, banner=None,
                   suppress_optimization_warning=True)
     client = RESTClient(bot)
     _setup(client, db_url, refresh_db_hours, refresh_server_mins, api_timeout,
-           steam_timeout, a2s_timeout, public_url)
+           steam_timeout, a2s_timeout, public_url, alert_channel_id)
     # The health check would otherwise be in the access log every 30 seconds.
     logging.getLogger('hikari.interaction_server').addFilter(
         lambda record: HEALTHCHECK_USER_AGENT not in record.getMessage())
@@ -654,7 +659,56 @@ async def _refresh_server_message(client: _Client, db_message: ServerMessage,
         components.append(connect_hint_component())
     await _update_server_message(client, db_message, components)
 
-async def _refresh_servers(client: _Client, interval: float) -> None:
+async def _send_api_alerts(client: _Client, channel_id: int,
+                           db_servers: list[Server]) -> None:
+    """Report servers that answer queries but whose connection to the CS2 API
+    went down or came back"""
+    servers = {s.cs2_server_id: s for s in db_servers
+               if s.cs2_server_id is not None and s.failure_count == 0}
+    if not servers:
+        return
+
+    connections: dict[int, bool] | None = None
+    try:
+        api_servers = await api_for_game(Game.CS2).get_servers()
+        connections = {s.id: s.connected for s in api_servers}
+    except APIError:
+        _logger.exception('Getting CS2 API servers failed')
+
+    down: dict[int, Server] = {}
+    restored: dict[int, tuple[Server, datetime]] = {}
+    for cs2_server_id, db_server in servers.items():
+        if connections is not None and cs2_server_id not in connections:
+            _logger.warning('CS2 server ID %d (%s) not found in the API',
+                            cs2_server_id, db_server.address)
+            continue
+        connected = connections is not None and connections[cs2_server_id]
+        down_since = db_server.api_down_since
+        if not connected and down_since is None:
+            down[cs2_server_id] = db_server
+        elif connected and down_since is not None:
+            restored[cs2_server_id] = db_server, down_since
+
+    # The database is only updated once a message is sent, so failed messages
+    # are retried on the next refresh.
+    now = datetime.now(tz=UTC)
+    if down:
+        component = api_down_component(list(down.values()),
+                                       api_up=connections is not None,
+                                       time=now)
+        await client.rest.create_message(channel=channel_id,
+                                         component=component)
+        await (Server.filter(cs2_server_id__in=list(down))
+                     .update(api_down_since=now))
+    if restored:
+        component = api_restored_component(list(restored.values()), time=now)
+        await client.rest.create_message(channel=channel_id,
+                                         component=component)
+        await (Server.filter(cs2_server_id__in=list(restored))
+                     .update(api_down_since=None))
+
+async def _refresh_servers(client: _Client, interval: float,
+                           alert_channel_id: int | None) -> None:
     """Query servers and APIs, then queue status message updates"""
     db_servers = await (Server.filter(messages__id__isnull=False)
                               .distinct())
@@ -683,9 +737,13 @@ async def _refresh_servers(client: _Client, interval: float) -> None:
         _create_task(_refresh_server_message(client, db_message, delay),
                      name=f'refresh server message {db_message.channel_id}')
 
-async def _refresh_server_loop(client: _Client, interval: float) -> None:
+    if alert_channel_id is not None:
+        await _send_api_alerts(client, alert_channel_id, db_servers)
+
+async def _refresh_server_loop(client: _Client, interval: float,
+                               alert_channel_id: int | None) -> None:
     """Wrapper to avoid hikari-arc's 4 failure limit in IntervalLoop"""
     try:
-        await _refresh_servers(client, interval)
+        await _refresh_servers(client, interval, alert_channel_id)
     except Exception:
         _logger.exception('Refreshing servers failed')

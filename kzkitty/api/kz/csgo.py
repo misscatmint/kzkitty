@@ -14,7 +14,8 @@ from kzkitty.api.http import AsyncPoolManager, HTTPError, make_http_pool
 from kzkitty.api.kz.base import (API, APIDataError, APIError, APIHTTPError,
                                  APIMap, APIMapAmbiguousError, APIMapError,
                                  APIMapNotFoundError, Rank,
-                                 RefreshMapDBResult, PersonalBest, Profile)
+                                 RefreshMapDBResult, PersonalBest, Profile,
+                                 Server)
 from kzkitty.models import Game, Map, Mode, Type
 
 _logger = logging.getLogger('kzkitty.api.kz.csgo')
@@ -179,6 +180,10 @@ class CSGOAPI(API):
         except ValidationError as e:
             raise APIDataError('Malformed VNL API maps') from e
         return {m.id: (m.tp_tier, m.pro_tier) for m in vnl_maps}
+
+    @override
+    async def get_servers(self) -> list[Server]:
+        return []
 
     @override
     async def refresh_map_db(self) -> RefreshMapDBResult:

@@ -4,7 +4,7 @@ from datetime import datetime, timedelta, UTC
 from typing import override
 from urllib.parse import quote, urlencode
 
-from pydantic import BaseModel, ValidationError, UUID7
+from pydantic import BaseModel, JsonValue, ValidationError, UUID7
 from tortoise.exceptions import DoesNotExist
 from tortoise.transactions import in_transaction
 
@@ -12,7 +12,8 @@ from kzkitty.api.http import AsyncPoolManager, HTTPError, make_http_pool
 from kzkitty.api.kz.base import (API, APIDataError, APIHTTPError, APIMap,
                                  APIMapAmbiguousError, APIMapError,
                                  APIMapNotFoundError, Rank,
-                                 RefreshMapDBResult, PersonalBest, Profile)
+                                 RefreshMapDBResult, PersonalBest, Profile,
+                                 Server)
 from kzkitty.models import Course, Game, Map, Mode, Type
 
 _logger = logging.getLogger('kzkitty.api.kz.cs2')
@@ -66,6 +67,13 @@ class _APIRecord(BaseModel):
 
 class _APIRecordResults(BaseModel):
     values: list[_APIRecord]
+
+class _APIServer(BaseModel):
+    id: int
+    connection_info: dict[str, JsonValue] | None = None
+
+class _APIServerResults(BaseModel):
+    values: list[_APIServer]
 
 class _APIProfile(BaseModel):
     name: str
@@ -146,6 +154,25 @@ class CS2API(API):
         except HTTPError:
             return False
         return r.status == 200
+
+    @override
+    async def get_servers(self) -> list[Server]:
+        url = 'https://api.cs2kz.org/servers?limit=10000&offset=0'
+        try:
+            r = await self._pool.request('GET', url)
+            if r.status != 200:
+                raise APIHTTPError("Couldn't get global API servers "
+                                   f'(HTTP {r.status})')
+            json = await r.data
+        except HTTPError as e:
+            raise APIHTTPError("Couldn't get global API servers") from e
+
+        try:
+            results = _APIServerResults.model_validate_json(json)
+        except ValidationError as e:
+            raise APIDataError('Malformed global API servers') from e
+        return [Server(id=s.id, connected=s.connection_info is not None)
+                for s in results.values]
 
     @override
     async def refresh_map_db(self) -> RefreshMapDBResult:

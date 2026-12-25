@@ -4,6 +4,8 @@ import os
 import sys
 from enum import StrEnum
 from typing import TYPE_CHECKING
+if TYPE_CHECKING:
+    from datetime import datetime
 
 from tortoise import Model, Tortoise, fields
 
@@ -85,6 +87,9 @@ class Server(Model):
     last_failure = fields.CharEnumField(QueryFailure, null=True)
     last_query: fields.JSONField[QueryServerData | None] = (
         fields.JSONField(null=True))
+    cs2_server_id: fields.Field[int | None] = fields.IntField(null=True)
+    api_down_since: fields.Field[datetime | None] = (
+        fields.DatetimeField(null=True))
 
     class Meta: # pyright: ignore # pyrefly: ignore # ty: ignore
         unique_together = ('address', 'server_id')
@@ -159,6 +164,8 @@ async def _import_default_servers() -> None:
             channel_id = int(row['channel_id']) if row['channel_id'] else None
             message_id = int(row['message_id']) if row['message_id'] else None
             is_default = bool(int(row['is_default']))
+            cs2_server_id = (int(row['cs2_server_id'])
+                             if row.get('cs2_server_id') else None)
             db_server = await Server.get_or_none(address=address,
                                                  server_id=server_id)
             if db_server is None:
@@ -166,7 +173,8 @@ async def _import_default_servers() -> None:
                                                 location=location, game=game,
                                                 preferred_mode=preferred_mode,
                                                 server_id=server_id,
-                                                is_default=is_default)
+                                                is_default=is_default,
+                                                cs2_server_id=cs2_server_id)
                 new_servers += 1
             if channel_id is not None:
                 db_message = await _status_message_for_channel(channel_id,

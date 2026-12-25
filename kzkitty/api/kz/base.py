@@ -96,6 +96,11 @@ class Profile:
     average: int | None
     url: str
 
+@dataclass
+class Server:
+    id: int
+    connected: bool
+
 class RefreshMapDBResult(NamedTuple):
     new: int
     updated: int
@@ -114,6 +119,10 @@ class API(ABC):
 
     @abstractmethod
     async def is_up(self) -> bool:
+        ...
+
+    @abstractmethod
+    async def get_servers(self) -> list[Server]:
         ...
 
     @abstractmethod

@@ -59,11 +59,20 @@ posting a new one. Rows for the same channel can't have different
 channel. The first row's details (name, location, etc.) are used for all of
 them. `is_default` controls what server `/server` uses by default.
 
+An optional `cs2_server_id` column can be added with the server's ID in the
+[CS2 global API](https://api.cs2kz.org/servers), which is needed for alerts.
+
 `KZKITTY_REFRESH_DB_HOURS` can optionally be used to control how frequently
 the map cache is updated from the global APIs. The default is 24 hours.
 
 `KZKITTY_REFRESH_SERVER_MINS` controls how often the bot queries default
 servers to update their Discord messages.
+
+Set `KZKITTY_ALERT_CHANNEL` to a channel ID to send a message there when a
+CS2 server responds to queries but isn't connected to the global API (or the
+API is down), and another when it's connected again. This is checked every
+`KZKITTY_REFRESH_SERVER_MINS`, and only for servers that have a status message
+and a `cs2_server_id`.
 
 To control timeouts, set `KZKITTY_API_TIMEOUT`, `KZKITTY_STEAM_TIMEOUT`, and
 `KZKITTY_A2S_TIMEOUT` (in seconds). They default to 3, 5, and 5 seconds

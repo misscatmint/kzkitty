@@ -351,6 +351,47 @@ async def server_component(server: QueryServer, api: API | None,
         container.add_component(api_status_component([(api.game, api_up)]))
     return container
 
+def _display_address(db_server: Server) -> str:
+    try:
+        host, port = parse_address(db_server.address)
+    except QueryInvalidAddressError:
+        return db_server.address
+    return host if port == 27015 else f'{host}:{port}'
+
+def _alert_component(accent_color: int, body: str, time: datetime
+                     ) -> ContainerComponentBuilder:
+    container = ContainerComponentBuilder(accent_color=Color(accent_color))
+    container.add_text_display(body)
+    container.add_text_display(f'-# <t:{int(time.timestamp())}>')
+    return container
+
+def api_down_component(db_servers: list[Server], api_up: bool, time: datetime
+                       ) -> ContainerComponentBuilder:
+    """Build an alert for servers that lost their CS2 API connection"""
+    plural = 's' if len(db_servers) != 1 else ''
+    if api_up:
+        body = f"""### 🔴 CS2 server{plural} not connected to the API
+Responding to queries, but not connected to the API:"""
+    else:
+        body = f"""### 🔴 CS2KZ API unavailable
+The API isn't responding. Server{plural} affected:"""
+    for db_server in db_servers:
+        body += f"""
+- **{db_server.name}** (`{_display_address(db_server)}`)"""
+    return _alert_component(0xcc3333, body, time)
+
+def api_restored_component(servers: list[tuple[Server, datetime]],
+                           time: datetime) -> ContainerComponentBuilder:
+    """Build an alert for servers that are connected to the CS2 API again,
+    given when each one was reported as down"""
+    plural = 's' if len(servers) != 1 else ''
+    body = f'### 🟢 CS2 server{plural} connected to the API again'
+    for db_server, down_since in servers:
+        body += f"""
+- **{db_server.name}** (`{_display_address(db_server)}`), down since \
+<t:{int(down_since.timestamp())}:t>"""
+    return _alert_component(0x33cc33, body, time)
+
 def server_unavailable_component(db_server: Server,
                                  failure: QueryFailure | None
                                  ) -> ContainerComponentBuilder:
@@ -361,15 +402,9 @@ def server_unavailable_component(db_server: Server,
         reason = {QueryFailure.INVALID_ADDRESS: 'Invalid server address',
                   QueryFailure.TIMED_OUT: 'Server query timed out',
                   QueryFailure.FAILED: 'Server query failed'}[failure]
-    try:
-        host, port = parse_address(db_server.address)
-    except QueryInvalidAddressError:
-        address = db_server.address
-    else:
-        address = host if port == 27015 else f'{host}:{port}'
     body = f"""## {db_server.name} ({db_server.game})
 
-**IP**: {address}"""
+**IP**: {_display_address(db_server)}"""
     if db_server.location:
         body += f' ({db_server.location})'
     body += f"""
