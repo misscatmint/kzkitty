@@ -50,6 +50,9 @@ ignore = [
 ]
 preview = true
 
+[tool.ruff.lint.flake8-type-checking]
+runtime-evaluated-decorators = ["arc.slash_command"]
+
 [tool.pyrefly]
 preset = "strict"
 python-version = "3.15"

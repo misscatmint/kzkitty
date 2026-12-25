@@ -1,0 +1,277 @@
+"""Slash command implementations"""
+
+import logging
+from typing import Any, TYPE_CHECKING
+
+from arc import AutodeferMode, Context, slash_command
+from hikari import Member, MessageFlag
+from tortoise.exceptions import DoesNotExist
+if TYPE_CHECKING:
+    from arc.abc.client import Client
+
+from kzkitty.api.a2s import QueryA2SError, QueryTimeoutError, get_a2s
+from kzkitty.api.kz import (APIError, APIHTTPError, APIMapAmbiguousError,
+                            APIMapError, api_for_mode)
+from kzkitty.api.steam import (SteamError, SteamProfileNotFound,
+                               SteamValueError, get_steam)
+from kzkitty.bot._lookup import (api_is_up, get_cs2_connections, get_ip_link,
+                                 get_map, get_server_map, is_connected,
+                                 needs_connect_hint)
+from kzkitty.bot._options import (MapOption, MaybeAddressOption,
+                                  MaybeBonusOption, MaybeCourseOption,
+                                  MaybeModeOption, MaybePlayerOption,
+                                  ModeOption, SteamProfileURLOption,
+                                  TypeOption)
+from kzkitty.components import (connect_hint_component, map_component,
+                                pb_component, profile_component,
+                                server_component)
+from kzkitty.dns import InvalidAddressError, parse_address
+from kzkitty.models import Mode, Player, Server, Type
+
+type _Context = Context[Any]
+
+_logger = logging.getLogger('kzkitty.bot.commands')
+
+class _PlayerNotFound(Exception):
+    pass
+
+async def _get_player(ctx: _Context, player_member: Member | None=None
+                      ) -> Player:
+    """Look up a registered player.
+
+    If the user isn't registered, this raises an error for the error handler
+    to present a friendly error message.
+    """
+    try:
+        return await Player.get(user_id=(player_member or ctx.user).id,
+                                server_id=ctx.guild_id)
+    except DoesNotExist:
+        raise _PlayerNotFound
+
+async def _handle_error(ctx: _Context, exc: Exception) -> None:
+    """Turn certain exceptions into friendly error messages.
+
+    SteamError and APIError will still get raised.
+    """
+    if isinstance(exc, _PlayerNotFound):
+        await ctx.respond('Not registered', flags=MessageFlag.EPHEMERAL)
+        return
+    elif isinstance(exc, APIMapAmbiguousError):
+        if len(exc.db_maps) > 10:
+            await ctx.respond('More than 10 maps found',
+                              flags=MessageFlag.EPHEMERAL)
+        else:
+            map_names = sorted(m.name for m in exc.db_maps)
+            await ctx.respond(f"Multiple maps found: {', '.join(map_names)}",
+                              flags=MessageFlag.EPHEMERAL)
+        return
+    elif isinstance(exc, APIMapError):
+        await ctx.respond(str(exc), flags=MessageFlag.EPHEMERAL)
+        return
+    elif isinstance(exc, SteamProfileNotFound):
+        await ctx.respond('Steam profile not found',
+                          flags=MessageFlag.EPHEMERAL)
+        return
+    elif isinstance(exc, SteamValueError):
+        await ctx.respond('Invalid Steam profile URL',
+                          flags=MessageFlag.EPHEMERAL)
+        return
+    elif isinstance(exc, SteamError):
+        await ctx.respond("Couldn't access Steam API",
+                          flags=MessageFlag.EPHEMERAL)
+    elif isinstance(exc, APIError):
+        await ctx.respond("Couldn't access global API",
+                          flags=MessageFlag.EPHEMERAL)
+    raise exc
+
+@slash_command('register', 'Register account',
+               autodefer=AutodeferMode.EPHEMERAL)
+async def _slash_register(ctx: _Context, profile: SteamProfileURLOption,
+                          mode_name: ModeOption) -> None:
+    """Register the user with a given Steam profile and game mode"""
+    steam = get_steam()
+    steamid64 = await steam.steamid64_for_profile(profile)
+    defaults: dict[str, int | Mode] = {'steamid64': steamid64}
+    defaults['mode'] = Mode(mode_name)
+    await Player.update_or_create( # pyright: ignore[reportUnknownMemberType]
+                                  user_id=ctx.user.id,
+                                  server_id=ctx.guild_id,
+                                  defaults=defaults)
+    await ctx.respond('Registered', flags=MessageFlag.EPHEMERAL)
+
+@slash_command('unregister', 'Delete account settings')
+async def _slash_unregister(ctx: _Context) -> None:
+    """Unregister the user"""
+    player = await _get_player(ctx)
+    await player.delete()
+    await ctx.respond('Unregistered', flags=MessageFlag.EPHEMERAL)
+
+@slash_command('mode', 'Show or set default game mode')
+async def _slash_mode(ctx: _Context, mode_name: MaybeModeOption=None) -> None:
+    """Set the user's default game mode"""
+    player = await _get_player(ctx)
+    if mode_name is None:
+        await ctx.respond(f'Mode set to {player.mode}',
+                          flags=MessageFlag.EPHEMERAL)
+        return
+    player.mode = Mode(mode_name)
+    await player.save()
+    await ctx.respond(f'Mode set to {mode_name}',
+                      flags=MessageFlag.EPHEMERAL)
+
+@slash_command('pb', 'Show personal best times', autodefer=True)
+async def _slash_pb(ctx: _Context, map_name: MapOption,
+                    type_name: TypeOption=Type.ANY,
+                    mode_name: MaybeModeOption=None,
+                    course: MaybeCourseOption=None,
+                    bonus: MaybeBonusOption=None,
+                    player_member: MaybePlayerOption=None) -> None:
+    """Look up a personal best time"""
+    player = await _get_player(ctx, player_member)
+    mode = player.mode if mode_name is None else Mode(mode_name)
+    fallback = impossible_fallback = mode_name is None
+    api, api_map = await get_map(mode, map_name, course, bonus,
+                                  fallback=fallback,
+                                  impossible_fallback=impossible_fallback)
+    pb = await api.get_pb(player.steamid64, api_map, Type(type_name))
+    if not pb:
+        await ctx.respond('No times found', flags=MessageFlag.EPHEMERAL)
+        return
+    component = await pb_component(pb, player, ctx.user)
+    await ctx.respond(component=component)
+
+@slash_command('latest', 'Show most recent personal best', autodefer=True)
+async def _slash_latest(ctx: _Context, type_name: TypeOption=Type.ANY,
+                        mode_name: MaybeModeOption=None,
+                        player_member: MaybePlayerOption=None) -> None:
+    """Look up the user's latest personal best for a given game mode"""
+    player = await _get_player(ctx, player_member)
+    mode = player.mode if mode_name is None else Mode(mode_name)
+    api = api_for_mode(mode)
+    pb = await api.get_latest(player.steamid64, mode, Type(type_name))
+    if not pb:
+        await ctx.respond('No times found', flags=MessageFlag.EPHEMERAL)
+        return
+
+    component = await pb_component(pb, player, ctx.user)
+    await ctx.respond(component=component)
+
+@slash_command('map', 'Show map info and world record times', autodefer=True)
+async def _slash_map(ctx: _Context, map_name: MapOption,
+                     mode_name: MaybeModeOption=None,
+                     course: MaybeCourseOption=None,
+                     bonus: MaybeBonusOption=None) -> None:
+    """Look up map info"""
+    if mode_name is not None:
+        mode = Mode(mode_name)
+    else:
+        try:
+            player = await _get_player(ctx)
+        except _PlayerNotFound:
+            mode = Mode.KZT
+        else:
+            mode = player.mode
+
+    fallback = impossible_fallback = mode_name is None
+    api, api_map = await get_map(mode, map_name, course, bonus,
+                                  fallback=fallback,
+                                  impossible_fallback=impossible_fallback)
+    try:
+        wrs = await api.get_wrs(api_map)
+    except APIHTTPError:
+        _logger.exception('API HTTP error during map WR lookup')
+        wrs = None
+    component = map_component(api_map, wrs)
+    await ctx.respond(component=component)
+
+@slash_command('profile', 'Show rank, point total, and point average',
+               autodefer=True)
+async def _slash_profile(ctx: _Context, mode_name: MaybeModeOption=None,
+                         player_member: MaybePlayerOption=None) -> None:
+    """Look up the user's profile information"""
+    player = await _get_player(ctx, player_member)
+    mode = player.mode if mode_name is None else Mode(mode_name)
+    api = api_for_mode(mode)
+    profile = await api.get_profile(player.steamid64, mode)
+    component = await profile_component(profile, player, ctx.user)
+    await ctx.respond(component=component)
+
+@slash_command('server', "Show server's current map and players",
+               autodefer=True)
+async def _slash_server(ctx: _Context, address: MaybeAddressOption=None
+                        ) -> None:
+    """Look up a server's curent map and players"""
+    if address is None:
+        db_server = (await Server.filter(server_id=ctx.guild_id,
+                                         is_default=True)
+                                 .order_by('id')
+                                 .first())
+        if db_server is None:
+            await ctx.respond('No default server',
+                              flags=MessageFlag.EPHEMERAL)
+            return
+        address = db_server.address
+        location: str | None = db_server.location
+        preferred_mode: Mode | None = db_server.preferred_mode
+    else:
+        db_server = (await Server.filter(server_id=ctx.guild_id,
+                                         address=address)
+                                 .first())
+        if db_server is not None:
+            location = db_server.location
+            preferred_mode = db_server.preferred_mode
+        else:
+            location = preferred_mode = None
+
+    a2s = get_a2s()
+    try:
+        host, port = parse_address(address)
+        server = await a2s.query_server(host, port)
+    except QueryA2SError:
+        _logger.exception('a2s query failed for %s', address)
+        await ctx.respond('Server query failed', flags=MessageFlag.EPHEMERAL)
+        return
+    except QueryTimeoutError:
+        await ctx.respond('Server query timed out',
+                          flags=MessageFlag.EPHEMERAL)
+        return
+    except InvalidAddressError:
+        await ctx.respond('Invalid address', flags=MessageFlag.EPHEMERAL)
+        return
+
+    api, api_map = await get_server_map(server, preferred_mode)
+    api_up = await api_is_up(api.game) if api is not None else None
+    api_connected = None
+    if db_server is not None and db_server.cs2_server_id is not None:
+        api_connected = is_connected(db_server, await get_cs2_connections())
+    elif api is not None:
+        try:
+            api_server = await api.get_server(server.host, server.ip,
+                                              server.port)
+        except APIError:
+            _logger.exception('API error during server lookup')
+        else:
+            if api_server is not None:
+                api_connected = api_server.connected
+    ip_link = (get_ip_link(db_server, server) if db_server is not None
+               else None)
+    component = await server_component(server, api, api_map,
+                                       location=location, show_time=False,
+                                       api_up=api_up,
+                                       api_connected=api_connected,
+                                       ip_link=ip_link)
+    if needs_connect_hint(server, ip_link):
+        component.add_component(connect_hint_component())
+    await ctx.respond(component=component)
+
+def register(client: Client[Any]) -> None:
+    """Add the commands and their error handler to a client"""
+    client.set_error_handler(_handle_error)
+    client.include(_slash_register)
+    client.include(_slash_unregister)
+    client.include(_slash_mode)
+    client.include(_slash_pb)
+    client.include(_slash_latest)
+    client.include(_slash_map)
+    client.include(_slash_profile)
+    client.include(_slash_server)

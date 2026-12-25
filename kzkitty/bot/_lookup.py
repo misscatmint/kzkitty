@@ -1,0 +1,135 @@
+"""Map, API and server lookups shared by commands and refreshes"""
+
+import contextlib
+import logging
+from typing import TYPE_CHECKING, cast
+
+from kzkitty.api.a2s import QueryAppID, QueryGame
+from kzkitty.api.kz import (API, APIError, APIHTTPError, APIMap,
+                            APIMapNotFoundError, api_for_game, api_for_mode)
+from kzkitty.models import Game, Mode
+if TYPE_CHECKING:
+    from kzkitty.api.a2s import QueryServer
+    from kzkitty.models import Server
+
+_logger = logging.getLogger('kzkitty.bot.lookup')
+
+_public_url: str | None = None
+
+def init_links(public_url: str | None) -> None:
+    global _public_url
+    _public_url = public_url
+
+async def get_map(mode: Mode, map_name: str, course: str | None=None,
+                   bonus: int | None=None, fallback: bool=True,
+                   impossible_fallback: bool=True, search: bool=True
+                   ) -> tuple[API, APIMap]:
+    """Look up a map/course/bonus for a given mode.
+
+    If the user hasn't explicitly chosen a specific mode, this will fall back
+    to looking up the map for both CS:GO and CS2.
+    """
+    api = api_for_mode(mode)
+    try:
+        api_map = await api.get_map(map_name, mode, course, bonus,
+                                    search=search)
+    except (APIHTTPError, APIMapNotFoundError) as e:
+        if not fallback:
+            raise
+        mode = {Mode.KZT: Mode.CKZ,
+                Mode.SKZ: Mode.CKZ,
+                Mode.VNL: Mode.VNL2,
+                Mode.CKZ: Mode.KZT,
+                Mode.VNL2: Mode.VNL}[mode]
+        if isinstance(e, APIHTTPError):
+            _logger.exception('API HTTP error during map lookup')
+        api = api_for_mode(mode)
+        api_map = await api.get_map(map_name, mode, course, bonus,
+                                    search=search)
+
+    # If a player asks for a map impossible for their default mode (and an
+    # explicit mode isn't set), try to return the map in a more possible mode
+    # so times can still be shown.
+    #
+    # Note that on CSGO impossible is None for bonuses as we can't easily get
+    # map record filters for all bonuses from the API. Automatic fallback
+    # therefore isn't possible in this case.
+    if api_map.impossible and impossible_fallback:
+        old_mode = mode
+        if api_map.name.startswith('vnl_'):
+            mode = Mode.VNL
+        elif api_map.name.startswith('skz_'):
+            mode = Mode.SKZ
+        else:
+            mode = {Mode.KZT: Mode.KZT,
+                    Mode.SKZ: Mode.KZT,
+                    Mode.VNL: Mode.KZT,
+                    Mode.CKZ: Mode.VNL2,
+                    Mode.VNL2: Mode.CKZ}[mode]
+        if mode != old_mode:
+            old_api = api
+            old_api_map = api_map
+            api = api_for_mode(mode)
+            api_map = await api.get_map(map_name, mode, course, bonus,
+                                        search=search)
+            if api_map.impossible:
+                # This is unlikely to be possible, but if falling back
+                # produces another impossible map response, we return things
+                # in the original mode to avoid confusion around tiers, etc.
+                return old_api, old_api_map
+
+    return api, api_map
+
+async def get_server_map(server: QueryServer, mode: Mode | None
+                          ) -> tuple[API | None, APIMap | None]:
+    api = api_map = None
+    if mode is None:
+        mode = ({QueryGame.CSGO: Mode.KZT, QueryGame.CS2: Mode.CKZ}
+                .get(cast('QueryGame', server.game)))
+    if mode is not None:
+        try:
+            with contextlib.suppress(APIMapNotFoundError):
+                api, api_map = await get_map(mode, server.map_name,
+                                              fallback=False, search=False)
+        except APIError:
+            _logger.exception('API error during server query')
+        if api is None:
+            api = api_for_mode(mode)
+    return api, api_map
+
+async def api_is_up(game: Game) -> bool:
+    api = api_for_game(game)
+    try:
+        return await api.is_up()
+    except Exception:
+        _logger.exception('Checking the %s API failed', game)
+        return False
+
+async def get_cs2_connections() -> dict[int, bool] | None:
+    """Get whether each CS2 server is connected to the API, by server ID (or
+    None if the API is unavailable)"""
+    try:
+        servers = await api_for_game(Game.CS2).get_servers()
+    except Exception:
+        _logger.exception('Getting CS2 API servers failed')
+        return None
+    return {s.id: s.connected for s in servers}
+
+def is_connected(db_server: Server, connections: dict[int, bool] | None
+                  ) -> bool | None:
+    """Check if a server is connected to the CS2 API (None if unknown)"""
+    if db_server.cs2_server_id is None:
+        return None
+    if connections is None:
+        return False
+    return connections.get(db_server.cs2_server_id)
+
+def get_ip_link(db_server: Server, server: QueryServer) -> str | None:
+    """Link to the sidecar's redirect for joining the server, if possible"""
+    if _public_url is None or server.connect_url() is None:
+        return None
+    return f'{_public_url}/connect/{db_server.address}'
+
+def needs_connect_hint(server: QueryServer, ip_link: str | None) -> bool:
+    # Steam drops the connect command if it has to start standalone CS:GO.
+    return ip_link is not None and server.app_id == QueryAppID.CSGO

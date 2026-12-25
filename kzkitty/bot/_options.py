@@ -1,0 +1,91 @@
+"""Slash command options and their autocompletion"""
+
+from typing import Annotated, Any
+
+from arc import AutocompleteData, IntParams, MemberParams, StrParams
+from arc.abc.client import Client
+from hikari import Member
+from tortoise.expressions import Q
+
+from kzkitty.models import Course, Map, Mode, Server, Type
+
+type _Client = Client[Any]
+
+async def _autocomplete_map(data: AutocompleteData[_Client, str]) -> list[str]:
+    """Autocomplete map names for slash commands"""
+    if not data.focused_value:
+        return []
+    name = data.focused_value.lower()
+    if len(name) < 3 or name in {'kz_', 'bkz', 'bkz_'}:
+        return []
+    maps = (await Map.filter(name__icontains=name)
+                     .order_by('name')
+                     .distinct()
+                     .limit(25)
+                     .values('name'))
+    return [m['name'] for m in maps]
+
+async def _autocomplete_course(data: AutocompleteData[_Client, str]
+                               ) -> list[str]:
+    options = [o for o in data.options
+               if o.name == 'map' and isinstance(o.value, str)]
+    if not options:
+        return []
+    map_name = str(options[0].value).lower()
+    if not map_name:
+        return []
+    # This might be better as a foreign key at some point, but this works for
+    # now.
+    db_map = await Map.get_or_none(name=map_name, is_cs2=True)
+    if db_map is None:
+        return []
+    course_filter = Q(map_id=db_map.map_id)
+    if data.focused_value:
+        name = data.focused_value.lower()
+        course_filter &= Q(name__icontains=name)
+    courses = (await Course.filter(course_filter)
+                           .order_by('name')
+                           .distinct()
+                           .limit(25)
+                           .values('name'))
+    return [c['name'] for c in courses]
+
+async def _autocomplete_address(data: AutocompleteData[_Client, str]
+                                ) -> list[str]:
+    """Autocomplete server addresses for slash commands"""
+    servers = (Server.filter(server_id=data.guild_id)
+                     .order_by('-is_default', 'address')
+                     .limit(25))
+    if data.focused_value:
+        address = data.focused_value.lower()
+        servers = servers.filter(address__istartswith=address)
+    return [s['address'] for s in await servers.values('address')]
+
+type SteamProfileURLOption = Annotated[str, StrParams('Steam profile URL')]
+type MapOption = Annotated[str,
+                            StrParams('Map name', name='map',
+                                      autocomplete_with=_autocomplete_map)]
+type ModeOption = Annotated[str,
+                             StrParams('Game mode', name='mode',
+                                       choices=[Mode.KZT, Mode.SKZ, Mode.VNL,
+                                                Mode.CKZ, Mode.VNL2])]
+type MaybeModeOption = Annotated[str | None,
+                                  StrParams('Game mode', name='mode',
+                                            choices=[Mode.KZT, Mode.SKZ,
+                                                     Mode.VNL, Mode.CKZ,
+                                                     Mode.VNL2])]
+type MaybePlayerOption = Annotated[Member | None,
+                                    MemberParams('Player', name='player')]
+type TypeOption = Annotated[str,
+                             StrParams('Pro or teleport run', name='type',
+                                       choices=[Type.PRO, Type.TP, Type.ANY])]
+type MaybeCourseOption = Annotated[
+    str | None,
+    StrParams('Course', autocomplete_with=_autocomplete_course)
+]
+type MaybeBonusOption = Annotated[int | None, IntParams('Bonus', min=1)]
+type MaybeAddressOption = Annotated[
+    str | None,
+    StrParams('Address', name='address',
+              autocomplete_with=_autocomplete_address)
+]
