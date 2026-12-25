@@ -39,9 +39,9 @@ select = ["A", "ANN", "ARG", "BLE", "C4", "DTZ", "E", "ERA", "F", "FIX",
           "FURB", "ISC", "INP", "G", "PERF", "PIE", "RSE", "RUF", "S", "SIM",
           "SLF", "T20", "TC", "TID", "UP", "W"]
 ignore = [
-    "blank-lines-after-function-or-class",
-    "blank-lines-before-nested-definition",
-    "blank-lines-top-level",
+    "missing-blank-line-before-nested-definition",
+    "missing-blank-lines-after-top-level-definition",
+    "missing-blank-lines-before-top-level-definition",
     "missing-whitespace-around-parameter-equals",
     "non-empty-init-module",
     "suspicious-xml-element-tree-usage",
