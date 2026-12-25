@@ -1,0 +1,36 @@
+{
+  "total": 6161,
+  "values": [
+    {
+      "id": "0194f101-2660-7202-9914-53f44a695daa",
+      "player": {
+        "id": "STEAM_1:0:19867137",
+        "name": "Kitty"
+      },
+      "server": {
+        "id": 22,
+        "name": "BounceHouse"
+      },
+      "map": {
+        "id": 2,
+        "name": "kz_grotto"
+      },
+      "course": {
+        "id": 2,
+        "name": "Main",
+        "nub_tier": "easy",
+        "pro_tier": "medium",
+        "state": "ranked"
+      },
+      "mode": "classic",
+      "styles": [],
+      "teleports": 2,
+      "time": 78.765625,
+      "nub_rank": 11,
+      "nub_points": 9462.150353191433,
+      "pro_rank": null,
+      "pro_points": null,
+      "replay_available": false
+    }
+  ]
+}

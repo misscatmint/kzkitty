@@ -1,5 +1,6 @@
 """A local HTTPS server that stands in for the services kzkitty uses"""
 
+import asyncio
 import atexit
 import json
 import os
@@ -11,7 +12,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from typing import TYPE_CHECKING
 if TYPE_CHECKING:
-    from collections.abc import AsyncGenerator, Awaitable, Callable
+    from collections.abc import (AsyncGenerator, Awaitable, Callable,
+                                 Mapping)
 
     from pydantic import JsonValue
 
@@ -58,6 +60,7 @@ class FakeWeb:
         self.requests: list[tuple[str, str]] = []
         self._handlers: dict[str, Handler] = {}
         self._responses: dict[str, _Response] = {}
+        self._released = asyncio.Event()
 
     def handle(self, url: str, handler: Handler) -> None:
         self._handlers[url] = handler
@@ -71,6 +74,38 @@ class FakeWeb:
 
     def respond_json(self, url: str, data: JsonValue) -> None:
         self.respond(url, json.dumps(data))
+
+    def respond_query(self, url: str, query: Mapping[str, str | None],
+                      text: str,
+                      content_type: str='application/json') -> None:
+        """Answer the query holding these values, with None for absent ones.
+
+        Other queries of the URL get a 400, unless registered by another call.
+        """
+        earlier = self._handlers.get(url)
+
+        async def handler(request: web.BaseRequest) -> web.StreamResponse:
+            if all(request.query.get(k) == v for k, v in query.items()):
+                return web.Response(
+                    body=text.encode(),
+                    headers={'Content-Type': content_type})
+            if earlier is not None:
+                return await earlier(request)
+            return web.Response(status=400)
+
+        self.handle(url, handler)
+
+    def stall(self, url: str) -> None:
+        """Never answer a URL's requests while the server runs"""
+        async def handler(_: web.BaseRequest) -> web.StreamResponse:
+            await self._released.wait()
+            return web.Response()
+
+        self.handle(url, handler)
+
+    def release(self) -> None:
+        """Let stalled requests finish"""
+        self._released.set()
 
     async def dispatch(self, request: web.BaseRequest) -> web.StreamResponse:
         url = f'https://{request.host}{request.path}'
@@ -96,4 +131,5 @@ async def run_fake_web() -> AsyncGenerator[FakeWeb]:
         fake_dns().https_ports.update(dict.fromkeys(_HOSTS, port))
         yield fake_web
     finally:
+        fake_web.release()
         await runner.cleanup()

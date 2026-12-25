@@ -1,0 +1,17 @@
+{
+  "_id": "6402bfcc4f0f784b63cac535",
+  "id": 213,
+  "name": "bkz_impulse",
+  "tpTier": 6,
+  "proTier": 6,
+  "kztTier": 2,
+  "notes": "Pixelsurf skips towards the start, easy bhops towards the start and harder ones (walks/perfs) around walls throughout the map, very long and hard bhop section at the end ",
+  "workshopId": "418436480",
+  "mapperNames": [
+    "Mapper"
+  ],
+  "mapperIds": [
+    "76561198000000001"
+  ],
+  "releaseDate": "2018-01-09T10:45:49"
+}

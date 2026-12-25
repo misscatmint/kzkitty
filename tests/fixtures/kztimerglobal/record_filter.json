@@ -1,0 +1,13 @@
+[
+  {
+    "id": 10496,
+    "map_id": 200,
+    "stage": 0,
+    "mode_id": 201,
+    "tickrate": 128,
+    "has_teleports": false,
+    "created_on": "2023-01-19T15:30:26",
+    "updated_on": "2023-01-19T15:30:26",
+    "updated_by_id": "0"
+  }
+]

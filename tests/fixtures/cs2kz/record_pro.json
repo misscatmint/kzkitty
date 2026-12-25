@@ -1,0 +1,36 @@
+{
+  "total": 7023,
+  "values": [
+    {
+      "id": "0198a97f-1618-73f2-a044-f1acf8e4755d",
+      "player": {
+        "id": "STEAM_1:1:19867136",
+        "name": "Cat"
+      },
+      "server": {
+        "id": 4,
+        "name": "FemboyKZ - CS2KZ | EU Whitelist 1"
+      },
+      "map": {
+        "id": 2,
+        "name": "kz_grotto"
+      },
+      "course": {
+        "id": 2,
+        "name": "Main",
+        "nub_tier": "easy",
+        "pro_tier": "medium",
+        "state": "ranked"
+      },
+      "mode": "classic",
+      "styles": [],
+      "teleports": 0,
+      "time": 71.71875,
+      "nub_rank": 1,
+      "nub_points": 10000.0,
+      "pro_rank": 1,
+      "pro_points": 10000.0,
+      "replay_available": false
+    }
+  ]
+}

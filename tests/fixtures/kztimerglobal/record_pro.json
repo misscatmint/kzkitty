@@ -1,0 +1,24 @@
+[
+  {
+    "id": 14351549,
+    "steamid64": "76561198000000001",
+    "player_name": "Cat",
+    "steam_id": "STEAM_1:1:19867136",
+    "server_id": 1166,
+    "map_id": 200,
+    "stage": 0,
+    "mode": "kz_timer",
+    "tickrate": 128,
+    "time": 169.422,
+    "teleports": 0,
+    "created_on": "2021-11-18T21:11:34",
+    "updated_on": "2021-11-18T21:11:34",
+    "updated_by": 0,
+    "record_filter_id": 0,
+    "server_name": "catgirl galaxy",
+    "map_name": "bkz_apricity_v3",
+    "points": 1000,
+    "points_overall": 0,
+    "replay_id": 0
+  }
+]

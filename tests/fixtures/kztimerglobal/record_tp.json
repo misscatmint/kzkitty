@@ -1,0 +1,24 @@
+[
+  {
+    "id": 5015335,
+    "steamid64": "76561198000000002",
+    "player_name": "Kitty",
+    "steam_id": "STEAM_1:0:19867137",
+    "server_id": 454,
+    "map_id": 200,
+    "stage": 0,
+    "mode": "kz_timer",
+    "tickrate": 128,
+    "time": 179.953,
+    "teleports": 5,
+    "created_on": "2020-02-19T12:32:44",
+    "updated_on": "2020-02-19T12:32:44",
+    "updated_by": 0,
+    "record_filter_id": 0,
+    "server_name": "cat paradise\n",
+    "map_name": "bkz_apricity_v3",
+    "points": 1000,
+    "points_overall": 0,
+    "replay_id": 0
+  }
+]
