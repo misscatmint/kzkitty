@@ -112,6 +112,7 @@ class CSGOAPI(API):
 
     @override
     def __init__(self, timeout: int | None=None) -> None:
+        self.timeout = timeout
         self._pool: AsyncPoolManager = make_http_pool(timeout=timeout)
 
     @override

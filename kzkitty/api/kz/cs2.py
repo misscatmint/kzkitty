@@ -70,6 +70,8 @@ class _APIRecordResults(BaseModel):
 
 class _APIServer(BaseModel):
     id: int
+    host: str
+    port: int
     connection_info: dict[str, JsonValue] | None = None
 
 class _APIServerResults(BaseModel):
@@ -140,6 +142,7 @@ class CS2API(API):
 
     @override
     def __init__(self, timeout: int | None=None) -> None:
+        self.timeout = timeout
         self._pool: AsyncPoolManager = make_http_pool(timeout=timeout)
 
     @override
@@ -171,7 +174,8 @@ class CS2API(API):
             results = _APIServerResults.model_validate_json(json)
         except ValidationError as e:
             raise APIDataError('Malformed global API servers') from e
-        return [Server(id=s.id, connected=s.connection_info is not None)
+        return [Server(id=s.id, host=s.host, port=s.port,
+                       connected=s.connection_info is not None)
                 for s in results.values]
 
     @override

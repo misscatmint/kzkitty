@@ -83,12 +83,12 @@ class QueryServer:
 
 _ServerAdapter = TypeAdapter(QueryServer)
 
-async def _resolve_address(host: str, port: int) -> tuple[str, int]:
+async def resolve_address(host: str, port: int) -> tuple[str, int]:
     loop = asyncio.get_running_loop()
     try:
         addrinfo = await loop.getaddrinfo(host, port, family=socket.AF_INET,
                                           type=socket.SOCK_DGRAM)
-    except socket.gaierror as e:
+    except (socket.gaierror, UnicodeError) as e:
         raise QueryInvalidAddressError from e
     if not addrinfo:
         raise QueryInvalidAddressError
@@ -144,7 +144,7 @@ class A2S:
 
         try:
             async with asyncio.timeout(self.timeout):
-                ip, port = await _resolve_address(host, port)
+                ip, port = await resolve_address(host, port)
                 client = await self._get_client()
                 info = await client.info((ip, port))
                 player_info = await client.players((ip, port))

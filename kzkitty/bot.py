@@ -552,6 +552,15 @@ async def _slash_server(ctx: _Context, address: _MaybeAddressOption=None
     api_connected = None
     if db_server is not None and db_server.cs2_server_id is not None:
         api_connected = _is_connected(db_server, await _get_cs2_connections())
+    elif api is not None:
+        try:
+            api_server = await api.get_server(server.host, server.ip,
+                                              server.port)
+        except APIError:
+            _logger.exception('API error during server lookup')
+        else:
+            if api_server is not None:
+                api_connected = api_server.connected
     ip_link = (_ip_link(db_server, server) if db_server is not None
                else None)
     component = await server_component(server, api, api_map,
