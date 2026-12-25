@@ -180,7 +180,7 @@ class CS2API(API):
 
     @override
     async def refresh_map_db(self) -> RefreshMapDBResult:
-        url = 'https://api.cs2kz.org/maps'
+        url = 'https://api.cs2kz.org/maps?limit=10000&offset=0'
         try:
             r = await self._pool.request('GET', url)
             if r.status != 200:

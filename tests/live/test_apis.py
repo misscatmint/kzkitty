@@ -50,7 +50,7 @@ async def test_cs2_servers() -> None:
 async def test_map_refresh(game: Game) -> None:
     async with run_clients():
         results = await api_for_game(game).refresh_map_db()
-        assert results.new > 50
+        assert results.new > 100
         if game == Game.CSGO:
             assert await Map.exists(skz_possible=True)
             assert await Map.exists(vnl_tier__lt=10)
