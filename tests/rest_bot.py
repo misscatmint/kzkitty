@@ -10,8 +10,7 @@ from typing import TYPE_CHECKING
 if TYPE_CHECKING:
     from collections.abc import AsyncGenerator, Mapping
 
-from aiohttp import ClientResponse, ClientSession, MultipartReader, web
-from aiohttp.multipart import BodyPartReader
+from aiohttp import ClientSession, web
 from arc import RESTClient
 from hikari import RESTBot
 from nacl.signing import SigningKey
@@ -77,16 +76,6 @@ class Reply:
         assert isinstance(flags, int)
         return bool(flags & _EPHEMERAL)
 
-async def _read_response(response: ClientResponse) -> bytes:
-    """Get the JSON of a response, which images may be attached to"""
-    if response.content_type != 'multipart/form-data':
-        return await response.read()
-    # hikari downloads the images a reply shows and uploads them with it.
-    part = await MultipartReader.from_response(response).next()
-    assert isinstance(part, BodyPartReader)
-    assert part.name == 'payload_json'
-    return await part.read()
-
 @dataclass
 class Bot:
     """A running bot and the services it talks to"""
@@ -125,7 +114,7 @@ class Bot:
         async with (asyncio.timeout(10),
                     self.session.post(self.url, data=body,
                                       headers=headers) as response):
-            return response.status, await _read_response(response)
+            return response.status, await response.read()
 
     async def command(self, name: str,
                       options: Mapping[str, str | int] | None=None,

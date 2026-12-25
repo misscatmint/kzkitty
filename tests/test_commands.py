@@ -32,12 +32,8 @@ _CS2_RECORDS = 'https://api.cs2kz.org/records'
 _CS2_SERVERS = 'https://api.cs2kz.org/servers'
 _CS2_PLAYER = f'https://api.cs2kz.org/players/{_STEAMID64}'
 _PROFILE = f'https://steamcommunity.com/profiles/{_STEAMID64}'
-_AVATAR = ('https://avatars.fastly.steamstatic.com/'
-           '0000000000000000000000000000000000000000_full.jpg')
 _CSGO_IMAGE = ('https://raw.githubusercontent.com/KZGlobalTeam/map-images/'
                f'public/webp/{_CSGO_MAP}.webp')
-_CS2_IMAGES = ('https://raw.githubusercontent.com/KZGlobalTeam/cs2kz-images/'
-               f'public/webp/full/{_CS2_MAP}')
 _PUBLIC_URL = 'https://kz.example'
 
 async def _register(user: User=CALLER, steamid64: int=_STEAMID64,
@@ -62,10 +58,6 @@ async def _add_cs2_map(name: str=_CS2_MAP, map_id: int=2, tier: int=4,
                             tier=tier, pro_tier=tier, vnl_tier=vnl_tier,
                             vnl_pro_tier=vnl_tier)
 
-def _serve_image(bot: Bot, url: str) -> None:
-    """Serve an image that a reply shows"""
-    bot.web.respond(url, 'image', content_type='image/webp')
-
 def _serve_profile(bot: Bot, steamid64: int, name: str='Cat') -> None:
     """Serve a player's Steam profile"""
     bot.web.respond(f'https://steamcommunity.com/profiles/{steamid64}',
@@ -81,9 +73,6 @@ async def _running(mode: Mode | None=Mode.KZT, public_url: str | None=None
             await _register(mode=mode)
         await _add_csgo_map()
         await _add_cs2_map()
-        for url in (_AVATAR, _CSGO_IMAGE, f'{_CS2_IMAGES}/1.webp',
-                    f'{_CS2_IMAGES}/2.webp'):
-            _serve_image(bot, url)
         for steamid64 in (_STEAMID64, _OTHER_STEAMID64):
             _serve_profile(bot, steamid64)
         yield bot
@@ -288,8 +277,6 @@ async def test_pb_tier_of_run_type(record: str, tier: str) -> None:
         await Map.create(name='kz_split', map_id=3, is_cs2=True)
         await Course.create(name='Main', course_id=1, map_id=3, tier=3,
                             pro_tier=5, vnl_tier=3, vnl_pro_tier=5)
-        _serve_image(bot, _CS2_IMAGES.replace(_CS2_MAP, 'kz_split')
-                     + '/1.webp')
         bot.web.respond(_CS2_RECORDS, fixture(f'cs2kz/{record}.json'))
         reply = await bot.command('pb', {'map': 'kz_split'})
         assert tier in reply.text
@@ -423,7 +410,6 @@ async def test_map(mode: Mode | None, option: dict[str, str], tier: str,
 async def test_map_in_both_games_without_registering() -> None:
     async with _running(mode=None) as bot:
         await _add_csgo_map(_CS2_MAP, 1)
-        _serve_image(bot, _CSGO_IMAGE.replace(_CSGO_MAP, _CS2_MAP))
         reply = await bot.command('map', {'map': _CS2_MAP})
         assert '(KZT)' in reply.text
 
@@ -467,7 +453,6 @@ async def test_map_impossible_in_own_mode(mode: Mode, name: str,
                                           expected: str) -> None:
     async with _running(mode=mode) as bot:
         await _add_csgo_map(name, 1, tier=tiers[0], vnl_tier=tiers[1])
-        _serve_image(bot, _CSGO_IMAGE.replace(_CSGO_MAP, name))
         reply = await bot.command('map', {'map': name})
         assert expected in reply.text
 
@@ -479,14 +464,12 @@ async def test_map_impossible_on_cs2(option: dict[str, str],
                                      expected: str) -> None:
     async with _running(mode=Mode.CKZ) as bot:
         await _add_cs2_map('kz_hard', 3, tier=10, vnl_tier=2)
-        _serve_image(bot, _CS2_IMAGES.replace(_CS2_MAP, 'kz_hard') + '/1.webp')
         reply = await bot.command('map', {'map': 'kz_hard', **option})
         assert expected in reply.text
 
 async def test_map_impossible_in_both_modes_keeps_own() -> None:
     async with _running(mode=Mode.CKZ) as bot:
         await _add_cs2_map('kz_hard', 3, tier=10, vnl_tier=10)
-        _serve_image(bot, _CS2_IMAGES.replace(_CS2_MAP, 'kz_hard') + '/1.webp')
         reply = await bot.command('map', {'map': 'kz_hard'})
         assert '10 - Impossible (CKZ)' in reply.text
 
@@ -608,6 +591,13 @@ async def test_only_friendly_error_is_sent() -> None:
         done, _ = await asyncio.wait([followup], timeout=0.5)
         followup.cancel()
         assert not done
+
+async def test_reply_only_links_to_images() -> None:
+    async with _running() as bot:
+        _serve_wrs(bot)
+        reply = await bot.command('map', {'map': _CSGO_MAP})
+        assert _CSGO_IMAGE in json.dumps(reply.data)
+        assert _CSGO_IMAGE not in [url for _, url in bot.web.requests]
 
 async def test_slow_replies_are_deferred() -> None:
     async with _running() as bot:

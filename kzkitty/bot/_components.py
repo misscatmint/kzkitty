@@ -1,11 +1,13 @@
 import logging
 from datetime import UTC, datetime
-from typing import TYPE_CHECKING
+from typing import Any, TYPE_CHECKING, override
 if TYPE_CHECKING:
-    from collections.abc import Sequence
+    from collections.abc import MutableMapping, Sequence
     from datetime import timedelta
 
 from hikari import Color, User
+if TYPE_CHECKING:
+    from hikari.files import AsyncReader, Resource
 from hikari.impl import (ContainerComponentBuilder,
                          MediaGalleryComponentBuilder,
                          SectionComponentBuilder, TextDisplayComponentBuilder,
@@ -25,6 +27,19 @@ _STATUS_MAX_PLAYER_NAME = 20
 
 _logger = logging.getLogger('kzkitty.bot._components')
 
+class _Container(ContainerComponentBuilder):
+    """A container that only links to its images.
+
+    hikari's REST bot server would otherwise download and upload them itself,
+    and fail to reply if one is missing.
+    """
+
+    @override
+    def build(self) -> tuple[MutableMapping[str, Any],
+                             Sequence[Resource[AsyncReader]]]:
+        payload, _ = super().build()
+        return payload, ()
+
 async def _avatar_url(player: Player) -> str | None:
     steam = get_steam()
     try:
@@ -36,7 +51,7 @@ async def _avatar_url(player: Player) -> str | None:
 
 def _avatar_container(avatar_url: str | None, accent_color: Color, body: str
                       ) -> ContainerComponentBuilder:
-    container = ContainerComponentBuilder(accent_color=accent_color)
+    container = _Container(accent_color=accent_color)
     if avatar_url is not None:
         thumbnail = ThumbnailComponentBuilder(media=avatar_url)
         section = SectionComponentBuilder(accessory=thumbnail)
@@ -266,7 +281,7 @@ def map_component(api_map: APIMap, wrs: list[PersonalBest] | None
 """
 
     accent_color = Color(_map_color(api_map))
-    container = ContainerComponentBuilder(accent_color=accent_color)
+    container = _Container(accent_color=accent_color)
     container.add_text_display(body)
     gallery = MediaGalleryComponentBuilder()
     gallery.add_media_gallery_item(api_map.thumbnail_url)
@@ -345,7 +360,7 @@ async def server_component(server: QueryServer, api: API | None,
     elif api is not None:
         thumbnail_url = await api.get_workshop_thumbnail_url(server.map_name)
 
-    container = ContainerComponentBuilder()
+    container = _Container()
     if thumbnail_url is not None:
         thumbnail = ThumbnailComponentBuilder(media=thumbnail_url)
         section = SectionComponentBuilder(accessory=thumbnail)
