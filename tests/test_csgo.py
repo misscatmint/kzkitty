@@ -386,6 +386,24 @@ async def test_get_latest_without_record() -> None:
         _serve_latest(web, '[]', '[]')
         assert await api.get_latest(_STEAMID64, Mode.KZT) is None
 
+async def test_get_latest_skips_records_without_map_name() -> None:
+    unnamed = _record('record_tp', created_on='2022-01-01T00:00:00',
+                      map_name=None)
+    async with _running() as (api, web):
+        await _add_map()
+        _serve_latest(web, unnamed, fixture('kztimerglobal/record_pro.json'))
+        pb = await api.get_latest(_STEAMID64, Mode.KZT)
+        assert pb is not None
+        assert pb.id == _PRO_ID
+        assert await api.get_latest(_STEAMID64, Mode.KZT, Type.TP) is None
+
+async def test_get_pb_without_server_name() -> None:
+    async with _running() as (api, web):
+        web.respond(_RECORDS_URL, _record('record_tp', server_name=None))
+        pb = await api.get_pb(_STEAMID64, _api_map())
+        assert pb is not None
+        assert pb.server == 'unknown server'
+
 async def test_get_latest_on_unknown_map() -> None:
     async with _running() as (api, web):
         web.respond(_RECORDS_URL, fixture('kztimerglobal/record_tp.json'))

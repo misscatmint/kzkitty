@@ -46,13 +46,13 @@ class _APIRecord(BaseModel):
     id: int
     steamid64: int
     player_name: str | None
-    map_name: str
+    map_name: str | None
     stage: int
     time: timedelta
     teleports: int
     points: int
     created_on: Annotated[datetime, AfterValidator(_utc_datetime)]
-    server_name: str
+    server_name: str | None
 
 class _APIPlayerRank(BaseModel):
     player_name: str | None
@@ -105,7 +105,7 @@ def _record_to_pb(record: _APIRecord, api_map: APIMap, place: int | None=None
                         map=api_map, time=record.time,
                         teleports=record.teleports, points=record.points,
                         point_scale=1000, place=place, date=record.created_on,
-                        server=record.server_name)
+                        server=record.server_name or 'unknown server')
 
 class CSGOAPI(API):
     game = Game.CSGO
@@ -516,16 +516,17 @@ class CSGOAPI(API):
             self._records_for_steamid64(steamid64, mode, stage=0, tp_type=t)
             for t in types))
         records = [record for result in results for record in result]
-        if records:
-            records.sort(key=lambda r: r.created_on, reverse=True)
-            record = records[0]
+        records.sort(key=lambda r: r.created_on, reverse=True)
+        for record in records:
+            # The API leaves out some map names (such as for removed maps).
+            map_name = record.map_name
+            if map_name is not None:
+                break
         else:
-            record = None
-
-        if record is None:
             return None
+
         try:
-            api_map = await self.get_map(record.map_name, mode)
+            api_map = await self.get_map(map_name, mode)
         except APIMapError as e:
             raise APIDataError('Invalid map name from API PB') from e
         pb = _record_to_pb(record, api_map)
