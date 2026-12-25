@@ -152,13 +152,21 @@ async def test_fills_in_message_id_later() -> None:
             await import_defaults()
         assert (await ServerMessage.get()).message_id == 500
 
-async def test_conflicting_message_ids() -> None:
+async def test_keeps_first_of_conflicting_message_ids() -> None:
     text = _SERVERS.replace('There,1,10,,', 'There,1,10,501,')
     async with _database():
-        with (_defaults(servers=text),
-              pytest.raises(ValueError, match='channel 10')):
+        with _defaults(servers=text):
             await import_defaults()
-        assert (await ServerMessage.get()).message_id == 500
+        assert await _messages() == {
+            'One': [(10, 500)], 'Two': [(10, 500)], 'Three': []}
+
+async def test_importing_again_after_message_was_reposted() -> None:
+    async with _database():
+        with _defaults(servers=_SERVERS):
+            await import_defaults()
+            await ServerMessage.all().update(message_id=600)
+            await import_defaults()
+        assert (await ServerMessage.get()).message_id == 600
 
 @pytest.mark.parametrize('address', ['bad host', 'one.example.com:port'])
 async def test_invalid_address(address: str) -> None:

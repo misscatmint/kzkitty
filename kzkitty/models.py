@@ -136,7 +136,9 @@ async def _status_message_for_channel(channel_id: int, message_id: int | None
     if message_id is None or message_id == db_message.message_id:
         return db_message
     if db_message.message_id is not None:
-        raise ValueError(f'Conflicting message IDs for channel {channel_id}')
+        _logger.warning('Ignoring message ID %d for channel %d, which already '
+                        'has a status message', message_id, channel_id)
+        return db_message
     db_message.message_id = message_id
     await db_message.save(update_fields=['message_id'])
     return db_message

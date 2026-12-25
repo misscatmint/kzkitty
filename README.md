@@ -60,10 +60,11 @@ name,address,game,preferred_mode,location,server_id,channel_id,message_id,is_def
 Setting `channel_id` will make the bot keep one auto-updating status message
 in that channel, covering every server with that `channel_id`. Set
 `message_id` on any of those rows to reuse an existing message instead of
-posting a new one. Rows for the same channel can't have different
-`message_id`s. To show a server in more than one channel, give it one row per
-channel. The first row's details (name, location, etc.) are used for all of
-them. `is_default` controls what server `/server` uses by default.
+posting a new one. Once a channel has a status message, any other
+`message_id` for it is ignored. To show a server in more than one channel,
+give it one row per channel. The first row's details (name, location, etc.)
+are used for all of them. `is_default` controls what server `/server` uses by
+default.
 
 An optional `cs2_server_id` column can be added with the server's ID in the
 [CS2 global API](https://api.cs2kz.org/servers), which is needed for alerts
