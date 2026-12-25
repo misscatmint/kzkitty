@@ -38,8 +38,8 @@ To run the tests:
 make test
 ```
 
-`make livetest` checks that the real APIs still work with the bot. To test
-against real game servers too, set `KZKITTY_TEST_CSGO_SERVER` and
+`make livetest` checks that the bot still works with the real APIs and game
+servers. To use other game servers, set `KZKITTY_TEST_CSGO_SERVER` and
 `KZKITTY_TEST_CS2_SERVER` to their addresses. The CS2 server has to be in the
 [CS2 global API](https://api.cs2kz.org/servers).
 

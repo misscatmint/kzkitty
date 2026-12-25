@@ -11,14 +11,13 @@ from kzkitty.dns import parse_address
 from tests.discord import texts
 from tests.live.services import run_clients
 
-@pytest.mark.parametrize(('variable', 'game', 'label'), [
-    ('KZKITTY_TEST_CSGO_SERVER', QueryGame.CSGO, 'CSGO'),
-    ('KZKITTY_TEST_CS2_SERVER', QueryGame.CS2, 'CS2'),
+@pytest.mark.parametrize(('variable', 'default', 'game', 'label'), [
+    ('KZKITTY_TEST_CSGO_SERVER', 'serious.club', QueryGame.CSGO, 'CSGO'),
+    ('KZKITTY_TEST_CS2_SERVER', '92.62.251.125', QueryGame.CS2, 'CS2'),
 ])
-async def test_server(variable: str, game: QueryGame, label: str) -> None:
-    address = os.environ.get(variable)
-    if not address:
-        pytest.skip(f'{variable} is not set')
+async def test_server(variable: str, default: str, game: QueryGame,
+                      label: str) -> None:
+    address = os.environ.get(variable, default)
     async with run_clients():
         host, port = parse_address(address)
         server = await get_a2s().query_server(host, port)
