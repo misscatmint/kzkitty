@@ -376,6 +376,7 @@ class CS2API(API):
                 api_map = _APIMap.model_validate_json(json)
             except ValidationError as e:
                 raise APIDataError('Malformed global API map') from e
+            name = api_map.name
 
             courses = api_map.courses
             if course is None:

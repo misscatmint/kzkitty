@@ -212,6 +212,13 @@ async def test_get_map_ignores_csgo_maps() -> None:
         with pytest.raises(APIMapNotFoundError):
             await api.get_map('kz_grotto', Mode.CKZ, search=True)
 
+async def test_get_map_uses_api_name() -> None:
+    async with _running() as (api, web):
+        web.respond(f'{_MAPS_URL}/KZ_Grotto',
+                    fixture('cs2kz/map_kz_grotto.json'))
+        api_map = await api.get_map('KZ_Grotto', Mode.CKZ)
+        assert api_map.name == 'kz_grotto'
+
 @pytest.mark.parametrize(('name', 'course', 'bonus', 'message'), [
     ('kz grotto', None, None, 'Invalid map name'),
     ('../servers', None, None, 'Invalid map name'),
