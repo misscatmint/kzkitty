@@ -1,0 +1,87 @@
+{
+  "total": 3,
+  "values": [
+    {
+      "id": 2,
+      "name": "[rc.noob.club] CS2KZ [Chicago]",
+      "host": "79.127.234.193",
+      "port": 26689,
+      "owner": {
+        "id": "76561197960265729",
+        "name": "owner1"
+      },
+      "approved_at": "2025-02-08T17:30:50Z",
+      "a2s_info": null,
+      "connection_info": null,
+      "geo_info": null
+    },
+    {
+      "id": 4,
+      "name": "FemboyKZ - CS2KZ | EU Whitelist 1",
+      "host": "eu.femboykz.com",
+      "port": 27015,
+      "owner": {
+        "id": "76561197960265730",
+        "name": "owner2"
+      },
+      "approved_at": "2025-02-08T17:40:42Z",
+      "a2s_info": {
+        "current_map": "kz_grotto",
+        "current_map_info": {
+          "workshop_id": 3121168339,
+          "global_state": "approved"
+        },
+        "num_players": 0,
+        "max_players": 64
+      },
+      "connection_info": {
+        "current_map": "kz_grotto",
+        "current_map_info": {
+          "workshop_id": 3121168339,
+          "global_state": "approved"
+        },
+        "num_players": 0,
+        "max_players": 64
+      },
+      "geo_info": {
+        "country_code": "FI",
+        "region": "EU",
+        "_updated_at": "2026-12-25T21:04:08.498957326Z"
+      }
+    },
+    {
+      "id": 5,
+      "name": "FemboyKZ - CS2KZ | EU Whitelist 2",
+      "host": "eu.femboykz.com",
+      "port": 27016,
+      "owner": {
+        "id": "76561197960265731",
+        "name": "owner3"
+      },
+      "approved_at": "2025-02-08T17:41:40Z",
+      "a2s_info": {
+        "current_map": "kz_grotto",
+        "current_map_info": {
+          "workshop_id": 3121168339,
+          "global_state": "approved"
+        },
+        "num_players": 0,
+        "max_players": 64
+      },
+      "connection_info": {
+        "current_map": "kz_grotto",
+        "current_map_info": {
+          "workshop_id": 3121168339,
+          "global_state": "approved"
+        },
+        "num_players": 0,
+        "max_players": 64
+      },
+      "geo_info": {
+        "country_code": "FI",
+        "region": "EU",
+        "_updated_at": "2026-12-25T21:04:08.498915206Z"
+      }
+    }
+  ]
+}

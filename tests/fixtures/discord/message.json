@@ -1,0 +1,25 @@
+{
+  "id": "1",
+  "channel_id": "1",
+  "author": {
+    "id": "1",
+    "username": "kzkitty",
+    "discriminator": "0",
+    "avatar": null,
+    "global_name": null,
+    "bot": true
+  },
+  "content": "",
+  "timestamp": "2026-12-24T00:00:00+00:00",
+  "edited_timestamp": null,
+  "tts": false,
+  "mention_everyone": false,
+  "mentions": [],
+  "mention_roles": [],
+  "attachments": [],
+  "embeds": [],
+  "pinned": false,
+  "type": 0,
+  "flags": 32768,
+  "components": []
+}

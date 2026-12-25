@@ -1,0 +1,113 @@
+{
+  "id": 2,
+  "workshop_id": 3121168339,
+  "name": "kz_grotto",
+  "description": "KZ but in a GROTTO! Make your way through an obstacle course based in a cave. ",
+  "state": "approved",
+  "vpk_checksum": "e0d2402a85e215f2ed2713a3ad655690",
+  "mappers": [
+    {
+      "id": "STEAM_1:1:1",
+      "name": "mapper"
+    }
+  ],
+  "courses": [
+    {
+      "name": "Main",
+      "description": null,
+      "mappers": [
+        {
+          "id": "STEAM_1:1:1",
+          "name": "mapper"
+        }
+      ],
+      "filters": {
+        "vanilla": {
+          "nub_tier": "medium",
+          "pro_tier": "advanced",
+          "state": "ranked",
+          "notes": null
+        },
+        "classic": {
+          "nub_tier": "easy",
+          "pro_tier": "medium",
+          "state": "ranked",
+          "notes": null
+        }
+      }
+    },
+    {
+      "name": "Garden",
+      "description": null,
+      "mappers": [
+        {
+          "id": "STEAM_1:1:1",
+          "name": "mapper"
+        }
+      ],
+      "filters": {
+        "vanilla": {
+          "nub_tier": "easy",
+          "pro_tier": "easy",
+          "state": "ranked",
+          "notes": null
+        },
+        "classic": {
+          "nub_tier": "easy",
+          "pro_tier": "easy",
+          "state": "ranked",
+          "notes": null
+        }
+      }
+    },
+    {
+      "name": "word's backyard",
+      "description": null,
+      "mappers": [
+        {
+          "id": "STEAM_1:1:1",
+          "name": "mapper"
+        }
+      ],
+      "filters": {
+        "vanilla": {
+          "nub_tier": "hard",
+          "pro_tier": "very-hard",
+          "state": "ranked",
+          "notes": null
+        },
+        "classic": {
+          "nub_tier": "advanced",
+          "pro_tier": "advanced",
+          "state": "ranked",
+          "notes": null
+        }
+      }
+    },
+    {
+      "name": "Old grotto (hard)",
+      "description": null,
+      "mappers": [
+        {
+          "id": "STEAM_1:1:1",
+          "name": "mapper"
+        }
+      ],
+      "filters": {
+        "vanilla": {
+          "nub_tier": "very-hard",
+          "pro_tier": "extreme",
+          "state": "ranked",
+          "notes": null
+        },
+        "classic": {
+          "nub_tier": "medium",
+          "pro_tier": "advanced",
+          "state": "ranked",
+          "notes": null
+        }
+      }
+    }
+  ],
+  "approved_at": "2025-02-09T18:22:47Z"
+}
