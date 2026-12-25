@@ -23,7 +23,7 @@ if TYPE_CHECKING:
 _STATUS_MAX_PLAYERS = 8
 _STATUS_MAX_PLAYER_NAME = 20
 
-_logger = logging.getLogger('kzkitty.bot.components')
+_logger = logging.getLogger('kzkitty.bot._components')
 
 async def _avatar_url(player: Player) -> str | None:
     steam = get_steam()

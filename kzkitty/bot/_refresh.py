@@ -32,7 +32,7 @@ type _Client = Client[Any]
 SERVER_MESSAGE_SLACK = 5
 _SERVER_DOWN_FAILURES = 5
 
-_logger = logging.getLogger('kzkitty.bot.refresh')
+_logger = logging.getLogger('kzkitty.bot._refresh')
 
 _tasks: set[asyncio.Task[Any]] = set()
 

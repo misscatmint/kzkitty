@@ -30,7 +30,7 @@ from kzkitty.models import Mode, Player, Server, Type
 
 type _Context = Context[Any]
 
-_logger = logging.getLogger('kzkitty.bot.commands')
+_logger = logging.getLogger('kzkitty.bot._commands')
 
 class _PlayerNotFound(Exception):
     pass

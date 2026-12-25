@@ -12,7 +12,7 @@ if TYPE_CHECKING:
     from kzkitty.api.a2s import QueryServer
     from kzkitty.models import Server
 
-_logger = logging.getLogger('kzkitty.bot.lookup')
+_logger = logging.getLogger('kzkitty.bot._lookup')
 
 _public_url: str | None = None
 
