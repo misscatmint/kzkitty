@@ -21,9 +21,8 @@ if TYPE_CHECKING:
     from hikari.api import ComponentBuilder
 
 from kzkitty.api.a2s import (QueryA2SError, QueryAppID, QueryGame,
-                             QueryInvalidAddressError, QueryServer,
-                             QueryTimeoutError, close_a2s, get_a2s, init_a2s,
-                             parse_address)
+                             QueryServer, QueryTimeoutError, close_a2s,
+                             get_a2s, init_a2s)
 from kzkitty.api.kz import (API, APIError, APIHTTPError, APIMap,
                             APIMapError, APIMapNotFoundError,
                             APIMapAmbiguousError, api_for_game, api_for_mode,
@@ -37,6 +36,7 @@ from kzkitty.components import (api_down_component, api_restored_component,
                                 pb_component, profile_component,
                                 server_component,
                                 server_unavailable_component)
+from kzkitty.dns import InvalidAddressError, parse_address
 from kzkitty.models import (APIStatus, Course, Game, Map, Mode, Player,
                             QueryFailure, Server, ServerMessage, Type,
                             close_db, import_defaults, init_db)
@@ -543,7 +543,7 @@ async def _slash_server(ctx: _Context, address: _MaybeAddressOption=None
         await ctx.respond('Server query timed out',
                           flags=MessageFlag.EPHEMERAL)
         return
-    except QueryInvalidAddressError:
+    except InvalidAddressError:
         await ctx.respond('Invalid address', flags=MessageFlag.EPHEMERAL)
         return
 
@@ -619,7 +619,7 @@ async def _query_server(db_server: Server) -> None:
     try:
         host, port = parse_address(db_server.address)
         server = await a2s.query_server(host, port)
-    except QueryInvalidAddressError:
+    except InvalidAddressError:
         _logger.info('a2s query to %s failed: invalid address',
                      db_server.address)
         failure = QueryFailure.INVALID_ADDRESS

@@ -1,8 +1,5 @@
 import asyncio
-import ipaddress
 import posixpath
-import re
-import socket
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from enum import IntEnum, StrEnum
@@ -10,14 +7,11 @@ from enum import IntEnum, StrEnum
 from little_a2s import AsyncA2S, Error as A2SError
 from pydantic import JsonValue, TypeAdapter, ValidationError
 
+from kzkitty.dns import InvalidAddressError, is_hostname, resolve_address
+
 type QueryServerData = dict[str, JsonValue]
 
-_HOSTNAME = re.compile(r'[A-Za-z0-9.-]+')
-
 class QueryError(Exception):
-    pass
-
-class QueryInvalidAddressError(QueryError):
     pass
 
 class QueryTimeoutError(QueryError):
@@ -66,7 +60,7 @@ class QueryServer:
                  self.game == QueryGame.CS2)):
             return None
         # The host ends up in a console command, so only allow host characters.
-        if _HOSTNAME.fullmatch(self.host) is None:
+        if not is_hostname(self.host):
             return None
         return f'steam://run/{self.app_id}//+connect%20{self.host}:{self.port}'
 
@@ -82,40 +76,6 @@ class QueryServer:
             raise QueryServerDataError from e
 
 _ServerAdapter = TypeAdapter(QueryServer)
-
-async def resolve_address(host: str, port: int) -> tuple[str, int]:
-    loop = asyncio.get_running_loop()
-    try:
-        addrinfo = await loop.getaddrinfo(host, port, family=socket.AF_INET,
-                                          type=socket.SOCK_DGRAM)
-    except (socket.gaierror, UnicodeError) as e:
-        raise QueryInvalidAddressError from e
-    if not addrinfo:
-        raise QueryInvalidAddressError
-    addr = addrinfo[0]
-    if len(addr) != 5:
-        raise QueryInvalidAddressError
-    ip_addr = addr[4][:2][0]
-    if not isinstance(ip_addr, str):
-        raise QueryInvalidAddressError
-    ip = ipaddress.ip_address(ip_addr)
-    if not ip.is_global:
-        raise QueryInvalidAddressError
-    return ip_addr, port
-
-def parse_address(address: str) -> tuple[str, int]:
-    parts = address.split(':', 1)
-    if len(parts) == 2:
-        host, portstr = parts
-        portstr = portstr or '27015'
-        if not portstr.isascii() or not portstr.isdecimal():
-            raise QueryInvalidAddressError
-        port = int(portstr)
-    else:
-        host, port = address, 27015
-    if _HOSTNAME.fullmatch(host) is None:
-        raise QueryInvalidAddressError
-    return host, port
 
 class A2S:
     def __init__(self, timeout: float | None=None) -> None:
@@ -140,7 +100,7 @@ class A2S:
     async def query_server(self, host: str, port: int | None) -> QueryServer:
         port = port if port is not None else 27015
         if port < 1024 or port > 65535:
-            raise QueryInvalidAddressError
+            raise InvalidAddressError
 
         try:
             async with asyncio.timeout(self.timeout):

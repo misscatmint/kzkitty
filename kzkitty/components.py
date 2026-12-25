@@ -11,10 +11,10 @@ from hikari.impl import (ContainerComponentBuilder,
                          SectionComponentBuilder, TextDisplayComponentBuilder,
                          ThumbnailComponentBuilder)
 
-from kzkitty.api.a2s import (QueryAppID, QueryGame, QueryInvalidAddressError,
-                             parse_address)
+from kzkitty.api.a2s import QueryAppID, QueryGame
 from kzkitty.api.kz import API, APIMap, PersonalBest, Profile, Rank
 from kzkitty.api.steam import SteamError, get_steam
+from kzkitty.dns import InvalidAddressError, parse_address
 from kzkitty.models import Game, Mode, QueryFailure, Type
 if TYPE_CHECKING:
     from kzkitty.api.a2s import QueryServer
@@ -366,7 +366,7 @@ async def server_component(server: QueryServer, api: API | None,
 def _display_address(db_server: Server) -> str:
     try:
         host, port = parse_address(db_server.address)
-    except QueryInvalidAddressError:
+    except InvalidAddressError:
         return db_server.address
     return host if port == 27015 else f'{host}:{port}'
 

@@ -8,7 +8,7 @@ from typing import ClassVar, NamedTuple, TYPE_CHECKING
 if TYPE_CHECKING:
     from datetime import datetime, timedelta
 
-from kzkitty.api.a2s import QueryInvalidAddressError, resolve_address
+from kzkitty.dns import InvalidAddressError, resolve_address
 from kzkitty.models import Game, Map, Mode, Type
 
 _logger = logging.getLogger('kzkitty.api.kz.base')
@@ -144,7 +144,7 @@ class API(ABC):
         try:
             async with asyncio.timeout(self.timeout):
                 for server in servers:
-                    with contextlib.suppress(QueryInvalidAddressError):
+                    with contextlib.suppress(InvalidAddressError):
                         server_ip, _ = await resolve_address(server.host, port)
                         if server_ip == ip:
                             return server

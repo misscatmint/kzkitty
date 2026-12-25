@@ -6,8 +6,8 @@ import logging
 from aiohttp import web
 from hikari import GatewayBot, Intents, StoppingEvent
 
-from kzkitty.api.a2s import (QueryInvalidAddressError, QueryServer,
-                             QueryServerDataError, parse_address)
+from kzkitty.api.a2s import QueryServer, QueryServerDataError
+from kzkitty.dns import InvalidAddressError, parse_address
 from kzkitty.models import Server, close_db, init_db
 
 _logger = logging.getLogger('kzkitty.sidecar')
@@ -17,7 +17,7 @@ async def _connect(request: web.Request) -> web.Response:
     address = request.match_info['address']
     try:
         parse_address(address)
-    except QueryInvalidAddressError:
+    except InvalidAddressError:
         raise web.HTTPNotFound from None
     # The same address can have a row per Discord server.
     for db_server in await Server.filter(address=address):
