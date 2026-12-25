@@ -169,6 +169,14 @@ async def test_adds_maps_without_record_filters(text: str,
         assert await _maps() == {
             map_id: (*row[:-1], None) for map_id, row in _CSGO_MAPS.items()}
 
+async def test_keeps_skz_possible_without_record_filters() -> None:
+    async with _running() as web:
+        await _refresh(CSGOAPI)
+        web.remove(_FILTERS_URL)
+        web.respond(_FILTERS_URL, status=503)
+        assert await _refresh(CSGOAPI) == (0, 0, 0)
+        assert await _maps() == _CSGO_MAPS
+
 @pytest.mark.parametrize(('text', 'status'), [
     ('', 503), ('<html>', 200), ('[{}]', 200), (None, 200)])
 async def test_vnl_failure_keeps_tiers_and_updates_the_rest(

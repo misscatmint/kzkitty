@@ -269,7 +269,8 @@ class CSGOAPI(API):
                         db_map.vnl_pro_tier = vnl_pro_tier
                         changed = True
                     skz_possible = skz_filters.get(api_map.id)
-                    if db_map.skz_possible != skz_possible:
+                    if (db_map.skz_possible != skz_possible and
+                        skz_possible is not None):
                         _logger.info('Updating SKZ possible status for map %s',
                                      api_map.name)
                         db_map.skz_possible = skz_possible
