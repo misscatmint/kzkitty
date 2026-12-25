@@ -14,6 +14,9 @@ from kzkitty.api.kz import (APIError, APIHTTPError, APIMapAmbiguousError,
                             APIMapError, api_for_mode)
 from kzkitty.api.steam import (SteamError, SteamProfileNotFound,
                                SteamValueError, get_steam)
+from kzkitty.bot._components import (connect_hint_component, map_component,
+                                     pb_component, profile_component,
+                                     server_component)
 from kzkitty.bot._lookup import (api_is_up, get_cs2_connections, get_ip_link,
                                  get_map, get_server_map, is_connected,
                                  needs_connect_hint)
@@ -22,9 +25,6 @@ from kzkitty.bot._options import (MapOption, MaybeAddressOption,
                                   MaybeModeOption, MaybePlayerOption,
                                   ModeOption, SteamProfileURLOption,
                                   TypeOption)
-from kzkitty.components import (connect_hint_component, map_component,
-                                pb_component, profile_component,
-                                server_component)
 from kzkitty.dns import InvalidAddressError, parse_address
 from kzkitty.models import Mode, Player, Server, Type
 

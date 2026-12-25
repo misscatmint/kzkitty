@@ -15,13 +15,14 @@ if TYPE_CHECKING:
 
 from kzkitty.api.a2s import QueryServer, QueryTimeoutError, get_a2s
 from kzkitty.api.kz import refresh_map_db
+from kzkitty.bot._components import (api_down_component,
+                                     api_restored_component,
+                                     api_status_component,
+                                     connect_hint_component, server_component,
+                                     server_unavailable_component)
 from kzkitty.bot._lookup import (api_is_up, get_cs2_connections, get_ip_link,
                                  get_server_map, is_connected,
                                  needs_connect_hint)
-from kzkitty.components import (api_down_component, api_restored_component,
-                                api_status_component, connect_hint_component,
-                                server_component,
-                                server_unavailable_component)
 from kzkitty.dns import InvalidAddressError, parse_address
 from kzkitty.models import (APIStatus, Game, QueryFailure, Server,
                             ServerMessage)
