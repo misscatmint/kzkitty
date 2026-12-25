@@ -433,10 +433,10 @@ requires-dist = [
     { name = "hikari", extras = ["server"], specifier = ">=2.7.0" },
     { name = "hikari-arc", extras = ["rest"], specifier = ">=2.3.2" },
     { name = "little-a2s", git = "https://github.com/misscatmint/little-a2s.git?rev=ad8d74af56e0fd82af1716ad910a552175da40b2" },
-    { name = "pydantic", specifier = ">=2.14.3" },
-    { name = "tortoise-orm", specifier = ">=1.1.9" },
-    { name = "urllib3-future", extras = ["brotli", "zstd"], specifier = ">=2.25.905" },
-    { name = "uvloop", specifier = ">=0.23.0" },
+    { name = "pydantic", specifier = ">=2.14.4" },
+    { name = "tortoise-orm", specifier = ">=1.2.0" },
+    { name = "urllib3-future", extras = ["brotli", "zstd"], specifier = ">=2.25.912" },
+    { name = "uvloop", specifier = ">=0.24.0" },
 ]
 
 [package.metadata.requires-dev]

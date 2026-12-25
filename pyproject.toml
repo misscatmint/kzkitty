@@ -9,10 +9,10 @@ dependencies = [
     "hikari-arc[rest]>=2.3.2",
     "hikari[server]>=2.7.0",
     "little-a2s>=0.7.3",
-    "pydantic>=2.14.3",
-    "tortoise-orm>=1.1.9",
-    "urllib3-future[brotli,zstd]>=2.25.905",
-    "uvloop>=0.23.0",
+    "pydantic>=2.14.4",
+    "tortoise-orm>=1.2.0",
+    "urllib3-future[brotli,zstd]>=2.25.912",
+    "uvloop>=0.24.0",
 ]
 
 [dependency-groups]
