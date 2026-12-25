@@ -1,0 +1,53 @@
+[
+  {
+    "_id": "6402bfcc4f0f784b63cac535",
+    "id": 213,
+    "name": "bkz_impulse",
+    "tpTier": 6,
+    "proTier": 6,
+    "kztTier": 2,
+    "notes": "Pixelsurf skips towards the start, easy bhops towards the start and harder ones (walks/perfs) around walls throughout the map, very long and hard bhop section at the end ",
+    "workshopId": "418436480",
+    "mapperNames": [
+      "Mapper"
+    ],
+    "mapperIds": [
+      "76561198000000001"
+    ],
+    "releaseDate": "2018-01-09T10:45:49"
+  },
+  {
+    "_id": "6402bfcc4f0f784b63cac526",
+    "id": 201,
+    "name": "bkz_blackrockshooter_vzp",
+    "tpTier": 3,
+    "proTier": 3,
+    "kztTier": 2,
+    "notes": "All-bhop map, with some surfs that are sticky at some spots",
+    "workshopId": "491358151",
+    "mapperNames": [
+      "Mapper"
+    ],
+    "mapperIds": [
+      "76561198000000001"
+    ],
+    "releaseDate": "2018-01-09T10:45:49"
+  },
+  {
+    "_id": "6402bfcc4f0f784b63cac527",
+    "id": 202,
+    "name": "bkz_bonus_z1",
+    "tpTier": 3,
+    "proTier": 3,
+    "kztTier": 2,
+    "notes": "Bhop map with good spacing for VNL, easy drop LJs, drop bhop section at the end",
+    "workshopId": "509297499",
+    "mapperNames": [
+      "Mapper"
+    ],
+    "mapperIds": [
+      "76561198000000001"
+    ],
+    "releaseDate": "2018-01-09T10:45:49"
+  }
+]

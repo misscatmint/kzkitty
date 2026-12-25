@@ -1,0 +1,38 @@
+[
+  {
+    "id": 200,
+    "name": "bkz_apricity_v3",
+    "filesize": 58411256,
+    "validated": true,
+    "difficulty": 5,
+    "created_on": "0001-01-01T00:00:00",
+    "updated_on": "2021-06-29T00:19:22",
+    "approved_by_steamid64": "0",
+    "workshop_url": "https://steamcommunity.com/sharedfiles/filedetails/?id=1986459033",
+    "download_url": ""
+  },
+  {
+    "id": 201,
+    "name": "bkz_blackrockshooter_vzp",
+    "filesize": 27833088,
+    "validated": true,
+    "difficulty": 2,
+    "created_on": "2018-01-09T10:45:49",
+    "updated_on": "2018-01-09T10:45:49",
+    "approved_by_steamid64": "0",
+    "workshop_url": "https://steamcommunity.com/sharedfiles/filedetails/?id=491358151",
+    "download_url": ""
+  },
+  {
+    "id": 202,
+    "name": "bkz_bonus_z1",
+    "filesize": 5792516,
+    "validated": true,
+    "difficulty": 2,
+    "created_on": "2018-01-09T10:45:49",
+    "updated_on": "2018-01-09T10:45:49",
+    "approved_by_steamid64": "0",
+    "workshop_url": "https://steamcommunity.com/sharedfiles/filedetails/?id=509297499",
+    "download_url": ""
+  }
+]
