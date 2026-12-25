@@ -279,7 +279,7 @@ def connect_hint_component() -> TextDisplayComponentBuilder:
     return TextDisplayComponentBuilder(content=body)
 
 def _connection_status(api_connected: bool) -> str:
-    return f"Global {'✅' if api_connected else '❌'}"
+    return f"Global {'☑️' if api_connected else '❌'}"
 
 def api_status_component(api_statuses: list[tuple[Game, bool]],
                          api_connected: bool | None=None
