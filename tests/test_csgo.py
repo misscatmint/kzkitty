@@ -344,8 +344,9 @@ async def test_get_pb_without_place(text: str, status: int) -> None:
         assert (pb.id, pb.place) == (_TP_ID, None)
 
 def _serve_latest(web: FakeWeb, tps: str, pros: str) -> None:
-    """Serve a player's TP and PRO records"""
-    for has_teleports, records in (('true', tps), ('false', pros)):
+    """Serve a player's TP and PRO records, together and by type"""
+    for has_teleports, records in ((None, _join(tps, pros)), ('true', tps),
+                                   ('false', pros)):
         web.respond_query(_RECORDS_URL, {
             'steamid64': str(_STEAMID64), 'tickrate': '128',
             'modes_list_string': 'kz_timer', 'map_name': None, 'stage': '0',

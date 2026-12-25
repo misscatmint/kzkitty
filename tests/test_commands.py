@@ -348,13 +348,13 @@ async def test_no_game_fallback_for_given_mode(command: str, mode: str,
 ])
 async def test_latest(teleports: dict[str, str], expected: str) -> None:
     async with _running() as bot:
-        for has_teleports, name in (('true', 'record_tp'),
-                                    ('false', 'record_pro')):
+        for has_teleports, names in ((None, ('record_tp', 'record_pro')),
+                                     ('true', ('record_tp',))):
             bot.web.respond_query(
                 _CSGO_RECORDS,
                 {'steamid64': str(_STEAMID64), 'stage': '0',
                  'has_teleports': has_teleports},
-                _csgo_records(name))
+                _csgo_records(*names))
         _serve_places(bot)
         reply = await bot.command('latest', teleports)
         assert (reply.type, reply.ephemeral) == (MESSAGE, False)
