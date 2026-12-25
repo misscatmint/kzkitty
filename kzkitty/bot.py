@@ -337,6 +337,25 @@ async def _api_is_up(game: Game) -> bool:
         _logger.exception('Checking the %s API failed', game)
         return False
 
+async def _get_cs2_connections() -> dict[int, bool] | None:
+    """Get whether each CS2 server is connected to the API, by server ID (or
+    None if the API is unavailable)"""
+    try:
+        servers = await api_for_game(Game.CS2).get_servers()
+    except Exception:
+        _logger.exception('Getting CS2 API servers failed')
+        return None
+    return {s.id: s.connected for s in servers}
+
+def _is_connected(db_server: Server, connections: dict[int, bool] | None
+                  ) -> bool | None:
+    """Check if a server is connected to the CS2 API (None if unknown)"""
+    if db_server.cs2_server_id is None:
+        return None
+    if connections is None:
+        return False
+    return connections.get(db_server.cs2_server_id)
+
 async def _handle_error(ctx: _Context, exc: Exception) -> None:
     """Turn certain exceptions into friendly error messages.
 
@@ -530,11 +549,16 @@ async def _slash_server(ctx: _Context, address: _MaybeAddressOption=None
 
     api, api_map = await _get_server_map(server, preferred_mode)
     api_up = await _api_is_up(api.game) if api is not None else None
+    api_connected = None
+    if db_server is not None and db_server.cs2_server_id is not None:
+        api_connected = _is_connected(db_server, await _get_cs2_connections())
     ip_link = (_ip_link(db_server, server) if db_server is not None
                else None)
     component = await server_component(server, api, api_map,
                                        location=location, show_time=False,
-                                       api_up=api_up, ip_link=ip_link)
+                                       api_up=api_up,
+                                       api_connected=api_connected,
+                                       ip_link=ip_link)
     if _needs_connect_hint(server, ip_link):
         component.add_component(connect_hint_component())
     await ctx.respond(component=component)
@@ -617,7 +641,8 @@ def _needs_connect_hint(server: QueryServer, ip_link: str | None) -> bool:
     # Steam drops the connect command if it has to start standalone CS:GO.
     return ip_link is not None and server.app_id == QueryAppID.CSGO
 
-async def _server_status_component(db_server: Server
+async def _server_status_component(db_server: Server,
+                                   connections: dict[int, bool] | None
                                    ) -> tuple[ComponentBuilder, bool]:
     """Build a server's status component from its saved query, and whether it
     needs the connect hint"""
@@ -631,9 +656,12 @@ async def _server_status_component(db_server: Server
         server = QueryServer.from_dict(last_query)
         api, api_map = await _get_server_map(server, db_server.preferred_mode)
         ip_link = _ip_link(db_server, server)
+        api_connected = _is_connected(db_server, connections)
         component = await server_component(server, api, api_map,
                                            location=db_server.location,
-                                           truncate=True, ip_link=ip_link)
+                                           truncate=True,
+                                           api_connected=api_connected,
+                                           ip_link=ip_link)
         return component, _needs_connect_hint(server, ip_link)
     except Exception:
         # Anything raised here would stop the other servers' updates too.
@@ -642,6 +670,7 @@ async def _server_status_component(db_server: Server
                 False)
 
 async def _refresh_server_message(client: _Client, db_message: ServerMessage,
+                                  connections: dict[int, bool] | None,
                                   delay: float) -> None:
     """Update a status message from its servers' saved queries"""
     await asyncio.sleep(delay)
@@ -653,7 +682,7 @@ async def _refresh_server_message(client: _Client, db_message: ServerMessage,
     if not db_servers:
         return
 
-    results = await asyncio.gather(*(_server_status_component(s)
+    results = await asyncio.gather(*(_server_status_component(s, connections)
                                      for s in db_servers))
     api_statuses = {s.game: s.is_up for s in await APIStatus.all()}
     components = [component for component, _ in results]
@@ -665,30 +694,20 @@ async def _refresh_server_message(client: _Client, db_message: ServerMessage,
     await _update_server_message(client, db_message, components)
 
 async def _send_api_alerts(client: _Client, channel_id: int,
-                           user_ids: Sequence[int],
-                           db_servers: list[Server]) -> None:
+                           user_ids: Sequence[int], db_servers: list[Server],
+                           connections: dict[int, bool] | None) -> None:
     """Report servers that answer queries but whose connection to the CS2 API
     went down or came back"""
     servers = {s.cs2_server_id: s for s in db_servers
                if s.cs2_server_id is not None and s.failure_count == 0}
-    if not servers:
-        return
-
-    connections: dict[int, bool] | None = None
-    try:
-        api_servers = await api_for_game(Game.CS2).get_servers()
-        connections = {s.id: s.connected for s in api_servers}
-    except APIError:
-        _logger.exception('Getting CS2 API servers failed')
-
     down: dict[int, Server] = {}
     restored: dict[int, tuple[Server, datetime]] = {}
     for cs2_server_id, db_server in servers.items():
-        if connections is not None and cs2_server_id not in connections:
+        connected = _is_connected(db_server, connections)
+        if connected is None:
             _logger.warning('CS2 server ID %d (%s) not found in the API',
                             cs2_server_id, db_server.address)
             continue
-        connected = connections is not None and connections[cs2_server_id]
         down_since = db_server.api_down_since
         if not connected and down_since is None:
             down[cs2_server_id] = db_server
@@ -723,10 +742,11 @@ async def _refresh_servers(client: _Client, interval: float,
     db_servers = await (Server.filter(messages__id__isnull=False)
                               .distinct())
     games = list(Game)
-    query_results, are_up = await asyncio.gather(
+    query_results, are_up, connections = await asyncio.gather(
         asyncio.gather(*(_query_server(s) for s in db_servers),
                        return_exceptions=True),
-        asyncio.gather(*(_api_is_up(g) for g in games)))
+        asyncio.gather(*(_api_is_up(g) for g in games)),
+        _get_cs2_connections())
     for db_server, result in zip(db_servers, query_results, strict=True):
         if isinstance(result, BaseException):
             _logger.error('Saving the query for %s failed', db_server.address,
@@ -744,12 +764,13 @@ async def _refresh_servers(client: _Client, interval: float,
     step = spread / max(len(db_messages), 1)
     for i, db_message in enumerate(db_messages):
         delay = i * step
-        _create_task(_refresh_server_message(client, db_message, delay),
+        _create_task(_refresh_server_message(client, db_message, connections,
+                                             delay),
                      name=f'refresh server message {db_message.channel_id}')
 
     if alert_channel_id is not None:
         await _send_api_alerts(client, alert_channel_id, alert_user_ids,
-                               db_servers)
+                               db_servers, connections)
 
 async def _refresh_server_loop(client: _Client, interval: float,
                                alert_channel_id: int | None,

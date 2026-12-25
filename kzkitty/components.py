@@ -278,16 +278,24 @@ def connect_hint_component() -> TextDisplayComponentBuilder:
             'game starts.*')
     return TextDisplayComponentBuilder(content=body)
 
-def api_status_component(api_statuses: list[tuple[Game, bool]]
+def _connection_status(api_connected: bool) -> str:
+    return f"Global {'✅' if api_connected else '❌'}"
+
+def api_status_component(api_statuses: list[tuple[Game, bool]],
+                         api_connected: bool | None=None
                          ) -> TextDisplayComponentBuilder:
     statuses = [f"{game} API {'✅' if is_up else '❌'}"
                 for game, is_up in api_statuses]
+    if api_connected is not None:
+        statuses.insert(0, _connection_status(api_connected))
     return TextDisplayComponentBuilder(content=f"-# {' · '.join(statuses)}")
 
 async def server_component(server: QueryServer, api: API | None,
                            api_map: APIMap | None, location: str | None=None,
                            truncate: bool=False, show_time: bool=True,
-                           api_up: bool | None=None, ip_link: str | None=None
+                           api_up: bool | None=None,
+                           api_connected: bool | None=None,
+                           ip_link: str | None=None
                            ) -> ContainerComponentBuilder:
     if api_map is not None:
         map_name = f'[{server.full_map_name}]({api_map.url})'
@@ -346,10 +354,13 @@ async def server_component(server: QueryServer, api: API | None,
     else:
         container.add_text_display(body)
     if show_time:
-        container.add_text_display(
-            f'-# <t:{int(server.queried_at.timestamp())}>')
+        footer = f'-# <t:{int(server.queried_at.timestamp())}>'
+        if api_connected is not None:
+            footer += f' · {_connection_status(api_connected)}'
+        container.add_text_display(footer)
     if api is not None and api_up is not None:
-        container.add_component(api_status_component([(api.game, api_up)]))
+        container.add_component(api_status_component([(api.game, api_up)],
+                                                     api_connected))
     return container
 
 def _display_address(db_server: Server) -> str:
