@@ -72,7 +72,8 @@ Set `KZKITTY_ALERT_CHANNEL` to a channel ID to send a message there when a
 CS2 server responds to queries but isn't connected to the global API (or the
 API is down), and another when it's connected again. This is checked every
 `KZKITTY_REFRESH_SERVER_MINS`, and only for servers that have a status message
-and a `cs2_server_id`.
+and a `cs2_server_id`. Optionally set `KZKITTY_ALERT_USERS` to a
+comma-separated list of Discord user IDs to ping in every alert.
 
 To control timeouts, set `KZKITTY_API_TIMEOUT`, `KZKITTY_STEAM_TIMEOUT`, and
 `KZKITTY_A2S_TIMEOUT` (in seconds). They default to 3, 5, and 5 seconds

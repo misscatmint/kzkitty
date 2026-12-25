@@ -2,6 +2,7 @@ import logging
 from datetime import UTC, datetime
 from typing import TYPE_CHECKING
 if TYPE_CHECKING:
+    from collections.abc import Sequence
     from datetime import timedelta
 
 from hikari import Color, User
@@ -358,14 +359,18 @@ def _display_address(db_server: Server) -> str:
         return db_server.address
     return host if port == 27015 else f'{host}:{port}'
 
-def _alert_component(accent_color: int, body: str, time: datetime
-                     ) -> ContainerComponentBuilder:
+def _alert_component(accent_color: int, body: str, user_ids: Sequence[int],
+                     time: datetime) -> ContainerComponentBuilder:
     container = ContainerComponentBuilder(accent_color=Color(accent_color))
     container.add_text_display(body)
-    container.add_text_display(f'-# <t:{int(time.timestamp())}>')
+    footer = f'-# <t:{int(time.timestamp())}>'
+    if user_ids:
+        footer += f" · {' '.join(f'<@{u}>' for u in user_ids)}"
+    container.add_text_display(footer)
     return container
 
-def api_down_component(db_servers: list[Server], api_up: bool, time: datetime
+def api_down_component(db_servers: list[Server], api_up: bool,
+                       user_ids: Sequence[int], time: datetime
                        ) -> ContainerComponentBuilder:
     """Build an alert for servers that lost their CS2 API connection"""
     plural = 's' if len(db_servers) != 1 else ''
@@ -378,10 +383,11 @@ The API isn't responding. Server{plural} affected:"""
     for db_server in db_servers:
         body += f"""
 - **{db_server.name}** (`{_display_address(db_server)}`)"""
-    return _alert_component(0xcc3333, body, time)
+    return _alert_component(0xcc3333, body, user_ids, time)
 
 def api_restored_component(servers: list[tuple[Server, datetime]],
-                           time: datetime) -> ContainerComponentBuilder:
+                           user_ids: Sequence[int], time: datetime
+                           ) -> ContainerComponentBuilder:
     """Build an alert for servers that are connected to the CS2 API again,
     given when each one was reported as down"""
     plural = 's' if len(servers) != 1 else ''
@@ -390,7 +396,7 @@ def api_restored_component(servers: list[tuple[Server, datetime]],
         body += f"""
 - **{db_server.name}** (`{_display_address(db_server)}`), down since \
 <t:{int(down_since.timestamp())}:t>"""
-    return _alert_component(0x33cc33, body, time)
+    return _alert_component(0x33cc33, body, user_ids, time)
 
 def server_unavailable_component(db_server: Server,
                                  failure: QueryFailure | None
