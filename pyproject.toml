@@ -15,6 +15,13 @@ dependencies = [
     "uvloop>=0.23.0",
 ]
 
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "pytest-asyncio<2",
+    "trustme>=1.2.1",
+]
+
 [tool.uv.sources.little-a2s]
 git = "https://github.com/misscatmint/little-a2s.git"
 rev = "ad8d74af56e0fd82af1716ad910a552175da40b2"
@@ -30,6 +37,11 @@ native_parser = true
 python_executable = ".venv/bin/python"
 python_version = "3.15"
 strict = true
+
+[tool.pytest.ini_options]
+asyncio_default_fixture_loop_scope = "function"
+asyncio_mode = "auto"
+testpaths = ["tests"]
 
 [tool.ruff]
 line-length = 80
@@ -49,6 +61,9 @@ ignore = [
     "too-few-spaces-before-inline-comment",
 ]
 preview = true
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["assert"]
 
 [tool.ruff.lint.flake8-type-checking]
 runtime-evaluated-decorators = ["arc.slash_command"]

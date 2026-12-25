@@ -4,7 +4,7 @@ clean:
 	find . -not -path '*/.git/*' \
 		\( -name '*,cover' -o -name __pycache__ \) -prune \
 		-exec rm -rf '{}' ';'
-	rm -rf .mypy_cache .ruff_cache
+	rm -rf .mypy_cache .pytest_cache .ruff_cache
 	rm -f .coverage
 
 check: test
@@ -18,5 +18,9 @@ lint:
 	basedpyright
 
 test:
+	uv run pytest --ignore=tests/live
 
-.PHONY: all clean check lint test
+livetest:
+	uv run pytest tests/live
+
+.PHONY: all clean check lint livetest test

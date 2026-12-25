@@ -32,6 +32,12 @@ Then, to run locally:
 KZKITTY_DB=sqlite://kzkitty.db KZKITTY_DISCORD_TOKEN=... uv run -m kzkitty
 ```
 
+To run the tests:
+
+```sh
+make test
+```
+
 Optionally set the `KZKITTY_DEFAULT_PLAYERS` environment variable to point to
 a CSV file in the following format:
 
