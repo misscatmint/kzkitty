@@ -1,0 +1,221 @@
+"""The bot as a REST bot, sent the signed requests that Discord would send"""
+
+import asyncio
+import json
+import socket
+import time
+from contextlib import asynccontextmanager
+from dataclasses import dataclass
+from typing import TYPE_CHECKING
+if TYPE_CHECKING:
+    from collections.abc import AsyncGenerator, Mapping
+
+from aiohttp import ClientResponse, ClientSession, MultipartReader, web
+from aiohttp.multipart import BodyPartReader
+from arc import RESTClient
+from hikari import RESTBot
+from nacl.signing import SigningKey
+from pydantic import JsonValue, TypeAdapter
+
+from kzkitty.api.a2s import init_a2s
+from kzkitty.bot import _setup # pyright: ignore[reportPrivateUsage]
+from tests.discord import texts
+from tests.web import FakeWeb, fixture, run_fake_web
+
+GUILD_ID = 7
+
+COMMAND = 2
+AUTOCOMPLETE = 4
+
+MESSAGE = 4
+DEFERRED = 5
+
+_EPHEMERAL = 64
+
+# The base64 part has to be a user ID.
+# ruff: ignore[hardcoded-password-string]
+_TOKEN = 'MTIzNDU2Nzg5MDEyMzQ1Njc4.x.y'
+
+_API = 'https://discord.com/api/v10'
+
+_OBJECT: TypeAdapter[dict[str, JsonValue]] = TypeAdapter(dict[str, JsonValue])
+
+@dataclass
+class User:
+    """A Discord user in the test server"""
+    id: int
+    name: str
+
+    def user_payload(self) -> dict[str, JsonValue]:
+        """The user, as in an interaction"""
+        return {'id': str(self.id), 'username': self.name,
+                'discriminator': '0', 'avatar': None, 'global_name': None}
+
+    def member_payload(self) -> dict[str, JsonValue]:
+        """The user's membership, without the user"""
+        return {'roles': [], 'joined_at': '2026-01-01T00:00:00+00:00',
+                'deaf': False, 'mute': False, 'permissions': '0', 'flags': 0}
+
+CALLER = User(42, 'caller')
+OTHER = User(43, 'other')
+
+@dataclass
+class Reply:
+    """A response or follow-up message, as the bot sent it"""
+    type: int
+    data: dict[str, JsonValue]
+
+    @property
+    def text(self) -> str:
+        """The content of the message and its components"""
+        return '\n'.join(texts(self.data))
+
+    @property
+    def ephemeral(self) -> bool:
+        """Whether only the caller sees the message"""
+        flags = self.data.get('flags', 0)
+        assert isinstance(flags, int)
+        return bool(flags & _EPHEMERAL)
+
+async def _read_response(response: ClientResponse) -> bytes:
+    """Get the JSON of a response, which images may be attached to"""
+    if response.content_type != 'multipart/form-data':
+        return await response.read()
+    # hikari downloads the images a reply shows and uploads them with it.
+    part = await MultipartReader.from_response(response).next()
+    assert isinstance(part, BodyPartReader)
+    assert part.name == 'payload_json'
+    return await part.read()
+
+@dataclass
+class Bot:
+    """A running bot and the services it talks to"""
+    web: FakeWeb
+    session: ClientSession
+    url: str
+    key: SigningKey
+
+    async def post(self, kind: int, command: str,
+                   options: list[dict[str, JsonValue]],
+                   player: User | None=None, interaction: str='one',
+                   signed: bool=True) -> tuple[int, bytes]:
+        """Send an interaction from the caller, and get the HTTP response"""
+        data: dict[str, JsonValue] = {'id': '1', 'name': command, 'type': 1}
+        if player is not None:
+            options = [*options, {'name': 'player', 'type': 6,
+                                  'value': str(player.id)}]
+            data['resolved'] = {
+                'users': {str(player.id): player.user_payload()},
+                'members': {str(player.id): player.member_payload()}}
+        data['options'] = [*options]
+        body = json.dumps({
+            'id': '2', 'application_id': '1', 'type': kind, 'data': data,
+            'token': interaction, 'version': 1, 'guild_id': str(GUILD_ID),
+            'channel_id': '3', 'channel': {'id': '3', 'type': 0},
+            'member': {**CALLER.member_payload(),
+                       'user': CALLER.user_payload()},
+            'locale': 'en-US', 'app_permissions': '0', 'entitlements': [],
+            'authorizing_integration_owners': {'0': str(GUILD_ID)},
+            'context': 0, 'attachment_size_limit': 1}).encode()
+        timestamp = str(int(time.time()))
+        signature = self.key.sign(timestamp.encode() + body).signature.hex()
+        headers = {'Content-Type': 'application/json',
+                   'X-Signature-Ed25519': signature if signed else '0' * 128,
+                   'X-Signature-Timestamp': timestamp}
+        async with (asyncio.timeout(10),
+                    self.session.post(self.url, data=body,
+                                      headers=headers) as response):
+            return response.status, await _read_response(response)
+
+    async def command(self, name: str,
+                      options: Mapping[str, str | int] | None=None,
+                      player: User | None=None,
+                      interaction: str='one') -> Reply:
+        """Run a slash command, and get the bot's first response"""
+        status, body = await self.post(
+            COMMAND, name,
+            [{'name': k, 'type': 4 if isinstance(v, int) else 3, 'value': v}
+             for k, v in (options or {}).items()],
+            player, interaction)
+        assert status == 200, body
+        response = _OBJECT.validate_json(body)
+        kind = response['type']
+        assert isinstance(kind, int)
+        return Reply(kind, _OBJECT.validate_python(response.get('data', {})))
+
+    async def autocomplete(self, command: str, focused: str, value: str,
+                           options: Mapping[str, str] | None=None
+                           ) -> list[str]:
+        """Get the choices offered for a partly typed option"""
+        payload: list[dict[str, JsonValue]] = [
+            {'name': k, 'type': 3, 'value': v}
+            for k, v in (options or {}).items()]
+        payload.append({'name': focused, 'type': 3, 'value': value,
+                        'focused': True})
+        status, body = await self.post(AUTOCOMPLETE, command, payload)
+        assert status == 200, body
+        response: dict[str, dict[str, list[dict[str, str]]]] = json.loads(body)
+        return [choice['value'] for choice in response['data']['choices']]
+
+    def followups(self, interaction: str='one', status: int=200
+                  ) -> asyncio.Queue[Reply]:
+        """Collect an interaction's follow-ups, answering with a status"""
+        replies: asyncio.Queue[Reply] = asyncio.Queue()
+
+        async def execute(request: web.BaseRequest) -> web.Response:
+            data = _OBJECT.validate_json(await request.read())
+            replies.put_nowait(Reply(MESSAGE, data))
+            if status != 200:
+                return web.json_response({'code': 0, 'message': 'Refused'},
+                                         status=status)
+            return web.Response(text=fixture('discord/message.json'),
+                                content_type='application/json')
+
+        self.web.handle(f'{_API}/webhooks/1/{interaction}', execute)
+        return replies
+
+def _serve_startup(fake_web: FakeWeb) -> None:
+    """Answer what the bot requests when it starts"""
+    owner = CALLER.user_payload()
+    fake_web.respond_json(f'{_API}/oauth2/applications/@me', {
+        'id': '1', 'name': 'kzkitty', 'description': '', 'icon': None,
+        'bot_public': True, 'bot_require_code_grant': False,
+        'verify_key': '00', 'flags': 0, 'owner': owner, 'team': None,
+        'approximate_guild_count': 1, 'approximate_user_install_count': 0,
+        'approximate_user_authorization_count': 0,
+        'integration_types_config': {}, 'redirect_uris': [],
+        'event_webhooks_status': 1, 'event_webhooks_types': []})
+    fake_web.respond(f'{_API}/applications/1/commands', '[]')
+    fake_web.respond('https://api.cs2kz.org/maps', '{"values": []}')
+    for url in ('https://kztimerglobal.com/api/v2.0/maps',
+                'https://kztimerglobal.com/api/v2.0/record_filters',
+                'https://vnlkz.com/api/maps'):
+        fake_web.respond(url, '[]')
+
+@asynccontextmanager
+async def run_bot(public_url: str | None=None) -> AsyncGenerator[Bot]:
+    """Run the bot with an empty database"""
+    async with run_fake_web() as fake_web, ClientSession() as session:
+        _serve_startup(fake_web)
+        key = SigningKey.generate()
+        rest_bot = RESTBot(_TOKEN, banner=None,
+                           suppress_optimization_warning=True,
+                           public_key=bytes(key.verify_key))
+        _setup(RESTClient(rest_bot), 'sqlite://:memory:', 24, 1, 10, 10, 1,
+               public_url, None, [])
+        # The startup hook keeps this client, which may query local servers.
+        init_a2s(timeout=0.2, allow_private=True)
+        listener = socket.socket()
+        listener.bind(('127.0.0.1', 0))
+        url = f'http://127.0.0.1:{listener.getsockname()[1]}/'
+        await rest_bot.start(socket=listener, check_for_updates=False)
+        try:
+            yield Bot(fake_web, session, url, key)
+        finally:
+            # The bot leaves its refresh loops to end with the process.
+            loops = [t for t in asyncio.all_tasks()
+                     if '_loopy_loop' in repr(t.get_coro())]
+            for loop in loops:
+                loop.cancel()
+            await asyncio.wait(loops)
+            await rest_bot.close()

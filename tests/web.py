@@ -19,14 +19,17 @@ if TYPE_CHECKING:
 
 import trustme
 from aiohttp import web
+from aiohttp.connector import (
+    _SSL_CONTEXT_VERIFIED) # pyright: ignore[reportPrivateUsage]
 
 from tests.fake_dns import fake_dns
 
 type Handler = Callable[[web.BaseRequest], Awaitable[web.StreamResponse]]
 
 _FIXTURES = Path(__file__).parent / 'fixtures'
-_HOSTS = ('api.cs2kz.org', 'discord.com', 'kztimerglobal.com',
-          'raw.githubusercontent.com', 'steamcommunity.com', 'vnlkz.com')
+_HOSTS = ('api.cs2kz.org', 'avatars.fastly.steamstatic.com', 'discord.com',
+          'kztimerglobal.com', 'raw.githubusercontent.com',
+          'steamcommunity.com', 'vnlkz.com')
 
 def fixture(name: str) -> str:
     return (_FIXTURES / name).read_text()
@@ -40,6 +43,8 @@ def _ssl_context() -> ssl.SSLContext:
     ca = trustme.CA()
     ca.cert_pem.write_to_path(directory / 'ca.pem')
     os.environ['SSL_CERT_FILE'] = str(directory / 'ca.pem')
+    # aiohttp made its default context on import, before SSL_CERT_FILE.
+    _SSL_CONTEXT_VERIFIED.load_verify_locations(directory / 'ca.pem')
     cert_path = directory / 'server.pem'
     ca.issue_cert(*_HOSTS).private_key_and_cert_chain_pem.write_to_path(
         cert_path)

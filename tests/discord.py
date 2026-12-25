@@ -25,16 +25,17 @@ class SentMessage:
     @property
     def text(self) -> str:
         """The text of all of the message's components"""
-        return '\n'.join(_texts(self.payload['components']))
+        return '\n'.join(texts(self.payload['components']))
 
-def _texts(value: JsonValue) -> list[str]:
+def texts(value: JsonValue) -> list[str]:
+    """Get the content of a message and its components"""
     if isinstance(value, list):
-        return [text for item in value for text in _texts(item)]
+        return [text for item in value for text in texts(item)]
     if isinstance(value, dict):
         content = value.get('content')
-        texts = [content] if isinstance(content, str) else []
-        return texts + [text for item in value.values()
-                        for text in _texts(item)]
+        own = [content] if isinstance(content, str) else []
+        return own + [text for item in value.values()
+                        for text in texts(item)]
     return []
 
 class FakeDiscord:
