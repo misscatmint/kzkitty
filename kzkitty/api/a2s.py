@@ -78,10 +78,12 @@ class QueryServer:
 _ServerAdapter = TypeAdapter(QueryServer)
 
 class A2S:
-    def __init__(self, timeout: float | None=None) -> None:
+    def __init__(self, timeout: float | None=None,
+                 allow_private: bool=False) -> None:
         self._client: AsyncA2S | None = None
         self._lock = asyncio.Lock()
         self.timeout = timeout
+        self._allow_private = allow_private
 
     async def close(self) -> None:
         async with self._lock:
@@ -104,7 +106,8 @@ class A2S:
 
         try:
             async with asyncio.timeout(self.timeout):
-                ip, port = await resolve_address(host, port)
+                ip, port = await resolve_address(
+                    host, port, allow_private=self._allow_private)
                 client = await self._get_client()
                 info = await client.info((ip, port))
                 player_info = await client.players((ip, port))
@@ -126,10 +129,10 @@ class A2S:
 
 _a2s: A2S | None = None
 
-def init_a2s(timeout: float | None=None) -> None:
+def init_a2s(timeout: float | None=None, allow_private: bool=False) -> None:
     global _a2s
     if _a2s is None:
-        _a2s = A2S(timeout=timeout)
+        _a2s = A2S(timeout=timeout, allow_private=allow_private)
 
 async def close_a2s() -> None:
     global _a2s

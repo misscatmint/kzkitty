@@ -11,7 +11,8 @@ class InvalidAddressError(Exception):
 def is_hostname(host: str) -> bool:
     return _match_hostname(host) is not None
 
-async def resolve_address(host: str, port: int) -> tuple[str, int]:
+async def resolve_address(host: str, port: int, allow_private: bool=False
+                          ) -> tuple[str, int]:
     loop = asyncio.get_running_loop()
     try:
         addrinfo = await loop.getaddrinfo(host, port, family=socket.AF_INET,
@@ -27,7 +28,7 @@ async def resolve_address(host: str, port: int) -> tuple[str, int]:
     if not isinstance(ip_addr, str):
         raise InvalidAddressError
     ip = ipaddress.ip_address(ip_addr)
-    if not ip.is_global:
+    if not allow_private and not ip.is_global:
         raise InvalidAddressError
     return ip_addr, port
 
