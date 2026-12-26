@@ -1,9 +1,11 @@
 """Slash command implementations"""
 
 import logging
+from math import ceil
 from typing import Any, TYPE_CHECKING
 
-from arc import AutodeferMode, Context, slash_command
+from arc import (AutodeferMode, Context, UnderCooldownError, slash_command,
+                 user_limiter, with_hook)
 from hikari import MessageFlag, User
 from tortoise.exceptions import DoesNotExist
 if TYPE_CHECKING:
@@ -51,6 +53,11 @@ async def _handle_error(ctx: _Context, exc: Exception) -> None:
     """Turn certain exceptions into friendly error messages"""
     if isinstance(exc, _PlayerNotFound):
         await ctx.respond('Not registered', flags=MessageFlag.EPHEMERAL)
+        return
+    elif isinstance(exc, UnderCooldownError):
+        await ctx.respond('Too many commands, try again in '
+                          f'{ceil(exc.retry_after)}s',
+                          flags=MessageFlag.EPHEMERAL)
         return
     elif isinstance(exc, APIMapAmbiguousError):
         if len(exc.db_maps) > 10:
@@ -197,6 +204,7 @@ async def _slash_profile(ctx: _Context, mode_name: MaybeModeOption=None,
                                         player_user or ctx.user)
     await ctx.respond(component=component)
 
+@with_hook(user_limiter(period=30, limit=5))
 @slash_command('server', "Show server's current map and players",
                autodefer=True)
 async def _slash_server(ctx: _Context, address: MaybeAddressOption=None
@@ -266,8 +274,9 @@ async def _slash_server(ctx: _Context, address: MaybeAddressOption=None
     await ctx.respond(component=component)
 
 def register(client: Client[Any]) -> None:
-    """Add the commands and their error handler to a client"""
+    """Add the commands, their rate limit and error handler to a client"""
     client.set_error_handler(_handle_error)
+    client.add_hook(user_limiter(period=30, limit=10))
     client.include(_slash_register)
     client.include(_slash_unregister)
     client.include(_slash_mode)

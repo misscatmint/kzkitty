@@ -2,6 +2,7 @@
 
 import asyncio
 import json
+import re
 from contextlib import asynccontextmanager
 from typing import TYPE_CHECKING
 if TYPE_CHECKING:
@@ -718,6 +719,24 @@ async def test_server_connection_to_api(connected: bool, status: str,
                           connected)
         reply = await bot.command('server', {'address': game.address})
         assert reply.text.endswith(f'-# {status} · CS2 API ✅')
+
+@pytest.mark.parametrize(('command', 'limit'), [('mode', 10), ('server', 5)])
+async def test_cooldown(command: str, limit: int) -> None:
+    async with _running() as bot:
+        for _ in range(limit):
+            reply = await bot.command(command)
+            assert 'Too many commands' not in reply.text
+        reply = await bot.command(command)
+        assert reply.ephemeral
+        assert re.fullmatch(r'Too many commands, try again in \d+s',
+                            reply.text)
+
+async def test_server_cooldown_leaves_other_commands() -> None:
+    async with _running() as bot:
+        replies = [await bot.command('server') for _ in range(6)]
+        assert 'Too many commands' in replies[-1].text
+        reply = await bot.command('mode')
+        assert 'Too many commands' not in reply.text
 
 async def test_reuses_recent_map_and_profile_results() -> None:
     async with _running() as bot:

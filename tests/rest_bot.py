@@ -6,13 +6,15 @@ import socket
 import time
 from contextlib import asynccontextmanager
 from dataclasses import dataclass
-from typing import TYPE_CHECKING
+from types import SimpleNamespace
+from typing import Any, TYPE_CHECKING, cast
 if TYPE_CHECKING:
     from collections.abc import AsyncGenerator, Mapping
 
 from aiohttp import ClientSession, web
 from arc import RESTClient
-from hikari import RESTBot
+from arc.utils import LimiterHook
+from hikari import CommandType, RESTBot
 from nacl.signing import SigningKey
 from pydantic import JsonValue, TypeAdapter
 
@@ -194,6 +196,14 @@ def _serve_startup(fake_web: FakeWeb) -> None:
                 'https://vnlkz.com/api/maps'):
         fake_web.respond(url, '[]')
 
+def _reset_cooldowns(client: RESTClient) -> None:
+    """Forget the caller's use of commands, which outlive a client"""
+    ctx = cast('Any', SimpleNamespace(author=CALLER))
+    for command in client.walk_commands(CommandType.SLASH):
+        for hook in command.hooks:
+            if isinstance(hook, LimiterHook):
+                hook.reset(ctx) # pyright: ignore[reportUnknownMemberType]
+
 @asynccontextmanager
 async def run_bot(public_url: str | None=None) -> AsyncGenerator[Bot]:
     """Run the bot with an empty database"""
@@ -203,8 +213,10 @@ async def run_bot(public_url: str | None=None) -> AsyncGenerator[Bot]:
         rest_bot = RESTBot(_TOKEN, banner=None,
                            suppress_optimization_warning=True,
                            public_key=bytes(key.verify_key))
-        _setup(RESTClient(rest_bot), 'sqlite://:memory:', 24, 1, 10, 10, 1,
-               public_url, None, [])
+        client = RESTClient(rest_bot)
+        _setup(client, 'sqlite://:memory:', 24, 1, 10, 10, 1, public_url,
+               None, [])
+        _reset_cooldowns(client)
         # The startup hook keeps this client, which may query local servers.
         init_a2s(timeout=0.2, allow_private=True)
         listener = socket.socket()
