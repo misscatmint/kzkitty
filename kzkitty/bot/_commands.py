@@ -4,7 +4,7 @@ import logging
 from typing import Any, TYPE_CHECKING
 
 from arc import AutodeferMode, Context, slash_command
-from hikari import Member, MessageFlag
+from hikari import MessageFlag, User
 from tortoise.exceptions import DoesNotExist
 if TYPE_CHECKING:
     from arc.abc.client import Client
@@ -35,7 +35,7 @@ _logger = logging.getLogger('kzkitty.bot._commands')
 class _PlayerNotFound(Exception):
     pass
 
-async def _get_player(ctx: _Context, player_member: Member | None=None
+async def _get_player(ctx: _Context, player_user: User | None=None
                       ) -> Player:
     """Look up a registered player.
 
@@ -43,7 +43,7 @@ async def _get_player(ctx: _Context, player_member: Member | None=None
     to present a friendly error message.
     """
     try:
-        return await Player.get(user_id=(player_member or ctx.user).id)
+        return await Player.get(user_id=(player_user or ctx.user).id)
     except DoesNotExist:
         raise _PlayerNotFound
 
@@ -125,9 +125,9 @@ async def _slash_pb(ctx: _Context, map_name: MapOption,
                     mode_name: MaybeModeOption=None,
                     course: MaybeCourseOption=None,
                     bonus: MaybeBonusOption=None,
-                    player_member: MaybePlayerOption=None) -> None:
+                    player_user: MaybePlayerOption=None) -> None:
     """Look up a personal best time"""
-    player = await _get_player(ctx, player_member)
+    player = await _get_player(ctx, player_user)
     mode = player.mode if mode_name is None else Mode(mode_name)
     fallback = impossible_fallback = mode_name is None
     api, api_map = await get_map(mode, map_name, course, bonus,
@@ -137,15 +137,15 @@ async def _slash_pb(ctx: _Context, map_name: MapOption,
     if not pb:
         await ctx.respond('No times found', flags=MessageFlag.EPHEMERAL)
         return
-    component = await pb_component(pb, player, player_member or ctx.user)
+    component = await pb_component(pb, player, player_user or ctx.user)
     await ctx.respond(component=component)
 
 @slash_command('latest', 'Show most recent personal best', autodefer=True)
 async def _slash_latest(ctx: _Context, type_name: TypeOption=Type.ANY,
                         mode_name: MaybeModeOption=None,
-                        player_member: MaybePlayerOption=None) -> None:
+                        player_user: MaybePlayerOption=None) -> None:
     """Look up the user's latest personal best for a given game mode"""
-    player = await _get_player(ctx, player_member)
+    player = await _get_player(ctx, player_user)
     mode = player.mode if mode_name is None else Mode(mode_name)
     api = api_for_mode(mode)
     pb = await api.get_latest(player.steamid64, mode, Type(type_name))
@@ -153,7 +153,7 @@ async def _slash_latest(ctx: _Context, type_name: TypeOption=Type.ANY,
         await ctx.respond('No times found', flags=MessageFlag.EPHEMERAL)
         return
 
-    component = await pb_component(pb, player, player_member or ctx.user)
+    component = await pb_component(pb, player, player_user or ctx.user)
     await ctx.respond(component=component)
 
 @slash_command('map', 'Show map info and world record times', autodefer=True)
@@ -187,14 +187,14 @@ async def _slash_map(ctx: _Context, map_name: MapOption,
 @slash_command('profile', 'Show rank, point total, and point average',
                autodefer=True)
 async def _slash_profile(ctx: _Context, mode_name: MaybeModeOption=None,
-                         player_member: MaybePlayerOption=None) -> None:
+                         player_user: MaybePlayerOption=None) -> None:
     """Look up the user's profile information"""
-    player = await _get_player(ctx, player_member)
+    player = await _get_player(ctx, player_user)
     mode = player.mode if mode_name is None else Mode(mode_name)
     api = api_for_mode(mode)
     profile = await api.get_profile(player.steamid64, mode)
     component = await profile_component(profile, player,
-                                        player_member or ctx.user)
+                                        player_user or ctx.user)
     await ctx.respond(component=component)
 
 @slash_command('server', "Show server's current map and players",

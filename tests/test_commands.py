@@ -784,3 +784,37 @@ async def test_server_timed_out() -> None:
         _assert_private(
             await bot.command('server', {'address': game.address}),
             'Server query timed out')
+
+async def test_registration_applies_in_dms() -> None:
+    async with _running(mode=None) as bot:
+        await bot.command('register', {'profile': _PROFILE, 'mode': 'SKZ'})
+        bot.in_dm = True
+        _assert_private(await bot.command('mode'), 'Mode set to SKZ')
+        await bot.command('register', {'profile': _PROFILE, 'mode': 'VNL'})
+        bot.in_dm = False
+        _assert_private(await bot.command('mode'), 'Mode set to VNL')
+        bot.in_dm = True
+        _assert_private(await bot.command('unregister'), 'Unregistered')
+        assert await Player.all() == []
+
+@pytest.mark.parametrize('player', [None, OTHER])
+async def test_pb_in_dm(player: User | None) -> None:
+    async with _running() as bot:
+        bot.in_dm = True
+        await _register(OTHER, _OTHER_STEAMID64)
+        steamid64 = _STEAMID64 if player is None else _OTHER_STEAMID64
+        bot.web.respond_query(_CSGO_RECORDS, {'steamid64': str(steamid64)},
+                              _csgo_records('record_pro', player_name=None))
+        _serve_places(bot)
+        reply = await bot.command('pb', {'map': _CSGO_MAP}, player=player)
+        assert f'[{(player or CALLER).name}](' in reply.text
+
+async def test_server_in_dm() -> None:
+    async with (_running() as bot,
+                run_a2s_server(A2SServer(name='Fun')) as game):
+        await _add_server('a.example', is_default=True)
+        bot.in_dm = True
+        assert await bot.autocomplete('server', 'address', '') == []
+        _assert_private(await bot.command('server'), 'No default server')
+        reply = await bot.command('server', {'address': game.address})
+        assert '## Fun (CS2)' in reply.text

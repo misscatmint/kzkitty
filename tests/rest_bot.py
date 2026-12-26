@@ -83,6 +83,7 @@ class Bot:
     session: ClientSession
     url: str
     key: SigningKey
+    in_dm: bool = False
 
     async def post(self, kind: int, command: str,
                    options: list[dict[str, JsonValue]],
@@ -93,19 +94,29 @@ class Bot:
         if player is not None:
             options = [*options, {'name': 'player', 'type': 6,
                                   'value': str(player.id)}]
-            data['resolved'] = {
-                'users': {str(player.id): player.user_payload()},
-                'members': {str(player.id): player.member_payload()}}
+            resolved: dict[str, JsonValue] = {
+                'users': {str(player.id): player.user_payload()}}
+            if not self.in_dm:
+                resolved['members'] = {str(player.id): player.member_payload()}
+            data['resolved'] = resolved
         data['options'] = [*options]
+        place: dict[str, JsonValue]
+        if self.in_dm:
+            place = {'channel': {'id': '3', 'type': 1},
+                     'user': CALLER.user_payload(), 'context': 1,
+                     'authorizing_integration_owners': {'0': '0'}}
+        else:
+            place = {'channel': {'id': '3', 'type': 0},
+                     'guild_id': str(GUILD_ID),
+                     'member': {**CALLER.member_payload(),
+                                'user': CALLER.user_payload()},
+                     'context': 0,
+                     'authorizing_integration_owners': {'0': str(GUILD_ID)}}
         body = json.dumps({
             'id': '2', 'application_id': '1', 'type': kind, 'data': data,
-            'token': interaction, 'version': 1, 'guild_id': str(GUILD_ID),
-            'channel_id': '3', 'channel': {'id': '3', 'type': 0},
-            'member': {**CALLER.member_payload(),
-                       'user': CALLER.user_payload()},
+            'token': interaction, 'version': 1, 'channel_id': '3',
             'locale': 'en-US', 'app_permissions': '0', 'entitlements': [],
-            'authorizing_integration_owners': {'0': str(GUILD_ID)},
-            'context': 0, 'attachment_size_limit': 1}).encode()
+            'attachment_size_limit': 1, **place}).encode()
         timestamp = str(int(time.time()))
         signature = self.key.sign(timestamp.encode() + body).signature.hex()
         headers = {'Content-Type': 'application/json',

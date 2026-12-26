@@ -13,6 +13,8 @@ Available commands:
 - `/mode` - change the default mode to use for commands
 - `/server` - show server status (the map, who's playing, etc.)
 
+These also work in DMs with the bot, where `/server` needs an address.
+
 <img alt="screenshot of /pb, /map, /profile" src="screenshot.png" width="672">
 
 ## Development

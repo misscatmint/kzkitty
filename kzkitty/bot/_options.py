@@ -2,9 +2,9 @@
 
 from typing import Annotated, Any
 
-from arc import AutocompleteData, IntParams, MemberParams, StrParams
+from arc import AutocompleteData, IntParams, StrParams, UserParams
 from arc.abc.client import Client
-from hikari import Member
+from hikari import User
 from tortoise.expressions import Q
 
 from kzkitty.models import Course, Map, Mode, Server, Type
@@ -74,8 +74,8 @@ type MaybeModeOption = Annotated[str | None,
                                             choices=[Mode.KZT, Mode.SKZ,
                                                      Mode.VNL, Mode.CKZ,
                                                      Mode.VNL2])]
-type MaybePlayerOption = Annotated[Member | None,
-                                    MemberParams('Player', name='player')]
+type MaybePlayerOption = Annotated[User | None,
+                                    UserParams('Player', name='player')]
 type TypeOption = Annotated[str,
                              StrParams('Pro or teleport run', name='type',
                                        choices=[Type.PRO, Type.TP, Type.ANY])]
