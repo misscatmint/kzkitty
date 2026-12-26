@@ -3,9 +3,9 @@
 from typing import Annotated, Any
 
 from arc import (AutocompleteData, BoolParams, ChannelParams, IntParams,
-                 StrParams, UserParams)
+                 MentionableParams, StrParams, UserParams)
 from arc.abc.client import Client
-from hikari import TextableGuildChannel, User
+from hikari import Role, TextableGuildChannel, User
 from tortoise.expressions import Q
 
 from kzkitty.models import Course, Map, Mode, Server, Type
@@ -118,4 +118,12 @@ type StatusChannelOption = Annotated[
 type MaybeStatusChannelOption = Annotated[
     TextableGuildChannel | None,
     ChannelParams('Channel with the status message', name='channel')
+]
+type AlertChannelOption = Annotated[
+    TextableGuildChannel,
+    ChannelParams('Channel for alerts', name='channel')
+]
+type MaybePingOption = Annotated[
+    Role | User | None,
+    MentionableParams('User or role to ping in alerts', name='ping')
 ]

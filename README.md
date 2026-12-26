@@ -27,6 +27,13 @@ Members with the Manage Server permission can also use:
 - `/setup remove-server-status` - remove a server from a channel's status
   message, or from all of them
 - `/setup list-servers` - show the servers that were added
+- `/setup set-alerts` - send a message to a channel when a CS2 server responds
+  to queries but isn't connected to the global API (or the API is down), and
+  another when it's connected again, optionally pinging a user or role
+- `/setup remove-alerts` - stop sending alerts
+
+Alerts only cover servers that were in the
+[CS2 global API](https://api.cs2kz.org/servers) when they were added.
 
 To let other members use these, change `/setup` in the Integrations page of
 the Discord server's settings.
@@ -61,40 +68,11 @@ servers. To use other game servers, set `KZKITTY_TEST_CSGO_SERVER` and
 `KZKITTY_TEST_CS2_SERVER` to their addresses. The CS2 server has to be in the
 [CS2 global API](https://api.cs2kz.org/servers).
 
-Optionally set `KZKITTY_DEFAULT_SERVERS` to a CSV file in the following
-format:
-
-```csv
-name,address,game,preferred_mode,location,server_id,channel_id,message_id,is_default
-...
-```
-
-Setting `channel_id` will make the bot keep one auto-updating status message
-in that channel, covering every server with that `channel_id`. Set
-`message_id` on any of those rows to reuse an existing message instead of
-posting a new one. Once a channel has a status message, any other
-`message_id` for it is ignored. To show a server in more than one channel,
-give it one row per channel. The first row's details (name, location, etc.)
-are used for all of them. `is_default` controls what server `/server` uses by
-default.
-
-An optional `cs2_server_id` column can be added with the server's ID in the
-[CS2 global API](https://api.cs2kz.org/servers), which is needed for alerts
-and for showing whether the server is connected to the API in status messages.
-`/server` finds servers without one by their address.
-
 `KZKITTY_REFRESH_DB_HOURS` can optionally be used to control how frequently
 the map cache is updated from the global APIs. The default is 24 hours.
 
-`KZKITTY_REFRESH_SERVER_MINS` controls how often the bot queries default
-servers to update their Discord messages.
-
-Set `KZKITTY_ALERT_CHANNEL` to a channel ID to send a message there when a
-CS2 server responds to queries but isn't connected to the global API (or the
-API is down), and another when it's connected again. This is checked every
-`KZKITTY_REFRESH_SERVER_MINS`, and only for servers that have a status message
-and a `cs2_server_id`. Optionally set `KZKITTY_ALERT_USERS` to a
-comma-separated list of Discord user IDs to ping in every alert.
+`KZKITTY_REFRESH_SERVER_MINS` controls how often the bot queries servers to
+update their status messages and check for alerts.
 
 To control timeouts, set `KZKITTY_API_TIMEOUT`, `KZKITTY_STEAM_TIMEOUT`, and
 `KZKITTY_A2S_TIMEOUT` (in seconds). They default to 3, 5, and 5 seconds
@@ -141,7 +119,6 @@ services:
     image: kzkitty
     environment:
       KZKITTY_DB: sqlite:///data/kzkitty.db
-      KZKITTY_DEFAULT_SERVERS: /data/servers.csv
       KZKITTY_DISCORD_TOKEN: ${KZKITTY_DISCORD_TOKEN}
     volumes:
       - /etc/localtime:/etc/localtime:ro
@@ -149,10 +126,9 @@ services:
 ```
 
 Put the Discord token in a `.env` file next to `compose.yaml`
-(`KZKITTY_DISCORD_TOKEN=...`), and the CSV file in `./data`, which must be
-writable by uid 1000. The bot uses the host's timezone (from
-`/etc/localtime`) for nightly map database refreshes. Then build and start the
-service:
+(`KZKITTY_DISCORD_TOKEN=...`). `./data` must be writable by uid 1000. The bot
+uses the host's timezone (from `/etc/localtime`) for nightly map database
+refreshes. Then build and start the service:
 
 ```sh
 docker compose up --build -d kzkitty
@@ -172,7 +148,6 @@ services:
     image: kzkitty
     environment:
       KZKITTY_DB: sqlite:///data/kzkitty.db
-      KZKITTY_DEFAULT_SERVERS: /data/servers.csv
       KZKITTY_DISCORD_TOKEN: ${KZKITTY_DISCORD_TOKEN}
       KZKITTY_REST: 1
       KZKITTY_URL: https://kzkitty.example.com

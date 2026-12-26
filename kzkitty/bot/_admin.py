@@ -6,20 +6,22 @@ from typing import Any, TYPE_CHECKING
 from arc import AutodeferMode, Context, slash_subcommand
 from hikari import (ApplicationContextType, ApplicationIntegrationType,
                     BadRequestError, ForbiddenError, MessageFlag,
-                    NotFoundError, Permissions)
+                    NotFoundError, Permissions, Role)
+from hikari.impl import TextDisplayComponentBuilder
 if TYPE_CHECKING:
     from arc.abc.client import Client
 
 from kzkitty.api.a2s import QueryGame, get_a2s
 from kzkitty.api.kz import api_for_game, api_for_mode
 from kzkitty.bot._components import server_list_component
-from kzkitty.bot._options import (AddressOption, MaybeDefaultOption,
-                                  MaybeLocationOption, MaybeModeOption,
-                                  MaybeNameOption, MaybeStatusChannelOption,
+from kzkitty.bot._options import (AddressOption, AlertChannelOption,
+                                  MaybeDefaultOption, MaybeLocationOption,
+                                  MaybeModeOption, MaybeNameOption,
+                                  MaybePingOption, MaybeStatusChannelOption,
                                   SavedAddressOption, StatusChannelOption)
 from kzkitty.bot._refresh import add_server_status, remove_server_status
 from kzkitty.dns import InvalidAddressError, parse_address
-from kzkitty.models import Game, Mode, Server
+from kzkitty.models import AlertSettings, Game, Mode, Server
 
 type _Context = Context[Any]
 
@@ -64,6 +66,10 @@ def _game_mode(mode_name: str, game: Game) -> Mode:
         raise AdminError(f"{mode} isn't a {game} mode")
     return mode
 
+def _missing_permissions(channel_id: int) -> AdminError:
+    return AdminError('The bot needs the View Channel and Send Messages '
+                      f'permissions in <#{channel_id}>')
+
 async def _add_status(ctx: _Context, channel_id: int, db_server: Server
                       ) -> None:
     """Add a server to a channel's status message, if there's room"""
@@ -76,8 +82,7 @@ async def _add_status(ctx: _Context, channel_id: int, db_server: Server
     try:
         await add_server_status(ctx.client, channel_id, db_server)
     except (ForbiddenError, NotFoundError):
-        raise AdminError('The bot needs the View Channel and Send Messages '
-                         f'permissions in <#{channel_id}>') from None
+        raise _missing_permissions(channel_id) from None
     except BadRequestError:
         _logger.exception('Status message for channel %d refused', channel_id)
         raise AdminError('Discord refused the status message, which may be '
@@ -184,14 +189,58 @@ async def _slash_remove_server_status(ctx: _Context,
 
 @slash_subcommand('list-servers', 'Show the game servers')
 async def _slash_list_servers(ctx: _Context) -> None:
-    """Show the saved servers and their details"""
-    db_servers = await (Server.filter(server_id=_guild_id(ctx))
+    """Show the saved servers and the alert settings"""
+    guild_id = _guild_id(ctx)
+    db_servers = await (Server.filter(server_id=guild_id)
                               .order_by('id')
                               .prefetch_related('messages'))
     if not db_servers:
         raise AdminError('No servers added')
-    await ctx.respond(component=server_list_component(db_servers),
+    settings = await AlertSettings.get_or_none(server_id=guild_id)
+    await ctx.respond(component=server_list_component(db_servers, settings),
                       flags=MessageFlag.EPHEMERAL)
+
+@slash_subcommand('set-alerts',
+                  'Send alerts when CS2 servers lose their API connection')
+async def _slash_set_alerts(ctx: _Context, channel: AlertChannelOption,
+                            ping: MaybePingOption=None) -> None:
+    """Set where alerts are sent and who they ping"""
+    guild_id = _guild_id(ctx)
+    ping_user_id = ping_role_id = None
+    text = 'Alerts set'
+    if isinstance(ping, Role):
+        # The @everyone role has the Discord server's ID.
+        if ping.id == guild_id:
+            raise AdminError("Alerts can't ping everyone")
+        ping_role_id = int(ping.id)
+        if not ping.is_mentionable:
+            text += (". The role won't be pinged unless its settings let "
+                     'anyone mention it')
+    elif ping is not None:
+        ping_user_id = int(ping.id)
+
+    confirmation = TextDisplayComponentBuilder(
+        content='CS2 API alerts will be sent here')
+    try:
+        await ctx.client.rest.create_message(channel=channel.id,
+                                             component=confirmation)
+    except (ForbiddenError, NotFoundError):
+        raise _missing_permissions(channel.id) from None
+    defaults = {'channel_id': int(channel.id), 'ping_user_id': ping_user_id,
+                'ping_role_id': ping_role_id}
+    await AlertSettings.update_or_create( # pyright: ignore[reportUnknownMemberType]
+                                         server_id=guild_id,
+                                         defaults=defaults)
+    await ctx.respond(text, flags=MessageFlag.EPHEMERAL)
+
+@slash_subcommand('remove-alerts', 'Stop sending alerts')
+async def _slash_remove_alerts(ctx: _Context) -> None:
+    """Delete the alert settings"""
+    guild_id = _guild_id(ctx)
+    if not await AlertSettings.filter(server_id=guild_id).delete():
+        raise AdminError("Alerts aren't set")
+    await Server.filter(server_id=guild_id).update(api_down_since=None)
+    await ctx.respond('Alerts removed', flags=MessageFlag.EPHEMERAL)
 
 def register_admin(client: Client[Any]) -> None:
     """Add the /setup commands to a client"""
@@ -206,3 +255,5 @@ def register_admin(client: Client[Any]) -> None:
     group.include(_slash_add_server_status)
     group.include(_slash_remove_server_status)
     group.include(_slash_list_servers)
+    group.include(_slash_set_alerts)
+    group.include(_slash_remove_alerts)

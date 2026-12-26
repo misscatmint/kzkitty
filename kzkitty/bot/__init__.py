@@ -1,9 +1,7 @@
 """Discord bot setup and startup"""
 
 import logging
-from typing import Any, TYPE_CHECKING
-if TYPE_CHECKING:
-    from collections.abc import Sequence
+from typing import Any
 
 from arc import GatewayClient, RESTClient
 from arc.abc.client import Client
@@ -18,7 +16,7 @@ from kzkitty.bot._commands import register
 from kzkitty.bot._lookup import init_links
 from kzkitty.bot._refresh import (SERVER_MESSAGE_SLACK, refresh_map_db_loop,
                                   refresh_server_loop)
-from kzkitty.models import close_db, import_default_servers, init_db
+from kzkitty.models import close_db, init_db
 
 type _Client = Client[Any]
 
@@ -27,13 +25,9 @@ HEALTHCHECK_USER_AGENT = 'kzkitty-healthcheck'
 _INTEGRATION_TYPES = [ApplicationIntegrationType.GUILD_INSTALL,
                       ApplicationIntegrationType.USER_INSTALL]
 
-_logger = logging.getLogger('kzkitty.bot')
-
 def _setup(client: _Client, db_url: str, refresh_db_hours: int,
            refresh_server_mins: int, api_timeout: int, steam_timeout: int,
-           a2s_timeout: int, public_url: str | None,
-           alert_channel_id: int | None,
-           alert_user_ids: Sequence[int]) -> None:
+           a2s_timeout: int, public_url: str | None) -> None:
     """Register bot commands and hooks"""
     init_links(public_url)
     if a2s_timeout + SERVER_MESSAGE_SLACK >= refresh_server_mins * 60:
@@ -55,13 +49,8 @@ def _setup(client: _Client, db_url: str, refresh_db_hours: int,
         init_a2s(timeout=a2s_timeout)
         init_steam(timeout=steam_timeout)
         await init_db(db_url)
-        try:
-            await import_default_servers()
-        except Exception:
-            _logger.exception('Importing default servers failed')
         refresh_db_loop.start()
-        refresh_servers_loop.start(client, refresh_server_mins * 60,
-                                   alert_channel_id, alert_user_ids)
+        refresh_servers_loop.start(client, refresh_server_mins * 60)
     client.add_startup_hook(startup)
 
     async def shutdown(_: _Client) -> None:
@@ -73,31 +62,25 @@ def _setup(client: _Client, db_url: str, refresh_db_hours: int,
 
 def run(discord_token: str, db_url: str, refresh_db_hours: int=24,
         refresh_server_mins: int=1, api_timeout: int=3, steam_timeout: int=5,
-        a2s_timeout: int=5, public_url: str | None=None,
-        alert_channel_id: int | None=None,
-        alert_user_ids: Sequence[int]=()) -> None:
+        a2s_timeout: int=5, public_url: str | None=None) -> None:
     """Start the bot's main event loop (as a gateway bot)"""
     bot = GatewayBot(discord_token, intents=Intents.NONE, banner=None,
                      suppress_optimization_warning=True)
     client = GatewayClient(bot, integration_types=_INTEGRATION_TYPES)
     _setup(client, db_url, refresh_db_hours, refresh_server_mins, api_timeout,
-           steam_timeout, a2s_timeout, public_url, alert_channel_id,
-           alert_user_ids)
+           steam_timeout, a2s_timeout, public_url)
     bot.run(check_for_updates=False)
 
 def runrest(host: str, port: int, discord_token: str, db_url: str,
             refresh_db_hours: int=24, refresh_server_mins: int=1,
             api_timeout: int=3, steam_timeout: int=5, a2s_timeout: int=5,
-            public_url: str | None=None,
-            alert_channel_id: int | None=None,
-            alert_user_ids: Sequence[int]=()) -> None:
+            public_url: str | None=None) -> None:
     """Start the bot's main event loop (as a REST bot)"""
     bot = RESTBot(discord_token, banner=None,
                   suppress_optimization_warning=True)
     client = RESTClient(bot, integration_types=_INTEGRATION_TYPES)
     _setup(client, db_url, refresh_db_hours, refresh_server_mins, api_timeout,
-           steam_timeout, a2s_timeout, public_url, alert_channel_id,
-           alert_user_ids)
+           steam_timeout, a2s_timeout, public_url)
     # The health check would otherwise be in the access log every 30 seconds.
     logging.getLogger('hikari.interaction_server').addFilter(
         lambda record: HEALTHCHECK_USER_AGENT not in record.getMessage())

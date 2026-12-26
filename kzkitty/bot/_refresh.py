@@ -10,6 +10,7 @@ if TYPE_CHECKING:
 from arc.abc.client import Client
 from hikari import ForbiddenError, NotFoundError
 from tortoise.exceptions import DoesNotExist
+from tortoise.expressions import Q
 if TYPE_CHECKING:
     from hikari.api import ComponentBuilder
 
@@ -18,14 +19,15 @@ from kzkitty.api.kz import refresh_map_db
 from kzkitty.bot._components import (api_down_component,
                                      api_restored_component,
                                      api_status_component,
-                                     connect_hint_component, server_component,
+                                     connect_hint_component, ping_mention,
+                                     server_component,
                                      server_unavailable_component)
 from kzkitty.bot._lookup import (api_is_up, get_cs2_connections, get_ip_link,
                                  get_server_map, is_connected,
                                  needs_connect_hint)
 from kzkitty.dns import InvalidAddressError, parse_address
-from kzkitty.models import (APIStatus, Game, QueryFailure, Server,
-                            ServerMessage)
+from kzkitty.models import (AlertSettings, APIStatus, Game, QueryFailure,
+                            Server, ServerMessage)
 
 type _Client = Client[Any]
 
@@ -225,53 +227,63 @@ async def _refresh_server_message(client: _Client, db_message: ServerMessage,
     components = await _server_message_components(db_servers, connections)
     await _update_server_message(client, db_message, components)
 
-async def _send_api_alerts(client: _Client, channel_id: int,
-                           user_ids: Sequence[int], db_servers: list[Server],
+async def _send_alert(client: _Client, settings: AlertSettings,
+                      component: ComponentBuilder) -> None:
+    user_id = settings.ping_user_id
+    role_id = settings.ping_role_id
+    await client.rest.create_message(
+        channel=settings.channel_id, component=component,
+        user_mentions=[user_id] if user_id is not None else [],
+        role_mentions=[role_id] if role_id is not None else [])
+
+async def _send_api_alerts(client: _Client, settings: AlertSettings,
+                           db_servers: Sequence[Server],
                            connections: dict[int, bool] | None) -> None:
-    """Report servers that answer queries but whose connection to the CS2 API
-    went down or came back"""
-    servers = {s.cs2_server_id: s for s in db_servers
-               if s.cs2_server_id is not None and s.failure_count == 0}
-    down: dict[int, Server] = {}
-    restored: dict[int, tuple[Server, datetime]] = {}
-    for cs2_server_id, db_server in servers.items():
+    """Report a Discord server's servers that answer queries but whose
+    connection to the CS2 API went down or came back"""
+    down: list[Server] = []
+    restored: list[tuple[Server, datetime]] = []
+    for db_server in db_servers:
+        if (db_server.server_id != settings.server_id
+            or db_server.cs2_server_id is None
+            or db_server.failure_count > 0):
+            continue
         connected = is_connected(db_server, connections)
         if connected is None:
             _logger.warning('CS2 server ID %d (%s) not found in the API',
-                            cs2_server_id, db_server.address)
+                            db_server.cs2_server_id, db_server.address)
             continue
         down_since = db_server.api_down_since
         if not connected and down_since is None:
-            down[cs2_server_id] = db_server
+            down.append(db_server)
         elif connected and down_since is not None:
-            restored[cs2_server_id] = db_server, down_since
+            restored.append((db_server, down_since))
 
     # The database is only updated once a message is sent, so failed messages
     # are retried on the next refresh.
     now = datetime.now(tz=UTC)
+    ping = ping_mention(settings)
     if down:
-        component = api_down_component(list(down.values()),
-                                       api_up=connections is not None,
-                                       user_ids=user_ids, time=now)
-        await client.rest.create_message(channel=channel_id,
-                                         component=component,
-                                         user_mentions=user_ids)
-        await (Server.filter(cs2_server_id__in=list(down))
-                     .update(api_down_since=now))
+        await _send_alert(client, settings, api_down_component(
+            down, api_up=connections is not None, ping=ping, time=now))
+        for db_server in down:
+            db_server.api_down_since = now
+            await db_server.save(update_fields=['api_down_since'])
     if restored:
-        component = api_restored_component(list(restored.values()),
-                                           user_ids=user_ids, time=now)
-        await client.rest.create_message(channel=channel_id,
-                                         component=component,
-                                         user_mentions=user_ids)
-        await (Server.filter(cs2_server_id__in=list(restored))
-                     .update(api_down_since=None))
+        await _send_alert(client, settings, api_restored_component(
+            restored, ping=ping, time=now))
+        for db_server, _ in restored:
+            db_server.api_down_since = None
+            await db_server.save(update_fields=['api_down_since'])
 
-async def _refresh_servers(client: _Client, interval: float,
-                           alert_channel_id: int | None,
-                           alert_user_ids: Sequence[int]) -> None:
-    """Query servers and APIs, then queue status message updates"""
-    db_servers = await (Server.filter(messages__id__isnull=False)
+async def _refresh_servers(client: _Client, interval: float) -> None:
+    """Query servers and APIs, then queue status message updates and send
+    alerts"""
+    all_settings = await AlertSettings.all()
+    has_alerts = Q(server_id__in=[s.server_id for s in all_settings],
+                   cs2_server_id__isnull=False)
+    db_servers = await (Server.filter(Q(messages__id__isnull=False)
+                                      | has_alerts)
                               .distinct())
     games = list(Game)
     query_results, are_up, connections = await asyncio.gather(
@@ -300,16 +312,19 @@ async def _refresh_servers(client: _Client, interval: float,
                                              delay),
                      name=f'refresh server message {db_message.channel_id}')
 
-    if alert_channel_id is not None:
-        await _send_api_alerts(client, alert_channel_id, alert_user_ids,
-                               db_servers, connections)
+    for settings in all_settings:
+        try:
+            await _send_api_alerts(client, settings, db_servers, connections)
+        except (ForbiddenError, NotFoundError):
+            _logger.info('sending alert in channel %s failed',
+                         settings.channel_id)
+        except Exception:
+            _logger.exception('Sending alert in channel %s failed',
+                              settings.channel_id)
 
-async def refresh_server_loop(client: _Client, interval: float,
-                               alert_channel_id: int | None,
-                               alert_user_ids: Sequence[int]) -> None:
+async def refresh_server_loop(client: _Client, interval: float) -> None:
     """Wrapper to avoid hikari-arc's 4 failure limit in IntervalLoop"""
     try:
-        await _refresh_servers(client, interval, alert_channel_id,
-                               alert_user_ids)
+        await _refresh_servers(client, interval)
     except Exception:
         _logger.exception('Refreshing servers failed')

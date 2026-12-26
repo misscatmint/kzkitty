@@ -1,15 +1,18 @@
 """The /setup commands, from a signed interaction to what Discord receives"""
 
 import json
+from datetime import UTC, datetime
 from typing import TYPE_CHECKING
 
 import pytest
 
 from kzkitty.api.a2s import QueryAppID, QueryGame
-from kzkitty.models import Game, Mode, Server, ServerMessage
+from kzkitty.models import (AlertSettings, Game, Mode, Server,
+                            ServerMessage)
 from tests.a2s_server import A2SServer, run_a2s_server
 from tests.discord import FakeDiscord
-from tests.rest_bot import GUILD_ID, MESSAGE, Bot, Reply, run_bot
+from tests.rest_bot import (GUILD_ID, MESSAGE, OTHER, Bot, Reply, Role,
+                            User, run_bot)
 from tests.web import fixture
 if TYPE_CHECKING:
     from pydantic import JsonValue
@@ -290,3 +293,60 @@ async def test_list_servers_with_status() -> None:
         reply = await bot.setup('list-servers')
         assert reply.text.endswith(
             f'status in <#{_CHANNEL}> <#{_OTHER_CHANNEL}>')
+
+async def _alert_settings() -> list[tuple[int, int, int | None, int | None]]:
+    return [(s.server_id, s.channel_id, s.ping_user_id, s.ping_role_id)
+            for s in await AlertSettings.all().order_by('-server_id')]
+
+@pytest.mark.parametrize(('ping', 'ids', 'mention'), [
+    (None, (None, None), ''),
+    (OTHER, (OTHER.id, None), f', pinging <@{OTHER.id}>'),
+    (Role(9, is_mentionable=True), (None, 9), ', pinging <@&9>'),
+])
+async def test_set_alerts(ping: User | Role | None,
+                          ids: tuple[int | None, int | None], mention: str
+                          ) -> None:
+    async with run_bot() as bot:
+        discord = FakeDiscord(bot.web, [_CHANNEL])
+        await AlertSettings.create(server_id=GUILD_ID, channel_id=1,
+                                   ping_user_id=2)
+        await AlertSettings.create(server_id=8, channel_id=1)
+        await _add('a.example')
+        _assert_private(await bot.setup('set-alerts', channel_id=_CHANNEL,
+                                        ping=ping), 'Alerts set')
+        assert [m.text for m in discord.messages] == [
+            'CS2 API alerts will be sent here']
+        assert await _alert_settings() == [(8, 1, None, None),
+                                           (GUILD_ID, _CHANNEL, *ids)]
+        reply = await bot.setup('list-servers')
+        assert reply.text.endswith(f'\nAlerts in <#{_CHANNEL}>{mention}')
+
+async def test_set_alerts_for_unmentionable_role() -> None:
+    async with run_bot() as bot:
+        FakeDiscord(bot.web, [_CHANNEL])
+        reply = await bot.setup('set-alerts', channel_id=_CHANNEL,
+                                ping=Role(9, is_mentionable=False))
+        assert reply.text.startswith("Alerts set. The role won't be pinged")
+
+async def test_set_alerts_refused() -> None:
+    async with run_bot() as bot:
+        discord = FakeDiscord(bot.web, [_CHANNEL])
+        _assert_private(
+            await bot.setup('set-alerts', channel_id=_CHANNEL,
+                            ping=Role(GUILD_ID, is_mentionable=True)),
+            "Alerts can't ping everyone")
+        discord.refused_channels.add(_CHANNEL)
+        reply = await bot.setup('set-alerts', channel_id=_CHANNEL)
+        assert reply.text.startswith('The bot needs the View Channel')
+        assert await _alert_settings() == []
+
+async def test_remove_alerts() -> None:
+    async with run_bot() as bot:
+        await _add('a.example')
+        await Server.all().update(api_down_since=datetime.now(tz=UTC))
+        await AlertSettings.create(server_id=GUILD_ID, channel_id=1)
+        await AlertSettings.create(server_id=8, channel_id=1)
+        _assert_private(await bot.setup('remove-alerts'), 'Alerts removed')
+        assert await _alert_settings() == [(8, 1, None, None)]
+        assert (await Server.get()).api_down_since is None
+        _assert_private(await bot.setup('remove-alerts'), "Alerts aren't set")

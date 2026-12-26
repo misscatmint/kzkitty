@@ -21,7 +21,7 @@ from kzkitty.dns import InvalidAddressError, parse_address
 from kzkitty.models import Game, Mode, QueryFailure, Type
 if TYPE_CHECKING:
     from kzkitty.api.a2s import QueryServer
-    from kzkitty.models import Player, Server
+    from kzkitty.models import AlertSettings, Player, Server
 
 _STATUS_MAX_PLAYERS = 8
 _STATUS_MAX_PLAYER_NAME = 20
@@ -388,9 +388,10 @@ def _display_address(db_server: Server) -> str:
         return db_server.address
     return host if port == 27015 else f'{host}:{port}'
 
-def server_list_component(db_servers: Sequence[Server]
+def server_list_component(db_servers: Sequence[Server],
+                          settings: AlertSettings | None
                           ) -> TextDisplayComponentBuilder:
-    """List a Discord server's saved servers and their details"""
+    """List a Discord server's saved servers and alert settings"""
     lines: list[str] = []
     for db_server in db_servers:
         details = [f'`{_display_address(db_server)}`', str(db_server.game)]
@@ -404,20 +405,34 @@ def server_list_component(db_servers: Sequence[Server]
         if channels:
             details.append(f"status in {' '.join(channels)}")
         lines.append(f"- **{escape(db_server.name)}**: {', '.join(details)}")
+    if settings is not None:
+        alerts = f'Alerts in <#{settings.channel_id}>'
+        ping = ping_mention(settings)
+        if ping is not None:
+            alerts += f', pinging {ping}'
+        lines.append(alerts)
     return TextDisplayComponentBuilder(content='\n'.join(lines))
 
-def _alert_component(accent_color: int, body: str, user_ids: Sequence[int],
+def ping_mention(settings: AlertSettings) -> str | None:
+    """Get the mention of who alerts ping"""
+    if settings.ping_user_id is not None:
+        return f'<@{settings.ping_user_id}>'
+    if settings.ping_role_id is not None:
+        return f'<@&{settings.ping_role_id}>'
+    return None
+
+def _alert_component(accent_color: int, body: str, ping: str | None,
                      time: datetime) -> ContainerComponentBuilder:
     container = ContainerComponentBuilder(accent_color=Color(accent_color))
     container.add_text_display(body)
     footer = f'-# <t:{int(time.timestamp())}>'
-    if user_ids:
-        footer += f" · {' '.join(f'<@{u}>' for u in user_ids)}"
+    if ping is not None:
+        footer += f' · {ping}'
     container.add_text_display(footer)
     return container
 
 def api_down_component(db_servers: list[Server], api_up: bool,
-                       user_ids: Sequence[int], time: datetime
+                       ping: str | None, time: datetime
                        ) -> ContainerComponentBuilder:
     """Build an alert for servers that lost their CS2 API connection"""
     plural = 's' if len(db_servers) != 1 else ''
@@ -430,10 +445,10 @@ The API isn't responding. Server{plural} affected:"""
     for db_server in db_servers:
         body += f"""
 - **{escape(db_server.name)}** (`{_display_address(db_server)}`)"""
-    return _alert_component(0xcc3333, body, user_ids, time)
+    return _alert_component(0xcc3333, body, ping, time)
 
 def api_restored_component(servers: list[tuple[Server, datetime]],
-                           user_ids: Sequence[int], time: datetime
+                           ping: str | None, time: datetime
                            ) -> ContainerComponentBuilder:
     """Build an alert for servers that are connected to the CS2 API again,
     given when each one was reported as down"""
@@ -443,7 +458,7 @@ def api_restored_component(servers: list[tuple[Server, datetime]],
         body += f"""
 - **{escape(db_server.name)}** (`{_display_address(db_server)}`), down since \
 <t:{int(down_since.timestamp())}:t>"""
-    return _alert_component(0x33cc33, body, user_ids, time)
+    return _alert_component(0x33cc33, body, ping, time)
 
 def server_unavailable_component(db_server: Server,
                                  failure: QueryFailure | None

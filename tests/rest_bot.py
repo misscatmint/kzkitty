@@ -59,6 +59,21 @@ class User:
         return {'roles': [], 'joined_at': '2026-01-01T00:00:00+00:00',
                 'deaf': False, 'mute': False, 'permissions': '0', 'flags': 0}
 
+@dataclass
+class Role:
+    """A role in the test server"""
+    id: int
+    is_mentionable: bool
+
+    def payload(self) -> dict[str, JsonValue]:
+        """The role, as in an interaction"""
+        return {'id': str(self.id), 'name': 'role', 'color': 0,
+                'colors': {'primary_color': 0, 'secondary_color': None,
+                           'tertiary_color': None},
+                'hoist': False, 'icon': None, 'unicode_emoji': None,
+                'position': 1, 'permissions': '0', 'managed': False,
+                'mentionable': self.is_mentionable, 'flags': 0}
+
 CALLER = User(42, 'caller')
 OTHER = User(43, 'other')
 
@@ -108,7 +123,8 @@ class Bot:
                    options: list[dict[str, JsonValue]],
                    player: User | None=None, interaction: str='one',
                    signed: bool=True, subcommand: str | None=None,
-                   channel_id: int | None=None) -> tuple[int, bytes]:
+                   channel_id: int | None=None,
+                   ping: User | Role | None=None) -> tuple[int, bytes]:
         """Send an interaction from the caller, and get the HTTP response"""
         data: dict[str, JsonValue] = {'id': '1', 'name': command, 'type': 1}
         if player is not None:
@@ -122,9 +138,18 @@ class Bot:
         if channel_id is not None:
             options = [*options, {'name': 'channel', 'type': 7,
                                   'value': str(channel_id)}]
-            data['resolved'] = {'channels': {str(channel_id): {
+            entities: dict[str, JsonValue] = {'channels': {str(channel_id): {
                 'id': str(channel_id), 'name': 'status', 'type': 0,
                 'permissions': '0', 'parent_id': None}}}
+            if ping is not None:
+                options = [*options, {'name': 'ping', 'type': 9,
+                                      'value': str(ping.id)}]
+            if isinstance(ping, User):
+                entities['users'] = {str(ping.id): ping.user_payload()}
+                entities['members'] = {str(ping.id): ping.member_payload()}
+            elif ping is not None:
+                entities['roles'] = {str(ping.id): ping.payload()}
+            data['resolved'] = entities
         if subcommand is not None:
             options = [{'name': subcommand, 'type': 1, 'options': [*options]}]
         data['options'] = [*options]
@@ -166,11 +191,12 @@ class Bot:
 
     async def setup(self, subcommand: str,
                     options: Mapping[str, str | int] | None=None,
-                    channel_id: int | None=None) -> Reply:
+                    channel_id: int | None=None,
+                    ping: User | Role | None=None) -> Reply:
         """Run a /setup command, and get the bot's first response"""
         return _reply(*await self.post(COMMAND, 'setup', _options(options),
                                        subcommand=subcommand,
-                                       channel_id=channel_id))
+                                       channel_id=channel_id, ping=ping))
 
     async def autocomplete(self, command: str, focused: str, value: str,
                            options: Mapping[str, str] | None=None
@@ -239,8 +265,7 @@ async def run_bot(public_url: str | None=None) -> AsyncGenerator[Bot]:
                            suppress_optimization_warning=True,
                            public_key=bytes(key.verify_key))
         client = RESTClient(rest_bot)
-        _setup(client, 'sqlite://:memory:', 24, 1, 10, 10, 1, public_url,
-               None, [])
+        _setup(client, 'sqlite://:memory:', 24, 1, 10, 10, 1, public_url)
         _reset_cooldowns(client)
         # The startup hook keeps this client, which may query local servers.
         init_a2s(timeout=0.2, allow_private=True)

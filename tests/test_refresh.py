@@ -6,7 +6,7 @@ from contextlib import asynccontextmanager
 from dataclasses import dataclass
 from typing import Any, TYPE_CHECKING
 if TYPE_CHECKING:
-    from collections.abc import AsyncGenerator, Sequence
+    from collections.abc import AsyncGenerator
 
     from arc.abc.client import Client
     from pydantic import JsonValue
@@ -19,7 +19,8 @@ from hikari.impl import RESTClientImpl
 from kzkitty.api.a2s import QueryAppID, QueryGame, close_a2s, init_a2s
 from kzkitty.api.kz import close_api, init_api
 from kzkitty.bot._refresh import refresh_server_loop
-from kzkitty.models import Game, Server, ServerMessage, close_db, init_db
+from kzkitty.models import (AlertSettings, Game, Server, ServerMessage,
+                            close_db, init_db)
 from tests.a2s_server import A2SServer, run_a2s_server
 from tests.discord import FakeDiscord, SentMessage
 from tests.web import FakeWeb, fixture, run_fake_web
@@ -29,6 +30,7 @@ _TOKEN = 'MTIzNDU2Nzg5MDEyMzQ1Njc4.x.y' # ruff: ignore[hardcoded-password-string
 
 _ALERTS = 1
 _STATUS = 2
+_OTHER_ALERTS = 3
 
 _SERVERS_URL = 'https://api.cs2kz.org/servers'
 _SERVER_ID = 4
@@ -43,8 +45,6 @@ class _Bot:
     discord: FakeDiscord
     web: FakeWeb
     game_server: A2SServer
-    alert_channel_id: int | None = _ALERTS
-    alert_user_ids: Sequence[int] = ()
 
     def set_connected(self, *server_ids: int) -> None:
         """Set which servers are connected to the CS2 API"""
@@ -62,8 +62,7 @@ class _Bot:
         _init_clients()
         alerts = len(self.discord.in_channel(_ALERTS))
         statuses = len(self.discord.in_channel(_STATUS))
-        await refresh_server_loop(self.client, 60, self.alert_channel_id,
-                                  self.alert_user_ids)
+        await refresh_server_loop(self.client, 60)
         await asyncio.gather(*(
             t for t in asyncio.all_tasks()
             if t.get_name().startswith('refresh server message')))
@@ -92,7 +91,7 @@ async def _running(game_server: A2SServer | None=None,
         web.respond('https://api.cs2kz.org/maps/kz_grotto',
                     fixture('cs2kz/map_kz_grotto.json'))
         web.respond('https://kztimerglobal.com/api/v2.0/maps', '[]')
-        discord = FakeDiscord(web, [_ALERTS, _STATUS])
+        discord = FakeDiscord(web, [_ALERTS, _STATUS, _OTHER_ALERTS])
         rest_bot = RESTBot(_TOKEN, banner=None,
                            suppress_optimization_warning=True)
         assert isinstance(rest_bot.rest, RESTClientImpl)
@@ -107,6 +106,7 @@ async def _running(game_server: A2SServer | None=None,
                 cs2_server_id=cs2_server_id)
             await db_server.messages.add(
                 await ServerMessage.create(channel_id=_STATUS))
+            await AlertSettings.create(server_id=1, channel_id=_ALERTS)
             bot = _Bot(RESTClient(rest_bot), discord, web, server)
             bot.set_connected(_SERVER_ID)
             yield bot
@@ -169,17 +169,25 @@ async def test_retries_refused_alert() -> None:
         bot.discord.refused_channels.clear()
         assert _titles(await bot.refresh()) == [_NOT_CONNECTED]
 
-async def test_alerts_once_for_server_in_two_discord_servers() -> None:
+async def test_alerts_each_discord_server() -> None:
     async with _running() as bot:
-        db_server = await Server.create(
+        # Alerts don't need a status message.
+        await Server.create(
             name='Copy', address=bot.game_server.address, game=Game.CS2,
             location='Testville', server_id=2, cs2_server_id=_SERVER_ID)
-        await db_server.messages.add(await ServerMessage.all().get())
+        await AlertSettings.create(server_id=2, channel_id=_OTHER_ALERTS)
         bot.set_connected()
-        assert _titles(await bot.refresh()) == [_NOT_CONNECTED]
+        bot.discord.refused_channels.add(_ALERTS)
         assert await bot.refresh() == []
-        await db_server.delete()
-        assert await bot.refresh() == []
+        [other] = bot.discord.in_channel(_OTHER_ALERTS)
+        assert '**Copy**' in other.text
+        assert 'Test server' not in other.text
+
+        bot.discord.refused_channels.clear()
+        [alert] = await bot.refresh()
+        assert '**Test server**' in alert
+        assert 'Copy' not in alert
+        assert len(bot.discord.in_channel(_OTHER_ALERTS)) == 1
 
 @pytest.mark.parametrize('cs2_server_id', [None, 9999])
 async def test_no_alert_for_unknown_server(cs2_server_id: int | None) -> None:
@@ -188,10 +196,16 @@ async def test_no_alert_for_unknown_server(cs2_server_id: int | None) -> None:
         assert await bot.refresh() == []
         assert 'Global' not in bot.last_status().text
 
-@pytest.mark.parametrize('user_ids', [[], [111, 222]])
-async def test_alert_mentions(user_ids: list[int]) -> None:
+@pytest.mark.parametrize(('user_id', 'role_id', 'mention'), [
+    (None, None, ''),
+    (111, None, ' · <@111>'),
+    (None, 222, ' · <@&222>'),
+])
+async def test_alert_mentions(user_id: int | None, role_id: int | None,
+                              mention: str) -> None:
     async with _running() as bot:
-        bot.alert_user_ids = user_ids
+        await AlertSettings.all().update(ping_user_id=user_id,
+                                         ping_role_id=role_id)
         bot.set_connected()
         await bot.refresh()
         bot.set_connected(_SERVER_ID)
@@ -201,13 +215,15 @@ async def test_alert_mentions(user_ids: list[int]) -> None:
         for alert in alerts:
             footer = alert.text.rsplit('\n', 1)[1]
             assert footer.startswith('-# <t:')
-            assert footer.count('<@') == len(user_ids)
+            assert footer.partition('>')[2] == mention
             mentions = alert.payload['allowed_mentions']
             assert isinstance(mentions, dict)
             assert mentions['parse'] == []
-            users = mentions['users']
-            assert isinstance(users, list)
-            assert {str(u) for u in users} == {str(u) for u in user_ids}
+            for key, ping_id in (('users', user_id), ('roles', role_id)):
+                ids = mentions[key]
+                assert isinstance(ids, list)
+                assert [str(i) for i in ids] == (
+                    [str(ping_id)] if ping_id is not None else [])
 
 async def test_status_message() -> None:
     async with _running(A2SServer(name='KZ', players=[('cat', 90.0)])) as bot:
@@ -253,7 +269,7 @@ async def test_status_message_with_markdown_in_names() -> None:
 
 async def test_status_message_without_alerts() -> None:
     async with _running() as bot:
-        bot.alert_channel_id = None
+        await AlertSettings.all().delete()
         bot.set_connected()
         assert await bot.refresh() == []
         assert '> · Global ❌' in bot.last_status().text

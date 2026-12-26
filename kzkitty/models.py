@@ -1,6 +1,3 @@
-import csv
-import logging
-import os
 from enum import StrEnum
 from typing import TYPE_CHECKING
 if TYPE_CHECKING:
@@ -8,11 +5,8 @@ if TYPE_CHECKING:
 
 from tortoise import Model, Tortoise, fields
 
-from kzkitty.dns import InvalidAddressError, parse_address
 if TYPE_CHECKING:
     from kzkitty.api.a2s import QueryServerData
-
-_logger = logging.getLogger('kzkitty.models')
 
 class Type(StrEnum):
     TP = 'TP'
@@ -89,6 +83,12 @@ class Server(Model):
     class Meta: # pyright: ignore # pyrefly: ignore # ty: ignore
         unique_together = ('address', 'server_id')
 
+class AlertSettings(Model):
+    server_id: fields.Field[int] = fields.BigIntField(unique=True)
+    channel_id: fields.Field[int] = fields.BigIntField()
+    ping_user_id: fields.Field[int | None] = fields.BigIntField(null=True)
+    ping_role_id: fields.Field[int | None] = fields.BigIntField(null=True)
+
 class APIStatus(Model):
     game = fields.CharEnumField(Game, unique=True)
     is_up = fields.BooleanField()
@@ -100,62 +100,3 @@ async def init_db(db_url: str) -> None:
     await Tortoise.generate_schemas()
 
 close_db = Tortoise.close_connections
-
-async def _status_message_for_channel(channel_id: int, message_id: int | None
-                                      ) -> ServerMessage:
-    db_message = await ServerMessage.filter(channel_id=channel_id).first()
-    if db_message is None:
-        return await ServerMessage.create(channel_id=channel_id,
-                                          message_id=message_id)
-    if message_id is None or message_id == db_message.message_id:
-        return db_message
-    if db_message.message_id is not None:
-        _logger.warning('Ignoring message ID %d for channel %d, which already '
-                        'has a status message', message_id, channel_id)
-        return db_message
-    db_message.message_id = message_id
-    await db_message.save(update_fields=['message_id'])
-    return db_message
-
-async def import_default_servers() -> None:
-    default_server_file = os.environ.get('KZKITTY_DEFAULT_SERVERS')
-    if default_server_file is None:
-        return
-
-    new_servers = 0
-    with open(default_server_file, newline='') as csvfile:
-        reader = csv.DictReader(csvfile)
-        for row in reader:
-            name = row['name']
-            address = row['address']
-            try:
-                parse_address(address)
-            except InvalidAddressError:
-                raise ValueError(f'Invalid server address {address!r} in '
-                                 f'{default_server_file}') from None
-            location = row['location']
-            game = row['game']
-            preferred_mode = row['preferred_mode'] or None
-            server_id = int(row['server_id'])
-            channel_id = int(row['channel_id']) if row['channel_id'] else None
-            message_id = int(row['message_id']) if row['message_id'] else None
-            is_default = bool(int(row['is_default']))
-            cs2_server_id = (int(row['cs2_server_id'])
-                             if row.get('cs2_server_id') else None)
-            db_server = await Server.get_or_none(address=address,
-                                                 server_id=server_id)
-            if db_server is None:
-                db_server = await Server.create(name=name, address=address,
-                                                location=location, game=game,
-                                                preferred_mode=preferred_mode,
-                                                server_id=server_id,
-                                                is_default=is_default,
-                                                cs2_server_id=cs2_server_id)
-                new_servers += 1
-            if channel_id is not None:
-                db_message = await _status_message_for_channel(channel_id,
-                                                               message_id)
-                await db_server.messages.add(db_message)
-    if new_servers:
-        _logger.info('Imported %d server(s) from %s', new_servers,
-                     default_server_file)
