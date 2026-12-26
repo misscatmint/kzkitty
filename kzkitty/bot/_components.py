@@ -220,7 +220,7 @@ def _completions_text(completions: CategoryCompletions, mode: Mode) -> str:
     # CS2KZ's profile points aren't a sum of run points.
     if mode not in {Mode.CKZ, Mode.VNL2}:
         summary += f' · {completions.points:,} pts'
-    summary += f' · {completions.average} avg'
+    summary += f' · {completions.average:,} avg'
     lines = [f'-# `T{t.tier}` `{count:>{count_width}}` '
               f'{_completion_bar(t, squares)} '
               f'`{average:>{average_width}} avg`'
