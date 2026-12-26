@@ -13,7 +13,7 @@ if TYPE_CHECKING:
 import pytest
 from aiohttp import web
 
-from kzkitty.api.a2s import QueryAppID, QueryGame
+from kzkitty.api.a2s import QueryAppID, QueryGame, QueryServer
 from kzkitty.models import Course, Game, Map, Mode, Player, Server
 from tests.a2s_server import A2SServer, run_a2s_server
 from tests.rest_bot import (CALLER, COMMAND, DEFERRED, GUILD_ID, MESSAGE,
@@ -806,6 +806,19 @@ async def test_server_connect_link_if_saved_elsewhere(in_dm: bool) -> None:
         reply = await bot.command('server', {'address': game.address})
         link = f'{_PUBLIC_URL}/connect/{game.address}'
         assert f'**IP**: [{game.address}]({link})\n' in reply.text
+
+async def test_server_saves_query_for_connect_link() -> None:
+    async with _running() as bot, run_a2s_server(_csgo_server()) as game:
+        await _add_server(game.address)
+        await _add_server(game.address, server_id=8)
+        await bot.command('server', {'address': game.address})
+        db_servers = await Server.all()
+        assert len(db_servers) == 2
+        for db_server in db_servers:
+            assert db_server.last_query is not None
+            server = QueryServer.from_dict(db_server.last_query)
+            assert server.connect_url() == (
+                f'steam://run/4465480//+connect%20{game.address}')
 
 async def test_server_without_connect_link_if_not_saved() -> None:
     async with (_running(public_url=_PUBLIC_URL) as bot,

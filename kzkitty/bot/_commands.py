@@ -265,8 +265,12 @@ async def _slash_server(ctx: _Context, address: MaybeAddressOption=None
     # The sidecar accepts servers saved for any Discord server.
     linked_server = (db_server
                      or await Server.filter(address=address).first())
-    ip_link = (get_ip_link(linked_server, server)
-               if linked_server is not None else None)
+    ip_link = None
+    if linked_server is not None:
+        # The sidecar needs a saved query to know which game to launch.
+        await (Server.filter(address=address)
+                     .update(last_query=server.to_dict()))
+        ip_link = get_ip_link(linked_server, server)
     component = await server_component(server, api, api_map,
                                        location=location, show_time=False,
                                        api_up=api_up,
