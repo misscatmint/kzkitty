@@ -100,7 +100,8 @@ def _map_color(api_map: APIMap) -> int:
                 9: 0x555555, 10: 0x000000}.get(api_map.tier or 0, 0xcccccc)
 
 def _short_tier_info(api_map: APIMap) -> str | None:
-    mode = {Mode.VNL2: Mode.VNL}.get(api_map.mode, api_map.mode)
+    mode = {Mode.VNL: 'VNL', Mode.VNL2: 'VNL'}.get(api_map.mode,
+                                                   api_map.mode)
     if (api_map.tier is not None and api_map.pro_tier is not None and
         api_map.tier != api_map.pro_tier):
         return f'{mode} T{api_map.tier}/T{api_map.pro_tier}'
@@ -109,7 +110,8 @@ def _short_tier_info(api_map: APIMap) -> str | None:
     return None
 
 def _tier_info(api_map: APIMap, tp_type: Type=Type.ANY) -> str | None:
-    mode = {Mode.VNL2: Mode.VNL}.get(api_map.mode, api_map.mode)
+    mode = {Mode.VNL: 'VNL', Mode.VNL2: 'VNL'}.get(api_map.mode,
+                                                   api_map.mode)
     if (tp_type == Type.ANY and api_map.tier is not None and
         api_map.pro_tier is not None and api_map.tier != api_map.pro_tier):
         info = f'**TP Tier**: {api_map.tier} - {api_map.tier_name} ({mode})'

@@ -86,8 +86,9 @@ def _profile_url(steamid64: int, mode: Mode) -> str:
 
 def _map_url(name: str, mode: Mode, stage: int) -> str:
     if stage != 0:
+        kzgo_mode = 'vnl' if mode == Mode.VNL else mode.lower()
         return (f'https://kzgo.eu/maps/{quote(name)}?'
-                f'{quote_plus(mode.lower())}&bonus={stage}')
+                f'{quote_plus(kzgo_mode)}&bonus={stage}')
     elif mode == Mode.VNL:
         return f'https://vnlkz.com/#/map/{quote(name)}'
     else:

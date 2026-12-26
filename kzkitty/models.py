@@ -22,7 +22,7 @@ class Type(StrEnum):
 class Mode(StrEnum):
     KZT = 'KZT'
     SKZ = 'SKZ'
-    VNL = 'VNL'
+    VNL = 'VNL (CSGO)'
     CKZ = 'CKZ'
     VNL2 = 'VNL (CS2)'
 

@@ -235,7 +235,7 @@ async def test_pb(options: dict[str, str], time: str, teleports: int | None,
 
 @pytest.mark.parametrize(('mode', 'option', 'api_mode', 'label'), [
     (Mode.SKZ, {}, 'kz_simple', 'SKZ'),
-    (Mode.KZT, {'mode': 'VNL'}, 'kz_vanilla', 'VNL'),
+    (Mode.KZT, {'mode': 'VNL (CSGO)'}, 'kz_vanilla', 'VNL'),
 ])
 async def test_pb_in_csgo_mode(mode: Mode, option: dict[str, str],
                                api_mode: str, label: str) -> None:
@@ -389,7 +389,7 @@ async def test_no_times_found(command: str, mode: Mode, records: str,
 @pytest.mark.parametrize(('mode', 'option', 'tier', 'url'), [
     (None, {}, '2 - Easy (KZT)', f'https://kzgo.eu/maps/{_CSGO_MAP}?kzt'),
     (Mode.SKZ, {}, '(SKZ)', f'https://kzgo.eu/maps/{_CSGO_MAP}?skz'),
-    (Mode.SKZ, {'mode': 'VNL'}, '3 - Medium (VNL)',
+    (Mode.SKZ, {'mode': 'VNL (CSGO)'}, '3 - Medium (VNL)',
      f'https://vnlkz.com/#/map/{_CSGO_MAP}'),
 ])
 async def test_map(mode: Mode | None, option: dict[str, str], tier: str,
@@ -500,11 +500,12 @@ async def test_option_of_the_other_game(mode: Mode, map_name: str,
         reply = await bot.command('map', {'map': map_name, **option})
         _assert_private(reply, expected)
 
-@pytest.mark.parametrize(('option', 'url'), [
-    ({}, 'https://kzgo.eu/players/76561198000000001?kzt'),
-    ({'mode': 'VNL'}, 'https://vnlkz.com/#/stats/76561198000000001'),
+@pytest.mark.parametrize(('option', 'url', 'mode'), [
+    ({}, 'https://kzgo.eu/players/76561198000000001?kzt', 'KZT'),
+    ({'mode': 'VNL (CSGO)'}, 'https://vnlkz.com/#/stats/76561198000000001',
+     'VNL (CSGO)'),
 ])
-async def test_profile(option: dict[str, str], url: str) -> None:
+async def test_profile(option: dict[str, str], url: str, mode: str) -> None:
     async with _running() as bot:
         bot.web.respond_query(
             _CSGO_RANKS, {'steamid64s': str(_STEAMID64)},
@@ -512,6 +513,7 @@ async def test_profile(option: dict[str, str], url: str) -> None:
         reply = await bot.command('profile', option)
         assert (reply.type, reply.ephemeral) == (MESSAGE, False)
         assert f'## [Cat]({url})' in reply.text
+        assert f'**Mode**: {mode}\n' in reply.text
         assert '**Rank**: Legend' in reply.text
         assert '**Points**: 1,589,672' in reply.text
         assert '**Average**: 893' in reply.text
@@ -824,9 +826,10 @@ async def test_registration_applies_in_dms() -> None:
         await bot.command('register', {'profile': _PROFILE, 'mode': 'SKZ'})
         bot.in_dm = True
         _assert_private(await bot.command('mode'), 'Mode set to SKZ')
-        await bot.command('register', {'profile': _PROFILE, 'mode': 'VNL'})
+        await bot.command('register', {
+            'profile': _PROFILE, 'mode': 'VNL (CSGO)'})
         bot.in_dm = False
-        _assert_private(await bot.command('mode'), 'Mode set to VNL')
+        _assert_private(await bot.command('mode'), 'Mode set to VNL (CSGO)')
         bot.in_dm = True
         _assert_private(await bot.command('unregister'), 'Unregistered')
         assert await Player.all() == []
