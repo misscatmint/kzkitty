@@ -719,6 +719,21 @@ async def test_server_connection_to_api(connected: bool, status: str,
         reply = await bot.command('server', {'address': game.address})
         assert reply.text.endswith(f'-# {status} · CS2 API ✅')
 
+async def test_reuses_recent_map_and_profile_results() -> None:
+    async with _running() as bot:
+        _serve_wrs(bot)
+        bot.web.respond(_CSGO_RANKS,
+                        fixture('kztimerglobal/player_ranks.json'))
+        commands: list[tuple[str, dict[str, str]]] = [
+            ('map', {'map': _CSGO_MAP}), ('profile', {})]
+        replies = [await bot.command(name, options)
+                   for name, options in commands * 2]
+        assert replies[:2] == replies[2:]
+        urls = [url for _, url in bot.web.requests]
+        assert urls.count(_CSGO_RECORDS) == 2
+        assert urls.count(_CSGO_RANKS) == 1
+        assert urls.count(_PROFILE) == 1
+
 async def test_server_with_saved_id_when_api_is_down() -> None:
     async with _running() as bot, run_a2s_server(A2SServer()) as game:
         await _add_server(game.address, cs2_server_id=4)

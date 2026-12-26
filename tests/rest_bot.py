@@ -17,7 +17,9 @@ from nacl.signing import SigningKey
 from pydantic import JsonValue, TypeAdapter
 
 from kzkitty.api.a2s import init_a2s
+from kzkitty.api.kz import close_api, init_api
 from kzkitty.bot import _setup # pyright: ignore[reportPrivateUsage]
+from kzkitty.models import APIStatus, Game
 from tests.discord import texts
 from tests.web import FakeWeb, fixture, run_fake_web
 
@@ -209,6 +211,12 @@ async def run_bot(public_url: str | None=None) -> AsyncGenerator[Bot]:
         listener.bind(('127.0.0.1', 0))
         url = f'http://127.0.0.1:{listener.getsockname()[1]}/'
         await rest_bot.start(socket=listener, check_for_updates=False)
+        # The first refresh saves these, and leaves the APIs' statuses cached.
+        async with asyncio.timeout(10):
+            while await APIStatus.all().count() < len(Game):
+                await asyncio.sleep(0.01)
+        await close_api()
+        init_api(timeout=10)
         try:
             yield Bot(fake_web, session, url, key)
         finally:

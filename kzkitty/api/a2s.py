@@ -1,13 +1,16 @@
 import asyncio
 import posixpath
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import UTC, datetime, timedelta
 from enum import IntEnum, StrEnum
 
 from little_a2s import AsyncA2S, Error as A2SError
 from pydantic import JsonValue, TypeAdapter, ValidationError
 
+from kzkitty.cache import TTLCache
 from kzkitty.dns import InvalidAddressError, is_hostname, resolve_address
+
+_QUERY_TTL = 10
 
 type QueryServerData = dict[str, JsonValue]
 
@@ -84,6 +87,8 @@ class A2S:
         self._lock = asyncio.Lock()
         self.timeout = timeout
         self._allow_private = allow_private
+        self._queries: TTLCache[tuple[str, int], QueryServer] = (
+            TTLCache(_QUERY_TTL))
 
     async def close(self) -> None:
         async with self._lock:
@@ -99,6 +104,22 @@ class A2S:
                 self._client = client
             return self._client
 
+    async def _query(self, ip: str, port: int) -> QueryServer:
+        async with asyncio.timeout(self.timeout):
+            client = await self._get_client()
+            info = await client.info((ip, port))
+            player_info = await client.players((ip, port))
+        players = [QueryPlayer(p.name,
+                               duration=timedelta(seconds=p.duration))
+                   for p in player_info.players]
+        return QueryServer(host=ip, ip=ip, port=port, app_id=info.app_id,
+                           game=info.game, name=info.name,
+                           full_map_name=info.map,
+                           map_name=posixpath.basename(info.map),
+                           player_count=info.players,
+                           max_players=info.max_players, players=players,
+                           queried_at=datetime.now(tz=UTC))
+
     async def query_server(self, host: str, port: int | None) -> QueryServer:
         port = port if port is not None else 27015
         if port < 1024 or port > 65535:
@@ -108,24 +129,13 @@ class A2S:
             async with asyncio.timeout(self.timeout):
                 ip, port = await resolve_address(
                     host, port, allow_private=self._allow_private)
-                client = await self._get_client()
-                info = await client.info((ip, port))
-                player_info = await client.players((ip, port))
+                server = await self._queries.get(
+                    (ip, port), lambda: self._query(ip, port))
         except A2SError as e:
             raise QueryA2SError from e
         except TimeoutError as e:
             raise QueryTimeoutError from e
-
-        players = [QueryPlayer(p.name,
-                               duration=timedelta(seconds=p.duration))
-                   for p in player_info.players]
-        return QueryServer(host=host, ip=ip, port=port, app_id=info.app_id,
-                           game=info.game, name=info.name,
-                           full_map_name=info.map,
-                           map_name=posixpath.basename(info.map),
-                           player_count=info.players,
-                           max_players=info.max_players, players=players,
-                           queried_at=datetime.now(tz=UTC))
+        return replace(server, host=host)
 
 _a2s: A2S | None = None
 

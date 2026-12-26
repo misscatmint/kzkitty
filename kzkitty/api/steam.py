@@ -5,6 +5,9 @@ from urllib3.exceptions import LocationParseError
 from urllib3.util import parse_url
 
 from kzkitty.api.http import AsyncPoolManager, HTTPError, make_http_pool
+from kzkitty.cache import TTLCache
+
+_PROFILE_TTL = 3 * 60 * 60
 
 class SteamError(Exception):
     pass
@@ -26,6 +29,7 @@ class SteamProfile:
 class Steam:
     def __init__(self, timeout: int | None=None) -> None:
         self._pool: AsyncPoolManager = make_http_pool(timeout=timeout)
+        self._profiles: TTLCache[int, SteamProfile] = TTLCache(_PROFILE_TTL)
 
     async def close(self) -> None:
         await self._pool.clear()
@@ -78,6 +82,10 @@ class Steam:
                              '(bad steamid64)') from e
 
     async def profile_for_steamid64(self, steamid64: int) -> SteamProfile:
+        return await self._profiles.get(
+            steamid64, lambda: self._fetch_profile(steamid64))
+
+    async def _fetch_profile(self, steamid64: int) -> SteamProfile:
         url = f'https://steamcommunity.com/profiles/{steamid64}?xml=1'
         xml = await self._get_profile(url)
         steam_id = xml.find('steamID')

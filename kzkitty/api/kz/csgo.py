@@ -9,12 +9,13 @@ from pydantic import (AfterValidator, BaseModel, Field, TypeAdapter,
 from tortoise.exceptions import DoesNotExist
 from tortoise.transactions import in_transaction
 
-from kzkitty.api.http import AsyncPoolManager, HTTPError, make_http_pool
-from kzkitty.api.kz.base import (API, APIDataError, APIError, APIHTTPError,
-                                 APIMap, APIMapAmbiguousError, APIMapError,
-                                 APIMapNotFoundError, Rank,
+from kzkitty.api.http import HTTPError
+from kzkitty.api.kz.base import (API, MAP_TTL, APIDataError, APIError,
+                                 APIHTTPError, APIMap, APIMapAmbiguousError,
+                                 APIMapError, APIMapNotFoundError, Rank,
                                  RefreshMapDBResult, PersonalBest, Profile,
                                  Server)
+from kzkitty.cache import TTLCache
 from kzkitty.models import Game, Map, Mode, Type
 
 _logger = logging.getLogger('kzkitty.api.kz.csgo')
@@ -111,15 +112,15 @@ class CSGOAPI(API):
 
     @override
     def __init__(self, timeout: int | None=None) -> None:
-        self.timeout = timeout
-        self._pool: AsyncPoolManager = make_http_pool(timeout=timeout)
+        super().__init__(timeout)
+        self._maps: TTLCache[str, _APIMap | None] = TTLCache(MAP_TTL)
 
     @override
     async def close(self) -> None:
         await self._pool.clear()
 
     @override
-    async def is_up(self) -> bool:
+    async def _fetch_is_up(self) -> bool:
         url = 'https://kztimerglobal.com/api/v2.0/maps?limit=1'
         try:
             r = await self._pool.request('GET', url, retries=False)
@@ -182,7 +183,7 @@ class CSGOAPI(API):
         return {m.id: (m.tp_tier, m.pro_tier) for m in vnl_maps}
 
     @override
-    async def get_servers(self) -> list[Server]:
+    async def _fetch_servers(self) -> list[Server]:
         return []
 
     @override
@@ -362,6 +363,21 @@ class CSGOAPI(API):
         except ValidationError as e:
             raise APIDataError('Malformed global API place') from e
 
+    async def _fetch_map(self, name: str) -> _APIMap | None:
+        url = f'https://kztimerglobal.com/api/v2.0/maps/name/{quote(name)}'
+        try:
+            r = await self._pool.request('GET', url)
+            if r.status != 200:
+                raise APIHTTPError("Couldn't get global API map "
+                                   f'(HTTP {r.status})')
+            json = await r.data
+        except HTTPError as e:
+            raise APIHTTPError("Couldn't get global API map") from e
+        try:
+            return _APIMapResult.validate_json(json)
+        except ValidationError as e:
+            raise APIDataError('Malformed global API map') from e
+
     @override
     async def get_map(self, name: str, mode: Mode, course: str | None=None,
                       bonus: int | None=None, search: bool=False) -> APIMap:
@@ -388,20 +404,7 @@ class CSGOAPI(API):
             vnl_pro_tier = db_map.vnl_pro_tier
             skz_possible = db_map.skz_possible
         else:
-            url = f'https://kztimerglobal.com/api/v2.0/maps/name/{quote(name)}'
-            try:
-                r = await self._pool.request('GET', url)
-                if r.status != 200:
-                    raise APIHTTPError("Couldn't get global API map "
-                                       f'(HTTP {r.status})')
-                json = await r.data
-            except HTTPError as e:
-                raise APIHTTPError("Couldn't get global API map") from e
-
-            try:
-                api_map = _APIMapResult.validate_json(json)
-            except ValidationError as e:
-                raise APIDataError('Malformed global API map') from e
+            api_map = await self._maps.get(name, lambda: self._fetch_map(name))
             if api_map is None:
                 raise APIMapNotFoundError('Map not found')
             name = api_map.name
@@ -531,7 +534,7 @@ class CSGOAPI(API):
         return pb
 
     @override
-    async def get_wrs(self, api_map: APIMap) -> list[PersonalBest]:
+    async def _fetch_wrs(self, api_map: APIMap) -> list[PersonalBest]:
         bonus = api_map.bonus or 0
         records = [await self._record_for_map(api_map, tp_type, bonus)
                    for tp_type in (Type.TP, Type.PRO)]
@@ -539,7 +542,7 @@ class CSGOAPI(API):
                 for record in records if record]
 
     @override
-    async def get_profile(self, steamid64: int, mode: Mode) -> Profile:
+    async def _fetch_profile(self, steamid64: int, mode: Mode) -> Profile:
         player_url = _profile_url(steamid64, mode)
         api_mode_id = {Mode.KZT: '200', Mode.SKZ: '201',
                        Mode.VNL: '202'}[mode]

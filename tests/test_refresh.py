@@ -57,6 +57,9 @@ class _Bot:
 
     async def refresh(self) -> list[str]:
         """Refresh once, and get the text of any alerts it sent"""
+        # New clients have nothing cached from the last refresh.
+        await _close_clients()
+        _init_clients()
         alerts = len(self.discord.in_channel(_ALERTS))
         statuses = len(self.discord.in_channel(_STATUS))
         await refresh_server_loop(self.client, 60, self.alert_channel_id,
@@ -69,6 +72,14 @@ class _Bot:
 
     def last_status(self) -> SentMessage:
         return self.discord.in_channel(_STATUS)[-1]
+
+def _init_clients() -> None:
+    init_api(timeout=1)
+    init_a2s(timeout=0.2, allow_private=True)
+
+async def _close_clients() -> None:
+    await close_a2s()
+    await close_api()
 
 @asynccontextmanager
 async def _running(game_server: A2SServer | None=None,
@@ -86,8 +97,7 @@ async def _running(game_server: A2SServer | None=None,
                            suppress_optimization_warning=True)
         assert isinstance(rest_bot.rest, RESTClientImpl)
         rest_bot.rest.start()
-        init_api(timeout=1)
-        init_a2s(timeout=0.2, allow_private=True)
+        _init_clients()
         await init_db('sqlite://:memory:')
         try:
             game = Game.CS2 if server.game == QueryGame.CS2 else Game.CSGO
@@ -102,8 +112,7 @@ async def _running(game_server: A2SServer | None=None,
             yield bot
         finally:
             await close_db()
-            await close_a2s()
-            await close_api()
+            await _close_clients()
             await rest_bot.rest.close()
 
 def _titles(alerts: list[str]) -> list[str]:

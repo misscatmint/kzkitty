@@ -8,8 +8,16 @@ from typing import ClassVar, NamedTuple, TYPE_CHECKING
 if TYPE_CHECKING:
     from datetime import datetime, timedelta
 
+from kzkitty.api.http import AsyncPoolManager, make_http_pool
+from kzkitty.cache import TTLCache
 from kzkitty.dns import InvalidAddressError, resolve_address
 from kzkitty.models import Game, Map, Mode, Type
+
+# Shorter than the shortest KZKITTY_REFRESH_SERVER_MINS
+_STATUS_TTL = 30
+_RECORDS_TTL = 5 * 60
+_PROFILE_TTL = 5 * 60
+MAP_TTL = 60 * 60
 
 _logger = logging.getLogger('kzkitty.api.kz.base')
 
@@ -116,22 +124,33 @@ class RefreshMapDBResult(NamedTuple):
 
 class API(ABC):
     game: ClassVar[Game]
-    timeout: int | None
 
-    @abstractmethod
     def __init__(self, timeout: int | None=None) -> None:
-        ...
+        self.timeout = timeout
+        self._pool: AsyncPoolManager = make_http_pool(timeout=timeout)
+        self._up: TTLCache[None, bool] = TTLCache(_STATUS_TTL)
+        self._servers: TTLCache[None, list[Server]] = TTLCache(_STATUS_TTL)
+        self._wrs: TTLCache[tuple[str, Mode, str | None, int | None],
+                            list[PersonalBest]] = TTLCache(_RECORDS_TTL)
+        self._profiles: TTLCache[tuple[int, Mode], Profile] = (
+            TTLCache(_PROFILE_TTL))
 
     @abstractmethod
     async def close(self) -> None:
         ...
 
-    @abstractmethod
     async def is_up(self) -> bool:
-        ...
+        return await self._up.get(None, self._fetch_is_up)
 
     @abstractmethod
+    async def _fetch_is_up(self) -> bool:
+        ...
+
     async def get_servers(self) -> list[Server]:
+        return await self._servers.get(None, self._fetch_servers)
+
+    @abstractmethod
+    async def _fetch_servers(self) -> list[Server]:
         ...
 
     async def get_server(self, host: str, ip: str, port: int
@@ -176,10 +195,18 @@ class API(ABC):
                          tp_type: Type=Type.ANY) -> PersonalBest | None:
         ...
 
-    @abstractmethod
     async def get_wrs(self, api_map: APIMap) -> list[PersonalBest]:
-        ...
+        key = api_map.name, api_map.mode, api_map.course, api_map.bonus
+        return await self._wrs.get(key, lambda: self._fetch_wrs(api_map))
 
     @abstractmethod
+    async def _fetch_wrs(self, api_map: APIMap) -> list[PersonalBest]:
+        ...
+
     async def get_profile(self, steamid64: int, mode: Mode) -> Profile:
+        return await self._profiles.get(
+            (steamid64, mode), lambda: self._fetch_profile(steamid64, mode))
+
+    @abstractmethod
+    async def _fetch_profile(self, steamid64: int, mode: Mode) -> Profile:
         ...

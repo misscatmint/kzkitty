@@ -8,12 +8,13 @@ from pydantic import BaseModel, JsonValue, ValidationError, UUID7
 from tortoise.exceptions import DoesNotExist
 from tortoise.transactions import in_transaction
 
-from kzkitty.api.http import AsyncPoolManager, HTTPError, make_http_pool
-from kzkitty.api.kz.base import (API, APIDataError, APIHTTPError, APIMap,
-                                 APIMapAmbiguousError, APIMapError,
+from kzkitty.api.http import HTTPError
+from kzkitty.api.kz.base import (API, MAP_TTL, APIDataError, APIHTTPError,
+                                 APIMap, APIMapAmbiguousError, APIMapError,
                                  APIMapNotFoundError, Rank,
                                  RefreshMapDBResult, PersonalBest, Profile,
                                  Server)
+from kzkitty.cache import TTLCache
 from kzkitty.models import Course, Game, Map, Mode, Type
 
 _logger = logging.getLogger('kzkitty.api.kz.cs2')
@@ -142,15 +143,16 @@ class CS2API(API):
 
     @override
     def __init__(self, timeout: int | None=None) -> None:
-        self.timeout = timeout
-        self._pool: AsyncPoolManager = make_http_pool(timeout=timeout)
+        super().__init__(timeout)
+        self._maps: TTLCache[str, _APIMap | None] = TTLCache(MAP_TTL)
+        self._thumbnails: TTLCache[str, str | None] = TTLCache(MAP_TTL)
 
     @override
     async def close(self) -> None:
         await self._pool.clear()
 
     @override
-    async def is_up(self) -> bool:
+    async def _fetch_is_up(self) -> bool:
         url = 'https://api.cs2kz.org/maps?limit=1'
         try:
             r = await self._pool.request('GET', url, retries=False)
@@ -159,7 +161,7 @@ class CS2API(API):
         return r.status == 200
 
     @override
-    async def get_servers(self) -> list[Server]:
+    async def _fetch_servers(self) -> list[Server]:
         url = 'https://api.cs2kz.org/servers?limit=10000&offset=0'
         try:
             r = await self._pool.request('GET', url)
@@ -311,6 +313,23 @@ class CS2API(API):
             raise APIDataError('Malformed global API PBs') from e
         return records.values[0] if records.values else None
 
+    async def _fetch_map(self, name: str) -> _APIMap | None:
+        url = f'https://api.cs2kz.org/maps/{quote(name)}'
+        try:
+            r = await self._pool.request('GET', url)
+            if r.status == 404:
+                return None
+            elif r.status != 200:
+                raise APIHTTPError("Couldn't get global API map "
+                                   f'(HTTP {r.status})')
+            json = await r.data
+        except HTTPError as e:
+            raise APIHTTPError("Couldn't get global API map") from e
+        try:
+            return _APIMap.model_validate_json(json)
+        except ValidationError as e:
+            raise APIDataError('Malformed global API map') from e
+
     @override
     async def get_map(self, name: str, mode: Mode, course: str | None=None,
                       bonus: int | None=None, search: bool=False) -> APIMap:
@@ -360,22 +379,9 @@ class CS2API(API):
                     pro_tier = db_course.pro_tier
 
         if course_id is None:
-            url = f'https://api.cs2kz.org/maps/{quote(name)}'
-            try:
-                r = await self._pool.request('GET', url)
-                if r.status == 404:
-                    raise APIMapNotFoundError('Map not found')
-                elif r.status != 200:
-                    raise APIHTTPError("Couldn't get global API map "
-                                       f'(HTTP {r.status})')
-                json = await r.data
-            except HTTPError as e:
-                raise APIHTTPError("Couldn't get global API map") from e
-
-            try:
-                api_map = _APIMap.model_validate_json(json)
-            except ValidationError as e:
-                raise APIDataError('Malformed global API map') from e
+            api_map = await self._maps.get(name, lambda: self._fetch_map(name))
+            if api_map is None:
+                raise APIMapNotFoundError('Map not found')
             name = api_map.name
 
             courses = api_map.courses
@@ -427,15 +433,23 @@ class CS2API(API):
 
     @override
     async def get_workshop_thumbnail_url(self, name: str) -> str | None:
-        url = _workshop_thumbnail_url(name)
         try:
-            r = await self._pool.request('HEAD', url)
-            if r.status == 200:
-                return url
-        except HTTPError:
+            return await self._thumbnails.get(
+                name, lambda: self._fetch_workshop_thumbnail_url(name))
+        except (APIHTTPError, HTTPError):
             _logger.exception('Failed to get workshop thumbnail URL for %s',
                               name)
-        return None
+            return None
+
+    async def _fetch_workshop_thumbnail_url(self, name: str) -> str | None:
+        url = _workshop_thumbnail_url(name)
+        r = await self._pool.request('HEAD', url)
+        if r.status == 200:
+            return url
+        elif r.status == 404:
+            return None
+        raise APIHTTPError("Couldn't get workshop thumbnail "
+                           f'(HTTP {r.status})')
 
     @override
     async def get_pb(self, steamid64: int, api_map: APIMap,
@@ -459,7 +473,7 @@ class CS2API(API):
         return _record_to_pb(record, api_map)
 
     @override
-    async def get_wrs(self, api_map: APIMap) -> list[PersonalBest]:
+    async def _fetch_wrs(self, api_map: APIMap) -> list[PersonalBest]:
         record = await self._top_record(mode=api_map.mode, api_map=api_map,
                                         latest=False)
         if record is None:
@@ -475,7 +489,7 @@ class CS2API(API):
         return pbs
 
     @override
-    async def get_profile(self, steamid64: int, mode: Mode) -> Profile:
+    async def _fetch_profile(self, steamid64: int, mode: Mode) -> Profile:
         player_url = _profile_url(steamid64)
         url = f'https://api.cs2kz.org/players/{steamid64}'
         try:
