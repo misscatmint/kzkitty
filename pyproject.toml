@@ -66,7 +66,7 @@ preview = true
 "tests/**" = ["assert"]
 
 [tool.ruff.lint.flake8-type-checking]
-runtime-evaluated-decorators = ["arc.slash_command"]
+runtime-evaluated-decorators = ["arc.slash_command", "arc.slash_subcommand"]
 
 [tool.pyrefly]
 preset = "strict"

@@ -2,7 +2,8 @@
 
 from typing import Annotated, Any
 
-from arc import AutocompleteData, IntParams, StrParams, UserParams
+from arc import (AutocompleteData, BoolParams, IntParams, StrParams,
+                 UserParams)
 from arc.abc.client import Client
 from hikari import User
 from tortoise.expressions import Q
@@ -88,4 +89,25 @@ type MaybeAddressOption = Annotated[
     str | None,
     StrParams('Address', name='address',
               autocomplete_with=_autocomplete_address)
+]
+type AddressOption = Annotated[str,
+                                StrParams('Address', name='address',
+                                          max_length=255)]
+type SavedAddressOption = Annotated[
+    str,
+    StrParams('Address', name='address',
+              autocomplete_with=_autocomplete_address)
+]
+type MaybeNameOption = Annotated[
+    str | None,
+    StrParams('Name to show when the server is down', name='name',
+              max_length=100)
+]
+type MaybeLocationOption = Annotated[str | None,
+                                      StrParams('Location', name='location',
+                                                max_length=100)]
+type MaybeDefaultOption = Annotated[
+    bool | None,
+    BoolParams('Show this server when /server has no address',
+               name='default')
 ]

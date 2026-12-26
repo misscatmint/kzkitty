@@ -17,7 +17,7 @@ _EXTRA_GAME_ID = 0x01
 @dataclass
 class A2SServer:
     name: str = 'Test server'
-    game: QueryGame = QueryGame.CS2
+    game: str = QueryGame.CS2
     app_id: QueryAppID = QueryAppID.CS2
     map: str = 'kz_grotto'
     max_players: int = 10

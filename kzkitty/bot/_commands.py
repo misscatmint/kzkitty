@@ -16,6 +16,7 @@ from kzkitty.api.kz import (APIError, APIHTTPError, APIMapAmbiguousError,
                             APIMapError, api_for_mode)
 from kzkitty.api.steam import (SteamError, SteamProfileNotFound,
                                SteamValueError, get_steam)
+from kzkitty.bot._admin import AdminError, register_admin
 from kzkitty.bot._components import (connect_hint_component, map_component,
                                      pb_component, profile_component,
                                      server_component)
@@ -54,6 +55,9 @@ async def _handle_error(ctx: _Context, exc: Exception) -> None:
     if isinstance(exc, _PlayerNotFound):
         await ctx.respond('Not registered', flags=MessageFlag.EPHEMERAL)
         return
+    elif isinstance(exc, AdminError):
+        await ctx.respond(str(exc), flags=MessageFlag.EPHEMERAL)
+        return
     elif isinstance(exc, UnderCooldownError):
         await ctx.respond('Too many commands, try again in '
                           f'{ceil(exc.retry_after)}s',
@@ -70,6 +74,18 @@ async def _handle_error(ctx: _Context, exc: Exception) -> None:
         return
     elif isinstance(exc, APIMapError):
         await ctx.respond(str(exc), flags=MessageFlag.EPHEMERAL)
+        return
+    elif isinstance(exc, InvalidAddressError):
+        await ctx.respond('Invalid address', flags=MessageFlag.EPHEMERAL)
+        return
+    elif isinstance(exc, QueryTimeoutError):
+        await ctx.respond('Server query timed out',
+                          flags=MessageFlag.EPHEMERAL)
+        return
+    elif isinstance(exc, QueryA2SError):
+        _logger.error('a2s query failed during /%s', ctx.command.name,
+                      exc_info=exc)
+        await ctx.respond('Server query failed', flags=MessageFlag.EPHEMERAL)
         return
     elif isinstance(exc, SteamProfileNotFound):
         await ctx.respond('Steam profile not found',
@@ -232,22 +248,8 @@ async def _slash_server(ctx: _Context, address: MaybeAddressOption=None
         else:
             location = preferred_mode = None
 
-    a2s = get_a2s()
-    try:
-        host, port = parse_address(address)
-        server = await a2s.query_server(host, port)
-    except QueryA2SError:
-        _logger.exception('a2s query failed for %s', address)
-        await ctx.respond('Server query failed', flags=MessageFlag.EPHEMERAL)
-        return
-    except QueryTimeoutError:
-        await ctx.respond('Server query timed out',
-                          flags=MessageFlag.EPHEMERAL)
-        return
-    except InvalidAddressError:
-        await ctx.respond('Invalid address', flags=MessageFlag.EPHEMERAL)
-        return
-
+    host, port = parse_address(address)
+    server = await get_a2s().query_server(host, port)
     api, api_map = await get_server_map(server, preferred_mode)
     api_up = await api_is_up(api.game) if api is not None else None
     api_connected = None
@@ -292,3 +294,4 @@ def register(client: Client[Any]) -> None:
     client.include(_slash_map)
     client.include(_slash_profile)
     client.include(_slash_server)
+    register_admin(client)

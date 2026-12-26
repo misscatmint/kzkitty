@@ -80,6 +80,21 @@ class Reply:
         assert isinstance(flags, int)
         return bool(flags & _EPHEMERAL)
 
+def _options(options: Mapping[str, str | int] | None
+             ) -> list[dict[str, JsonValue]]:
+    """Command options with Discord's type numbers"""
+    return [{'name': k, 'value': v,
+             'type': 5 if isinstance(v, bool) else
+                     4 if isinstance(v, int) else 3}
+            for k, v in (options or {}).items()]
+
+def _reply(status: int, body: bytes) -> Reply:
+    assert status == 200, body
+    response = _OBJECT.validate_json(body)
+    kind = response['type']
+    assert isinstance(kind, int)
+    return Reply(kind, _OBJECT.validate_python(response.get('data', {})))
+
 @dataclass
 class Bot:
     """A running bot and the services it talks to"""
@@ -92,7 +107,8 @@ class Bot:
     async def post(self, kind: int, command: str,
                    options: list[dict[str, JsonValue]],
                    player: User | None=None, interaction: str='one',
-                   signed: bool=True) -> tuple[int, bytes]:
+                   signed: bool=True, subcommand: str | None=None
+                   ) -> tuple[int, bytes]:
         """Send an interaction from the caller, and get the HTTP response"""
         data: dict[str, JsonValue] = {'id': '1', 'name': command, 'type': 1}
         if player is not None:
@@ -103,6 +119,8 @@ class Bot:
             if not self.in_dm:
                 resolved['members'] = {str(player.id): player.member_payload()}
             data['resolved'] = resolved
+        if subcommand is not None:
+            options = [{'name': subcommand, 'type': 1, 'options': [*options]}]
         data['options'] = [*options]
         place: dict[str, JsonValue]
         if self.in_dm:
@@ -136,16 +154,15 @@ class Bot:
                       player: User | None=None,
                       interaction: str='one') -> Reply:
         """Run a slash command, and get the bot's first response"""
-        status, body = await self.post(
-            COMMAND, name,
-            [{'name': k, 'type': 4 if isinstance(v, int) else 3, 'value': v}
-             for k, v in (options or {}).items()],
-            player, interaction)
-        assert status == 200, body
-        response = _OBJECT.validate_json(body)
-        kind = response['type']
-        assert isinstance(kind, int)
-        return Reply(kind, _OBJECT.validate_python(response.get('data', {})))
+        status, body = await self.post(COMMAND, name, _options(options),
+                                       player, interaction)
+        return _reply(status, body)
+
+    async def setup(self, subcommand: str,
+                    options: Mapping[str, str | int] | None=None) -> Reply:
+        """Run a /setup command, and get the bot's first response"""
+        return _reply(*await self.post(COMMAND, 'setup', _options(options),
+                                       subcommand=subcommand))
 
     async def autocomplete(self, command: str, focused: str, value: str,
                            options: Mapping[str, str] | None=None

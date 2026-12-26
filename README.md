@@ -15,6 +15,18 @@ Available commands:
 
 These also work in DMs with the bot, where `/server` needs an address.
 
+Members with the Manage Server permission can also use:
+
+- `/setup add-server` - add a game server (the first one is the default for
+  `/server`)
+- `/setup edit-server` - change a server's name, location, preferred mode or
+  whether it's the default
+- `/setup remove-server` - remove a server
+- `/setup list-servers` - show the servers that were added
+
+To let other members use these, change `/setup` in the Integrations page of
+the Discord server's settings.
+
 <img alt="screenshot of /pb, /map, /profile" src="screenshot.png" width="672">
 
 ## Development

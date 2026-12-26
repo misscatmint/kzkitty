@@ -388,6 +388,21 @@ def _display_address(db_server: Server) -> str:
         return db_server.address
     return host if port == 27015 else f'{host}:{port}'
 
+def server_list_component(db_servers: Sequence[Server]
+                          ) -> TextDisplayComponentBuilder:
+    """List a Discord server's saved servers and their details"""
+    lines: list[str] = []
+    for db_server in db_servers:
+        details = [f'`{_display_address(db_server)}`', str(db_server.game)]
+        if db_server.preferred_mode:
+            details.append(str(db_server.preferred_mode))
+        if db_server.location:
+            details.append(db_server.location)
+        if db_server.is_default:
+            details.append('default')
+        lines.append(f"- **{escape(db_server.name)}**: {', '.join(details)}")
+    return TextDisplayComponentBuilder(content='\n'.join(lines))
+
 def _alert_component(accent_color: int, body: str, user_ids: Sequence[int],
                      time: datetime) -> ContainerComponentBuilder:
     container = ContainerComponentBuilder(accent_color=Color(accent_color))
