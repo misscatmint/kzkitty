@@ -44,6 +44,7 @@ class FakeDiscord:
     def __init__(self, fake_web: FakeWeb, channel_ids: list[int]) -> None:
         self.messages: list[SentMessage] = []
         self.refused_channels: set[int] = set()
+        self.deleted: list[int] = []
         self._web = fake_web
         self._next_id = 1000
         for channel_id in channel_ids:
@@ -68,6 +69,10 @@ class FakeDiscord:
 
     def _add_message(self, channel_id: int, message_id: int) -> None:
         async def edit(request: web.BaseRequest) -> web.Response:
+            if request.method == 'DELETE':
+                self.deleted.append(message_id)
+                self._web.remove(_message_url(channel_id, message_id))
+                return web.Response(status=204)
             return await self._record(request, channel_id, message_id)
         self._web.handle(_message_url(channel_id, message_id), edit)
 

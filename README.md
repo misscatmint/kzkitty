@@ -22,6 +22,10 @@ Members with the Manage Server permission can also use:
 - `/setup edit-server` - change a server's name, location, preferred mode or
   whether it's the default
 - `/setup remove-server` - remove a server
+- `/setup add-server-status` - show a server in a channel's status message,
+  which updates automatically
+- `/setup remove-server-status` - remove a server from a channel's status
+  message, or from all of them
 - `/setup list-servers` - show the servers that were added
 
 To let other members use these, change `/setup` in the Integrations page of

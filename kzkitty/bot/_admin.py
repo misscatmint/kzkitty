@@ -1,10 +1,12 @@
 """Commands for managing a Discord server's game servers"""
 
+import logging
 from typing import Any, TYPE_CHECKING
 
 from arc import AutodeferMode, Context, slash_subcommand
 from hikari import (ApplicationContextType, ApplicationIntegrationType,
-                    MessageFlag, Permissions)
+                    BadRequestError, ForbiddenError, MessageFlag,
+                    NotFoundError, Permissions)
 if TYPE_CHECKING:
     from arc.abc.client import Client
 
@@ -13,13 +15,18 @@ from kzkitty.api.kz import api_for_game, api_for_mode
 from kzkitty.bot._components import server_list_component
 from kzkitty.bot._options import (AddressOption, MaybeDefaultOption,
                                   MaybeLocationOption, MaybeModeOption,
-                                  MaybeNameOption, SavedAddressOption)
+                                  MaybeNameOption, MaybeStatusChannelOption,
+                                  SavedAddressOption, StatusChannelOption)
+from kzkitty.bot._refresh import add_server_status, remove_server_status
 from kzkitty.dns import InvalidAddressError, parse_address
 from kzkitty.models import Game, Mode, Server
 
 type _Context = Context[Any]
 
+_logger = logging.getLogger('kzkitty.bot._admin')
+
 _MAX_SERVERS = 10
+_MAX_STATUS_SERVERS = 5
 _MAX_NAME = 100
 
 class AdminError(Exception):
@@ -57,10 +64,30 @@ def _game_mode(mode_name: str, game: Game) -> Mode:
         raise AdminError(f"{mode} isn't a {game} mode")
     return mode
 
+async def _add_status(ctx: _Context, channel_id: int, db_server: Server
+                      ) -> None:
+    """Add a server to a channel's status message, if there's room"""
+    db_servers = await Server.filter(messages__channel_id=channel_id)
+    if db_server in db_servers:
+        raise AdminError(f'Server already shown in <#{channel_id}>')
+    if len(db_servers) >= _MAX_STATUS_SERVERS:
+        raise AdminError("Can't show more than "
+                         f'{_MAX_STATUS_SERVERS} servers in <#{channel_id}>')
+    try:
+        await add_server_status(ctx.client, channel_id, db_server)
+    except (ForbiddenError, NotFoundError):
+        raise AdminError('The bot needs the View Channel and Send Messages '
+                         f'permissions in <#{channel_id}>') from None
+    except BadRequestError:
+        _logger.exception('Status message for channel %d refused', channel_id)
+        raise AdminError('Discord refused the status message, which may be '
+                         'too long') from None
+
 @slash_subcommand('add-server', 'Add a game server')
 async def _slash_add_server(ctx: _Context, address: AddressOption,
                             location: MaybeLocationOption=None,
-                            mode_name: MaybeModeOption=None) -> None:
+                            mode_name: MaybeModeOption=None,
+                            channel: MaybeStatusChannelOption=None) -> None:
     """Save a server, filling in its details from a query"""
     guild_id = _guild_id(ctx)
     if await _find_server(guild_id, address) is not None:
@@ -81,13 +108,18 @@ async def _slash_add_server(ctx: _Context, address: AddressOption,
     api_server = await api_for_game(game).get_server(server.host, server.ip,
                                                      server.port)
     has_default = await Server.exists(server_id=guild_id, is_default=True)
-    await Server.create(
+    db_server = await Server.create(
         name=server.name[:_MAX_NAME],
         address=host if port == 27015 else f'{host}:{port}', game=game,
         preferred_mode=preferred_mode, location=location or '',
         server_id=guild_id, is_default=not has_default,
         last_query=server.to_dict(),
         cs2_server_id=api_server.id if api_server is not None else None)
+    if channel is not None:
+        try:
+            await _add_status(ctx, channel.id, db_server)
+        except AdminError as e:
+            raise AdminError(f'Server added without a status: {e}') from e
     await ctx.respond('Server added', flags=MessageFlag.EPHEMERAL)
 
 @slash_subcommand('edit-server', "Change a game server's details")
@@ -118,14 +150,44 @@ async def _slash_remove_server(ctx: _Context, address: SavedAddressOption
                                ) -> None:
     """Delete a saved server"""
     db_server = await _get_server(ctx, address)
+    for db_message in await db_server.messages.all():
+        await remove_server_status(ctx.client, db_message, db_server)
     await db_server.delete()
     await ctx.respond('Server removed', flags=MessageFlag.EPHEMERAL)
+
+@slash_subcommand('add-server-status',
+                  "Show a game server in a channel's status message")
+async def _slash_add_server_status(ctx: _Context, address: SavedAddressOption,
+                                   channel: StatusChannelOption) -> None:
+    """Add a saved server to a channel's status message"""
+    await _add_status(ctx, channel.id, await _get_server(ctx, address))
+    await ctx.respond('Server status added', flags=MessageFlag.EPHEMERAL)
+
+@slash_subcommand('remove-server-status',
+                  'Remove a game server from status messages')
+async def _slash_remove_server_status(ctx: _Context,
+                                      address: SavedAddressOption,
+                                      channel: MaybeStatusChannelOption=None
+                                      ) -> None:
+    """Remove a saved server from a channel's status message, or all of
+    them"""
+    db_server = await _get_server(ctx, address)
+    db_messages = db_server.messages.all()
+    if channel is not None:
+        db_messages = db_messages.filter(channel_id=channel.id)
+    removed = await db_messages
+    if not removed:
+        raise AdminError('Server status not found')
+    for db_message in removed:
+        await remove_server_status(ctx.client, db_message, db_server)
+    await ctx.respond('Server status removed', flags=MessageFlag.EPHEMERAL)
 
 @slash_subcommand('list-servers', 'Show the game servers')
 async def _slash_list_servers(ctx: _Context) -> None:
     """Show the saved servers and their details"""
     db_servers = await (Server.filter(server_id=_guild_id(ctx))
-                              .order_by('id'))
+                              .order_by('id')
+                              .prefetch_related('messages'))
     if not db_servers:
         raise AdminError('No servers added')
     await ctx.respond(component=server_list_component(db_servers),
@@ -141,4 +203,6 @@ def register_admin(client: Client[Any]) -> None:
     group.include(_slash_add_server)
     group.include(_slash_edit_server)
     group.include(_slash_remove_server)
+    group.include(_slash_add_server_status)
+    group.include(_slash_remove_server_status)
     group.include(_slash_list_servers)

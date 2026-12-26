@@ -2,10 +2,10 @@
 
 from typing import Annotated, Any
 
-from arc import (AutocompleteData, BoolParams, IntParams, StrParams,
-                 UserParams)
+from arc import (AutocompleteData, BoolParams, ChannelParams, IntParams,
+                 StrParams, UserParams)
 from arc.abc.client import Client
-from hikari import User
+from hikari import TextableGuildChannel, User
 from tortoise.expressions import Q
 
 from kzkitty.models import Course, Map, Mode, Server, Type
@@ -110,4 +110,12 @@ type MaybeDefaultOption = Annotated[
     bool | None,
     BoolParams('Show this server when /server has no address',
                name='default')
+]
+type StatusChannelOption = Annotated[
+    TextableGuildChannel,
+    ChannelParams('Channel for the status message', name='channel')
+]
+type MaybeStatusChannelOption = Annotated[
+    TextableGuildChannel | None,
+    ChannelParams('Channel with the status message', name='channel')
 ]

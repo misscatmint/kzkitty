@@ -6,14 +6,18 @@ from typing import TYPE_CHECKING
 import pytest
 
 from kzkitty.api.a2s import QueryAppID, QueryGame
-from kzkitty.models import Game, Mode, Server
+from kzkitty.models import Game, Mode, Server, ServerMessage
 from tests.a2s_server import A2SServer, run_a2s_server
+from tests.discord import FakeDiscord
 from tests.rest_bot import GUILD_ID, MESSAGE, Bot, Reply, run_bot
 from tests.web import fixture
 if TYPE_CHECKING:
     from pydantic import JsonValue
 
 _SERVERS_URL = 'https://api.cs2kz.org/servers'
+
+_CHANNEL = 5
+_OTHER_CHANNEL = 6
 
 def _assert_private(reply: Reply, text: str) -> None:
     """Check for a message that only the caller sees"""
@@ -169,3 +173,120 @@ async def test_list_servers() -> None:
             await bot.setup('list-servers'),
             '- **Saved**: `a.example`, CS2, Testville, default\n'
             '- **Saved**: `b.example:27016`, CSGO, Testville')
+
+async def _status_servers() -> dict[int, list[str]]:
+    """Get the addresses in each channel's status message"""
+    return {m.channel_id: [s.address for s in
+                           await m.servers.all().order_by('id')]
+            for m in await ServerMessage.all()}
+
+async def test_add_server_with_status() -> None:
+    async with run_bot() as bot, run_a2s_server(A2SServer(name='KZ')) as game:
+        _serve_no_api_servers(bot)
+        discord = FakeDiscord(bot.web, [_CHANNEL])
+        _assert_private(
+            await bot.setup('add-server', {'address': game.address},
+                            channel_id=_CHANNEL),
+            'Server added')
+        [message] = discord.messages
+        assert '## KZ (CS2)' in message.text
+        assert message.text.endswith('-# CSGO API ✅ · CS2 API ✅')
+        db_message = await ServerMessage.get()
+        assert (db_message.channel_id, db_message.message_id) == (
+            _CHANNEL, message.id)
+        assert await _status_servers() == {_CHANNEL: [game.address]}
+
+async def test_add_server_without_channel_permission() -> None:
+    async with run_bot() as bot, run_a2s_server(A2SServer()) as game:
+        _serve_no_api_servers(bot)
+        discord = FakeDiscord(bot.web, [_CHANNEL])
+        discord.refused_channels.add(_CHANNEL)
+        reply = await bot.setup('add-server', {'address': game.address},
+                                channel_id=_CHANNEL)
+        assert reply.text.startswith('Server added without a status: The bot '
+                                     'needs the View Channel')
+        assert await Server.all().count() == 1
+        assert await ServerMessage.all().count() == 0
+
+async def test_add_server_to_existing_status() -> None:
+    async with run_bot() as bot, run_a2s_server(A2SServer()) as game:
+        _serve_no_api_servers(bot)
+        discord = FakeDiscord(bot.web, [_CHANNEL])
+        await _add('a.example')
+        await _add(game.address)
+        for address in ('a.example', game.address):
+            _assert_private(
+                await bot.setup('add-server-status', {'address': address},
+                                channel_id=_CHANNEL),
+                'Server status added')
+        first, second = discord.messages
+        assert '**Status**: Invalid server address' in first.text
+        assert second.is_edit
+        assert second.id == first.id
+        assert '## Test server (CS2)' in second.text
+        assert await _status_servers() == {
+            _CHANNEL: ['a.example', game.address]}
+        _assert_private(
+            await bot.setup('add-server-status', {'address': 'a.example'},
+                            channel_id=_CHANNEL),
+            f'Server already shown in <#{_CHANNEL}>')
+
+async def test_add_too_many_servers_to_status() -> None:
+    async with run_bot() as bot:
+        db_message = await ServerMessage.create(channel_id=_CHANNEL)
+        for i in range(6):
+            await _add(f'{i}.example')
+        for db_server in await Server.exclude(address='5.example'):
+            await db_server.messages.add(db_message)
+        _assert_private(
+            await bot.setup('add-server-status', {'address': '5.example'},
+                            channel_id=_CHANNEL),
+            f"Can't show more than 5 servers in <#{_CHANNEL}>")
+
+async def _show(bot: Bot, *addresses: str) -> None:
+    """Save servers and show them in both channels"""
+    _serve_no_api_servers(bot)
+    for address in addresses:
+        await _add(address)
+        for channel_id in (_CHANNEL, _OTHER_CHANNEL):
+            await bot.setup('add-server-status', {'address': address},
+                            channel_id=channel_id)
+
+async def test_remove_server_status() -> None:
+    async with run_bot() as bot:
+        discord = FakeDiscord(bot.web, [_CHANNEL, _OTHER_CHANNEL])
+        await _show(bot, 'a.example', 'b.example')
+        _assert_private(
+            await bot.setup('remove-server-status', {'address': 'a.example'},
+                            channel_id=_CHANNEL),
+            'Server status removed')
+        message = discord.messages[-1]
+        assert (message.channel_id, message.is_edit) == (_CHANNEL, True)
+        assert 'b.example' in message.text
+        assert 'a.example' not in message.text
+        assert await _status_servers() == {
+            _CHANNEL: ['b.example'],
+            _OTHER_CHANNEL: ['a.example', 'b.example']}
+        _assert_private(
+            await bot.setup('remove-server-status', {'address': 'a.example'},
+                            channel_id=_CHANNEL),
+            'Server status not found')
+
+@pytest.mark.parametrize('subcommand', ['remove-server-status',
+                                        'remove-server'])
+async def test_deletes_empty_status_messages(subcommand: str) -> None:
+    async with run_bot() as bot:
+        discord = FakeDiscord(bot.web, [_CHANNEL, _OTHER_CHANNEL])
+        await _show(bot, 'a.example')
+        await bot.setup(subcommand, {'address': 'a.example'})
+        assert discord.deleted == [m.id for m in discord.messages]
+        assert len(discord.deleted) == 2
+        assert await ServerMessage.all().count() == 0
+
+async def test_list_servers_with_status() -> None:
+    async with run_bot() as bot:
+        FakeDiscord(bot.web, [_CHANNEL, _OTHER_CHANNEL])
+        await _show(bot, 'a.example')
+        reply = await bot.setup('list-servers')
+        assert reply.text.endswith(
+            f'status in <#{_CHANNEL}> <#{_OTHER_CHANNEL}>')

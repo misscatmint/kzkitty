@@ -400,6 +400,9 @@ def server_list_component(db_servers: Sequence[Server]
             details.append(db_server.location)
         if db_server.is_default:
             details.append('default')
+        channels = [f'<#{m.channel_id}>' for m in db_server.messages]
+        if channels:
+            details.append(f"status in {' '.join(channels)}")
         lines.append(f"- **{escape(db_server.name)}**: {', '.join(details)}")
     return TextDisplayComponentBuilder(content='\n'.join(lines))
 

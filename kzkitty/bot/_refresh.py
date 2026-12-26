@@ -55,38 +55,42 @@ async def refresh_map_db_loop() -> None:
     except Exception:
         _logger.exception('Map database refresh failed')
 
+async def _send_server_message(client: _Client, channel_id: int,
+                               message_id: int | None,
+                               components: Sequence[ComponentBuilder]) -> int:
+    """Edit a status message, or create it if there isn't one, and get its
+    ID"""
+    if message_id is not None:
+        try:
+            await client.rest.edit_message(channel_id, message_id,
+                                           components=components)
+        except NotFoundError:
+            _logger.info('server message %s in channel %s not found',
+                         message_id, channel_id)
+        else:
+            return message_id
+    message = await client.rest.create_message(channel=channel_id,
+                                               components=components)
+    return int(message.id)
+
 async def _update_server_message(client: _Client, db_message: ServerMessage,
                                  components: Sequence[ComponentBuilder]
                                  ) -> None:
-    """Create/update a status message"""
-    if db_message.message_id is not None:
-        try:
-            await client.rest.edit_message(db_message.channel_id,
-                                           db_message.message_id,
-                                           components=components)
-        except ForbiddenError:
-            _logger.info('editing server message %s in channel %s forbidden',
-                         db_message.message_id, db_message.channel_id)
-            return
-        except NotFoundError:
-            _logger.info('server message %s in channel %s not found',
-                         db_message.message_id, db_message.channel_id)
-        else:
-            return
-
+    """Create/update a saved status message"""
     try:
-        message = await client.rest.create_message(
-            channel=db_message.channel_id, components=components)
+        message_id = await _send_server_message(
+            client, db_message.channel_id, db_message.message_id, components)
     except ForbiddenError:
-        _logger.info('creating server message in channel %s forbidden',
+        _logger.info('sending server message in channel %s forbidden',
                      db_message.channel_id)
         return
     except NotFoundError:
         _logger.info('server message channel %s not found',
                      db_message.channel_id)
         return
-    db_message.message_id = int(message.id)
-    await db_message.save(update_fields=['message_id'])
+    if message_id != db_message.message_id:
+        db_message.message_id = message_id
+        await db_message.save(update_fields=['message_id'])
 
 async def _query_server(db_server: Server) -> None:
     """Query a server and save its result, or why the query failed"""
@@ -143,6 +147,68 @@ async def _server_status_component(db_server: Server,
         return (server_unavailable_component(db_server, QueryFailure.FAILED),
                 False)
 
+async def _server_message_components(db_servers: Sequence[Server],
+                                     connections: dict[int, bool] | None
+                                     ) -> list[ComponentBuilder]:
+    """Build a status message from its servers' saved queries"""
+    results = await asyncio.gather(*(_server_status_component(s, connections)
+                                     for s in db_servers))
+    api_statuses = {s.game: s.is_up for s in await APIStatus.all()}
+    components = [component for component, _ in results]
+    components.append(api_status_component([(g, api_statuses[g])
+                                            for g in Game
+                                            if g in api_statuses]))
+    if any(needs_hint for _, needs_hint in results):
+        components.append(connect_hint_component())
+    return components
+
+async def add_server_status(client: _Client, channel_id: int,
+                            db_server: Server) -> None:
+    """Add a server to a channel's status message.
+
+    Nothing is saved if Discord refuses the message, and its error is raised.
+    """
+    await _query_server(db_server)
+    db_message = await ServerMessage.filter(channel_id=channel_id).first()
+    message_id = None
+    db_servers = [db_server]
+    if db_message is not None:
+        message_id = db_message.message_id
+        db_servers = [*await db_message.servers.all().order_by('id'),
+                      db_server]
+    components = await _server_message_components(
+        db_servers, await get_cs2_connections())
+    message_id = await _send_server_message(client, channel_id, message_id,
+                                            components)
+    if db_message is None:
+        db_message = await ServerMessage.create(channel_id=channel_id,
+                                                message_id=message_id)
+    elif message_id != db_message.message_id:
+        db_message.message_id = message_id
+        await db_message.save(update_fields=['message_id'])
+    await db_server.messages.add(db_message)
+
+async def remove_server_status(client: _Client, db_message: ServerMessage,
+                               db_server: Server) -> None:
+    """Remove a server from a status message, deleting the message if it was
+    the last one"""
+    await db_server.messages.remove(db_message)
+    db_servers = await db_message.servers.all().order_by('id')
+    if db_servers:
+        components = await _server_message_components(
+            db_servers, await get_cs2_connections())
+        await _update_server_message(client, db_message, components)
+        return
+    await db_message.delete()
+    if db_message.message_id is None:
+        return
+    try:
+        await client.rest.delete_message(db_message.channel_id,
+                                         db_message.message_id)
+    except (ForbiddenError, NotFoundError):
+        _logger.info('deleting server message %s in channel %s failed',
+                     db_message.message_id, db_message.channel_id)
+
 async def _refresh_server_message(client: _Client, db_message: ServerMessage,
                                   connections: dict[int, bool] | None,
                                   delay: float) -> None:
@@ -156,15 +222,7 @@ async def _refresh_server_message(client: _Client, db_message: ServerMessage,
     if not db_servers:
         return
 
-    results = await asyncio.gather(*(_server_status_component(s, connections)
-                                     for s in db_servers))
-    api_statuses = {s.game: s.is_up for s in await APIStatus.all()}
-    components = [component for component, _ in results]
-    components.append(api_status_component([(g, api_statuses[g])
-                                            for g in Game
-                                            if g in api_statuses]))
-    if any(needs_hint for _, needs_hint in results):
-        components.append(connect_hint_component())
+    components = await _server_message_components(db_servers, connections)
     await _update_server_message(client, db_message, components)
 
 async def _send_api_alerts(client: _Client, channel_id: int,

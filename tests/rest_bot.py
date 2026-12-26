@@ -107,8 +107,8 @@ class Bot:
     async def post(self, kind: int, command: str,
                    options: list[dict[str, JsonValue]],
                    player: User | None=None, interaction: str='one',
-                   signed: bool=True, subcommand: str | None=None
-                   ) -> tuple[int, bytes]:
+                   signed: bool=True, subcommand: str | None=None,
+                   channel_id: int | None=None) -> tuple[int, bytes]:
         """Send an interaction from the caller, and get the HTTP response"""
         data: dict[str, JsonValue] = {'id': '1', 'name': command, 'type': 1}
         if player is not None:
@@ -119,6 +119,12 @@ class Bot:
             if not self.in_dm:
                 resolved['members'] = {str(player.id): player.member_payload()}
             data['resolved'] = resolved
+        if channel_id is not None:
+            options = [*options, {'name': 'channel', 'type': 7,
+                                  'value': str(channel_id)}]
+            data['resolved'] = {'channels': {str(channel_id): {
+                'id': str(channel_id), 'name': 'status', 'type': 0,
+                'permissions': '0', 'parent_id': None}}}
         if subcommand is not None:
             options = [{'name': subcommand, 'type': 1, 'options': [*options]}]
         data['options'] = [*options]
@@ -159,10 +165,12 @@ class Bot:
         return _reply(status, body)
 
     async def setup(self, subcommand: str,
-                    options: Mapping[str, str | int] | None=None) -> Reply:
+                    options: Mapping[str, str | int] | None=None,
+                    channel_id: int | None=None) -> Reply:
         """Run a /setup command, and get the bot's first response"""
         return _reply(*await self.post(COMMAND, 'setup', _options(options),
-                                       subcommand=subcommand))
+                                       subcommand=subcommand,
+                                       channel_id=channel_id))
 
     async def autocomplete(self, command: str, focused: str, value: str,
                            options: Mapping[str, str] | None=None
