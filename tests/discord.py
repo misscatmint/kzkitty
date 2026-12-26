@@ -45,6 +45,7 @@ class FakeDiscord:
         self.messages: list[SentMessage] = []
         self.refused_channels: set[int] = set()
         self.deleted: list[int] = []
+        self.deleted_channels: set[int] = set()
         self._web = fake_web
         self._next_id = 1000
         for channel_id in channel_ids:
@@ -62,6 +63,8 @@ class FakeDiscord:
                 return web.json_response({'code': 50001,
                                           'message': 'Missing Access'},
                                          status=403)
+            if channel_id in self.deleted_channels:
+                return _unknown_channel()
             self._next_id += 1
             self._add_message(channel_id, self._next_id)
             return await self._record(request, channel_id, self._next_id)
@@ -69,6 +72,8 @@ class FakeDiscord:
 
     def _add_message(self, channel_id: int, message_id: int) -> None:
         async def edit(request: web.BaseRequest) -> web.Response:
+            if channel_id in self.deleted_channels:
+                return _unknown_channel()
             if request.method == 'DELETE':
                 self.deleted.append(message_id)
                 self._web.remove(_message_url(channel_id, message_id))
@@ -83,6 +88,10 @@ class FakeDiscord:
             id=message_id, channel_id=channel_id,
             is_edit=request.method == 'PATCH', payload=payload))
         return _message_response(channel_id, message_id)
+
+def _unknown_channel() -> web.Response:
+    return web.json_response({'code': 10003, 'message': 'Unknown Channel'},
+                             status=404)
 
 def _message_url(channel_id: int, message_id: int) -> str:
     return f'{_API}/channels/{channel_id}/messages/{message_id}'

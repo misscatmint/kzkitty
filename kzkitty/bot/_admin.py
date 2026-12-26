@@ -19,7 +19,8 @@ from kzkitty.bot._options import (AddressOption, AlertChannelOption,
                                   MaybeModeOption, MaybeNameOption,
                                   MaybePingOption, MaybeStatusChannelOption,
                                   SavedAddressOption, StatusChannelOption)
-from kzkitty.bot._refresh import add_server_status, remove_server_status
+from kzkitty.bot._refresh import (add_server_status, remove_alerts,
+                                  remove_server_status)
 from kzkitty.dns import InvalidAddressError, parse_address
 from kzkitty.models import AlertSettings, Game, Mode, Server
 
@@ -233,10 +234,10 @@ async def _slash_set_alerts(ctx: _Context, channel: AlertChannelOption,
 @slash_subcommand('remove-alerts', 'Stop sending alerts')
 async def _slash_remove_alerts(ctx: _Context) -> None:
     """Delete the alert settings"""
-    guild_id = _guild_id(ctx)
-    if not await AlertSettings.filter(server_id=guild_id).delete():
+    settings = await AlertSettings.get_or_none(server_id=_guild_id(ctx))
+    if settings is None:
         raise AdminError("Alerts aren't set")
-    await Server.filter(server_id=guild_id).update(api_down_since=None)
+    await remove_alerts(settings)
     await ctx.respond('Alerts removed', flags=MessageFlag.EPHEMERAL)
 
 def register_admin(client: Client[Any]) -> None:

@@ -33,6 +33,8 @@ type _Client = Client[Any]
 
 SERVER_MESSAGE_SLACK = 5
 _SERVER_DOWN_FAILURES = 5
+# https://discord.com/developers/docs/topics/opcodes-and-status-codes
+_UNKNOWN_CHANNEL = 10003
 
 _logger = logging.getLogger('kzkitty.bot._refresh')
 
@@ -86,9 +88,11 @@ async def _update_server_message(client: _Client, db_message: ServerMessage,
         _logger.info('sending server message in channel %s forbidden',
                      db_message.channel_id)
         return
-    except NotFoundError:
+    except NotFoundError as e:
         _logger.info('server message channel %s not found',
                      db_message.channel_id)
+        if e.code == _UNKNOWN_CHANNEL:
+            await db_message.delete()
         return
     if message_id != db_message.message_id:
         db_message.message_id = message_id
@@ -259,6 +263,12 @@ async def _send_alert(client: _Client, settings: AlertSettings,
         user_mentions=[user_id] if user_id is not None else [],
         role_mentions=[role_id] if role_id is not None else [])
 
+async def remove_alerts(settings: AlertSettings) -> None:
+    """Delete a Discord server's alert settings"""
+    await settings.delete()
+    await (Server.filter(server_id=settings.server_id)
+                 .update(api_down_since=None))
+
 async def _send_api_alerts(client: _Client, settings: AlertSettings,
                            db_servers: Sequence[Server],
                            connections: dict[int, bool] | None) -> None:
@@ -335,9 +345,13 @@ async def _refresh_servers(client: _Client, interval: float) -> None:
     for settings in all_settings:
         try:
             await _send_api_alerts(client, settings, db_servers, connections)
-        except (ForbiddenError, NotFoundError):
-            _logger.info('sending alert in channel %s failed',
+        except ForbiddenError:
+            _logger.info('sending alert in channel %s forbidden',
                          settings.channel_id)
+        except NotFoundError as e:
+            _logger.info('alert channel %s not found', settings.channel_id)
+            if e.code == _UNKNOWN_CHANNEL:
+                await remove_alerts(settings)
         except Exception:
             _logger.exception('Sending alert in channel %s failed',
                               settings.channel_id)

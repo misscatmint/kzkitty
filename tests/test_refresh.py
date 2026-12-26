@@ -62,17 +62,21 @@ class _Bot:
 
     async def refresh(self) -> list[str]:
         """Refresh once, and get the text of any alerts it sent"""
+        alerts = len(self.discord.in_channel(_ALERTS))
+        statuses = len(self.discord.in_channel(_STATUS))
+        await self.run_refresh()
+        assert len(self.discord.in_channel(_STATUS)) == statuses + 1
+        return [m.text for m in self.discord.in_channel(_ALERTS)[alerts:]]
+
+    async def run_refresh(self) -> None:
+        """Refresh once, whatever is sent"""
         # New clients have nothing cached from the last refresh.
         await _close_clients()
         _init_clients()
-        alerts = len(self.discord.in_channel(_ALERTS))
-        statuses = len(self.discord.in_channel(_STATUS))
         await refresh_server_loop(self.client, 60)
         await asyncio.gather(*(
             t for t in asyncio.all_tasks()
             if t.get_name().startswith('refresh server message')))
-        assert len(self.discord.in_channel(_STATUS)) == statuses + 1
-        return [m.text for m in self.discord.in_channel(_ALERTS)[alerts:]]
 
     def last_status(self) -> SentMessage:
         return self.discord.in_channel(_STATUS)[-1]
@@ -332,6 +336,32 @@ async def test_reposts_deleted_status_message() -> None:
         await bot.refresh()
         assert not bot.last_status().is_edit
         assert bot.last_status().id != first.id
+
+async def test_forgets_status_message_of_deleted_channel() -> None:
+    async with _running() as bot:
+        await bot.refresh()
+        bot.discord.deleted_channels.add(_STATUS)
+        await bot.run_refresh()
+        assert await ServerMessage.all().count() == 0
+        assert await Server.all().count() == 1
+
+async def test_forgets_alerts_of_deleted_channel() -> None:
+    async with _running() as bot:
+        bot.set_connected()
+        await bot.refresh()
+        bot.discord.deleted_channels.add(_ALERTS)
+        bot.set_connected(_SERVER_ID)
+        assert await bot.refresh() == []
+        assert await AlertSettings.all().count() == 0
+        assert (await Server.get()).api_down_since is None
+
+async def test_keeps_status_message_without_permission() -> None:
+    async with _running() as bot:
+        bot.discord.refused_channels.add(_STATUS)
+        await bot.run_refresh()
+        bot.discord.refused_channels.clear()
+        await bot.refresh()
+        assert not bot.last_status().is_edit
 
 async def test_status_message_keeps_last_query_at_first() -> None:
     async with _running() as bot:
