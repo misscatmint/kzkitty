@@ -43,8 +43,7 @@ async def _get_player(ctx: _Context, player_member: Member | None=None
     to present a friendly error message.
     """
     try:
-        return await Player.get(user_id=(player_member or ctx.user).id,
-                                server_id=ctx.guild_id)
+        return await Player.get(user_id=(player_member or ctx.user).id)
     except DoesNotExist:
         raise _PlayerNotFound
 
@@ -97,7 +96,6 @@ async def _slash_register(ctx: _Context, profile: SteamProfileURLOption,
     defaults['mode'] = Mode(mode_name)
     await Player.update_or_create( # pyright: ignore[reportUnknownMemberType]
                                   user_id=ctx.user.id,
-                                  server_id=ctx.guild_id,
                                   defaults=defaults)
     await ctx.respond('Registered', flags=MessageFlag.EPHEMERAL)
 

@@ -7,8 +7,7 @@ from kzkitty import sidecar
 from kzkitty.api.http import HTTPError, make_http_pool
 from kzkitty.api.kz import close_api, init_api, refresh_map_db
 from kzkitty.bot import HEALTHCHECK_USER_AGENT, run, runrest
-from kzkitty.models import (close_db, dump_players, export_default_players,
-                            init_db)
+from kzkitty.models import close_db, init_db
 
 _DEFAULT_REST_ADDRESS = '0.0.0.0:8080'
 _DEFAULT_SIDECAR_ADDRESS = '0.0.0.0:8081'
@@ -46,20 +45,6 @@ async def _refresh(db_url: str, api_timeout: int) -> None:
         await close_api()
         await close_db()
 
-async def _default(db_url: str) -> None:
-    await init_db(db_url)
-    try:
-        await export_default_players()
-    finally:
-        await close_db()
-
-async def _dump(db_url: str) -> None:
-    await init_db(db_url)
-    try:
-        await dump_players()
-    finally:
-        await close_db()
-
 def main(args: list[str]) -> None:
     db_url = os.environ['KZKITTY_DB']
     api_timeout = int(os.environ.get('KZKITTY_API_TIMEOUT', 3))
@@ -77,12 +62,6 @@ def main(args: list[str]) -> None:
         if args[0] == 'refresh':
             logging.basicConfig(level=logging.INFO)
             asyncio.run(_refresh(db_url, api_timeout))
-            return
-        elif args[0] == 'default':
-            asyncio.run(_default(db_url))
-            return
-        elif args[0] == 'dump':
-            asyncio.run(_dump(db_url))
             return
         elif args[0] == 'healthcheck':
             asyncio.run(_healthcheck())

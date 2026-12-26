@@ -43,18 +43,7 @@ servers. To use other game servers, set `KZKITTY_TEST_CSGO_SERVER` and
 `KZKITTY_TEST_CS2_SERVER` to their addresses. The CS2 server has to be in the
 [CS2 global API](https://api.cs2kz.org/servers).
 
-Optionally set the `KZKITTY_DEFAULT_PLAYERS` environment variable to point to
-a CSV file in the following format:
-
-```csv
-user_id,server_id,steamid64,mode
-...
-```
-
-This will prepopulate the database with Discord users mapped to Steam IDs and
-preferred KZ game modes (on a per-Discord server basis).
-
-Similarly, set `KZKITTY_DEFAULT_SERVERS` to a CSV file in the following
+Optionally set `KZKITTY_DEFAULT_SERVERS` to a CSV file in the following
 format:
 
 ```csv
@@ -134,7 +123,6 @@ services:
     image: kzkitty
     environment:
       KZKITTY_DB: sqlite:///data/kzkitty.db
-      KZKITTY_DEFAULT_PLAYERS: /data/players.csv
       KZKITTY_DEFAULT_SERVERS: /data/servers.csv
       KZKITTY_DISCORD_TOKEN: ${KZKITTY_DISCORD_TOKEN}
     volumes:
@@ -143,7 +131,7 @@ services:
 ```
 
 Put the Discord token in a `.env` file next to `compose.yaml`
-(`KZKITTY_DISCORD_TOKEN=...`), and the CSV files in `./data`, which must be
+(`KZKITTY_DISCORD_TOKEN=...`), and the CSV file in `./data`, which must be
 writable by uid 1000. The bot uses the host's timezone (from
 `/etc/localtime`) for nightly map database refreshes. Then build and start the
 service:
@@ -166,7 +154,6 @@ services:
     image: kzkitty
     environment:
       KZKITTY_DB: sqlite:///data/kzkitty.db
-      KZKITTY_DEFAULT_PLAYERS: /data/players.csv
       KZKITTY_DEFAULT_SERVERS: /data/servers.csv
       KZKITTY_DISCORD_TOKEN: ${KZKITTY_DISCORD_TOKEN}
       KZKITTY_REST: 1

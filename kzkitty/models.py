@@ -1,7 +1,6 @@
 import csv
 import logging
 import os
-import sys
 from enum import StrEnum
 from typing import TYPE_CHECKING
 if TYPE_CHECKING:
@@ -50,13 +49,9 @@ class Course(Model):
         unique_together = ('course_id', 'map_id')
 
 class Player(Model):
-    user_id: fields.Field[int] = fields.BigIntField()
-    server_id: fields.Field[int] = fields.BigIntField()
+    user_id: fields.Field[int] = fields.BigIntField(unique=True)
     steamid64: fields.Field[int] = fields.BigIntField()
     mode = fields.CharEnumField(Mode, default=Mode.KZT)
-
-    class Meta: # pyright: ignore # pyrefly: ignore # ty: ignore
-        unique_together = ('user_id', 'server_id')
 
 class Game(StrEnum):
     CSGO = 'CSGO'
@@ -106,27 +101,6 @@ async def init_db(db_url: str) -> None:
 
 close_db = Tortoise.close_connections
 
-async def _import_default_players() -> None:
-    default_player_file = os.environ.get('KZKITTY_DEFAULT_PLAYERS')
-    if default_player_file is None:
-        return
-
-    users: list[Player] = []
-    with open(default_player_file, newline='') as csvfile:
-        reader = csv.DictReader(csvfile)
-        for row in reader:
-            user_id = int(row['user_id'])
-            server_id = int(row['server_id'])
-            if not await Player.exists(user_id=user_id, server_id=server_id):
-                users.append(Player(user_id=user_id,
-                                    server_id=server_id,
-                                    steamid64=int(row['steamid64']),
-                                    mode=Mode(row['mode'])))
-    await Player.bulk_create(users)
-    if users:
-        _logger.info('Imported %d player(s) from %s', len(users),
-                     default_player_file)
-
 async def _status_message_for_channel(channel_id: int, message_id: int | None
                                       ) -> ServerMessage:
     db_message = await ServerMessage.filter(channel_id=channel_id).first()
@@ -143,7 +117,7 @@ async def _status_message_for_channel(channel_id: int, message_id: int | None
     await db_message.save(update_fields=['message_id'])
     return db_message
 
-async def _import_default_servers() -> None:
+async def import_default_servers() -> None:
     default_server_file = os.environ.get('KZKITTY_DEFAULT_SERVERS')
     if default_server_file is None:
         return
@@ -185,34 +159,3 @@ async def _import_default_servers() -> None:
     if new_servers:
         _logger.info('Imported %d server(s) from %s', new_servers,
                      default_server_file)
-
-async def import_defaults() -> None:
-    await _import_default_players()
-    await _import_default_servers()
-
-async def export_default_players() -> None:
-    default_player_file = os.environ['KZKITTY_DEFAULT_PLAYERS']
-    with open(default_player_file, newline='') as csvfile:
-        reader = csv.DictReader(csvfile)
-        if reader.fieldnames is None:
-            raise ValueError('Default players CSV missing header')
-        writer = csv.DictWriter(sys.stdout, fieldnames=reader.fieldnames,
-                                lineterminator=os.linesep)
-        writer.writeheader()
-        for row in reader:
-            user_id = int(row['user_id'])
-            server_id = int(row['server_id'])
-            p = await Player.get(user_id=user_id, server_id=server_id)
-            row['steamid64'] = p.steamid64
-            row['mode'] = p.mode
-            writer.writerow(row)
-
-async def dump_players() -> None:
-    fields = ['user_id', 'server_id', 'steamid64', 'mode']
-    writer = csv.DictWriter(sys.stdout, fieldnames=fields,
-                            lineterminator=os.linesep)
-    writer.writeheader()
-    for p in await Player.all():
-        row = {'user_id': p.user_id, 'server_id': p.server_id,
-               'steamid64': p.steamid64, 'mode': p.mode}
-        writer.writerow(row)

@@ -17,7 +17,7 @@ from kzkitty.bot._commands import register
 from kzkitty.bot._lookup import init_links
 from kzkitty.bot._refresh import (SERVER_MESSAGE_SLACK, refresh_map_db_loop,
                                   refresh_server_loop)
-from kzkitty.models import close_db, import_defaults, init_db
+from kzkitty.models import close_db, import_default_servers, init_db
 
 type _Client = Client[Any]
 
@@ -52,9 +52,9 @@ def _setup(client: _Client, db_url: str, refresh_db_hours: int,
         init_steam(timeout=steam_timeout)
         await init_db(db_url)
         try:
-            await import_defaults()
+            await import_default_servers()
         except Exception:
-            _logger.exception('Importing defaults failed')
+            _logger.exception('Importing default servers failed')
         refresh_db_loop.start()
         refresh_servers_loop.start(client, refresh_server_mins * 60,
                                    alert_channel_id, alert_user_ids)

@@ -38,9 +38,8 @@ _PUBLIC_URL = 'https://kz.example'
 
 async def _register(user: User=CALLER, steamid64: int=_STEAMID64,
                     mode: Mode=Mode.KZT) -> None:
-    """Register a user in the test Discord server"""
-    await Player.create(user_id=user.id, server_id=GUILD_ID,
-                        steamid64=steamid64, mode=mode)
+    """Register a user"""
+    await Player.create(user_id=user.id, steamid64=steamid64, mode=mode)
 
 async def _add_csgo_map(name: str=_CSGO_MAP, map_id: int=200, tier: int=2,
                         vnl_tier: int=3) -> None:
@@ -145,7 +144,7 @@ def _serve_wrs(bot: Bot, stage: str='0') -> None:
 
 async def _mode(user: User=CALLER) -> Mode:
     """Get a user's saved mode"""
-    return (await Player.get(user_id=user.id, server_id=GUILD_ID)).mode
+    return (await Player.get(user_id=user.id)).mode
 
 def _assert_private(reply: Reply, text: str) -> None:
     """Check for a message that only the caller sees"""
@@ -159,20 +158,16 @@ async def test_register(mode: str) -> None:
         reply = await bot.command('register', {
             'profile': 'https://steamcommunity.com/id/cat', 'mode': mode})
         _assert_private(reply, 'Registered')
-        player = await Player.get(user_id=CALLER.id, server_id=GUILD_ID)
+        player = await Player.get(user_id=CALLER.id)
         assert (player.steamid64, player.mode) == (_STEAMID64, mode)
 
 async def test_register_again_replaces_settings() -> None:
     async with _running(mode=None) as bot:
         await _register(steamid64=_OTHER_STEAMID64)
-        await Player.create(user_id=CALLER.id, server_id=8,
-                            steamid64=_OTHER_STEAMID64, mode=Mode.KZT)
         await bot.command('register', {
             'profile': _PROFILE, 'mode': 'SKZ'})
-        players = await Player.all().order_by('server_id')
-        assert [(p.server_id, p.steamid64, p.mode) for p in players] == [
-            (GUILD_ID, _STEAMID64, Mode.SKZ),
-            (8, _OTHER_STEAMID64, Mode.KZT)]
+        player = await Player.get()
+        assert (player.steamid64, player.mode) == (_STEAMID64, Mode.SKZ)
 
 async def test_unregister() -> None:
     async with _running() as bot:
