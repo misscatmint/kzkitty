@@ -66,6 +66,8 @@ def main(args: list[str]) -> None:
         elif args[0] == 'healthcheck':
             asyncio.run(_healthcheck())
             return
+        elif args[0] != 'sidecar':
+            sys.exit(f'Unknown command: {args[0]}')
 
     discord_token = os.environ['KZKITTY_DISCORD_TOKEN']
     if args and args[0] == 'sidecar':
