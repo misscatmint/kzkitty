@@ -35,6 +35,9 @@ Members with the Manage Server permission can also use:
 Alerts only cover servers in the
 [CS2 global API](https://api.cs2kz.org/servers).
 
+If the bot is removed from a Discord server, everything set up there is
+deleted a week later.
+
 To let other members use these, change `/setup` in the Integrations page of
 the Discord server's settings.
 

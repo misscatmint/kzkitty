@@ -45,17 +45,31 @@ class FakeDiscord:
         self.messages: list[SentMessage] = []
         self.refused_channels: set[int] = set()
         self.deleted: list[int] = []
+        self.guild_ids: set[int] | None = set()
         self.deleted_channels: set[int] = set()
         self._web = fake_web
         self._next_id = 1000
         for channel_id in channel_ids:
             self._add_channel(channel_id)
+        fake_web.handle(f'{_API}/users/@me/guilds', self._list_guilds)
 
     def in_channel(self, channel_id: int) -> list[SentMessage]:
         return [m for m in self.messages if m.channel_id == channel_id]
 
     def delete_message(self, message: SentMessage) -> None:
         self._web.remove(_message_url(message.channel_id, message.id))
+
+    async def _list_guilds(self, request: web.BaseRequest) -> web.Response:
+        """List the bot's Discord servers, or fail if they aren't set"""
+        if self.guild_ids is None:
+            return web.json_response({'code': 0, 'message': 'Refused'},
+                                     status=403)
+        after = int(request.query.get('after', 0))
+        return web.json_response([
+            {'id': str(i), 'name': 'server', 'icon': None, 'features': [],
+             'owner': False, 'permissions': '0',
+             'approximate_member_count': 1, 'approximate_presence_count': 1}
+            for i in sorted(self.guild_ids) if i > after])
 
     def _add_channel(self, channel_id: int) -> None:
         async def post(request: web.BaseRequest) -> web.Response:

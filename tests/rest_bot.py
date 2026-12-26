@@ -241,6 +241,7 @@ def _serve_startup(fake_web: FakeWeb) -> None:
         'integration_types_config': {}, 'redirect_uris': [],
         'event_webhooks_status': 1, 'event_webhooks_types': []})
     fake_web.respond(f'{_API}/applications/1/commands', '[]')
+    fake_web.respond(f'{_API}/users/@me/guilds', '[]')
     fake_web.respond('https://api.cs2kz.org/maps', '{"values": []}')
     for url in ('https://kztimerglobal.com/api/v2.0/maps',
                 'https://kztimerglobal.com/api/v2.0/record_filters',

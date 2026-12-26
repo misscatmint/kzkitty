@@ -89,6 +89,10 @@ class AlertSettings(Model):
     ping_user_id: fields.Field[int | None] = fields.BigIntField(null=True)
     ping_role_id: fields.Field[int | None] = fields.BigIntField(null=True)
 
+class MissingDiscordServer(Model):
+    server_id: fields.Field[int] = fields.BigIntField(unique=True)
+    since = fields.DatetimeField()
+
 class APIStatus(Model):
     game = fields.CharEnumField(Game, unique=True)
     is_up = fields.BooleanField()

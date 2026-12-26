@@ -12,6 +12,7 @@ from hikari import (ApplicationIntegrationType, GatewayBot, Intents,
 from kzkitty.api.a2s import close_a2s, init_a2s
 from kzkitty.api.kz import close_api, init_api
 from kzkitty.api.steam import close_steam, init_steam
+from kzkitty.bot._cleanup import cleanup_loop
 from kzkitty.bot._commands import register
 from kzkitty.bot._lookup import init_links
 from kzkitty.bot._refresh import (SERVER_MESSAGE_SLACK, refresh_map_db_loop,
@@ -44,6 +45,8 @@ def _setup(client: _Client, db_url: str, refresh_db_hours: int,
     refresh_servers_loop = IntervalLoop(refresh_server_loop,
                                         minutes=refresh_server_mins,
                                         run_on_start=True)
+    daily_cleanup_loop = IntervalLoop(cleanup_loop, hours=24,
+                                      run_on_start=True)
     async def startup(client: _Client) -> None:
         init_api(timeout=api_timeout)
         init_a2s(timeout=a2s_timeout)
@@ -51,6 +54,7 @@ def _setup(client: _Client, db_url: str, refresh_db_hours: int,
         await init_db(db_url)
         refresh_db_loop.start()
         refresh_servers_loop.start(client, refresh_server_mins * 60)
+        daily_cleanup_loop.start(client)
     client.add_startup_hook(startup)
 
     async def shutdown(_: _Client) -> None:
