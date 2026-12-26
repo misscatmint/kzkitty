@@ -221,13 +221,47 @@ Discord checks the URL when you save it, so the bot must already be running.
 If Caddy logs a permission error binding ports 80 or 443, add
 `sysctls: [net.ipv4.ip_unprivileged_port_start=0]` to the `caddy` service.
 
+### Backups
+
+To back up the database every day, add this service:
+
+```yaml
+  kzkitty-backup:
+    <<: *hardening
+    container_name: kzkitty-backup
+    build: https://github.com/misscatmint/kzkitty.git
+    image: kzkitty
+    command:
+      - sh
+      - -c
+      - |
+        while true; do
+          python -m sqlite3 /data/kzkitty.db \
+            "VACUUM INTO '/backups/kzkitty-$$(date +%F-%H%M%S).db'" \
+            && find /backups -name 'kzkitty-*.db' -mtime +14 -delete
+          sleep 1d
+        done
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - ./data:/data
+      - ./backups:/backups
+```
+
+`./backups` must be writable by uid 1000. Backups are also made whenever the
+service starts, and deleted after about two weeks. They're on the same machine
+as the database, so copy them somewhere else too.
+
+To restore a backup, stop all of the services, delete `kzkitty.db-wal` and
+`kzkitty.db-shm` from `./data` if they exist, and replace `./data/kzkitty.db`
+with the backup.
+
 ### Rootless Docker
 
 Under rootless Docker, change `user` in `x-hardening` to `"0:0"`. Container
-root maps to your own (unprivileged) user, which owns `./data` and `./caddy`,
-while uid 1000 would map to a subordinate ID that can't write them. Rootless
-Docker also can't publish host ports below 1024 by default, so allow them for
-Caddy on the host:
+root maps to your own (unprivileged) user, which owns `./data`, `./backups`
+and `./caddy`, while uid 1000 would map to a subordinate ID that can't write
+them. Rootless Docker also can't publish host ports below 1024 by default, so
+allow them for Caddy on the host:
 
 ```sh
 echo 'net.ipv4.ip_unprivileged_port_start=80' \
