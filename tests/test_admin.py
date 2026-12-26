@@ -52,15 +52,18 @@ async def test_add_server() -> None:
             None)
         assert server.last_query is not None
 
-async def test_add_server_finds_cs2_server_id() -> None:
+async def test_add_server_with_status_finds_cs2_server_id() -> None:
     async with run_bot() as bot, run_a2s_server(A2SServer()) as game:
         servers: dict[str, list[dict[str, JsonValue]]] = json.loads(
             fixture('cs2kz/servers.json'))
         server = next(s for s in servers['values'] if s['id'] == 4)
         server.update(host='127.0.0.1', port=game.port)
         bot.web.respond_json(_SERVERS_URL, {'values': [server]})
-        await bot.setup('add-server', {'address': game.address})
+        discord = FakeDiscord(bot.web, [_CHANNEL])
+        await bot.setup('add-server', {'address': game.address},
+                        channel_id=_CHANNEL)
         assert (await Server.get()).cs2_server_id == 4
+        assert 'Global' in discord.messages[0].text
 
 async def test_add_csgo_server() -> None:
     server = A2SServer(game=QueryGame.CSGO, app_id=QueryAppID.CSGO)
@@ -121,8 +124,7 @@ async def test_add_server_when_api_is_down() -> None:
         bot.web.respond(_SERVERS_URL, status=503)
         _assert_private(
             await bot.setup('add-server', {'address': game.address}),
-            "Couldn't access global API")
-        assert await Server.all().count() == 0
+            'Server added')
 
 async def test_edit_server() -> None:
     async with run_bot() as bot:

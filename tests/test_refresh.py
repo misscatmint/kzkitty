@@ -46,11 +46,16 @@ class _Bot:
     web: FakeWeb
     game_server: A2SServer
 
-    def set_connected(self, *server_ids: int) -> None:
-        """Set which servers are connected to the CS2 API"""
+    def set_connected(self, *server_ids: int, address: str | None=None
+                      ) -> None:
+        """Set which servers are connected to the CS2 API, and optionally
+        the address that the test server has there"""
         servers: dict[str, list[dict[str, JsonValue]]] = json.loads(
             fixture('cs2kz/servers.json'))
         for server in servers['values']:
+            if address is not None and server['id'] == _SERVER_ID:
+                host, port = address.split(':')
+                server.update(host=host, port=int(port))
             if server['id'] not in server_ids:
                 server['connection_info'] = None
         self.web.respond(_SERVERS_URL, json.dumps(servers))
@@ -188,6 +193,34 @@ async def test_alerts_each_discord_server() -> None:
         assert '**Test server**' in alert
         assert 'Copy' not in alert
         assert len(bot.discord.in_channel(_OTHER_ALERTS)) == 1
+
+async def test_finds_cs2_server_id_on_refresh() -> None:
+    async with _running(cs2_server_id=None) as bot:
+        bot.set_connected()
+        assert await bot.refresh() == []
+        # The server becomes global.
+        bot.set_connected(address=bot.game_server.address)
+        assert _titles(await bot.refresh()) == [_NOT_CONNECTED]
+        assert (await Server.get()).cs2_server_id == _SERVER_ID
+        bot.web.respond(_SERVERS_URL, status=503)
+        await bot.refresh()
+        assert (await Server.get()).cs2_server_id == _SERVER_ID
+
+async def test_no_alerts_after_server_leaves_api() -> None:
+    async with _running() as bot:
+        bot.web.respond(_SERVERS_URL, '{"values": []}')
+        assert await bot.refresh() == []
+        assert 'Global' not in bot.last_status().text
+        assert (await Server.get()).cs2_server_id is None
+        bot.web.respond(_SERVERS_URL, status=503)
+        assert await bot.refresh() == []
+
+async def test_replaces_old_cs2_server_id() -> None:
+    async with _running(cs2_server_id=9999) as bot:
+        bot.set_connected(_SERVER_ID, address=bot.game_server.address)
+        await bot.refresh()
+        assert (await Server.get()).cs2_server_id == _SERVER_ID
+        assert 'Global ☑️' in bot.last_status().text
 
 @pytest.mark.parametrize('cs2_server_id', [None, 9999])
 async def test_no_alert_for_unknown_server(cs2_server_id: int | None) -> None:

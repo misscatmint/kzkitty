@@ -32,8 +32,8 @@ Members with the Manage Server permission can also use:
   another when it's connected again, optionally pinging a user or role
 - `/setup remove-alerts` - stop sending alerts
 
-Alerts only cover servers that were in the
-[CS2 global API](https://api.cs2kz.org/servers) when they were added.
+Alerts only cover servers in the
+[CS2 global API](https://api.cs2kz.org/servers).
 
 To let other members use these, change `/setup` in the Integrations page of
 the Discord server's settings.

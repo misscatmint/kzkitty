@@ -15,7 +15,7 @@ if TYPE_CHECKING:
     from hikari.api import ComponentBuilder
 
 from kzkitty.api.a2s import QueryServer, QueryTimeoutError, get_a2s
-from kzkitty.api.kz import refresh_map_db
+from kzkitty.api.kz import api_for_game, refresh_map_db
 from kzkitty.bot._components import (api_down_component,
                                      api_restored_component,
                                      api_status_component,
@@ -121,6 +121,28 @@ async def _query_server(db_server: Server) -> None:
     db_server.last_failure = failure
     await db_server.save(update_fields=['failure_count', 'last_failure'])
 
+async def _update_cs2_server_id(db_server: Server,
+                                connections: dict[int, bool] | None) -> None:
+    """Look up a CS2 server's API ID, unless its saved one is in the API.
+
+    Servers that aren't in the API have no ID.
+    """
+    if (db_server.game != Game.CS2 or db_server.last_query is None
+        or connections is None or db_server.cs2_server_id in connections):
+        return
+    try:
+        server = QueryServer.from_dict(db_server.last_query)
+        api_server = await api_for_game(Game.CS2).get_server(
+            server.host, server.ip, server.port)
+    except Exception:
+        _logger.exception('Looking up the API ID of %s failed',
+                          db_server.address)
+        return
+    api_id = api_server.id if api_server is not None else None
+    if api_id != db_server.cs2_server_id:
+        db_server.cs2_server_id = api_id
+        await db_server.save(update_fields=['cs2_server_id'])
+
 async def _server_status_component(db_server: Server,
                                    connections: dict[int, bool] | None
                                    ) -> tuple[ComponentBuilder, bool]:
@@ -178,8 +200,9 @@ async def add_server_status(client: _Client, channel_id: int,
         message_id = db_message.message_id
         db_servers = [*await db_message.servers.all().order_by('id'),
                       db_server]
-    components = await _server_message_components(
-        db_servers, await get_cs2_connections())
+    connections = await get_cs2_connections()
+    await _update_cs2_server_id(db_server, connections)
+    components = await _server_message_components(db_servers, connections)
     message_id = await _send_server_message(client, channel_id, message_id,
                                             components)
     if db_message is None:
@@ -245,16 +268,11 @@ async def _send_api_alerts(client: _Client, settings: AlertSettings,
     restored: list[tuple[Server, datetime]] = []
     for db_server in db_servers:
         if (db_server.server_id != settings.server_id
-            or db_server.cs2_server_id is None
             or db_server.failure_count > 0):
             continue
         connected = is_connected(db_server, connections)
-        if connected is None:
-            _logger.warning('CS2 server ID %d (%s) not found in the API',
-                            db_server.cs2_server_id, db_server.address)
-            continue
         down_since = db_server.api_down_since
-        if not connected and down_since is None:
+        if connected is False and down_since is None:
             down.append(db_server)
         elif connected and down_since is not None:
             restored.append((db_server, down_since))
@@ -281,7 +299,7 @@ async def _refresh_servers(client: _Client, interval: float) -> None:
     alerts"""
     all_settings = await AlertSettings.all()
     has_alerts = Q(server_id__in=[s.server_id for s in all_settings],
-                   cs2_server_id__isnull=False)
+                   game=Game.CS2)
     db_servers = await (Server.filter(Q(messages__id__isnull=False)
                                       | has_alerts)
                               .distinct())
@@ -295,6 +313,8 @@ async def _refresh_servers(client: _Client, interval: float) -> None:
         if isinstance(result, BaseException):
             _logger.error('Saving the query for %s failed', db_server.address,
                           exc_info=result)
+    await asyncio.gather(*(_update_cs2_server_id(s, connections)
+                           for s in db_servers))
     checked_at = datetime.now(tz=UTC)
     for game, is_up in zip(games, are_up, strict=True):
         await APIStatus.update_or_create( # pyright: ignore[reportUnknownMemberType]

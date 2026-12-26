@@ -12,7 +12,7 @@ if TYPE_CHECKING:
     from arc.abc.client import Client
 
 from kzkitty.api.a2s import QueryGame, get_a2s
-from kzkitty.api.kz import api_for_game, api_for_mode
+from kzkitty.api.kz import api_for_mode
 from kzkitty.bot._components import server_list_component
 from kzkitty.bot._options import (AddressOption, AlertChannelOption,
                                   MaybeDefaultOption, MaybeLocationOption,
@@ -110,16 +110,13 @@ async def _slash_add_server(ctx: _Context, address: AddressOption,
         raise AdminError("That isn't a CSGO or CS2 server")
     preferred_mode = (_game_mode(mode_name, game) if mode_name is not None
                       else None)
-    api_server = await api_for_game(game).get_server(server.host, server.ip,
-                                                     server.port)
     has_default = await Server.exists(server_id=guild_id, is_default=True)
     db_server = await Server.create(
         name=server.name[:_MAX_NAME],
         address=host if port == 27015 else f'{host}:{port}', game=game,
         preferred_mode=preferred_mode, location=location or '',
         server_id=guild_id, is_default=not has_default,
-        last_query=server.to_dict(),
-        cs2_server_id=api_server.id if api_server is not None else None)
+        last_query=server.to_dict())
     if channel is not None:
         try:
             await _add_status(ctx, channel.id, db_server)
