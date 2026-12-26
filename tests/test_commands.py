@@ -214,7 +214,7 @@ async def test_player_not_registered(command: str,
     ({}, '2:49.422 (#3)', None, 'catgirl galaxy'),
     ({'type': 'any'}, '2:49.422 (#3)', None, 'catgirl galaxy'),
     ({'type': 'PRO'}, '2:49.422 (#3)', None, 'catgirl galaxy'),
-    ({'type': 'TP'}, '2:59.953', 5, 'cat paradise\n'),
+    ({'type': 'TP'}, '2:59.953', 5, 'cat paradise'),
 ])
 async def test_pb(options: dict[str, str], time: str, teleports: int | None,
                   server: str) -> None:

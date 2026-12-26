@@ -16,6 +16,7 @@ from hikari.impl import (ContainerComponentBuilder,
 from kzkitty.api.a2s import QueryAppID, QueryGame
 from kzkitty.api.kz import API, APIMap, PersonalBest, Profile, Rank
 from kzkitty.api.steam import SteamError, get_steam
+from kzkitty.bot._markdown import escape, link
 from kzkitty.dns import InvalidAddressError, parse_address
 from kzkitty.models import Game, Mode, QueryFailure, Type
 if TYPE_CHECKING:
@@ -140,7 +141,7 @@ def _map_info(api_map: APIMap, tp_type: Type=Type.ANY) -> str:
 
 async def pb_component(pb: PersonalBest, player: Player, user: User
                        ) -> ContainerComponentBuilder:
-    player_name = pb.player_name or user.display_name
+    player_name = pb.player_name or str(user.display_name)
     map_info = _map_info(pb.map, Type.PRO if pb.teleports == 0 else Type.TP)
 
     if pb.place is not None:
@@ -165,7 +166,7 @@ async def pb_component(pb: PersonalBest, player: Player, user: User
         points = f'{pb.points:,}'
 
     body = f'## {medal} ' if medal is not None else '## '
-    body += (f'[{player_name}]({pb.player_url}) on '
+    body += (f'{link(player_name, pb.player_url)} on '
              f'[{pb.map.name}]({pb.map.url})')
     body += f"""
 {map_info}
@@ -184,7 +185,7 @@ async def pb_component(pb: PersonalBest, player: Player, user: User
     gallery.add_media_gallery_item(pb.map.thumbnail_url)
     container.add_component(gallery)
     container.add_text_display(f'-# <t:{int(pb.date.timestamp())}> '
-                               f'on {pb.server}')
+                               f'on {escape(pb.server)}')
     return container
 
 async def profile_component(profile: Profile, player: Player, user: User
@@ -195,7 +196,7 @@ async def profile_component(profile: Profile, player: Player, user: User
             steam_profile = await steam.profile_for_steamid64(player.steamid64)
         except SteamError:
             _logger.exception("Couldn't get new player name/avatar")
-            name = user.display_name
+            name = str(user.display_name)
             avatar_url = None
         else:
             name = steam_profile.name
@@ -226,7 +227,7 @@ async def profile_component(profile: Profile, player: Player, user: User
               Rank.MASTER: 0xff4040,
               Rank.LEGEND: 0xffd700}
     accent_color = Color(colors.get(profile.rank, 0xcccccc))
-    body = f"""## [{name}]({profile.url})
+    body = f"""## {link(name, profile.url)}
 
 **Mode**: {profile.mode}
 **Rank**: {profile.rank}
@@ -238,8 +239,8 @@ async def profile_component(profile: Profile, player: Player, user: User
     return _avatar_container(avatar_url, accent_color, body)
 
 def _wr_time(pb: PersonalBest) -> str:
-    player_name = pb.player_name or pb.steamid64
-    return f'{_formattime(pb.time)} by [{player_name}]({pb.player_url})'
+    player_name = pb.player_name or str(pb.steamid64)
+    return f'{_formattime(pb.time)} by {link(player_name, pb.player_url)}'
 
 def map_component(api_map: APIMap, wrs: list[PersonalBest] | None
                   ) -> ContainerComponentBuilder:
@@ -313,16 +314,16 @@ async def server_component(server: QueryServer, api: API | None,
                            ip_link: str | None=None
                            ) -> ContainerComponentBuilder:
     if api_map is not None:
-        map_name = f'[{server.full_map_name}]({api_map.url})'
+        map_name = link(server.full_map_name, api_map.url)
     else:
-        map_name = server.full_map_name.replace('_', r'\_')
+        map_name = escape(server.full_map_name)
     port = f':{server.port}' if server.port != 27015 else ''
     game = {str(QueryGame.CSGO): 'CSGO',
             str(QueryGame.CS2): 'CS2'}.get(server.game, server.game)
     address = f'{server.host}{port}'
     if ip_link is not None:
         address = f'[{address}]({ip_link})'
-    body = f"""## {server.name} ({game})
+    body = f"""## {escape(server.name)} ({escape(game)})
 
 **IP**: {address}"""
     if location:
@@ -349,7 +350,7 @@ async def server_component(server: QueryServer, api: API | None,
         player_time = _formattime(player.duration, microseconds=False,
                                   force_minutes=True)
         body += f"""
-- {name} ({player_time})"""
+- {escape(name)} ({player_time})"""
     if len(shown) < len(players):
         body += f"""
 - +{len(players) - len(shown)} more"""
@@ -408,7 +409,7 @@ Responding to queries, but not connected to the API:"""
 The API isn't responding. Server{plural} affected:"""
     for db_server in db_servers:
         body += f"""
-- **{db_server.name}** (`{_display_address(db_server)}`)"""
+- **{escape(db_server.name)}** (`{_display_address(db_server)}`)"""
     return _alert_component(0xcc3333, body, user_ids, time)
 
 def api_restored_component(servers: list[tuple[Server, datetime]],
@@ -420,7 +421,7 @@ def api_restored_component(servers: list[tuple[Server, datetime]],
     body = f'### 🟢 CS2 server{plural} connected to the API again'
     for db_server, down_since in servers:
         body += f"""
-- **{db_server.name}** (`{_display_address(db_server)}`), down since \
+- **{escape(db_server.name)}** (`{_display_address(db_server)}`), down since \
 <t:{int(down_since.timestamp())}:t>"""
     return _alert_component(0x33cc33, body, user_ids, time)
 
@@ -434,7 +435,7 @@ def server_unavailable_component(db_server: Server,
         reason = {QueryFailure.INVALID_ADDRESS: 'Invalid server address',
                   QueryFailure.TIMED_OUT: 'Server query timed out',
                   QueryFailure.FAILED: 'Server query failed'}[failure]
-    body = f"""## {db_server.name} ({db_server.game})
+    body = f"""## {escape(db_server.name)} ({db_server.game})
 
 **IP**: {_display_address(db_server)}"""
     if db_server.location:

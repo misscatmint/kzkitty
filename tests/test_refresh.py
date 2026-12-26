@@ -233,6 +233,15 @@ async def test_queries_address_once_for_two_servers() -> None:
         await bot.refresh()
         assert [s.failure_count for s in await Server.all()] == [1, 1]
 
+async def test_status_message_with_markdown_in_names() -> None:
+    async with _running(A2SServer(name='[a](https://b)', map='*map*',
+                                  players=[('[c](https://d)', 1.0)])) as bot:
+        await bot.refresh()
+        text = bot.last_status().text
+        assert r'## \[a\](https:\/\/b) (CS2)' in text
+        assert r'**Map**: \*map\*' in text
+        assert r'- \[c\](https:\/\/d) (0:01)' in text
+
 async def test_status_message_without_alerts() -> None:
     async with _running() as bot:
         bot.alert_channel_id = None
