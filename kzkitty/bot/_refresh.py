@@ -2,7 +2,9 @@
 
 import asyncio
 import logging
+from collections import defaultdict
 from datetime import UTC, datetime
+from itertools import starmap
 from typing import Any, TYPE_CHECKING
 if TYPE_CHECKING:
     from collections.abc import Coroutine, Sequence
@@ -59,69 +61,62 @@ async def _update_server_message(client: _Client, db_message: ServerMessage,
                                  components: Sequence[ComponentBuilder]
                                  ) -> None:
     """Create/update a status message"""
-    message = None
     if db_message.message_id is not None:
         try:
-            message = await client.rest.fetch_message(db_message.channel_id,
-                                                      db_message.message_id)
+            await client.rest.edit_message(db_message.channel_id,
+                                           db_message.message_id,
+                                           components=components)
         except ForbiddenError:
-            _logger.info('server message %s in channel %s forbidden',
+            _logger.info('editing server message %s in channel %s forbidden',
                          db_message.message_id, db_message.channel_id)
             return
         except NotFoundError:
             _logger.info('server message %s in channel %s not found',
                          db_message.message_id, db_message.channel_id)
-
-    if message is None:
-        try:
-            message = await client.rest.create_message(
-                channel=db_message.channel_id, components=components)
-        except ForbiddenError:
-            _logger.info('creating server message in channel %s forbidden',
-                         db_message.channel_id)
+        else:
             return
-        except NotFoundError:
-            _logger.info('server message channel %s not found',
-                         db_message.channel_id)
-            return
-        db_message.message_id = int(message.id)
-        await db_message.save(update_fields=['message_id'])
-    else:
-        try:
-            await message.edit(components=components)
-        except ForbiddenError:
-            _logger.info('editing server message %s in channel %s forbidden',
-                         message.id, db_message.channel_id)
-        except NotFoundError:
-            _logger.info('server message %s channel %s not found',
-                         message.id, db_message.channel_id)
 
-async def _query_server(db_server: Server) -> None:
-    """Query a server and save its result, or why the query failed"""
+    try:
+        message = await client.rest.create_message(
+            channel=db_message.channel_id, components=components)
+    except ForbiddenError:
+        _logger.info('creating server message in channel %s forbidden',
+                     db_message.channel_id)
+        return
+    except NotFoundError:
+        _logger.info('server message channel %s not found',
+                     db_message.channel_id)
+        return
+    db_message.message_id = int(message.id)
+    await db_message.save(update_fields=['message_id'])
+
+async def _query_address(address: str, db_servers: list[Server]) -> None:
+    """Query an address once and save the result, or why the query failed,
+    for every server that has it"""
     a2s = get_a2s()
     try:
-        host, port = parse_address(db_server.address)
+        host, port = parse_address(address)
         server = await a2s.query_server(host, port)
     except InvalidAddressError:
-        _logger.info('a2s query to %s failed: invalid address',
-                     db_server.address)
+        _logger.info('a2s query to %s failed: invalid address', address)
         failure = QueryFailure.INVALID_ADDRESS
     except QueryTimeoutError:
-        _logger.info('a2s query to %s timed out', db_server.address)
+        _logger.info('a2s query to %s timed out', address)
         failure = QueryFailure.TIMED_OUT
     except Exception:
-        _logger.info('a2s query to %s failed', db_server.address,
-                     exc_info=True)
+        _logger.info('a2s query to %s failed', address, exc_info=True)
         failure = QueryFailure.FAILED
     else:
-        db_server.last_query = server.to_dict()
-        db_server.failure_count = 0
-        await db_server.save(update_fields=['last_query', 'failure_count'])
+        for db_server in db_servers:
+            db_server.last_query = server.to_dict()
+            db_server.failure_count = 0
+            await db_server.save(update_fields=['last_query', 'failure_count'])
         return
 
-    db_server.failure_count += 1
-    db_server.last_failure = failure
-    await db_server.save(update_fields=['failure_count', 'last_failure'])
+    for db_server in db_servers:
+        db_server.failure_count += 1
+        db_server.last_failure = failure
+        await db_server.save(update_fields=['failure_count', 'last_failure'])
 
 async def _server_status_component(db_server: Server,
                                    connections: dict[int, bool] | None
@@ -223,15 +218,18 @@ async def _refresh_servers(client: _Client, interval: float,
     """Query servers and APIs, then queue status message updates"""
     db_servers = await (Server.filter(messages__id__isnull=False)
                               .distinct())
+    by_address: defaultdict[str, list[Server]] = defaultdict(list)
+    for db_server in db_servers:
+        by_address[db_server.address].append(db_server)
     games = list(Game)
     query_results, are_up, connections = await asyncio.gather(
-        asyncio.gather(*(_query_server(s) for s in db_servers),
+        asyncio.gather(*starmap(_query_address, by_address.items()),
                        return_exceptions=True),
         asyncio.gather(*(api_is_up(g) for g in games)),
         get_cs2_connections())
-    for db_server, result in zip(db_servers, query_results, strict=True):
+    for address, result in zip(by_address, query_results, strict=True):
         if isinstance(result, BaseException):
-            _logger.error('Saving the query for %s failed', db_server.address,
+            _logger.error('Saving the query for %s failed', address,
                           exc_info=result)
     checked_at = datetime.now(tz=UTC)
     for game, is_up in zip(games, are_up, strict=True):

@@ -67,11 +67,9 @@ class FakeDiscord:
         self._web.handle(f'{_API}/channels/{channel_id}/messages', post)
 
     def _add_message(self, channel_id: int, message_id: int) -> None:
-        async def fetch_or_edit(request: web.BaseRequest) -> web.Response:
-            if request.method == 'GET':
-                return _message_response(channel_id, message_id)
+        async def edit(request: web.BaseRequest) -> web.Response:
             return await self._record(request, channel_id, message_id)
-        self._web.handle(_message_url(channel_id, message_id), fetch_or_edit)
+        self._web.handle(_message_url(channel_id, message_id), edit)
 
     async def _record(self, request: web.BaseRequest, channel_id: int,
                       message_id: int) -> web.Response:

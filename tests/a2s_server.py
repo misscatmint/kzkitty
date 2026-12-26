@@ -24,6 +24,7 @@ class A2SServer:
     players: list[tuple[str, float]] = field(default_factory=list)
     is_up: bool = True
     port: int = 0
+    info_requests: int = 0
 
     @property
     def address(self) -> str:
@@ -48,6 +49,8 @@ class A2SServer:
         if not self.is_up:
             return None
         if not data.endswith(_CHALLENGE):
+            if data[4:5] == b'T':
+                self.info_requests += 1
             return _PREFIX + b'A' + _CHALLENGE
         return _PREFIX + {b'T': self._info, b'U': self._players}[data[4:5]]()
 

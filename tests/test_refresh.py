@@ -216,6 +216,23 @@ async def test_status_message() -> None:
         assert bot.last_status().is_edit
         assert bot.last_status().id == status.id
 
+async def test_queries_address_once_for_two_servers() -> None:
+    async with _running() as bot:
+        db_server = await Server.create(
+            name='Copy', address=bot.game_server.address, game=Game.CS2,
+            location='Copyville', server_id=2)
+        await db_server.messages.add(await ServerMessage.all().get())
+        await bot.refresh()
+        assert bot.game_server.info_requests == 1
+        text = bot.last_status().text
+        assert text.count('**Players**: 0/10') == 2
+        assert '(Testville)' in text
+        assert '(Copyville)' in text
+
+        bot.game_server.is_up = False
+        await bot.refresh()
+        assert [s.failure_count for s in await Server.all()] == [1, 1]
+
 async def test_status_message_without_alerts() -> None:
     async with _running() as bot:
         bot.alert_channel_id = None
