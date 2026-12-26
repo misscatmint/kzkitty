@@ -7,7 +7,7 @@ from kzkitty import sidecar
 from kzkitty.api.http import HTTPError, make_http_pool
 from kzkitty.api.kz import close_api, init_api, refresh_map_db
 from kzkitty.bot import HEALTHCHECK_USER_AGENT, run, runrest
-from kzkitty.models import close_db, init_db
+from kzkitty.models import close_db, init_db, migrate_db
 
 _DEFAULT_REST_ADDRESS = '0.0.0.0:8080'
 _DEFAULT_SIDECAR_ADDRESS = '0.0.0.0:8081'
@@ -37,6 +37,7 @@ async def _healthcheck() -> None:
         await pool.clear()
 
 async def _refresh(db_url: str, api_timeout: int) -> None:
+    await migrate_db(db_url)
     init_api(timeout=api_timeout)
     await init_db(db_url)
     try:
@@ -83,6 +84,8 @@ def main(args: list[str]) -> None:
     a2s_timeout = int(os.environ.get('KZKITTY_A2S_TIMEOUT', 5))
     public_url = os.environ.get('KZKITTY_URL', '').rstrip('/') or None
     rest = os.environ.get('KZKITTY_REST')
+    # Not in a startup hook, since arc only logs exceptions raised in those.
+    loop.run_until_complete(migrate_db(db_url))
     if rest:
         host, port = _address(_DEFAULT_REST_ADDRESS if rest == '1' else rest)
         runrest(host, port, discord_token, db_url, refresh_db_hours,

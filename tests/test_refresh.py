@@ -19,9 +19,9 @@ from hikari.impl import RESTClientImpl
 from kzkitty.api.a2s import QueryAppID, QueryGame, close_a2s, init_a2s
 from kzkitty.api.kz import close_api, init_api
 from kzkitty.bot._refresh import refresh_server_loop
-from kzkitty.models import (AlertSettings, Game, Server, ServerMessage,
-                            close_db, init_db)
+from kzkitty.models import (AlertSettings, Game, Server, ServerMessage)
 from tests.a2s_server import A2SServer, run_a2s_server
+from tests.db import open_db
 from tests.discord import FakeDiscord, SentMessage
 from tests.web import FakeWeb, fixture, run_fake_web
 
@@ -94,7 +94,7 @@ async def _running(game_server: A2SServer | None=None,
                    cs2_server_id: int | None=_SERVER_ID
                    ) -> AsyncGenerator[_Bot]:
     """Set up a bot with one game server, connected to the CS2 API"""
-    async with (run_fake_web() as web,
+    async with (run_fake_web() as web, open_db(),
                 run_a2s_server(game_server or A2SServer()) as server):
         web.respond('https://api.cs2kz.org/maps', '{}')
         web.respond('https://api.cs2kz.org/maps/kz_grotto',
@@ -106,7 +106,6 @@ async def _running(game_server: A2SServer | None=None,
         assert isinstance(rest_bot.rest, RESTClientImpl)
         rest_bot.rest.start()
         _init_clients()
-        await init_db('sqlite://:memory:')
         try:
             game = Game.CS2 if server.game == QueryGame.CS2 else Game.CSGO
             db_server = await Server.create(
@@ -120,7 +119,6 @@ async def _running(game_server: A2SServer | None=None,
             bot.set_connected(_SERVER_ID)
             yield bot
         finally:
-            await close_db()
             await _close_clients()
             await rest_bot.rest.close()
 

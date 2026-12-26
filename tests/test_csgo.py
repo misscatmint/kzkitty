@@ -15,7 +15,8 @@ from kzkitty.api.kz.base import (APIDataError, APIHTTPError, APIMap,
                                  APIMapAmbiguousError, APIMapError,
                                  APIMapNotFoundError, Rank)
 from kzkitty.api.kz.csgo import CSGOAPI
-from kzkitty.models import Map, Mode, Type, close_db, init_db
+from kzkitty.models import Map, Mode, Type
+from tests.db import open_db
 from tests.fake_dns import fake_dns
 from tests.web import FakeWeb, fixture, run_fake_web
 
@@ -36,13 +37,11 @@ _PRO_ID = 14351549
 async def _running(timeout: int | None=None
                    ) -> AsyncGenerator[tuple[CSGOAPI, FakeWeb]]:
     """Set up a client with an empty map database"""
-    async with run_fake_web() as web:
+    async with run_fake_web() as web, open_db():
         api = CSGOAPI(timeout=timeout)
-        await init_db('sqlite://:memory:')
         try:
             yield api, web
         finally:
-            await close_db()
             await api.close()
 
 def _serve_map(web: FakeWeb, filters: str | None=None) -> None:

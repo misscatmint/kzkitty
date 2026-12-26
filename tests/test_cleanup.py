@@ -15,7 +15,8 @@ from hikari.impl import RESTClientImpl
 
 from kzkitty.bot._cleanup import cleanup_loop
 from kzkitty.models import (AlertSettings, Game, MissingDiscordServer, Player,
-                            Server, ServerMessage, close_db, init_db)
+                            Server, ServerMessage)
+from tests.db import open_db
 from tests.discord import FakeDiscord
 from tests.web import run_fake_web
 
@@ -43,14 +44,13 @@ class _Bot:
 @asynccontextmanager
 async def _running() -> AsyncGenerator[_Bot]:
     """Set up a bot in Discord servers 1 and 2, which both have data"""
-    async with run_fake_web() as web:
+    async with run_fake_web() as web, open_db():
         discord = FakeDiscord(web, [])
         discord.guild_ids = {1, 2}
         rest_bot = RESTBot(_TOKEN, banner=None,
                            suppress_optimization_warning=True)
         assert isinstance(rest_bot.rest, RESTClientImpl)
         rest_bot.rest.start()
-        await init_db('sqlite://:memory:')
         try:
             for server_id in (1, 2):
                 db_server = await Server.create(
@@ -62,7 +62,6 @@ async def _running() -> AsyncGenerator[_Bot]:
             await Player.create(user_id=1, steamid64=1)
             yield _Bot(RESTClient(rest_bot), discord)
         finally:
-            await close_db()
             await rest_bot.rest.close()
 
 async def test_deletes_data_a_week_after_leaving() -> None:

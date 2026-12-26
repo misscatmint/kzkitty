@@ -8,7 +8,7 @@ if TYPE_CHECKING:
 from kzkitty.api.a2s import close_a2s, init_a2s
 from kzkitty.api.kz import close_api, init_api
 from kzkitty.api.steam import close_steam, init_steam
-from kzkitty.models import close_db, init_db
+from tests.db import open_db
 
 @asynccontextmanager
 async def run_clients() -> AsyncGenerator[None]:
@@ -16,11 +16,10 @@ async def run_clients() -> AsyncGenerator[None]:
     init_api(timeout=10)
     init_steam(timeout=10)
     init_a2s(timeout=5)
-    await init_db('sqlite://:memory:')
     try:
-        yield
+        async with open_db():
+            yield
     finally:
-        await close_db()
         await close_a2s()
         await close_steam()
         await close_api()

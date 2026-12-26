@@ -22,6 +22,7 @@ from kzkitty.api.a2s import init_a2s
 from kzkitty.api.kz import close_api, init_api
 from kzkitty.bot import _setup # pyright: ignore[reportPrivateUsage]
 from kzkitty.models import APIStatus, Game
+from tests.db import migrated_db
 from tests.discord import texts
 from tests.web import FakeWeb, fixture, run_fake_web
 
@@ -259,14 +260,15 @@ def _reset_cooldowns(client: RESTClient) -> None:
 @asynccontextmanager
 async def run_bot(public_url: str | None=None) -> AsyncGenerator[Bot]:
     """Run the bot with an empty database"""
-    async with run_fake_web() as fake_web, ClientSession() as session:
+    async with (run_fake_web() as fake_web, ClientSession() as session,
+                migrated_db() as db_url):
         _serve_startup(fake_web)
         key = SigningKey.generate()
         rest_bot = RESTBot(_TOKEN, banner=None,
                            suppress_optimization_warning=True,
                            public_key=bytes(key.verify_key))
         client = RESTClient(rest_bot)
-        _setup(client, 'sqlite://:memory:', 24, 1, 10, 10, 1, public_url)
+        _setup(client, db_url, 24, 1, 10, 10, 1, public_url)
         _reset_cooldowns(client)
         # The startup hook keeps this client, which may query local servers.
         init_a2s(timeout=0.2, allow_private=True)

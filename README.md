@@ -71,6 +71,21 @@ servers. To use other game servers, set `KZKITTY_TEST_CSGO_SERVER` and
 `KZKITTY_TEST_CS2_SERVER` to their addresses. The CS2 server has to be in the
 [CS2 global API](https://api.cs2kz.org/servers).
 
+After changing the models in `kzkitty/models.py`, make a migration for the
+database:
+
+```sh
+KZKITTY_DB=sqlite://kzkitty.db uv run tortoise makemigrations --name ...
+```
+
+The bot applies new migrations when it starts. Check them on a copy of a
+database with data first, since SQLite has some limits:
+
+- New columns that can't be null need a `db_default`.
+- Changing or removing a column rebuilds its table without its
+  `unique_together`, so add that back in the migration with
+  `ops.RunSQL('CREATE UNIQUE INDEX ...')`.
+
 `KZKITTY_REFRESH_DB_HOURS` can optionally be used to control how frequently
 the map cache is updated from the global APIs. The default is 24 hours.
 

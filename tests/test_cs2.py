@@ -15,7 +15,8 @@ from kzkitty.api.kz.base import (APIDataError, APIHTTPError, APIMap,
                                  APIMapAmbiguousError, APIMapError,
                                  APIMapNotFoundError, Rank, Server)
 from kzkitty.api.kz.cs2 import CS2API
-from kzkitty.models import Course, Map, Mode, Type, close_db, init_db
+from kzkitty.models import Course, Map, Mode, Type
+from tests.db import open_db
 from tests.fake_dns import fake_dns
 from tests.web import FakeWeb, fixture, run_fake_web
 
@@ -32,13 +33,11 @@ _THUMBNAIL_URL = ('https://raw.githubusercontent.com/jonahbearde/'
 async def _running(timeout: int | None=None
                    ) -> AsyncGenerator[tuple[CS2API, FakeWeb]]:
     """Set up a client with an empty map database"""
-    async with run_fake_web() as web:
+    async with run_fake_web() as web, open_db():
         api = CS2API(timeout=timeout)
-        await init_db('sqlite://:memory:')
         try:
             yield api, web
         finally:
-            await close_db()
             await api.close()
 
 async def _add_map(name: str='kz_grotto', map_id: int=2) -> None:

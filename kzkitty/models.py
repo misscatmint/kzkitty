@@ -1,9 +1,10 @@
 from enum import StrEnum
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 if TYPE_CHECKING:
     from datetime import datetime
 
 from tortoise import Model, Tortoise, fields
+from tortoise.migrations.api import migrate
 
 if TYPE_CHECKING:
     from kzkitty.api.a2s import QueryServerData
@@ -98,9 +99,25 @@ class APIStatus(Model):
     is_up = fields.BooleanField()
     checked_at = fields.DatetimeField()
 
+def db_config(db_url: str) -> dict[str, dict[str, Any]]:
+    """Get the Tortoise config for a database"""
+    return {'connections': {'default': db_url},
+            'apps': {'models': {'models': ['kzkitty.models'],
+                                'migrations': 'kzkitty.migrations',
+                                'default_connection': 'default'}}}
+
+async def migrate_db(db_url: str) -> None:
+    """Apply any new migrations, creating the database if needed"""
+    # Rebuilding a table would otherwise delete the rows that refer to it.
+    config = db_config(f'{db_url}?foreign_keys=OFF')
+    try:
+        await migrate(config=config)
+    finally:
+        await close_db()
+
 async def init_db(db_url: str) -> None:
-    await Tortoise.init(db_url=db_url, modules={'models': ['kzkitty.models']},
+    """Open a database that's already migrated"""
+    await Tortoise.init(config=db_config(db_url),
                         _enable_global_fallback=True)
-    await Tortoise.generate_schemas()
 
 close_db = Tortoise.close_connections

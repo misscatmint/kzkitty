@@ -14,7 +14,8 @@ from kzkitty.api.kz import close_api, init_api, refresh_map_db
 from kzkitty.api.kz.base import APIDataError, APIError, APIHTTPError
 from kzkitty.api.kz.cs2 import CS2API
 from kzkitty.api.kz.csgo import CSGOAPI
-from kzkitty.models import Course, Map, close_db, init_db
+from kzkitty.models import Course, Map
+from tests.db import open_db
 from tests.fake_dns import fake_dns
 from tests.web import FakeWeb, fixture, run_fake_web
 
@@ -57,7 +58,7 @@ class _CS2Map(TypedDict):
 @asynccontextmanager
 async def _running() -> AsyncGenerator[FakeWeb]:
     """Serve the recorded map lists, with an empty map database"""
-    async with run_fake_web() as web:
+    async with run_fake_web() as web, open_db():
         web.respond(_MAPS_URL, fixture('kztimerglobal/maps.json'))
         web.respond_query(_FILTERS_URL, {
             'mode_ids': '201', 'stages': '0', 'tickrates': '128',
@@ -65,11 +66,7 @@ async def _running() -> AsyncGenerator[FakeWeb]:
         }, fixture('kztimerglobal/record_filters.json'))
         web.respond(_VNL_URL, fixture('vnlkz/maps.json'))
         web.respond(_CS2_URL, fixture('cs2kz/maps.json'))
-        await init_db('sqlite://:memory:')
-        try:
-            yield web
-        finally:
-            await close_db()
+        yield web
 
 async def _refresh(api_class: type[CSGOAPI | CS2API]
                    ) -> tuple[int, int, int]:
