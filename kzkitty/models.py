@@ -39,6 +39,10 @@ class Course(Model):
     pro_tier = fields.IntField(null=True)
     vnl_tier = fields.IntField(null=True)
     vnl_pro_tier = fields.IntField(null=True)
+    state: fields.Field[str | None] = (
+        fields.CharField(max_length=255, null=True))
+    vnl_state: fields.Field[str | None] = (
+        fields.CharField(max_length=255, null=True))
 
     class Meta: # pyright: ignore # pyrefly: ignore # ty: ignore
         unique_together = ('course_id', 'map_id')

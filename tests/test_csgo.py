@@ -2,6 +2,7 @@
 
 import json
 from contextlib import asynccontextmanager
+from dataclasses import astuple
 from datetime import datetime, timedelta, UTC
 from typing import TYPE_CHECKING
 if TYPE_CHECKING:
@@ -472,11 +473,46 @@ async def test_get_profile_without_ranks(mode: Mode, url: str) -> None:
         assert (profile.name, profile.rank, profile.points, profile.average,
                 profile.url) == (None, Rank.NEW, 0, 0, url)
 
+@pytest.mark.parametrize(('mode', 'api_mode', 'tp', 'pro'), [
+    (Mode.KZT, 'kz_timer', [(3, 1, 2, 800)], [(4, 2, 2, 750)]),
+    (Mode.SKZ, 'kz_simple', [(3, 1, 2, 800)], [(4, 1, 2, 1000)]),
+    (Mode.VNL, 'kz_vanilla', [(1, 1, 1, 800), (8, 0, 1, 0)],
+     [(1, 1, 1, 1000), (8, 1, 1, 500)]),
+])
+async def test_get_completions(mode: Mode, api_mode: str,
+                               tp: list[tuple[int, int, int, int]],
+                               pro: list[tuple[int, int, int, int]]) -> None:
+    records = [
+        *json.loads(_record('record_tp', map_id=1, points=800)),
+        *json.loads(_record('record_pro', map_id=1, points=1000)),
+        *json.loads(_record('record_pro', map_id=2, points=500)),
+        # Not a global map anymore
+        *json.loads(_record('record_pro', map_id=9, map_name=None)),
+    ]
+    async with _running() as (api, web):
+        await _add_map('kz_one', 1, vnl_tier=1, skz_possible=True)
+        await _add_map('kz_two', 2, vnl_tier=8, skz_possible=False)
+        await _add_map('skz_three', 3, vnl_tier=10, skz_possible=True)
+        await _add_map('vnl_four', 4, vnl_tier=9, skz_possible=False)
+        web.respond_query(_RECORDS_URL, {
+            'steamid64': str(_STEAMID64), 'stage': '0',
+            'modes_list_string': api_mode, 'map_name': None,
+            'has_teleports': None,
+        }, json.dumps(records))
+        tps, pros = await api.get_completions(_STEAMID64, mode)
+        assert [astuple(t) for t in tps.tiers] == tp
+        assert [astuple(t) for t in pros.tiers] == pro
+        assert (tps.name, tps.points, tps.average) == ('TP', 800, 800)
+        assert (pros.name, pros.points, pros.average) == (
+            'PRO', sum(t[1] * t[3] for t in pro),
+            sum(t[1] * t[3] for t in pro) // sum(t[1] for t in pro))
+
 _REQUESTS: list[tuple[str, Callable[[CSGOAPI], Awaitable[object]]]] = [
     (_MAP_URL, lambda api: api.get_map(_NAME, Mode.KZT)),
     (_RECORDS_URL, lambda api: api.get_pb(_STEAMID64, _api_map())),
     (_RECORDS_URL, lambda api: api.get_wrs(_api_map())),
     (_RANKS_URL, lambda api: api.get_profile(_STEAMID64, Mode.KZT)),
+    (_RECORDS_URL, lambda api: api.get_completions(_STEAMID64, Mode.KZT)),
 ]
 _BAD_RESPONSES: list[tuple[str, int, type[Exception]]] = [
     ('', 500, APIHTTPError),

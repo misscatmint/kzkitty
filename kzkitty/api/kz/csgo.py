@@ -12,9 +12,10 @@ from tortoise.transactions import in_transaction
 from kzkitty.api.http import HTTPError
 from kzkitty.api.kz.base import (API, MAP_TTL, APIDataError, APIError,
                                  APIHTTPError, APIMap, APIMapAmbiguousError,
-                                 APIMapError, APIMapNotFoundError, Rank,
-                                 RefreshMapDBResult, PersonalBest, Profile,
-                                 Server)
+                                 APIMapError, APIMapNotFoundError,
+                                 CategoryCompletions, Rank, RefreshMapDBResult,
+                                 PersonalBest, Profile, Server,
+                                 category_completions)
 from kzkitty.cache import TTLCache
 from kzkitty.models import Game, Map, Mode, Type
 
@@ -46,6 +47,7 @@ class _APIRecord(BaseModel):
     id: int
     steamid64: int
     player_name: str | None
+    map_id: int
     map_name: str | None
     stage: int
     time: timedelta
@@ -76,6 +78,11 @@ def _tier_name(tier: int | None, mode: Mode) -> str:
         names = {1: 'Very Easy', 2: 'Easy', 3: 'Medium', 4: 'Hard',
                  5: 'Very Hard', 6: 'Extreme', 7: 'Death'}
     return names.get(tier or -1, 'Unknown')
+
+def _is_other_mode_map(name: str, mode: Mode) -> bool:
+    """Check if a map is only possible in another mode"""
+    return ((name.startswith('vnl_') and mode != Mode.VNL) or
+            (name.startswith('skz_') and mode not in {Mode.SKZ, Mode.VNL}))
 
 def _profile_url(steamid64: int, mode: Mode) -> str:
     if mode == Mode.VNL:
@@ -459,8 +466,7 @@ class CSGOAPI(API):
                 impossible = (tier > 8 and pro_tier > 8
                               if tier is not None and pro_tier is not None
                               else None)
-            elif (name.startswith('vnl_') or
-                  (name.startswith('skz_') and mode != Mode.SKZ)):
+            elif _is_other_mode_map(name, mode):
                 impossible = True
             elif mode == mode.SKZ:
                 impossible = (not skz_possible
@@ -618,3 +624,21 @@ class CSGOAPI(API):
         return Profile(name=api_rank.player_name, url=player_url,
                        mode=mode, rank=player_rank, points=api_rank.points,
                        average=int(api_rank.average))
+
+    @override
+    async def _fetch_completions(self, steamid64: int, mode: Mode
+                                 ) -> list[CategoryCompletions]:
+        records = await self._records_for_steamid64(steamid64, mode, stage=0)
+        tp_points = {r.map_id: r.points for r in records if r.teleports}
+        pro_points = {r.map_id: r.points for r in records if not r.teleports}
+
+        db_maps = [m for m in await Map.filter(is_cs2=False)
+                   if not _is_other_mode_map(m.name, mode)
+                   and (mode != Mode.SKZ or m.skz_possible is not False)]
+        tiers = {m.map_id: m.vnl_tier if mode == Mode.VNL else m.tier
+                 for m in db_maps}
+        pro_tiers = {m.map_id: (m.vnl_pro_tier if mode == Mode.VNL
+                                else m.pro_tier)
+                     for m in db_maps}
+        return [category_completions('TP', tiers, tp_points),
+                category_completions('PRO', pro_tiers, pro_points)]

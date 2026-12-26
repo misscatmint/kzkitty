@@ -1,3 +1,4 @@
+import asyncio
 import logging
 import re
 from datetime import datetime, timedelta, UTC
@@ -11,9 +12,9 @@ from tortoise.transactions import in_transaction
 from kzkitty.api.http import HTTPError
 from kzkitty.api.kz.base import (API, MAP_TTL, APIDataError, APIHTTPError,
                                  APIMap, APIMapAmbiguousError, APIMapError,
-                                 APIMapNotFoundError, Rank,
-                                 RefreshMapDBResult, PersonalBest, Profile,
-                                 Server)
+                                 APIMapNotFoundError, CategoryCompletions,
+                                 Rank, RefreshMapDBResult, PersonalBest,
+                                 Profile, Server, category_completions)
 from kzkitty.cache import TTLCache
 from kzkitty.models import Course, Game, Map, Mode, Type
 
@@ -22,6 +23,7 @@ _logger = logging.getLogger('kzkitty.api.kz.cs2')
 class _APICourseFilter(BaseModel):
     nub_tier: str
     pro_tier: str
+    state: str | None
 
 class _APICourseFilters(BaseModel):
     classic: _APICourseFilter
@@ -48,6 +50,7 @@ class _ShallowAPIServer(BaseModel):
     name: str
 
 class _ShallowAPIMap(BaseModel):
+    id: int
     name: str
 
 class _ShallowAPICourse(BaseModel):
@@ -237,10 +240,12 @@ class CS2API(API):
                 for db_course in db_courses:
                     classic = _APICourseFilter(
                         nub_tier=_tier_code(db_course.tier),
-                        pro_tier=_tier_code(db_course.pro_tier))
+                        pro_tier=_tier_code(db_course.pro_tier),
+                        state=db_course.state)
                     vanilla = _APICourseFilter(
                         nub_tier=_tier_code(db_course.vnl_tier),
-                        pro_tier=_tier_code(db_course.vnl_pro_tier))
+                        pro_tier=_tier_code(db_course.vnl_pro_tier),
+                        state=db_course.vnl_state)
                     filters = _APICourseFilters(classic=classic,
                                                 vanilla=vanilla)
                     db_api_courses.append(_APICourse(name=db_course.name,
@@ -261,7 +266,9 @@ class CS2API(API):
                         await Course(name=course.name, course_id=course_id,
                                      map_id=api_map.id, tier=tier,
                                      pro_tier=pro_tier, vnl_tier=vnl_tier,
-                                     vnl_pro_tier=vnl_pro_tier).save()
+                                     vnl_pro_tier=vnl_pro_tier,
+                                     state=filters.classic.state,
+                                     vnl_state=filters.vanilla.state).save()
                     if not is_new:
                         is_updated = True
 
@@ -530,3 +537,49 @@ class CS2API(API):
                 break
         return Profile(name=profile.name, url=player_url, mode=mode,
                        rank=player_rank, points=int(points), average=None)
+
+    async def _player_records(self, steamid64: int, mode: Mode,
+                              **filters: str) -> list[_APIRecord]:
+        api_mode_id = {Mode.CKZ: 'classic', Mode.VNL2: 'vanilla'}[mode]
+        params: dict[str, str] = {'player': str(steamid64),
+                                  'mode': api_mode_id, 'limit': '100000',
+                                  **filters}
+        query = urlencode(params)
+        url = f'https://api.cs2kz.org/records?{query}'
+        try:
+            r = await self._pool.request('GET', url)
+            if r.status != 200:
+                raise APIHTTPError("Couldn't get global API PBs "
+                                   f'(HTTP {r.status})')
+            json = await r.data
+        except HTTPError as e:
+            raise APIHTTPError("Couldn't get global API PBs") from e
+        try:
+            return _APIRecordResults.model_validate_json(json).values
+        except ValidationError as e:
+            raise APIDataError('Malformed global API PBs') from e
+
+    @override
+    async def _fetch_completions(self, steamid64: int, mode: Mode
+                                 ) -> list[CategoryCompletions]:
+        # The API doesn't rank a TP run slower than the player's PRO run, so
+        # this counts overall runs instead of TP runs.
+        records, pro_records = await asyncio.gather(
+            self._player_records(steamid64, mode, top='true'),
+            self._player_records(steamid64, mode, top='true',
+                                 has_teleports='false'))
+        points = {(r.map.id, r.course.name): r.nub_points for r in records
+                  if r.nub_points is not None}
+        pro_points = {(r.map.id, r.course.name): r.pro_points
+                      for r in pro_records if r.pro_points is not None}
+
+        is_vnl = mode == Mode.VNL2
+        db_courses = [c for c in await Course.all()
+                      if (c.vnl_state if is_vnl else c.state) == 'ranked']
+        tiers = {(c.map_id, c.name): c.vnl_tier if is_vnl else c.tier
+                 for c in db_courses}
+        pro_tiers = {(c.map_id, c.name): (c.vnl_pro_tier if is_vnl
+                                          else c.pro_tier)
+                     for c in db_courses}
+        return [category_completions('Overall', tiers, points),
+                category_completions('PRO', pro_tiers, pro_points)]

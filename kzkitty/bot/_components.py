@@ -14,7 +14,8 @@ from hikari.impl import (ContainerComponentBuilder,
                          ThumbnailComponentBuilder)
 
 from kzkitty.api.a2s import QueryAppID, QueryGame
-from kzkitty.api.kz import API, APIMap, PersonalBest, Profile, Rank
+from kzkitty.api.kz import (API, APIMap, CategoryCompletions,
+                            PersonalBest, Profile, Rank, TierCompletions)
 from kzkitty.api.steam import SteamError, get_steam
 from kzkitty.bot._markdown import escape, link
 from kzkitty.dns import InvalidAddressError, parse_address
@@ -25,6 +26,10 @@ if TYPE_CHECKING:
 
 _STATUS_MAX_PLAYERS = 8
 _STATUS_MAX_PLAYER_NAME = 20
+_BAR_LENGTH = 10
+# There are more tiers than square colors in the modes with 8 possible tiers.
+_KZT_SKZ_TIER_SQUARES = '🟩🟦🟨🟧🟥🟫🟪'
+_TIER_SQUARES = '🟩🟦🟨🟨🟧🟥🟫🟪'
 
 _logger = logging.getLogger('kzkitty.bot._components')
 
@@ -190,7 +195,39 @@ async def pb_component(pb: PersonalBest, player: Player, user: User
                                f'on {escape(pb.server)}')
     return container
 
-async def profile_component(profile: Profile, player: Player, user: User
+def _completion_bar(completions: TierCompletions, squares: str) -> str:
+    """Draw a bar that's only empty or full if the tier's completions are"""
+    if completions.finished in {0, completions.total}:
+        length = _BAR_LENGTH if completions.finished else 0
+    else:
+        length = round(completions.finished / completions.total * _BAR_LENGTH)
+        length = min(max(length, 1), _BAR_LENGTH - 1)
+    return (squares[completions.tier - 1] * length
+            + '⬛' * (_BAR_LENGTH - length))
+
+def _completions_text(completions: CategoryCompletions, mode: Mode) -> str:
+    """Graph the completions of each tier"""
+    tiers = completions.tiers
+    finished = sum(t.finished for t in tiers)
+    total = sum(t.total for t in tiers)
+    counts = [f'{t.finished}/{t.total}' for t in tiers]
+    averages = [str(t.average) for t in tiers]
+    squares = (_KZT_SKZ_TIER_SQUARES if mode in {Mode.KZT, Mode.SKZ}
+               else _TIER_SQUARES)
+    count_width = max(map(len, counts))
+    average_width = max(map(len, averages))
+    summary = (f'-# **{completions.name}** {finished}/{total} '
+               f'`{completions.points:,} pts` `{completions.average} avg`')
+    lines = [f'-# `T{t.tier}` `{count:>{count_width}}` '
+              f'{_completion_bar(t, squares)} '
+              f'`{average:>{average_width}} avg`'
+              for t, count, average in zip(tiers, counts, averages,
+                                           strict=True)]
+    return '\n'.join([summary, *lines])
+
+async def profile_component(profile: Profile,
+                            completions: list[CategoryCompletions],
+                            player: Player, user: User
                             ) -> ContainerComponentBuilder:
     if profile.name is None:
         steam = get_steam()
@@ -238,7 +275,12 @@ async def profile_component(profile: Profile, player: Player, user: User
     if profile.average is not None:
         body += f"""**Average**: {profile.average}
 """
-    return _avatar_container(avatar_url, accent_color, body)
+    container = _avatar_container(avatar_url, accent_color, body)
+    for category in completions:
+        if category.tiers:
+            container.add_text_display(
+                _completions_text(category, profile.mode))
+    return container
 
 def _wr_time(pb: PersonalBest) -> str:
     player_name = pb.player_name or str(pb.steamid64)

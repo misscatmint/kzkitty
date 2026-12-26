@@ -2,7 +2,7 @@
 
 import pytest
 
-from kzkitty.api.kz import api_for_game, api_for_mode
+from kzkitty.api.kz import api_for_game, api_for_mode, refresh_map_db
 from kzkitty.api.steam import get_steam
 from kzkitty.models import Course, Game, Map, Mode
 from tests.live.services import run_clients
@@ -31,6 +31,21 @@ async def test_map_and_records(mode: Mode, name: str) -> None:
         assert pb.time <= wr.time
         assert await api.get_latest(wr.steamid64, mode) is not None
         assert (await api.get_profile(wr.steamid64, mode)).points > 0
+
+@pytest.mark.parametrize(('mode', 'name'), [
+    (Mode.KZT, 'bkz_apricity_v3'),
+    (Mode.CKZ, 'kz_grotto'),
+])
+async def test_completions(mode: Mode, name: str) -> None:
+    async with run_clients():
+        await refresh_map_db()
+        api = api_for_mode(mode)
+        wr = (await api.get_wrs(await api.get_map(name, mode)))[-1]
+        completions = await api.get_completions(wr.steamid64, mode)
+        for category in completions:
+            assert sum(t.finished for t in category.tiers) > 0
+            assert category.points > 0
+            assert category.average > 0
 
 async def test_skz_and_vnl_map_info() -> None:
     async with run_clients():

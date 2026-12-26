@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from enum import StrEnum
 from typing import ClassVar, NamedTuple, TYPE_CHECKING
 if TYPE_CHECKING:
+    from collections.abc import Hashable, Mapping
     from datetime import datetime, timedelta
 
 from kzkitty.api.http import AsyncPoolManager, make_http_pool
@@ -17,6 +18,7 @@ from kzkitty.models import Game, Map, Mode, Type
 _STATUS_TTL = 30
 _RECORDS_TTL = 5 * 60
 _PROFILE_TTL = 5 * 60
+_MAX_POSSIBLE_TIER = 8
 MAP_TTL = 60 * 60
 
 _logger = logging.getLogger('kzkitty.api.kz.base')
@@ -111,6 +113,45 @@ class Profile:
     url: str
 
 @dataclass
+class TierCompletions:
+    """How much of a tier a player has finished, and their average points"""
+    tier: int
+    finished: int
+    total: int
+    average: int
+
+@dataclass
+class CategoryCompletions:
+    """A player's TP, PRO or overall completions of each tier that has maps,
+    and their total and average points"""
+    name: str
+    tiers: list[TierCompletions]
+    points: int
+    average: int
+
+def _average(points: list[float]) -> int:
+    return int(sum(points) / len(points)) if points else 0
+
+def category_completions[K: Hashable](name: str,
+                                      tiers: Mapping[K, int | None],
+                                      points: Mapping[K, float]
+                                      ) -> CategoryCompletions:
+    """Count completions from the tier of every map (or course) and the points
+    of every finished one"""
+    tier_list: list[TierCompletions] = []
+    finished: list[float] = []
+    for tier in range(1, _MAX_POSSIBLE_TIER + 1):
+        keys = [key for key, key_tier in tiers.items() if key_tier == tier]
+        if not keys:
+            continue
+        tier_finished = [points[key] for key in keys if key in points]
+        tier_list.append(TierCompletions(tier, len(tier_finished), len(keys),
+                                         _average(tier_finished)))
+        finished += tier_finished
+    return CategoryCompletions(name, tier_list, int(sum(finished)),
+                               _average(finished))
+
+@dataclass
 class Server:
     id: int
     host: str
@@ -133,6 +174,9 @@ class API(ABC):
         self._wrs: TTLCache[tuple[str, Mode, str | None, int | None],
                             list[PersonalBest]] = TTLCache(_RECORDS_TTL)
         self._profiles: TTLCache[tuple[int, Mode], Profile] = (
+            TTLCache(_PROFILE_TTL))
+        self._completions: TTLCache[tuple[int, Mode],
+                                    list[CategoryCompletions]] = (
             TTLCache(_PROFILE_TTL))
 
     @abstractmethod
@@ -209,4 +253,17 @@ class API(ABC):
 
     @abstractmethod
     async def _fetch_profile(self, steamid64: int, mode: Mode) -> Profile:
+        ...
+
+    async def get_completions(self, steamid64: int, mode: Mode
+                              ) -> list[CategoryCompletions]:
+        """Count the maps (or CS2 courses) that a player has finished, by TP
+        and PRO in CS:GO, or overall and PRO in CS2"""
+        return await self._completions.get(
+            (steamid64, mode),
+            lambda: self._fetch_completions(steamid64, mode))
+
+    @abstractmethod
+    async def _fetch_completions(self, steamid64: int, mode: Mode
+                                 ) -> list[CategoryCompletions]:
         ...

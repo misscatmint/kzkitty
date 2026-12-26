@@ -2,6 +2,7 @@
 
 import json
 from contextlib import asynccontextmanager
+from dataclasses import astuple
 from datetime import datetime, timedelta, UTC
 from typing import TYPE_CHECKING
 if TYPE_CHECKING:
@@ -402,6 +403,40 @@ async def test_get_profile(mode: Mode, rating: float, rank: Rank,
                 profile.average) == ('Cat', mode, rank, points, None)
         assert profile.url == f'https://cs2kz.org/profile/{_STEAMID64}'
 
+@pytest.mark.parametrize(('mode', 'api_mode', 'tier', 'pro_tier'), [
+    (Mode.CKZ, 'classic', 4, 5),
+    (Mode.VNL2, 'vanilla', 6, 7),
+])
+async def test_get_completions(mode: Mode, api_mode: str, tier: int,
+                               pro_tier: int) -> None:
+    def runs(name: str, points: dict[str, float]) -> str:
+        return json.dumps({'values': [
+            run for course, course_points in points.items()
+            for run in json.loads(_records(
+                name, course={'name': course}, nub_points=course_points,
+                pro_points=course_points))['values']]})
+
+    async with _running() as (api, web):
+        await _add_map()
+        await Course.all().update(state='unranked', vnl_state='unranked')
+        for i, name in enumerate(['One', 'Two', 'Three'], start=3):
+            await Course.create(name=name, course_id=i, map_id=2, tier=4,
+                                pro_tier=5, vnl_tier=6, vnl_pro_tier=7,
+                                state='ranked', vnl_state='ranked')
+        query = {'player': str(_STEAMID64), 'mode': api_mode}
+        web.respond_query(
+            _RECORDS_URL, {**query, 'has_teleports': None, 'top': 'true'},
+            runs('record_tp', {'One': 9000.5, 'Two': 8000.5, 'Main': 1.0}))
+        web.respond_query(
+            _RECORDS_URL, {**query, 'has_teleports': 'false', 'top': 'true'},
+            runs('record_pro', {'Two': 7000.5, 'Main': 1.0}))
+        overall, pro = await api.get_completions(_STEAMID64, mode)
+        assert [astuple(t) for t in overall.tiers] == [(tier, 2, 3, 8500)]
+        assert (overall.name, overall.points, overall.average) == (
+            'Overall', 17001, 8500)
+        assert [astuple(t) for t in pro.tiers] == [(pro_tier, 1, 3, 7000)]
+        assert (pro.name, pro.points, pro.average) == ('PRO', 7000, 7000)
+
 async def test_get_profile_of_unknown_player() -> None:
     async with _running() as (api, _):
         profile = await api.get_profile(_STEAMID64, Mode.CKZ)
@@ -431,6 +466,7 @@ _REQUESTS: list[tuple[str, Callable[[CS2API], Awaitable[object]]]] = [
     (_RECORDS_URL, lambda api: api.get_latest(_STEAMID64, Mode.CKZ)),
     (_RECORDS_URL, lambda api: api.get_wrs(_api_map())),
     (_PLAYER_URL, lambda api: api.get_profile(_STEAMID64, Mode.CKZ)),
+    (_RECORDS_URL, lambda api: api.get_completions(_STEAMID64, Mode.CKZ)),
 ]
 
 @pytest.mark.parametrize(('url', 'call'), _REQUESTS)

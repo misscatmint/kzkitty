@@ -44,6 +44,7 @@ _CHECKMATE: list[_CourseRow] = [(1, 'Main', 2, 2, 3, 4)]
 class _Filter(TypedDict):
     nub_tier: str
     pro_tier: str
+    state: str
 
 class _Course(TypedDict):
     name: str
@@ -232,6 +233,19 @@ def _remove_course(grotto: _CS2Map) -> None:
 def _reorder_courses(grotto: _CS2Map) -> None:
     courses = grotto['courses']
     courses[0], courses[1] = courses[1], courses[0]
+
+def _unrank_course(grotto: _CS2Map) -> None:
+    grotto['courses'][1]['filters']['vanilla']['state'] = 'unranked'
+
+async def test_updates_whether_cs2_courses_are_ranked() -> None:
+    async with _running() as web:
+        web.respond(_CS2_URL, _cs2_maps())
+        await _refresh(CS2API)
+        web.respond(_CS2_URL, _cs2_maps(_unrank_course))
+        assert await _refresh(CS2API) == (0, 1, 0)
+        assert await _refresh(CS2API) == (0, 0, 0)
+        course = await Course.get(map_id=2, course_id=2)
+        assert (course.state, course.vnl_state) == ('ranked', 'unranked')
 
 @pytest.mark.parametrize(('change', 'name', 'courses'), [
     (_rename_map, 'kz_new', _GROTTO),

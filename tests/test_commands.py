@@ -518,6 +518,53 @@ async def test_profile(option: dict[str, str], url: str, mode: str) -> None:
         assert '**Points**: 1,589,672' in reply.text
         assert '**Average**: 893' in reply.text
 
+async def test_profile_completions() -> None:
+    async with _running() as bot:
+        for map_id in range(1, 12):
+            await _add_csgo_map(f'kz_{map_id}', map_id, tier=1)
+        bot.web.respond_query(
+            _CSGO_RANKS, {'steamid64s': str(_STEAMID64)},
+            fixture('kztimerglobal/player_ranks.json'))
+        records = [record for map_id in range(1, 12) for record in json.loads(
+                       _csgo_records('record_pro', map_id=map_id, points=605))]
+        records += json.loads(_csgo_records('record_tp', map_id=1, points=90))
+        bot.web.respond_query(_CSGO_RECORDS,
+                              {'steamid64': str(_STEAMID64), 'stage': '0'},
+                              json.dumps(records))
+        reply = await bot.command('profile')
+        assert ('-# **TP** 1/12 `90 pts` `90 avg`\n'
+                f'-# `T1` `1/11` \U0001f7e9{'\u2b1b' * 9} `90 avg`\n'
+                f'-# `T2` ` 0/1` {'\u2b1b' * 10} ` 0 avg`\n'
+                '-# **PRO** 11/12 `6,655 pts` `605 avg`\n'
+                f'-# `T1` `11/11` {'\U0001f7e9' * 10} `605 avg`\n'
+                f'-# `T2` `  0/1` {'\u2b1b' * 10} `  0 avg`') in reply.text
+
+async def test_profile_completions_on_cs2() -> None:
+    async with _running(mode=Mode.CKZ) as bot:
+        for tier in (7, 8):
+            await Course.create(name=f'T{tier}', course_id=tier, map_id=2,
+                                tier=tier, pro_tier=tier, state='ranked')
+        runs = [run for name, points in (('T7', 500.0), ('T8', 9000.0))
+                for run in json.loads(_cs2_records(
+                    'record_tp', course={'name': name},
+                    nub_points=points))['values']]
+        bot.web.respond_query(_CS2_RECORDS, {'has_teleports': None},
+                              json.dumps({'values': runs}))
+        bot.web.respond_query(_CS2_RECORDS, {'has_teleports': 'false'},
+                              '{"values": []}')
+        reply = await bot.command('profile')
+        assert ('-# **Overall** 2/2 `9,500 pts` `4750 avg`\n'
+                f'-# `T7` `1/1` {'\U0001f7eb' * 10} ` 500 avg`\n'
+                f'-# `T8` `1/1` {'\U0001f7ea' * 10} `9000 avg`') in reply.text
+
+async def test_profile_without_completions() -> None:
+    async with _running() as bot:
+        bot.web.respond(_CSGO_RANKS, fixture('kztimerglobal/player_ranks.json'))
+        bot.web.respond(_CSGO_RECORDS, status=503)
+        reply = await bot.command('profile')
+        assert '**Points**: 1,589,672' in reply.text
+        assert 'avg' not in reply.text
+
 async def test_profile_on_cs2() -> None:
     async with _running(mode=Mode.CKZ) as bot:
         bot.web.respond(_CS2_PLAYER, fixture('cs2kz/player.json'))
@@ -745,13 +792,16 @@ async def test_reuses_recent_map_and_profile_results() -> None:
         _serve_wrs(bot)
         bot.web.respond(_CSGO_RANKS,
                         fixture('kztimerglobal/player_ranks.json'))
+        bot.web.respond_query(_CSGO_RECORDS, {'steamid64': str(_STEAMID64)},
+                              '[]')
         commands: list[tuple[str, dict[str, str]]] = [
             ('map', {'map': _CSGO_MAP}), ('profile', {})]
         replies = [await bot.command(name, options)
                    for name, options in commands * 2]
         assert replies[:2] == replies[2:]
         urls = [url for _, url in bot.web.requests]
-        assert urls.count(_CSGO_RECORDS) == 2
+        # Two WRs and the player's completions
+        assert urls.count(_CSGO_RECORDS) == 3
         assert urls.count(_CSGO_RANKS) == 1
         assert urls.count(_PROFILE) == 1
 

@@ -1,5 +1,6 @@
 """Slash command implementations"""
 
+import asyncio
 import logging
 from math import ceil
 from typing import Any, TYPE_CHECKING
@@ -12,8 +13,8 @@ if TYPE_CHECKING:
     from arc.abc.client import Client
 
 from kzkitty.api.a2s import QueryA2SError, QueryTimeoutError, get_a2s
-from kzkitty.api.kz import (APIError, APIHTTPError, APIMapAmbiguousError,
-                            APIMapError, api_for_mode)
+from kzkitty.api.kz import (API, APIError, APIHTTPError, APIMapAmbiguousError,
+                            APIMapError, CategoryCompletions, api_for_mode)
 from kzkitty.api.steam import (SteamError, SteamProfileNotFound,
                                SteamValueError, get_steam)
 from kzkitty.bot._admin import AdminError, register_admin
@@ -207,7 +208,15 @@ async def _slash_map(ctx: _Context, map_name: MapOption,
     component = map_component(api_map, wrs)
     await ctx.respond(component=component)
 
-@slash_command('profile', 'Show rank, point total, and point average',
+async def _get_completions(api: API, steamid64: int, mode: Mode
+                           ) -> list[CategoryCompletions]:
+    try:
+        return await api.get_completions(steamid64, mode)
+    except APIError:
+        _logger.exception('API error during completions lookup')
+        return []
+
+@slash_command('profile', 'Show rank, points and completions',
                autodefer=True)
 async def _slash_profile(ctx: _Context, mode_name: MaybeModeOption=None,
                          player_user: MaybePlayerOption=None) -> None:
@@ -215,8 +224,10 @@ async def _slash_profile(ctx: _Context, mode_name: MaybeModeOption=None,
     player = await _get_player(ctx, player_user)
     mode = player.mode if mode_name is None else Mode(mode_name)
     api = api_for_mode(mode)
-    profile = await api.get_profile(player.steamid64, mode)
-    component = await profile_component(profile, player,
+    profile, completions = await asyncio.gather(
+        api.get_profile(player.steamid64, mode),
+        _get_completions(api, player.steamid64, mode))
+    component = await profile_component(profile, completions, player,
                                         player_user or ctx.user)
     await ctx.respond(component=component)
 
