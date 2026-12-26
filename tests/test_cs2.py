@@ -379,18 +379,18 @@ async def test_get_wrs_without_records() -> None:
         assert await api.get_wrs(_api_map()) == []
 
 @pytest.mark.parametrize(('mode', 'rating', 'rank', 'points'), [
-    (Mode.CKZ, -10.0, Rank.NEW, -1),
+    (Mode.CKZ, -1.0, Rank.NEW, -1),
     (Mode.CKZ, 0.0, Rank.BEGINNER, 0),
-    (Mode.CKZ, 49999.0, Rank.BEGINNER, 4999),
-    (Mode.CKZ, 50000.0, Rank.CASUAL, 5000),
-    (Mode.CKZ, 100000.0, Rank.REGULAR, 10000),
-    (Mode.CKZ, 150000.0, Rank.SKILLED, 15000),
-    (Mode.CKZ, 200000.0, Rank.EXPERT, 20000),
-    (Mode.CKZ, 250000.0, Rank.SEMIPRO, 25000),
-    (Mode.CKZ, 300000.0, Rank.PRO, 30000),
-    (Mode.CKZ, 350000.0, Rank.MASTER, 35000),
-    (Mode.CKZ, 375000.0, Rank.LEGEND, 37500),
-    (Mode.VNL2, 150000.0, Rank.SKILLED, 15000),
+    (Mode.CKZ, 4999.9, Rank.BEGINNER, 4999),
+    (Mode.CKZ, 5000.0, Rank.CASUAL, 5000),
+    (Mode.CKZ, 10000.0, Rank.REGULAR, 10000),
+    (Mode.CKZ, 15000.0, Rank.SKILLED, 15000),
+    (Mode.CKZ, 20000.0, Rank.EXPERT, 20000),
+    (Mode.CKZ, 25000.0, Rank.SEMIPRO, 25000),
+    (Mode.CKZ, 30000.0, Rank.PRO, 30000),
+    (Mode.CKZ, 35000.0, Rank.MASTER, 35000),
+    (Mode.CKZ, 37500.0, Rank.LEGEND, 37500),
+    (Mode.VNL2, 15000.0, Rank.SKILLED, 15000),
 ])
 async def test_get_profile(mode: Mode, rating: float, rank: Rank,
                            points: int) -> None:

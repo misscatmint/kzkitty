@@ -518,9 +518,8 @@ class CS2API(API):
         except ValidationError as e:
             raise APIDataError('Malformed global API profile') from e
 
-        rating = {Mode.CKZ: profile.ckz_rating,
+        points = {Mode.CKZ: profile.ckz_rating,
                   Mode.VNL2: profile.vnl_rating}[mode]
-        points = rating / 10.0
         thresholds = [(37500.0, Rank.LEGEND),
                       (35000.0, Rank.MASTER),
                       (30000.0, Rank.PRO),

@@ -569,8 +569,8 @@ async def test_profile_on_cs2() -> None:
     async with _running(mode=Mode.CKZ) as bot:
         bot.web.respond(_CS2_PLAYER, fixture('cs2kz/player.json'))
         reply = await bot.command('profile')
-        assert '**Mode**: CKZ\n**Rank**: Beginner\n' in reply.text
-        assert '**Points**: 3,859' in reply.text
+        assert '**Mode**: CKZ\n**Rank**: Legend\n' in reply.text
+        assert '**Points**: 38,598' in reply.text
         assert 'Average' not in reply.text
 
 async def test_profile_of_another_player() -> None:
