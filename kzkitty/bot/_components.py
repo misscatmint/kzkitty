@@ -216,7 +216,7 @@ def _completions_text(completions: CategoryCompletions, mode: Mode) -> str:
                else _TIER_SQUARES)
     count_width = max(map(len, counts))
     average_width = max(map(len, averages))
-    summary = f'-# **{completions.name}** {finished}/{total}'
+    summary = f'-# **{completions.name}** · {finished}/{total}'
     # CS2KZ's profile points aren't a sum of run points.
     if mode not in {Mode.CKZ, Mode.VNL2}:
         summary += f' · {completions.points:,} pts'
