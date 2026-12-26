@@ -797,6 +797,16 @@ async def test_server_connect_link(csgo: bool) -> None:
         assert f'**IP**: [{game.address}]({link}) (Testville)' in reply.text
         assert ("*If CSGO isn't already open" in reply.text) == csgo
 
+@pytest.mark.parametrize('in_dm', [False, True])
+async def test_server_connect_link_if_saved_elsewhere(in_dm: bool) -> None:
+    async with (_running(public_url=_PUBLIC_URL) as bot,
+                run_a2s_server(A2SServer()) as game):
+        await _add_server(game.address, server_id=8)
+        bot.in_dm = in_dm
+        reply = await bot.command('server', {'address': game.address})
+        link = f'{_PUBLIC_URL}/connect/{game.address}'
+        assert f'**IP**: [{game.address}]({link})\n' in reply.text
+
 async def test_server_without_connect_link_if_not_saved() -> None:
     async with (_running(public_url=_PUBLIC_URL) as bot,
                 run_a2s_server(_csgo_server()) as game):

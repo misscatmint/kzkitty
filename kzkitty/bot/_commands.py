@@ -262,8 +262,11 @@ async def _slash_server(ctx: _Context, address: MaybeAddressOption=None
         else:
             if api_server is not None:
                 api_connected = api_server.connected
-    ip_link = (get_ip_link(db_server, server) if db_server is not None
-               else None)
+    # The sidecar accepts servers saved for any Discord server.
+    linked_server = (db_server
+                     or await Server.filter(address=address).first())
+    ip_link = (get_ip_link(linked_server, server)
+               if linked_server is not None else None)
     component = await server_component(server, api, api_map,
                                        location=location, show_time=False,
                                        api_up=api_up,
