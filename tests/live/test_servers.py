@@ -7,6 +7,7 @@ import pytest
 from kzkitty.api.a2s import QueryGame, get_a2s
 from kzkitty.bot._components import server_component
 from kzkitty.bot._lookup import get_server_map
+from kzkitty.bot._markdown import escape
 from kzkitty.dns import parse_address
 from tests.discord import texts
 from tests.live.services import run_clients
@@ -34,5 +35,5 @@ async def test_server(variable: str, default: str, game: QueryGame,
             api_connected=api_server.connected if api_server else None)
         payload, _ = component.build()
         text = '\n'.join(texts(dict(payload)))
-        assert f'## {server.name} ({label})' in text
+        assert f'## {escape(server.name)} ({label})' in text
         assert server.map_name in text
