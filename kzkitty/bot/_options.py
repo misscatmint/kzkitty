@@ -67,13 +67,13 @@ type MapOption = Annotated[str,
                                       autocomplete_with=_autocomplete_map)]
 type ModeOption = Annotated[str,
                              StrParams('Game mode', name='mode',
-                                       choices=[Mode.KZT, Mode.SKZ, Mode.VNL,
-                                                Mode.CKZ, Mode.VNL2])]
+                                       choices=[Mode.CKZ, Mode.KZT, Mode.SKZ,
+                                                Mode.VNL2, Mode.VNL])]
 type MaybeModeOption = Annotated[str | None,
                                   StrParams('Game mode', name='mode',
-                                            choices=[Mode.KZT, Mode.SKZ,
-                                                     Mode.VNL, Mode.CKZ,
-                                                     Mode.VNL2])]
+                                            choices=[Mode.CKZ, Mode.KZT,
+                                                     Mode.SKZ, Mode.VNL2,
+                                                     Mode.VNL])]
 type MaybePlayerOption = Annotated[User | None,
                                     UserParams('Player', name='player')]
 type TypeOption = Annotated[str,
