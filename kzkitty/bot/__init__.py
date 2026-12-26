@@ -8,7 +8,8 @@ if TYPE_CHECKING:
 from arc import GatewayClient, RESTClient
 from arc.abc.client import Client
 from arc.utils import IntervalLoop
-from hikari import GatewayBot, Intents, RESTBot
+from hikari import (ApplicationIntegrationType, GatewayBot, Intents,
+                    RESTBot)
 
 from kzkitty.api.a2s import close_a2s, init_a2s
 from kzkitty.api.kz import close_api, init_api
@@ -22,6 +23,9 @@ from kzkitty.models import close_db, import_default_servers, init_db
 type _Client = Client[Any]
 
 HEALTHCHECK_USER_AGENT = 'kzkitty-healthcheck'
+
+_INTEGRATION_TYPES = [ApplicationIntegrationType.GUILD_INSTALL,
+                      ApplicationIntegrationType.USER_INSTALL]
 
 _logger = logging.getLogger('kzkitty.bot')
 
@@ -75,7 +79,7 @@ def run(discord_token: str, db_url: str, refresh_db_hours: int=24,
     """Start the bot's main event loop (as a gateway bot)"""
     bot = GatewayBot(discord_token, intents=Intents.NONE, banner=None,
                      suppress_optimization_warning=True)
-    client = GatewayClient(bot)
+    client = GatewayClient(bot, integration_types=_INTEGRATION_TYPES)
     _setup(client, db_url, refresh_db_hours, refresh_server_mins, api_timeout,
            steam_timeout, a2s_timeout, public_url, alert_channel_id,
            alert_user_ids)
@@ -90,7 +94,7 @@ def runrest(host: str, port: int, discord_token: str, db_url: str,
     """Start the bot's main event loop (as a REST bot)"""
     bot = RESTBot(discord_token, banner=None,
                   suppress_optimization_warning=True)
-    client = RESTClient(bot)
+    client = RESTClient(bot, integration_types=_INTEGRATION_TYPES)
     _setup(client, db_url, refresh_db_hours, refresh_server_mins, api_timeout,
            steam_timeout, a2s_timeout, public_url, alert_channel_id,
            alert_user_ids)
