@@ -532,10 +532,10 @@ async def test_profile_completions() -> None:
                               {'steamid64': str(_STEAMID64), 'stage': '0'},
                               json.dumps(records))
         reply = await bot.command('profile')
-        assert ('-# **TP** 1/12 `90 pts` `90 avg`\n'
+        assert ('-# **TP** 1/12 · 90 pts · 90 avg\n'
                 f'-# `T1` `1/11` \U0001f7e9{'\u2b1b' * 9} `90 avg`\n'
                 f'-# `T2` ` 0/1` {'\u2b1b' * 10} ` 0 avg`\n'
-                '-# **PRO** 11/12 `6,655 pts` `605 avg`\n'
+                '-# **PRO** 11/12 · 6,655 pts · 605 avg\n'
                 f'-# `T1` `11/11` {'\U0001f7e9' * 10} `605 avg`\n'
                 f'-# `T2` `  0/1` {'\u2b1b' * 10} `  0 avg`') in reply.text
 
@@ -553,7 +553,7 @@ async def test_profile_completions_on_cs2() -> None:
         bot.web.respond_query(_CS2_RECORDS, {'has_teleports': 'false'},
                               '{"values": []}')
         reply = await bot.command('profile')
-        assert ('-# **Overall** 2/2 `9,500 pts` `4750 avg`\n'
+        assert ('-# **Overall** 2/2 · 9,500 pts · 4750 avg\n'
                 f'-# `T7` `1/1` {'\U0001f7eb' * 10} ` 500 avg`\n'
                 f'-# `T8` `1/1` {'\U0001f7ea' * 10} `9000 avg`') in reply.text
 

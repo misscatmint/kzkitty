@@ -216,8 +216,8 @@ def _completions_text(completions: CategoryCompletions, mode: Mode) -> str:
                else _TIER_SQUARES)
     count_width = max(map(len, counts))
     average_width = max(map(len, averages))
-    summary = (f'-# **{completions.name}** {finished}/{total} '
-               f'`{completions.points:,} pts` `{completions.average} avg`')
+    summary = (f'-# **{completions.name}** {finished}/{total} · '
+               f'{completions.points:,} pts · {completions.average} avg')
     lines = [f'-# `T{t.tier}` `{count:>{count_width}}` '
               f'{_completion_bar(t, squares)} '
               f'`{average:>{average_width}} avg`'
