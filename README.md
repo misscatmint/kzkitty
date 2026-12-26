@@ -106,7 +106,15 @@ standalone CS:GO app. Servers on the `csgo_legacy` beta branch of CS2 are
 shown with a note instead, since a link can't choose that branch.
 
 The sidecar is a second process that shows the bot as online (REST bots can't
-do this themselves) and serves the join links. Run it with:
+do this themselves) and serves its website:
+
+- `/` - redirects to the bot's install link
+- `/privacy` - privacy policy
+- `/terms` - terms of service
+- `/connect/...` - join links
+
+The privacy policy and terms (in `kzkitty/pages`) are for the bot run by
+catmint, so change them if you run your own. Run the sidecar with:
 
 ```sh
 KZKITTY_DB=sqlite://kzkitty.db KZKITTY_DISCORD_TOKEN=... \
@@ -213,12 +221,12 @@ Create `./caddy/Caddyfile`:
 
 ```
 kzkitty.example.com {
-	handle /connect/* {
-		reverse_proxy kzkitty-sidecar:8081
-	}
 	handle /interactions {
 		rewrite * /
 		reverse_proxy kzkitty:8080
+	}
+	handle {
+		reverse_proxy kzkitty-sidecar:8081
 	}
 }
 ```
@@ -232,6 +240,9 @@ docker compose up --build -d
 Finally, in the Discord developer portal, set the application's
 "Interactions Endpoint URL" to `https://kzkitty.example.com/interactions`.
 Discord checks the URL when you save it, so the bot must already be running.
+Set the terms of service and privacy policy URLs there too, to
+`https://kzkitty.example.com/terms` and
+`https://kzkitty.example.com/privacy`.
 
 If Caddy logs a permission error binding ports 80 or 443, add
 `sysctls: [net.ipv4.ip_unprivileged_port_start=0]` to the `caddy` service.

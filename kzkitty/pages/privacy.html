@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>kzkitty privacy policy</title>
+<style>
+:root { color-scheme: light dark; }
+body { font: 1rem/1.5 system-ui, sans-serif; max-width: 42rem;
+       margin: 2rem auto; padding: 0 1rem; }
+</style>
+</head>
+<body>
+<h1>Privacy policy</h1>
+<p>This covers the kzkitty Discord bot run by catmint. Anyone can run their own
+copy of kzkitty, and this policy doesn't cover those.</p>
+
+<h2>What's stored</h2>
+<p>If you use <code>/register</code>:</p>
+<ul>
+<li>your Discord user ID</li>
+<li>your Steam ID</li>
+<li>your default mode</li>
+</ul>
+<p>If a server's staff use <code>/setup</code>:</p>
+<ul>
+<li>the Discord server's ID</li>
+<li>the game servers they add (name, address, location and settings)</li>
+<li>the IDs of the channels used for status messages and alerts, and of the
+status messages</li>
+<li>the ID of the user or role to ping in alerts</li>
+</ul>
+<p>For each of those game servers, the bot also stores its latest response,
+which includes the in-game names of the players on it and how long they've
+been connected. Each new response replaces the last one.</p>
+<p>The bot doesn't read messages in your Discord server or DMs. It only gets the
+commands sent to it.</p>
+
+<h2>How it's used</h2>
+<p>This data is only used to run the bot's commands, status messages and alerts.
+It's never sold or used for ads.</p>
+<p>Once you register, anyone who can use the bot's commands with you can look up
+your times and profile, which shows your Steam name, avatar and a link to your
+KZ profile. In-game player names are shown by <code>/server</code> and in status
+messages.</p>
+
+<h2>What's shared</h2>
+<p>To look up your times and profile, the bot sends your Steam ID to:</p>
+<ul>
+<li><a href="https://steamcommunity.com">Steam</a></li>
+<li>the <a href="https://kztimerglobal.com">CS:GO global API</a></li>
+<li>the <a href="https://api.cs2kz.org">CS2 global API</a></li>
+</ul>
+<p>Your Discord user ID isn't sent to them. The bot's replies are sent through
+Discord, which has its own
+<a href="https://discord.com/privacy">privacy policy</a>.</p>
+
+<h2>How long it's kept</h2>
+<ul>
+<li>Your registration is kept until you use <code>/unregister</code>.</li>
+<li>What a Discord server's staff set up is kept until they remove it with
+<code>/setup</code>, or until about a week after the bot is removed from the server.</li>
+<li>Backups of the database are deleted after about two weeks, so deleted data
+can remain in them until then.</li>
+<li>Times, profiles and Steam names are kept in memory for up to three hours, so
+the bot doesn't have to look them up again for every command.</li>
+</ul>
+<p>The bot also keeps logs for fixing problems. These can include Steam IDs, the
+IDs of Discord servers and channels, game server addresses, and which browser
+was used to visit this website or open a join link. Logs have a size limit, so
+the oldest entries are deleted to make room for new ones. They're also deleted
+when the bot is updated.</p>
+
+<h2>Deleting your data</h2>
+<p>Use <code>/unregister</code> to delete your registration. For anything else, including
+questions, <a href="https://github.com/misscatmint/kzkitty/issues">open an issue</a>.
+Issues are public, so don't put anything private in them.</p>
+
+<h2>Changes</h2>
+<p>Changes to this policy are listed in its
+<a href="https://github.com/misscatmint/kzkitty/commits/main/kzkitty/pages/privacy.html">history</a>.
+See also the <a href="terms">terms of service</a>.</p>
+</body>
+</html>
