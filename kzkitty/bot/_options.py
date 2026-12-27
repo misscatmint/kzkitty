@@ -78,8 +78,6 @@ async def _autocomplete_map(data: AutocompleteData[_Client, str]
     """Autocomplete map names for slash commands"""
     # The text of a suggestion that was already picked has more than a name.
     name = (data.focused_value or '').lower().partition(' ')[0]
-    if len(name) < 3 or name in {'kz_', 'bkz', 'bkz_'}:
-        return {}
     maps = Map.filter(name__icontains=name)
     game = _chosen_game(data)
     if game is not None:
@@ -88,9 +86,13 @@ async def _autocomplete_map(data: AutocompleteData[_Client, str]
     mode = chosen_mode or await _default_mode(data)
     own_game_first = ('-is_cs2' if api_for_mode(mode).game == Game.CS2
                       else 'is_cs2')
-    db_maps = await maps.order_by('name', own_game_first).limit(25)
+    if 'kz_'.startswith(name) or 'bkz_'.startswith(name):
+        # Too many maps match to find one by name, so show the newest.
+        maps = maps.order_by(own_game_first, '-map_id')
+    else:
+        maps = maps.order_by('name', own_game_first)
     return {await _map_label(db_map, None, mode, chosen_mode is None):
-            map_key(db_map) for db_map in db_maps}
+            map_key(db_map) for db_map in await maps.limit(25)}
 
 async def _autocomplete_course(data: AutocompleteData[_Client, str]
                                ) -> dict[str, str]:

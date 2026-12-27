@@ -965,10 +965,8 @@ async def test_rejects_bad_signature() -> None:
         assert await Player.exists(user_id=CALLER.id)
 
 @pytest.mark.parametrize(('value', 'expected'), [
-    ('', []),
-    ('gr', []),
-    ('kz_', []),
-    ('BKZ_', []),
+    ('zzz', []),
+    ('gr', ['kz_grotto (CSGO)', 'kz_grotto (CS2)', 'kz_grove (CS2)']),
     ('GRO', ['kz_grotto (CSGO)', 'kz_grotto (CS2)', 'kz_grove (CS2)']),
     ('kz_grove (CKZ T4)', ['kz_grove (CS2)']),
     ('apr', [f'{_CSGO_MAP} (CSGO)']),
@@ -977,6 +975,20 @@ async def test_autocomplete_map(value: str, expected: list[str]) -> None:
     async with _running() as bot:
         await _add_cs2_map('kz_grove', 3)
         await _add_csgo_map(_CS2_MAP, 1)
+        assert await bot.autocomplete('map', 'map', value) == expected
+
+@pytest.mark.parametrize(('value', 'expected'), [
+    ('', ['kz_grove (CS2)', 'kz_grotto (CS2)', 'kz_new (CSGO)',
+          f'{_CSGO_MAP} (CSGO)']),
+    ('KZ', ['kz_grove (CS2)', 'kz_grotto (CS2)', 'kz_new (CSGO)',
+            f'{_CSGO_MAP} (CSGO)']),
+    ('bkz_', [f'{_CSGO_MAP} (CSGO)']),
+])
+async def test_autocomplete_newest_maps(value: str,
+                                        expected: list[str]) -> None:
+    async with _running(mode=Mode.CKZ) as bot:
+        await _add_cs2_map('kz_grove', 3)
+        await _add_csgo_map('kz_new', 201)
         assert await bot.autocomplete('map', 'map', value) == expected
 
 @pytest.mark.parametrize(('options', 'expected'), [
