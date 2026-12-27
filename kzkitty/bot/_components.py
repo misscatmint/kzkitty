@@ -15,7 +15,7 @@ from hikari.impl import (ContainerComponentBuilder,
                          ThumbnailComponentBuilder)
 
 from kzkitty.api.a2s import QueryAppID, QueryGame
-from kzkitty.api.kz import (API, APIMap, CategoryCompletions, Completion,
+from kzkitty.api.kz import (API, APIMap, CategoryCompletions,
                             PersonalBest, Profile, Rank)
 from kzkitty.api.steam import SteamError, get_steam
 from kzkitty.bot._markdown import escape, link
@@ -200,9 +200,6 @@ class _TierRow:
     bar: str
     average: str
 
-def _finished_points(maps: list[Completion]) -> list[float]:
-    return [m.points for m in maps if m.points is not None]
-
 def _average(points: list[float]) -> int:
     return int(sum(points) / len(points)) if points else 0
 
@@ -219,23 +216,18 @@ def _tier_rows(completions: CategoryCompletions) -> list[_TierRow]:
     """Graph the completions of each tier that has maps"""
     squares = ('🟩🟦🟨🟧🟫🟥🟪' if completions.max_tier == 7
                else '🟩🟦🟨🟨🟧🟫🟥🟪')
-    rows: list[_TierRow] = []
-    for tier, square in enumerate(squares, start=1):
-        maps = [m for m in completions.maps if m.tier == tier]
-        if maps:
-            points = _finished_points(maps)
-            rows.append(_TierRow(
-                tier, f'{len(points)}/{len(maps)}',
-                _completion_bar(square, len(points), len(maps)),
-                str(_average(points))))
-    return rows
+    return [_TierRow(t.tier, f'{len(t.points)}/{t.total}',
+                     _completion_bar(squares[t.tier - 1], len(t.points),
+                                     t.total),
+                     str(_average(t.points)))
+            for t in completions.tiers]
 
 def _completions_summary(completions: CategoryCompletions) -> str:
     """Show the totals of every tier, and how many runs are WRs or worth at
     least 90% or 80% of a WR's points (each is only counted once)"""
-    points = _finished_points(completions.maps)
-    summary = (f'-# **{completions.name}** · '
-               f'{len(points)}/{len(completions.maps)}')
+    points = [p for t in completions.tiers for p in t.points]
+    total = sum(t.total for t in completions.tiers)
+    summary = f'-# **{completions.name}** · {len(points)}/{total}'
     if completions.total_points is not None:
         summary += f' · {completions.total_points:,} pts'
     summary += f' · {_average(points):,} avg'
@@ -304,7 +296,7 @@ async def profile_component(profile: Profile,
 """
     container = _avatar_container(avatar_url, accent_color, body)
     graphs = [(_completions_summary(category), _tier_rows(category))
-              for category in completions if category.maps]
+              for category in completions if category.tiers]
     rows = [row for _, graph_rows in graphs for row in graph_rows]
     count_width = max((len(row.count) for row in rows), default=0)
     average_width = max((len(row.average) for row in rows), default=0)

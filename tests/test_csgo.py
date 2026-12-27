@@ -474,13 +474,14 @@ async def test_get_profile_without_ranks(mode: Mode, url: str) -> None:
                 profile.url) == (None, Rank.NEW, 0, 0, url)
 
 @pytest.mark.parametrize(('mode', 'api_mode', 'tp', 'pro'), [
-    (Mode.KZT, 'kz_timer', [(3, 800), (3, None)], [(4, 1000), (4, 500)]),
-    (Mode.SKZ, 'kz_simple', [(3, 800), (3, None)], [(4, 1000), (4, None)]),
-    (Mode.VNL, 'kz_vanilla', [(1, 800), (8, None)], [(1, 1000), (8, 500)]),
+    (Mode.KZT, 'kz_timer', [(3, 2, [800])], [(4, 2, [1000, 500])]),
+    (Mode.SKZ, 'kz_simple', [(3, 2, [800])], [(4, 2, [1000])]),
+    (Mode.VNL, 'kz_vanilla', [(1, 1, [800]), (8, 1, list[int]())],
+     [(1, 1, [1000]), (8, 1, [500])]),
 ])
 async def test_get_completions(mode: Mode, api_mode: str,
-                               tp: list[tuple[int, int | None]],
-                               pro: list[tuple[int, int | None]]) -> None:
+                               tp: list[tuple[int, int, list[int]]],
+                               pro: list[tuple[int, int, list[int]]]) -> None:
     records = [
         *json.loads(_record('record_tp', map_id=1, points=800)),
         *json.loads(_record('record_pro', map_id=1, points=1000)),
@@ -499,11 +500,11 @@ async def test_get_completions(mode: Mode, api_mode: str,
             'has_teleports': None,
         }, json.dumps(records))
         tps, pros = await api.get_completions(_STEAMID64, mode)
-        assert [astuple(m) for m in tps.maps] == tp
-        assert [astuple(m) for m in pros.maps] == pro
+        assert [astuple(t) for t in tps.tiers] == tp
+        assert [astuple(t) for t in pros.tiers] == pro
         assert (tps.name, tps.total_points) == ('TP', 800)
         assert (pros.name, pros.total_points) == (
-            'PRO', sum(points or 0 for _, points in pro))
+            'PRO', sum(sum(points) for _, _, points in pro))
 
 _REQUESTS: list[tuple[str, Callable[[CSGOAPI], Awaitable[object]]]] = [
     (_MAP_URL, lambda api: api.get_map(_NAME, Mode.KZT)),

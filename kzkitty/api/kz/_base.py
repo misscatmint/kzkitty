@@ -110,16 +110,19 @@ class Profile:
     url: str
 
 @dataclass
-class Completion:
-    """A map (or CS2 course), and the player's points if they finished it"""
+class TierCompletions:
+    """How many maps (or CS2 courses) a tier has, and the points of the
+    player's finished runs"""
     tier: int
-    points: float | None
+    total: int
+    points: list[float]
 
 @dataclass
 class CategoryCompletions:
-    """A player's TP, PRO or overall completions of every possible map"""
+    """A player's TP, PRO or overall completions of each possible tier that has
+    maps"""
     name: str
-    maps: list[Completion]
+    tiers: list[TierCompletions]
     max_tier: int
     point_scale: int
     total_points: int | None

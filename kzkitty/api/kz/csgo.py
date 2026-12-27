@@ -14,9 +14,9 @@ from kzkitty.api.kz._base import (API, MAP_TTL, PROFILE_TTL, RECORDS_TTL,
                                   STATUS_TTL, APIDataError, APIError,
                                   APIHTTPError, APIMap, APIMapAmbiguousError,
                                   APIMapError, APIMapNotFoundError,
-                                  CategoryCompletions, Completion, Rank,
+                                  CategoryCompletions, Rank,
                                   RefreshMapDBResult, PersonalBest, Profile,
-                                  Server)
+                                  Server, TierCompletions)
 from kzkitty.cache import ttl_cache
 from kzkitty.models import Game, Map, Mode, Type
 
@@ -646,10 +646,15 @@ class CSGOAPI(API):
         categories: list[CategoryCompletions] = []
         for name, map_tiers, points in (('TP', tiers, tp_points),
                                         ('PRO', pro_tiers, pro_points)):
-            maps = [Completion(tier, points.get(map_id))
-                    for map_id, tier in map_tiers.items()
-                    if tier is not None and tier <= max_possible_tier]
-            total = int(sum(m.points for m in maps if m.points is not None))
-            categories.append(CategoryCompletions(name, maps, max_tier, 1000,
-                                                  total))
+            completions: list[TierCompletions] = []
+            for tier in range(1, max_possible_tier + 1):
+                map_ids = [map_id for map_id, map_tier in map_tiers.items()
+                           if map_tier == tier]
+                if map_ids:
+                    completions.append(TierCompletions(
+                        tier, len(map_ids),
+                        [points[m] for m in map_ids if m in points]))
+            total = int(sum(sum(t.points) for t in completions))
+            categories.append(CategoryCompletions(name, completions, max_tier,
+                                                  1000, total))
         return categories

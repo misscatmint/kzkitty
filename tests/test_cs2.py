@@ -431,11 +431,10 @@ async def test_get_completions(mode: Mode, api_mode: str, tier: int,
             _RECORDS_URL, {**query, 'has_teleports': 'false', 'top': 'true'},
             runs('record_pro', {'Two': 7000.5, 'Main': 1.0}))
         overall, pro = await api.get_completions(_STEAMID64, mode)
-        assert [astuple(c) for c in overall.maps] == [
-            (tier, 9000.5), (tier, 8000.5), (tier, None)]
+        assert [astuple(t) for t in overall.tiers] == [
+            (tier, 3, [9000.5, 8000.5])]
         assert (overall.name, overall.total_points) == ('Overall', None)
-        assert [astuple(c) for c in pro.maps] == [
-            (pro_tier, None), (pro_tier, 7000.5), (pro_tier, None)]
+        assert [astuple(t) for t in pro.tiers] == [(pro_tier, 3, [7000.5])]
         assert (pro.name, pro.total_points) == ('PRO', None)
 
 async def test_get_profile_of_unknown_player() -> None:
