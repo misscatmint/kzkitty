@@ -337,6 +337,21 @@ async def test_get_latest(tp_type: Type, has_teleports: str | None) -> None:
         assert (pb.map.name, pb.map.course, pb.map.mode, pb.map.tier) == (
             'kz_grotto', 'Main Extra', Mode.VNL2, 8)
 
+async def test_get_recent() -> None:
+    async with _running() as (api, web):
+        await _add_map()
+        values = [json.loads(text)['values'][0] for text in (
+            _records('record_pro', course={'name': 'Main Extra'}),
+            _records('record_tp'))]
+        web.respond_query(_RECORDS_URL, {
+            'mode': 'classic', 'top': 'true', 'limit': '3',
+            'player': str(_STEAMID64), 'has_teleports': None,
+            'sort_by': 'submission-date', 'sort_order': 'descending',
+        }, json.dumps({'values': values}))
+        pbs = await api.get_recent(_STEAMID64, Mode.CKZ, 3)
+        assert [(pb.map.course, pb.teleports, pb.place) for pb in pbs] == [
+            ('Main Extra', 0, 1), ('Main', 2, 11)]
+
 async def test_get_latest_without_record() -> None:
     async with _running() as (api, web):
         web.respond(_RECORDS_URL, '{"values": []}')

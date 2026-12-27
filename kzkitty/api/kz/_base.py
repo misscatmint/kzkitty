@@ -192,6 +192,15 @@ class API(ABC):
         ...
 
     @abstractmethod
+    async def get_recent(self, steamid64: int, mode: Mode, limit: int,
+                         tp_type: Type=Type.ANY) -> list[Record]:
+        """Get a player's most recent personal bests, newest first.
+
+        In CS:GO, these have no places, which take a request each.
+        """
+        ...
+
+    @abstractmethod
     async def get_latest(self, steamid64: int, mode: Mode,
                          tp_type: Type=Type.ANY) -> Record | None:
         ...

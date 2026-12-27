@@ -513,24 +513,32 @@ class CSGOAPI(API):
         return pbs[0]
 
     @override
-    async def get_latest(self, steamid64: int, mode: Mode,
-                         tp_type: Type=Type.ANY) -> Record | None:
+    async def get_recent(self, steamid64: int, mode: Mode, limit: int,
+                         tp_type: Type=Type.ANY) -> list[Record]:
         records = await self._records_for_steamid64(steamid64, mode, tp_type,
                                                     stage=0)
         records.sort(key=lambda r: r.created_on, reverse=True)
+        pbs: list[Record] = []
         for record in records:
-            # The API leaves out some map names (such as for removed maps).
-            map_name = record.map_name
-            if map_name is not None:
+            if len(pbs) == limit:
                 break
-        else:
-            return None
+            # The API leaves out some map names (such as for removed maps).
+            if record.map_name is None:
+                continue
+            try:
+                api_map = await self.get_map(record.map_name, mode)
+            except APIMapError as e:
+                raise APIDataError('Invalid map name from API PB') from e
+            pbs.append(_to_record(record, api_map))
+        return pbs
 
-        try:
-            api_map = await self.get_map(map_name, mode)
-        except APIMapError as e:
-            raise APIDataError('Invalid map name from API PB') from e
-        pb = _to_record(record, api_map)
+    @override
+    async def get_latest(self, steamid64: int, mode: Mode,
+                         tp_type: Type=Type.ANY) -> Record | None:
+        pbs = await self.get_recent(steamid64, mode, 1, tp_type)
+        if not pbs:
+            return None
+        pb = pbs[0]
         try:
             pb.place = await self._place_for_pb(pb)
         except APIError:

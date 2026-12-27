@@ -389,6 +389,19 @@ async def test_get_latest_picks_newest_of_one_type() -> None:
         assert pb is not None
         assert (pb.id, pb.place) == (_TP_ID, None)
 
+async def test_get_recent() -> None:
+    async with _running() as (api, web):
+        await _add_map()
+        web.respond(_RECORDS_URL, _join(*(
+            _record('record_tp', id=i, created_on=f'202{i}-01-01T00:00:00',
+                    map_name=None if i == 4 else _NAME)
+            for i in (2, 5, 1, 4, 3))))
+        pbs = await api.get_recent(_STEAMID64, Mode.KZT, 3)
+        assert [(pb.id, pb.map.tier, pb.place) for pb in pbs] == [
+            (5, 3, None), (3, 3, None), (2, 3, None)]
+        # Places aren't looked up.
+        assert len(web.requests) == 1
+
 async def test_get_latest_without_record() -> None:
     async with _running() as (api, web):
         _serve_latest(web, '[]', '[]')

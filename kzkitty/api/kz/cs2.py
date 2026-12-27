@@ -294,13 +294,14 @@ class CS2API(API):
 
         return RefreshMapDBResult(new, updated, deleted)
 
-    async def _top_record(self, mode: Mode, latest: bool=True,
-                          steamid64: int | None=None,
-                          api_map: APIMap | None=None,
-                          tp_type: Type | None=None) -> _APIRecord | None:
+    async def _top_records(self, mode: Mode, latest: bool=True,
+                           steamid64: int | None=None,
+                           api_map: APIMap | None=None,
+                           tp_type: Type | None=None, limit: int=1
+                           ) -> list[_APIRecord]:
         api_mode_id = {Mode.CKZ: 'classic', Mode.VNL2: 'vanilla'}[mode]
         params: dict[str, str] = {'mode': api_mode_id, 'top': 'true',
-                                  'limit': '1'}
+                                  'limit': str(limit)}
         if steamid64 is not None:
             params['player'] = str(steamid64)
         if api_map is not None:
@@ -330,10 +331,9 @@ class CS2API(API):
             raise APIHTTPError("Couldn't get global API PBs") from e
 
         try:
-            records = _APIRecordResults.model_validate_json(json)
+            return _APIRecordResults.model_validate_json(json).values
         except ValidationError as e:
             raise APIDataError('Malformed global API PBs') from e
-        return records.values[0] if records.values else None
 
     async def _fetch_map(self, name: str) -> _APIMap | None:
         url = f'https://api.cs2kz.org/maps/{quote(name)}'
@@ -425,39 +425,35 @@ class CS2API(API):
     @override
     async def get_pb(self, steamid64: int, api_map: APIMap,
                      tp_type: Type=Type.ANY) -> Record | None:
-        record = await self._top_record(mode=api_map.mode,
-                                        steamid64=steamid64, api_map=api_map,
-                                        tp_type=tp_type)
-        if record is None:
-            return None
-        return _to_record(record, api_map)
+        records = await self._top_records(mode=api_map.mode,
+                                          steamid64=steamid64, api_map=api_map,
+                                          tp_type=tp_type)
+        return _to_record(records[0], api_map) if records else None
+
+    @override
+    async def get_recent(self, steamid64: int, mode: Mode, limit: int,
+                         tp_type: Type=Type.ANY) -> list[Record]:
+        records = await self._top_records(mode=mode, steamid64=steamid64,
+                                          tp_type=tp_type, limit=limit)
+        return [_to_record(record, await self.get_map(
+                    record.map.name, mode, course=record.course.name))
+                for record in records]
 
     @override
     async def get_latest(self, steamid64: int, mode: Mode,
                          tp_type: Type=Type.ANY) -> Record | None:
-        record = await self._top_record(mode=mode, steamid64=steamid64,
-                                        tp_type=tp_type)
-        if record is None:
-            return None
-        api_map = await self.get_map(record.map.name, mode,
-                                     course=record.course.name)
-        return _to_record(record, api_map)
+        pbs = await self.get_recent(steamid64, mode, 1, tp_type)
+        return pbs[0] if pbs else None
 
     @override
     async def get_wrs(self, api_map: APIMap) -> list[Record]:
-        record = await self._top_record(mode=api_map.mode, api_map=api_map,
-                                        latest=False)
-        if record is None:
-            return []
-        pbs = [_to_record(record, api_map)]
-        if record.pro_rank is not None:
-            return pbs
-        pro_record = await self._top_record(mode=api_map.mode,
-                                            api_map=api_map, tp_type=Type.PRO,
-                                            latest=False)
-        if pro_record is not None:
-            pbs.append(_to_record(pro_record, api_map))
-        return pbs
+        records = await self._top_records(mode=api_map.mode, api_map=api_map,
+                                          latest=False)
+        if records and records[0].pro_rank is None:
+            records += await self._top_records(mode=api_map.mode,
+                                               api_map=api_map,
+                                               tp_type=Type.PRO, latest=False)
+        return [_to_record(record, api_map) for record in records]
 
     @override
     async def get_profile(self, steamid64: int, mode: Mode) -> Profile:

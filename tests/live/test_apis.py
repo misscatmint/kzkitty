@@ -30,7 +30,11 @@ async def test_map_and_records(mode: Mode, name: str) -> None:
         assert pb is not None
         assert pb.steamid64 == wr.steamid64
         assert pb.time <= wr.time
-        assert await api.get_latest(wr.steamid64, mode) is not None
+        latest = await api.get_latest(wr.steamid64, mode)
+        assert latest is not None
+        recent = await api.get_recent(wr.steamid64, mode, 5)
+        assert recent[0].id == latest.id
+        assert len(recent) == 5
         assert (await api.get_profile(wr.steamid64, mode)).points > 0
 
 @pytest.mark.parametrize(('mode', 'name'), [
