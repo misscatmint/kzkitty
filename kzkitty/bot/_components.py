@@ -358,7 +358,7 @@ async def profile_component(api: API, profile: Profile,
 def _wr_info(pb: Record, *, show_pro: bool=False) -> str:
     player_name = pb.player_name or str(pb.steamid64)
     info = (f'{_formattime(pb.time)} by {link(player_name, pb.player_url)} '
-            f'on <t:{int(pb.date.timestamp())}>')
+            f'on <t:{int(pb.date.timestamp())}:d>')
     if pb.teleports:
         info += f' ({_teleports(pb)})'
     elif show_pro:

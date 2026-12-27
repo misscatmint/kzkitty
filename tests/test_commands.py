@@ -500,9 +500,9 @@ async def test_map(mode: Mode | None, option: dict[str, str], tier: str,
         assert tier in reply.text
         assert re.search(
             r'\*\*TP WR\*\*: 2:59\.953 by \[Kitty\]\(.+\) '
-            r'on <t:\d+> \(5 TPs\)\n'
+            r'on <t:\d+:d> \(5 TPs\)\n'
             r'\*\*PRO WR\*\*: 2:49\.422 by \[Cat\]\(.+\) '
-            r'on <t:\d+>\n', reply.text)
+            r'on <t:\d+:d>\n', reply.text)
 
 @pytest.mark.parametrize(('mappers', 'expected'), [
     ([], None),
@@ -559,7 +559,7 @@ async def test_map_of_cs2_course() -> None:
         assert '4 · Advanced (CKZ)' in reply.text
         assert re.search(
             r'\*\*WR\*\*: 1:11\.719 by \[Cat\]\(.+\) '
-            r'on <t:\d+> \(PRO\)\n', reply.text)
+            r'on <t:\d+:d> \(PRO\)\n', reply.text)
 
 @pytest.mark.parametrize(('mode', 'name', 'tiers', 'expected'), [
     (Mode.KZT, 'vnl_map', (2, 3), '3 · Medium (VNL)'),
