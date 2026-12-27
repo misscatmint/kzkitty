@@ -433,9 +433,9 @@ async def test_get_completions(mode: Mode, api_mode: str, tier: int,
         overall, pro = await api.get_completions(_STEAMID64, mode)
         assert [astuple(t) for t in overall.tiers] == [(tier, 2, 3, 8500)]
         assert (overall.name, overall.points, overall.average) == (
-            'Overall', 17001, 8500)
+            'Overall', None, 8500)
         assert [astuple(t) for t in pro.tiers] == [(pro_tier, 1, 3, 7000)]
-        assert (pro.name, pro.points, pro.average) == ('PRO', 7000, 7000)
+        assert (pro.name, pro.points, pro.average) == ('PRO', None, 7000)
 
 async def test_get_profile_of_unknown_player() -> None:
     async with _running() as (api, _):

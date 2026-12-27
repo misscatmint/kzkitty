@@ -205,26 +205,25 @@ def _completion_bar(completions: TierCompletions, squares: str) -> str:
 def _tier_count(completions: TierCompletions) -> str:
     return f'{completions.finished}/{completions.total}'
 
-def _completions_text(completions: CategoryCompletions, mode: Mode,
-                      count_width: int, average_width: int) -> str:
+def _completions_text(completions: CategoryCompletions, count_width: int,
+                      average_width: int) -> str:
     """Graph the completions of each tier"""
     tiers = completions.tiers
     finished = sum(t.finished for t in tiers)
     total = sum(t.total for t in tiers)
     squares = ('🟩🟦🟨🟧🟫🟥🟪' if completions.max_tier == 7
                else '🟩🟦🟨🟨🟧🟫🟥🟪')
-    is_cs2 = mode in {Mode.CKZ, Mode.VNL2}
     summary = f'-# **{completions.name}** · {finished}/{total}'
-    # CS2KZ's profile points aren't a sum of run points.
-    if not is_cs2:
+    if completions.points is not None:
         summary += f' · {completions.points:,} pts'
     summary += f' · {completions.average:,} avg'
     if completions.wrs or completions.over_90 or completions.over_80:
-        over_90, over_80 = (('9,000+', '8,000+') if is_cs2
-                            else ('900+', '800+'))
+        over_90 = completions.point_scale - (completions.point_scale // 10)
+        over_80 = completions.point_scale - (completions.point_scale // 10
+                                             * 2)
         summary += (f'\n-# :first_place: WRs: {completions.wrs} · '
-                    f':fire: {over_90}: {completions.over_90} · '
-                    f':sparkles: {over_80}: {completions.over_80}')
+                    f':fire: {over_90:,}+: {completions.over_90} · '
+                    f':sparkles: {over_80:,}+: {completions.over_80}')
     lines = [f'-# `T{t.tier}` `{_tier_count(t):>{count_width}}` '
              f'{_completion_bar(t, squares)} '
              f'`{t.average:>{average_width}} avg`' for t in tiers]
@@ -287,8 +286,7 @@ async def profile_component(profile: Profile,
     for category in completions:
         if category.tiers:
             container.add_text_display(
-                _completions_text(category, profile.mode, count_width,
-                                  average_width))
+                _completions_text(category, count_width, average_width))
     return container
 
 def _wr_time(pb: PersonalBest) -> str:

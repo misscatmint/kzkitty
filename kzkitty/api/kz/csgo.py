@@ -641,6 +641,7 @@ class CSGOAPI(API):
                                 else m.pro_tier)
                      for m in db_maps}
         max_tier = 10 if mode == Mode.VNL else 7
-        return [category_completions('TP', tiers, max_tier, tp_points, 1000),
+        return [category_completions('TP', tiers, max_tier, tp_points, 1000,
+                                     True),
                 category_completions('PRO', pro_tiers, max_tier, pro_points,
-                                     1000)]
+                                     1000, True)]

@@ -128,7 +128,8 @@ class CategoryCompletions:
     name: str
     tiers: list[TierCompletions]
     max_tier: int
-    points: int
+    points: int | None
+    point_scale: int
     average: int
     wrs: int
     over_90: int
@@ -141,7 +142,8 @@ def category_completions[K: Hashable](name: str,
                                       tiers: Mapping[K, int | None],
                                       max_tier: int,
                                       points: Mapping[K, float],
-                                      point_scale: int
+                                      point_scale: int,
+                                      point_sums: bool
                                       ) -> CategoryCompletions:
     """Count completions from the tier of every map (or course), the points of
     every finished one, and the points of a WR"""
@@ -155,10 +157,11 @@ def category_completions[K: Hashable](name: str,
         tier_list.append(TierCompletions(tier, len(tier_finished), len(keys),
                                          _average(tier_finished)))
         finished += tier_finished
+    total = int(sum(finished)) if point_sums else None
     wrs = sum(p >= point_scale for p in finished)
     over_90 = sum(p >= point_scale * 0.9 for p in finished) - wrs
     over_80 = sum(p >= point_scale * 0.8 for p in finished) - wrs - over_90
-    return CategoryCompletions(name, tier_list, max_tier, int(sum(finished)),
+    return CategoryCompletions(name, tier_list, max_tier, total, point_scale,
                                _average(finished), wrs, over_90, over_80)
 
 @dataclass
