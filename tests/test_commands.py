@@ -225,7 +225,7 @@ async def test_pb(options: dict[str, str], time: str, teleports: int | None,
         reply = await bot.command('pb', {'map': _CSGO_MAP, **options})
         assert (reply.type, reply.ephemeral) == (MESSAGE, False)
         assert f'on [{_CSGO_MAP}](https://kzgo.eu/maps/' in reply.text
-        assert '**Tier**: 2 - Easy (KZT)' in reply.text
+        assert '**Tier**: 2 · Easy (KZT)' in reply.text
         assert f'**Time**: {time}\n' in reply.text
         assert '**Points**: 1,000' in reply.text
         if teleports is None:
@@ -249,7 +249,7 @@ async def test_pb_in_csgo_mode(mode: Mode, option: dict[str, str],
 @pytest.mark.parametrize(('options', 'query', 'tier'), [
     ({}, {'mode': 'classic', 'course': 'Main'}, '(CKZ)'),
     ({'mode': 'VNL (CS2)', 'course': 'gard'},
-     {'mode': 'vanilla', 'course': 'Garden'}, '6 - Very Hard (VNL)'),
+     {'mode': 'vanilla', 'course': 'Garden'}, '6 · Very Hard (VNL)'),
     ({'type': 'TP'}, {'has_teleports': 'true'}, '(CKZ)'),
     ({'type': 'PRO'}, {'has_teleports': 'false'}, '(CKZ)'),
 ])
@@ -266,8 +266,8 @@ async def test_pb_on_cs2(options: dict[str, str], query: dict[str, str],
         assert '**Time**: 1:11.719 (#1)' in reply.text
 
 @pytest.mark.parametrize(('record', 'tier'), [
-    ('record_tp', '**Tier**: 3 - Medium'),
-    ('record_pro', '**Tier**: 5 - Hard'),
+    ('record_tp', '**Tier**: 3 · Medium'),
+    ('record_pro', '**Tier**: 5 · Hard'),
 ])
 async def test_pb_tier_of_run_type(record: str, tier: str) -> None:
     async with _running(mode=Mode.CKZ) as bot:
@@ -476,9 +476,9 @@ async def test_no_times_found(command: str, mode: Mode, records: str,
         _assert_private(await bot.command(command, options), 'No times found')
 
 @pytest.mark.parametrize(('mode', 'option', 'tier', 'url'), [
-    (None, {}, '2 - Easy (KZT)', f'https://kzgo.eu/maps/{_CSGO_MAP}?kzt'),
+    (None, {}, '2 · Easy (KZT)', f'https://kzgo.eu/maps/{_CSGO_MAP}?kzt'),
     (Mode.SKZ, {}, '(SKZ)', f'https://kzgo.eu/maps/{_CSGO_MAP}?skz'),
-    (Mode.SKZ, {'mode': 'VNL (CSGO)'}, '3 - Medium (VNL)',
+    (Mode.SKZ, {'mode': 'VNL (CSGO)'}, '3 · Medium (VNL)',
      f'https://vnlkz.com/#/map/{_CSGO_MAP}'),
 ])
 async def test_map(mode: Mode | None, option: dict[str, str], tier: str,
@@ -525,13 +525,13 @@ async def test_map_of_cs2_course() -> None:
         reply = await bot.command('map', {'map': _CS2_MAP,
                                           'course': 'Garden'})
         assert '**Course**: Garden' in reply.text
-        assert '4 - Advanced (CKZ)' in reply.text
+        assert '4 · Advanced (CKZ)' in reply.text
         assert '**WR**: 1:11.719 by [Cat](' in reply.text
 
 @pytest.mark.parametrize(('mode', 'name', 'tiers', 'expected'), [
-    (Mode.KZT, 'vnl_map', (2, 3), '3 - Medium (VNL)'),
-    (Mode.VNL, 'kz_hard', (2, 10), '2 - Easy (KZT)'),
-    (Mode.VNL, 'kz_hard', (2, 3), '3 - Medium (VNL)'),
+    (Mode.KZT, 'vnl_map', (2, 3), '3 · Medium (VNL)'),
+    (Mode.VNL, 'kz_hard', (2, 10), '2 · Easy (KZT)'),
+    (Mode.VNL, 'kz_hard', (2, 3), '3 · Medium (VNL)'),
 ])
 async def test_map_impossible_in_own_mode(mode: Mode, name: str,
                                           tiers: tuple[int, int],
@@ -542,8 +542,8 @@ async def test_map_impossible_in_own_mode(mode: Mode, name: str,
         assert expected in reply.text
 
 @pytest.mark.parametrize(('option', 'expected'), [
-    ({}, '2 - Easy (VNL)'),
-    ({'mode': 'CKZ'}, '10 - Impossible (CKZ)'),
+    ({}, '2 · Easy (VNL)'),
+    ({'mode': 'CKZ'}, '10 · Impossible (CKZ)'),
 ])
 async def test_map_impossible_on_cs2(option: dict[str, str],
                                      expected: str) -> None:
@@ -556,7 +556,7 @@ async def test_map_impossible_in_both_modes_keeps_own() -> None:
     async with _running(mode=Mode.CKZ) as bot:
         await _add_cs2_map('kz_hard', 3, tier=10, vnl_tier=10)
         reply = await bot.command('map', {'map': 'kz_hard'})
-        assert '10 - Impossible (CKZ)' in reply.text
+        assert '10 · Impossible (CKZ)' in reply.text
 
 @pytest.mark.parametrize('command', ['map', 'pb'])
 async def test_map_not_found(command: str) -> None:

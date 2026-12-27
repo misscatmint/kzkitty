@@ -119,9 +119,9 @@ def _tier_info(api_map: APIMap, tp_type: Type=Type.ANY) -> str | None:
                                                    api_map.mode)
     if (tp_type == Type.ANY and api_map.tier is not None and
         api_map.pro_tier is not None and api_map.tier != api_map.pro_tier):
-        info = f'**TP Tier**: {api_map.tier} - {api_map.tier_name} ({mode})'
+        info = f'**TP Tier**: {api_map.tier} · {api_map.tier_name} ({mode})'
         info += f"""
-**PRO Tier**: {api_map.pro_tier} - {api_map.pro_tier_name} ({mode})"""
+**PRO Tier**: {api_map.pro_tier} · {api_map.pro_tier_name} ({mode})"""
         return info
     if tp_type == Type.PRO and api_map.pro_tier is not None:
         tier: int | None = api_map.pro_tier
@@ -130,7 +130,7 @@ def _tier_info(api_map: APIMap, tp_type: Type=Type.ANY) -> str | None:
         tier = api_map.tier
         tier_name = api_map.tier_name
     if tier is not None:
-        return f'**Tier**: {tier} - {tier_name} ({mode})'
+        return f'**Tier**: {tier} · {tier_name} ({mode})'
     else:
         return None
 
