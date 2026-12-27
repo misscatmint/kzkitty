@@ -216,11 +216,18 @@ def _completions_text(completions: CategoryCompletions, mode: Mode,
     total = sum(t.total for t in tiers)
     squares = (_KZT_SKZ_TIER_SQUARES if mode in {Mode.KZT, Mode.SKZ}
                else _TIER_SQUARES)
+    is_cs2 = mode in {Mode.CKZ, Mode.VNL2}
     summary = f'-# **{completions.name}** · {finished}/{total}'
     # CS2KZ's profile points aren't a sum of run points.
-    if mode not in {Mode.CKZ, Mode.VNL2}:
+    if not is_cs2:
         summary += f' · {completions.points:,} pts'
     summary += f' · {completions.average:,} avg'
+    if completions.wrs or completions.over_90 or completions.over_80:
+        over_90, over_80 = (('9,000+', '8,000+') if is_cs2
+                            else ('900+', '800+'))
+        summary += (f'\n-# :first_place: WRs: {completions.wrs} · '
+                    f':fire: {over_90}: {completions.over_90} · '
+                    f':sparkles: {over_80}: {completions.over_80}')
     lines = [f'-# `T{t.tier}` `{_tier_count(t):>{count_width}}` '
              f'{_completion_bar(t, squares)} '
              f'`{t.average:>{average_width}} avg`' for t in tiers]

@@ -640,5 +640,5 @@ class CSGOAPI(API):
         pro_tiers = {m.map_id: (m.vnl_pro_tier if mode == Mode.VNL
                                 else m.pro_tier)
                      for m in db_maps}
-        return [category_completions('TP', tiers, tp_points),
-                category_completions('PRO', pro_tiers, pro_points)]
+        return [category_completions('TP', tiers, tp_points, 1000),
+                category_completions('PRO', pro_tiers, pro_points, 1000)]

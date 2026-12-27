@@ -123,21 +123,26 @@ class TierCompletions:
 @dataclass
 class CategoryCompletions:
     """A player's TP, PRO or overall completions of each tier that has maps,
-    and their total and average points"""
+    their total and average points, and how many are WRs or worth at least 90%
+    or 80% of a WR's points (each is only counted once)"""
     name: str
     tiers: list[TierCompletions]
     points: int
     average: int
+    wrs: int
+    over_90: int
+    over_80: int
 
 def _average(points: list[float]) -> int:
     return int(sum(points) / len(points)) if points else 0
 
 def category_completions[K: Hashable](name: str,
                                       tiers: Mapping[K, int | None],
-                                      points: Mapping[K, float]
+                                      points: Mapping[K, float],
+                                      point_scale: int
                                       ) -> CategoryCompletions:
-    """Count completions from the tier of every map (or course) and the points
-    of every finished one"""
+    """Count completions from the tier of every map (or course), the points of
+    every finished one, and the points of a WR"""
     tier_list: list[TierCompletions] = []
     finished: list[float] = []
     for tier in range(1, _MAX_POSSIBLE_TIER + 1):
@@ -148,8 +153,11 @@ def category_completions[K: Hashable](name: str,
         tier_list.append(TierCompletions(tier, len(tier_finished), len(keys),
                                          _average(tier_finished)))
         finished += tier_finished
+    wrs = sum(p >= point_scale for p in finished)
+    over_90 = sum(p >= point_scale * 0.9 for p in finished) - wrs
+    over_80 = sum(p >= point_scale * 0.8 for p in finished) - wrs - over_90
     return CategoryCompletions(name, tier_list, int(sum(finished)),
-                               _average(finished))
+                               _average(finished), wrs, over_90, over_80)
 
 @dataclass
 class Server:

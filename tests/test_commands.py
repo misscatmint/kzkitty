@@ -525,8 +525,10 @@ async def test_profile_completions() -> None:
         bot.web.respond_query(
             _CSGO_RANKS, {'steamid64s': str(_STEAMID64)},
             fixture('kztimerglobal/player_ranks.json'))
-        records = [record for map_id in range(1, 12) for record in json.loads(
-                       _csgo_records('record_pro', map_id=map_id, points=605))]
+        pro_points = [1000, 999, 900, 899, 800, 799, 605, 605, 605, 605, 605]
+        records = [record for map_id, points in enumerate(pro_points, start=1)
+                   for record in json.loads(_csgo_records(
+                       'record_pro', map_id=map_id, points=points))]
         records += json.loads(_csgo_records('record_tp', map_id=1, points=90))
         bot.web.respond_query(_CSGO_RECORDS,
                               {'steamid64': str(_STEAMID64), 'stage': '0'},
@@ -535,8 +537,10 @@ async def test_profile_completions() -> None:
         assert ('-# **TP** · 1/12 · 90 pts · 90 avg\n'
                 f'-# `T1` ` 1/11` \U0001f7e9{'\u2b1b' * 9} ` 90 avg`\n'
                 f'-# `T2` `  0/1` {'\u2b1b' * 10} `  0 avg`\n'
-                '-# **PRO** · 11/12 · 6,655 pts · 605 avg\n'
-                f'-# `T1` `11/11` {'\U0001f7e9' * 10} `605 avg`\n'
+                '-# **PRO** · 11/12 · 8,422 pts · 765 avg\n'
+                '-# :first_place: WRs: 1 · :fire: 900+: 2 · '
+                ':sparkles: 800+: 2\n'
+                f'-# `T1` `11/11` {'\U0001f7e9' * 10} `765 avg`\n'
                 f'-# `T2` `  0/1` {'\u2b1b' * 10} `  0 avg`') in reply.text
 
 async def test_profile_completions_on_cs2() -> None:
@@ -554,6 +558,8 @@ async def test_profile_completions_on_cs2() -> None:
                               '{"values": []}')
         reply = await bot.command('profile')
         assert ('-# **Overall** · 2/2 · 4,750 avg\n'
+                '-# :first_place: WRs: 0 · :fire: 9,000+: 1 · '
+                ':sparkles: 8,000+: 0\n'
                 f'-# `T7` `1/1` {'\U0001f7eb' * 10} ` 500 avg`\n'
                 f'-# `T8` `1/1` {'\U0001f7ea' * 10} `9000 avg`') in reply.text
 

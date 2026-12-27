@@ -580,5 +580,5 @@ class CS2API(API):
         pro_tiers = {(c.map_id, c.name): (c.vnl_pro_tier if is_vnl
                                           else c.pro_tier)
                      for c in db_courses}
-        return [category_completions('Overall', tiers, points),
-                category_completions('PRO', pro_tiers, pro_points)]
+        return [category_completions('Overall', tiers, points, 10000),
+                category_completions('PRO', pro_tiers, pro_points, 10000)]
