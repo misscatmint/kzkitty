@@ -473,45 +473,53 @@ async def test_get_profile_without_ranks(mode: Mode, url: str) -> None:
         assert (profile.name, profile.rank, profile.points, profile.average,
                 profile.url) == (None, Rank.NEW, 0, 0, url)
 
-@pytest.mark.parametrize(('mode', 'api_mode', 'tp', 'pro'), [
-    (Mode.KZT, 'kz_timer', [(3, 2, [800])], [(4, 2, [1000, 500])]),
-    (Mode.SKZ, 'kz_simple', [(3, 2, [800])], [(4, 2, [1000])]),
-    (Mode.VNL, 'kz_vanilla', [(1, 1, [800]), (8, 1, list[int]())],
-     [(1, 1, [1000]), (8, 1, [500])]),
+@pytest.mark.parametrize(('mode', 'expected'), [
+    (Mode.KZT, [(1, None, 3, 4), (2, None, 3, 4)]),
+    (Mode.SKZ, [(1, None, 3, 4), (3, None, 3, 4)]),
+    (Mode.VNL, [(1, None, 1, 1), (2, None, 8, 8), (3, None, 10, 10),
+                (4, None, 9, 9)]),
 ])
-async def test_get_completions(mode: Mode, api_mode: str,
-                               tp: list[tuple[int, int, list[int]]],
-                               pro: list[tuple[int, int, list[int]]]) -> None:
-    records = [
-        *json.loads(_record('record_tp', map_id=1, points=800)),
-        *json.loads(_record('record_pro', map_id=1, points=1000)),
-        *json.loads(_record('record_pro', map_id=2, points=500)),
-        # Not a global map anymore
-        *json.loads(_record('record_pro', map_id=9, map_name=None)),
-    ]
+async def test_get_courses(mode: Mode,
+                           expected: list[tuple[int, None, int, int]]
+                           ) -> None:
     async with _running() as (api, web):
         await _add_map('kz_one', 1, vnl_tier=1, skz_possible=True)
         await _add_map('kz_two', 2, vnl_tier=8, skz_possible=False)
         await _add_map('skz_three', 3, vnl_tier=10, skz_possible=True)
         await _add_map('vnl_four', 4, vnl_tier=9, skz_possible=False)
+        assert [astuple(c) for c in await api.get_courses(mode)] == expected
+        assert web.requests == []
+
+@pytest.mark.parametrize(('tp_type', 'has_teleports'), [
+    (Type.ANY, None),
+    (Type.TP, 'true'),
+    (Type.PRO, 'false'),
+])
+@pytest.mark.parametrize(('mode', 'api_mode'), [
+    (Mode.KZT, 'kz_timer'),
+    (Mode.SKZ, 'kz_simple'),
+    (Mode.VNL, 'kz_vanilla'),
+])
+async def test_get_pbs(mode: Mode, api_mode: str, tp_type: Type,
+                       has_teleports: str | None) -> None:
+    async with _running() as (api, web):
         web.respond_query(_RECORDS_URL, {
             'steamid64': str(_STEAMID64), 'stage': '0',
             'modes_list_string': api_mode, 'map_name': None,
-            'has_teleports': None,
-        }, json.dumps(records))
-        tps, pros = await api.get_completions(_STEAMID64, mode)
-        assert [astuple(t) for t in tps.tiers] == tp
-        assert [astuple(t) for t in pros.tiers] == pro
-        assert (tps.name, tps.total_points) == ('TP', 800)
-        assert (pros.name, pros.total_points) == (
-            'PRO', sum(sum(points) for _, _, points in pro))
+            'has_teleports': has_teleports,
+        }, _join(_record('record_tp', map_id=1, points=800),
+                 _record('record_pro', map_id=9, map_name=None, points=500)))
+        pbs = await api.get_pbs(_STEAMID64, mode, tp_type)
+        assert [(pb.id, pb.map_id, pb.map_name, pb.course, pb.points)
+                for pb in pbs] == [(_TP_ID, 1, _NAME, None, 800),
+                                   (_PRO_ID, 9, None, None, 500)]
 
 _REQUESTS: list[tuple[str, Callable[[CSGOAPI], Awaitable[object]]]] = [
     (_MAP_URL, lambda api: api.get_map(_NAME, Mode.KZT)),
     (_RECORDS_URL, lambda api: api.get_pb(_STEAMID64, _api_map())),
     (_RECORDS_URL, lambda api: api.get_wrs(_api_map())),
     (_RANKS_URL, lambda api: api.get_profile(_STEAMID64, Mode.KZT)),
-    (_RECORDS_URL, lambda api: api.get_completions(_STEAMID64, Mode.KZT)),
+    (_RECORDS_URL, lambda api: api.get_pbs(_STEAMID64, Mode.KZT)),
 ]
 _BAD_RESPONSES: list[tuple[str, int, type[Exception]]] = [
     ('', 500, APIHTTPError),

@@ -526,13 +526,16 @@ async def test_profile_completions() -> None:
             _CSGO_RANKS, {'steamid64s': str(_STEAMID64)},
             fixture('kztimerglobal/player_ranks.json'))
         pro_points = [1000, 999, 900, 899, 800, 799, 605, 605, 605, 605, 605]
-        records = [record for map_id, points in enumerate(pro_points, start=1)
-                   for record in json.loads(_csgo_records(
-                       'record_pro', map_id=map_id, points=points))]
-        records += json.loads(_csgo_records('record_tp', map_id=1, points=90))
+        pros = [record for map_id, points in enumerate(pro_points, start=1)
+                for record in json.loads(_csgo_records(
+                    'record_pro', map_id=map_id, points=points))]
+        query = {'steamid64': str(_STEAMID64), 'stage': '0'}
+        bot.web.respond_query(
+            _CSGO_RECORDS, {**query, 'has_teleports': 'true'},
+            _csgo_records('record_tp', map_id=1, points=90))
         bot.web.respond_query(_CSGO_RECORDS,
-                              {'steamid64': str(_STEAMID64), 'stage': '0'},
-                              json.dumps(records))
+                              {**query, 'has_teleports': 'false'},
+                              json.dumps(pros))
         reply = await bot.command('profile')
         assert ('-# **TP** · 1/12 · 90 pts · 90 avg\n'
                 f'-# `T1` ` 1/11` \U0001f7e9{'\u2b1b' * 9} ` 90 avg`\n'
@@ -806,8 +809,8 @@ async def test_reuses_recent_map_and_profile_results() -> None:
                    for name, options in commands * 2]
         assert replies[:2] == replies[2:]
         urls = [url for _, url in bot.web.requests]
-        # Two WRs and the player's completions
-        assert urls.count(_CSGO_RECORDS) == 3
+        # The WRs and the player's PBs, with a TP and a PRO request each
+        assert urls.count(_CSGO_RECORDS) == 4
         assert urls.count(_CSGO_RANKS) == 1
         assert urls.count(_PROFILE) == 1
 

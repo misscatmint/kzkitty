@@ -15,8 +15,7 @@ from hikari.impl import (ContainerComponentBuilder,
                          ThumbnailComponentBuilder)
 
 from kzkitty.api.a2s import QueryAppID, QueryGame
-from kzkitty.api.kz import (API, APIError, APIMap, CategoryCompletions,
-                            Profile, Rank, Record)
+from kzkitty.api.kz import API, APIError, APIMap, Profile, Rank, Record
 from kzkitty.api.steam import SteamError, get_steam
 from kzkitty.bot._markdown import escape, link
 from kzkitty.cache import ttl_cache
@@ -24,6 +23,7 @@ from kzkitty.dns import InvalidAddressError, parse_address
 from kzkitty.models import Game, Mode, QueryFailure, Type
 if TYPE_CHECKING:
     from kzkitty.api.a2s import QueryServer
+    from kzkitty.completions import Completions
     from kzkitty.models import AlertSettings, Player, Server
 
 _STATUS_MAX_PLAYERS = 8
@@ -202,9 +202,6 @@ class _TierRow:
     bar: str
     average: str
 
-def _average(points: list[float]) -> int:
-    return int(sum(points) / len(points)) if points else 0
-
 def _completion_bar(square: str, finished: int, total: int) -> str:
     """Draw a bar that's only empty or full if the tier's completions are"""
     if finished in {0, total}:
@@ -214,40 +211,35 @@ def _completion_bar(square: str, finished: int, total: int) -> str:
         length = min(max(length, 1), _BAR_LENGTH - 1)
     return square * length + '⬛' * (_BAR_LENGTH - length)
 
-def _tier_rows(completions: CategoryCompletions) -> list[_TierRow]:
+def _tier_rows(completions: Completions, max_tier: int) -> list[_TierRow]:
     """Graph the completions of each tier that has maps"""
-    squares = ('🟩🟦🟨🟧🟫🟥🟪' if completions.max_tier == 7
-               else '🟩🟦🟨🟨🟧🟫🟥🟪')
-    return [_TierRow(t.tier, f'{len(t.points)}/{t.total}',
-                     _completion_bar(squares[t.tier - 1], len(t.points),
-                                     t.total),
-                     str(_average(t.points)))
+    squares = '🟩🟦🟨🟧🟫🟥🟪' if max_tier == 7 else '🟩🟦🟨🟨🟧🟫🟥🟪'
+    return [_TierRow(t.tier, f'{t.finished}/{t.total}',
+                     _completion_bar(squares[t.tier - 1], t.finished, t.total),
+                     str(t.average))
             for t in completions.tiers]
 
-def _completions_summary(completions: CategoryCompletions) -> str:
+def _completions_summary(api: API, completions: Completions) -> str:
     """Show the totals of every tier, and how many runs are WRs or worth at
-    least 90% or 80% of a WR's points (each is only counted once)"""
-    points = [p for t in completions.tiers for p in t.points]
+    least 90% or 80% of a WR's points"""
+    name = {Type.ANY: 'Overall', Type.TP: 'TP',
+            Type.PRO: 'PRO'}[completions.tp_type]
+    finished = sum(t.finished for t in completions.tiers)
     total = sum(t.total for t in completions.tiers)
-    summary = f'-# **{completions.name}** · {len(points)}/{total}'
-    if completions.total_points is not None:
-        summary += f' · {completions.total_points:,} pts'
-    summary += f' · {_average(points):,} avg'
+    summary = f'-# **{name}** · {finished}/{total}'
+    if api.profile_points_are_sum:
+        summary += f' · {completions.points:,} pts'
+    summary += f' · {completions.average:,} avg'
 
-    scale = completions.point_scale
-    over_90 = scale - scale // 10
-    over_80 = scale - scale // 10 * 2
-    wrs = sum(p >= scale for p in points)
-    over_90_runs = sum(over_90 <= p < scale for p in points)
-    over_80_runs = sum(over_80 <= p < over_90 for p in points)
-    if wrs or over_90_runs or over_80_runs:
-        summary += (f'\n-# :first_place: WRs: {wrs} · '
-                    f':fire: {over_90:,}+: {over_90_runs} · '
-                    f':sparkles: {over_80:,}+: {over_80_runs}')
+    if completions.wrs or completions.over_90 or completions.over_80:
+        scale = api.point_scale
+        summary += (f'\n-# :first_place: WRs: {completions.wrs} · '
+                    f':fire: {scale * 9 // 10:,}+: {completions.over_90} · '
+                    f':sparkles: {scale * 8 // 10:,}+: {completions.over_80}')
     return summary
 
-async def profile_component(profile: Profile,
-                            completions: list[CategoryCompletions],
+async def profile_component(api: API, profile: Profile,
+                            completions: list[Completions],
                             player: Player, user: User
                             ) -> ContainerComponentBuilder:
     if profile.name is None:
@@ -297,8 +289,9 @@ async def profile_component(profile: Profile,
         body += f"""**Average**: {profile.average}
 """
     container = _avatar_container(avatar_url, accent_color, body)
-    graphs = [(_completions_summary(category), _tier_rows(category))
-              for category in completions if category.tiers]
+    max_tier = api.max_possible_tier(profile.mode)
+    graphs = [(_completions_summary(api, c), _tier_rows(c, max_tier))
+              for c in completions if c.tiers]
     rows = [row for _, graph_rows in graphs for row in graph_rows]
     count_width = max((len(row.count) for row in rows), default=0)
     average_width = max((len(row.average) for row in rows), default=0)

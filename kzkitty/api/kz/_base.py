@@ -62,6 +62,27 @@ class Record:
     date: datetime
     server: str
 
+@dataclass
+class APICourse:
+    """A course of a CS2 map, or the main course of a CS:GO map (which has no
+    name)"""
+    map_id: int
+    name: str | None
+    tier: int | None
+    pro_tier: int | None
+
+@dataclass
+class ShallowRecord:
+    """A run, with only the names and IDs of its map and course"""
+    id: int
+    map_id: int
+    map_name: str | None
+    course: str | None
+    time: timedelta
+    teleports: int
+    points: float
+    date: datetime
+
 class Rank(StrEnum):
     UNKNOWN = 'Unknown'
     NEW = 'New'
@@ -98,24 +119,6 @@ class Profile:
     url: str
 
 @dataclass
-class TierCompletions:
-    """How many maps (or CS2 courses) a tier has, and the points of the
-    player's finished runs"""
-    tier: int
-    total: int
-    points: list[float]
-
-@dataclass
-class CategoryCompletions:
-    """A player's TP, PRO or overall completions of each possible tier that has
-    maps"""
-    name: str
-    tiers: list[TierCompletions]
-    max_tier: int
-    point_scale: int
-    total_points: int | None
-
-@dataclass
 class Server:
     id: int
     host: str
@@ -128,7 +131,16 @@ class RefreshMapDBResult(NamedTuple):
     deleted: int
 
 class API(ABC):
+    """A game's global API.
+
+    A WR is worth point_scale points. Profiles count a player's runs by each
+    of profile_types, and profile_points_are_sum is whether a profile's points
+    are the sum of its runs' points.
+    """
     game: ClassVar[Game]
+    point_scale: ClassVar[int]
+    profile_types: ClassVar[tuple[Type, ...]]
+    profile_points_are_sum: ClassVar[bool]
 
     def __init__(self, timeout: int | None=None) -> None:
         self.timeout = timeout
@@ -178,8 +190,22 @@ class API(ABC):
         ...
 
     @abstractmethod
-    async def get_completions(self, steamid64: int, mode: Mode
-                              ) -> list[CategoryCompletions]:
-        """Count the maps (or CS2 courses) that a player has finished, by TP
-        and PRO in CS:GO, or overall and PRO in CS2"""
+    def max_possible_tier(self, mode: Mode) -> int:
+        """Get the highest tier of a map that isn't impossible"""
+        ...
+
+    @abstractmethod
+    async def get_courses(self, mode: Mode) -> list[APICourse]:
+        """Get the ranked courses from the database, leaving out maps made for
+        another mode"""
+        ...
+
+    @abstractmethod
+    async def get_pbs(self, steamid64: int, mode: Mode, tp_type: Type=Type.ANY
+                      ) -> list[ShallowRecord]:
+        """Get a player's best run on each course.
+
+        In CS:GO, this only has main courses, and Type.ANY gets both the best
+        TP and PRO runs.
+        """
         ...

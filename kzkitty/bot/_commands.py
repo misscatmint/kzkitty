@@ -14,9 +14,8 @@ if TYPE_CHECKING:
 
 from kzkitty.api.a2s import QueryA2SError, QueryTimeoutError, get_a2s
 from kzkitty.api.kz import (API, APIError, APIHTTPError, APIMap,
-                            APIMapAmbiguousError, APIMapError,
-                            CategoryCompletions, Profile, Record,
-                            api_for_mode)
+                            APIMapAmbiguousError, APIMapError, Profile,
+                            Record, api_for_mode)
 from kzkitty.api.steam import (SteamError, SteamProfileNotFound,
                                SteamValueError, get_steam)
 from kzkitty.bot._admin import AdminError, register_admin
@@ -33,6 +32,7 @@ from kzkitty.bot._options import (MapOption, MaybeAddressOption,
                                   ModeOption, SteamProfileURLOption,
                                   TypeOption)
 from kzkitty.cache import ttl_cache
+from kzkitty.completions import Completions, get_completions
 from kzkitty.dns import InvalidAddressError, parse_address
 from kzkitty.models import Mode, Player, Server, Type
 
@@ -228,9 +228,9 @@ async def _slash_map(ctx: _Context, map_name: MapOption,
 
 @ttl_cache(_PROFILE_TTL)
 async def _get_profile(api: API, steamid64: int, mode: Mode
-                       ) -> tuple[Profile, list[CategoryCompletions]]:
+                       ) -> tuple[Profile, list[Completions]]:
     return await asyncio.gather(api.get_profile(steamid64, mode),
-                                api.get_completions(steamid64, mode))
+                                get_completions(api, steamid64, mode))
 
 @slash_command('profile', 'Show rank, points and completions',
                autodefer=True)
@@ -244,8 +244,9 @@ async def _slash_profile(ctx: _Context, mode_name: MaybeModeOption=None,
     except APIError:
         _logger.exception('API error during completions lookup')
         profile = await api.get_profile(player.steamid64, mode)
-        completions = list[CategoryCompletions]()
-    component = await profile_component(profile, completions, player, user)
+        completions = list[Completions]()
+    component = await profile_component(api, profile, completions,
+                                        player, user)
     await ctx.respond(component=component)
 
 @with_hook(user_limiter(period=30, limit=5))

@@ -4,6 +4,7 @@ import pytest
 
 from kzkitty.api.kz import api_for_game, api_for_mode, refresh_map_db
 from kzkitty.api.steam import get_steam
+from kzkitty.completions import get_completions
 from kzkitty.models import Course, Game, Map, Mode
 from tests.live.services import run_clients
 
@@ -41,10 +42,9 @@ async def test_completions(mode: Mode, name: str) -> None:
         await refresh_map_db()
         api = api_for_mode(mode)
         wr = (await api.get_wrs(await api.get_map(name, mode)))[-1]
-        completions = await api.get_completions(wr.steamid64, mode)
-        for category in completions:
-            assert any(t.points for t in category.tiers)
-            assert category.total_points is None or category.total_points > 0
+        for completions in await get_completions(api, wr.steamid64, mode):
+            assert any(t.finished for t in completions.tiers)
+            assert completions.points > 0
 
 async def test_skz_and_vnl_map_info() -> None:
     async with run_clients():

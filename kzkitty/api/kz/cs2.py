@@ -1,4 +1,3 @@
-import asyncio
 import logging
 import re
 from datetime import datetime, timedelta, UTC
@@ -10,11 +9,10 @@ from tortoise.exceptions import DoesNotExist
 from tortoise.transactions import in_transaction
 
 from kzkitty.api.http import HTTPError
-from kzkitty.api.kz._base import (API, APIDataError, APIHTTPError, APIMap,
-                                  APIMapAmbiguousError, APIMapError,
-                                  APIMapNotFoundError, CategoryCompletions,
-                                  Profile, Rank, Record, RefreshMapDBResult,
-                                  Server, TierCompletions)
+from kzkitty.api.kz._base import (API, APICourse, APIDataError, APIHTTPError,
+                                  APIMap, APIMapAmbiguousError, APIMapError,
+                                  APIMapNotFoundError, Profile, Rank, Record,
+                                  RefreshMapDBResult, Server, ShallowRecord)
 from kzkitty.models import Course, Game, Map, Mode, Type
 
 _logger = logging.getLogger('kzkitty.api.kz.cs2')
@@ -118,6 +116,9 @@ def _workshop_thumbnail_url(name: str) -> str:
     return ('https://raw.githubusercontent.com/jonahbearde/'
             f'cs2kz-workshop-images/main/images/{name}.jpg')
 
+def _record_date(record: _APIRecord) -> datetime:
+    return datetime.fromtimestamp(record.id.time / 1000.0, tz=UTC)
+
 def _to_record(record: _APIRecord, api_map: APIMap) -> Record:
     try:
         steamid64 = _steamid_to_steamid64(record.player.id)
@@ -132,16 +133,19 @@ def _to_record(record: _APIRecord, api_map: APIMap) -> Record:
         place = record.nub_rank
     if not isinstance(points, float) or not isinstance(place, int):
         raise APIDataError('Malformed global API PB')
-    submitted_at = datetime.fromtimestamp(record.id.time / 1000.0, tz=UTC)
     return Record(id=record.id.int, steamid64=steamid64,
                   player_name=record.player.name, player_url=player_url,
                   map=api_map, time=record.time,
                   teleports=record.teleports, points=int(points),
-                  point_scale=10000, place=place, date=submitted_at,
-                  server=record.server.name)
+                  point_scale=CS2API.point_scale, place=place,
+                  date=_record_date(record), server=record.server.name)
 
 class CS2API(API):
     game = Game.CS2
+    point_scale = 10000
+    # The API doesn't rank a TP run slower than the player's PRO run.
+    profile_types = (Type.ANY, Type.PRO)
+    profile_points_are_sum = False
 
     @override
     async def close(self) -> None:
@@ -524,12 +528,30 @@ class CS2API(API):
         return Profile(name=profile.name, url=player_url, mode=mode,
                        rank=player_rank, points=int(points), average=None)
 
-    async def _player_records(self, steamid64: int, mode: Mode,
-                              **filters: str) -> list[_APIRecord]:
+    @override
+    def max_possible_tier(self, mode: Mode) -> int:
+        return 8
+
+    @override
+    async def get_courses(self, mode: Mode) -> list[APICourse]:
+        is_vnl = mode == Mode.VNL2
+        return [APICourse(map_id=c.map_id, name=c.name,
+                          tier=c.vnl_tier if is_vnl else c.tier,
+                          pro_tier=c.vnl_pro_tier if is_vnl else c.pro_tier)
+                for c in await Course.all()
+                if (c.vnl_state if is_vnl else c.state) == 'ranked']
+
+    @override
+    async def get_pbs(self, steamid64: int, mode: Mode, tp_type: Type=Type.ANY
+                      ) -> list[ShallowRecord]:
         api_mode_id = {Mode.CKZ: 'classic', Mode.VNL2: 'vanilla'}[mode]
         params: dict[str, str] = {'player': str(steamid64),
-                                  'mode': api_mode_id, 'limit': '100000',
-                                  **filters}
+                                  'mode': api_mode_id, 'top': 'true',
+                                  'limit': '100000'}
+        if tp_type == Type.TP:
+            params['has_teleports'] = 'true'
+        elif tp_type == Type.PRO:
+            params['has_teleports'] = 'false'
         query = urlencode(params)
         url = f'https://api.cs2kz.org/records?{query}'
         try:
@@ -541,45 +563,18 @@ class CS2API(API):
         except HTTPError as e:
             raise APIHTTPError("Couldn't get global API PBs") from e
         try:
-            return _APIRecordResults.model_validate_json(json).values
+            records = _APIRecordResults.model_validate_json(json).values
         except ValidationError as e:
             raise APIDataError('Malformed global API PBs') from e
 
-    @override
-    async def get_completions(self, steamid64: int, mode: Mode
-                              ) -> list[CategoryCompletions]:
-        # The API doesn't rank a TP run slower than the player's PRO run, so
-        # this counts overall runs instead of TP runs.
-        records, pro_records = await asyncio.gather(
-            self._player_records(steamid64, mode, top='true'),
-            self._player_records(steamid64, mode, top='true',
-                                 has_teleports='false'))
-        points = {(r.map.id, r.course.name): r.nub_points for r in records
-                  if r.nub_points is not None}
-        pro_points = {(r.map.id, r.course.name): r.pro_points
-                      for r in pro_records if r.pro_points is not None}
-
-        is_vnl = mode == Mode.VNL2
-        db_courses = [c for c in await Course.all()
-                      if (c.vnl_state if is_vnl else c.state) == 'ranked']
-        tiers = {(c.map_id, c.name): c.vnl_tier if is_vnl else c.tier
-                 for c in db_courses}
-        pro_tiers = {(c.map_id, c.name): (c.vnl_pro_tier if is_vnl
-                                          else c.pro_tier)
-                     for c in db_courses}
-        max_possible_tier = 8
-        categories: list[CategoryCompletions] = []
-        for name, course_tiers, course_points in (
-                ('Overall', tiers, points), ('PRO', pro_tiers, pro_points)):
-            completions: list[TierCompletions] = []
-            for tier in range(1, max_possible_tier + 1):
-                courses = [course for course, course_tier
-                           in course_tiers.items() if course_tier == tier]
-                if courses:
-                    completions.append(TierCompletions(
-                        tier, len(courses),
-                        [course_points[c] for c in courses
-                         if c in course_points]))
-            categories.append(CategoryCompletions(name, completions, 10, 10000,
-                                                  None))
-        return categories
+        pbs: list[ShallowRecord] = []
+        for record in records:
+            points = (record.pro_points if tp_type == Type.PRO
+                      else record.nub_points)
+            # A TP run slower than the player's PRO run has no points.
+            pbs.append(ShallowRecord(
+                id=record.id.int, map_id=record.map.id,
+                map_name=record.map.name, course=record.course.name,
+                time=record.time, teleports=record.teleports,
+                points=points or 0, date=_record_date(record)))
+        return pbs

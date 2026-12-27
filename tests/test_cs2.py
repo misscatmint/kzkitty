@@ -403,39 +403,47 @@ async def test_get_profile(mode: Mode, rating: float, rank: Rank,
                 profile.average) == ('Cat', mode, rank, points, None)
         assert profile.url == f'https://cs2kz.org/profile/{_STEAMID64}'
 
-@pytest.mark.parametrize(('mode', 'api_mode', 'tier', 'pro_tier'), [
-    (Mode.CKZ, 'classic', 4, 5),
-    (Mode.VNL2, 'vanilla', 6, 7),
+@pytest.mark.parametrize(('mode', 'expected'), [
+    (Mode.CKZ, [(2, 'Main', 4, 5)]),
+    (Mode.VNL2, [(2, 'Main Extra', 8, 9)]),
 ])
-async def test_get_completions(mode: Mode, api_mode: str, tier: int,
-                               pro_tier: int) -> None:
-    def runs(name: str, points: dict[str, float]) -> str:
-        return json.dumps({'values': [
-            run for course, course_points in points.items()
-            for run in json.loads(_records(
-                name, course={'name': course}, nub_points=course_points,
-                pro_points=course_points))['values']]})
-
+async def test_get_courses(mode: Mode,
+                           expected: list[tuple[int, str, int, int]]) -> None:
     async with _running() as (api, web):
         await _add_map()
-        await Course.all().update(state='unranked', vnl_state='unranked')
-        for i, name in enumerate(['One', 'Two', 'Three'], start=3):
-            await Course.create(name=name, course_id=i, map_id=2, tier=4,
-                                pro_tier=5, vnl_tier=6, vnl_pro_tier=7,
-                                state='ranked', vnl_state='ranked')
-        query = {'player': str(_STEAMID64), 'mode': api_mode}
-        web.respond_query(
-            _RECORDS_URL, {**query, 'has_teleports': None, 'top': 'true'},
-            runs('record_tp', {'One': 9000.5, 'Two': 8000.5, 'Main': 1.0}))
-        web.respond_query(
-            _RECORDS_URL, {**query, 'has_teleports': 'false', 'top': 'true'},
-            runs('record_pro', {'Two': 7000.5, 'Main': 1.0}))
-        overall, pro = await api.get_completions(_STEAMID64, mode)
-        assert [astuple(t) for t in overall.tiers] == [
-            (tier, 3, [9000.5, 8000.5])]
-        assert (overall.name, overall.total_points) == ('Overall', None)
-        assert [astuple(t) for t in pro.tiers] == [(pro_tier, 3, [7000.5])]
-        assert (pro.name, pro.total_points) == ('PRO', None)
+        await Course.filter(name='Main').update(state='ranked',
+                                                vnl_state='unranked')
+        await Course.filter(name='Main Extra').update(state='unranked',
+                                                      vnl_state='ranked')
+        assert [astuple(c) for c in await api.get_courses(mode)] == expected
+        assert web.requests == []
+
+@pytest.mark.parametrize(('tp_type', 'has_teleports', 'points'), [
+    (Type.ANY, None, 9000.5),
+    (Type.TP, 'true', 9000.5),
+    (Type.PRO, 'false', 7000.5),
+])
+@pytest.mark.parametrize(('mode', 'api_mode'), [
+    (Mode.CKZ, 'classic'),
+    (Mode.VNL2, 'vanilla'),
+])
+async def test_get_pbs(mode: Mode, api_mode: str, tp_type: Type,
+                       has_teleports: str | None, points: float) -> None:
+    async with _running() as (api, web):
+        web.respond_query(_RECORDS_URL, {
+            'player': str(_STEAMID64), 'mode': api_mode, 'top': 'true',
+            'has_teleports': has_teleports,
+        }, _records('record_pro', nub_points=9000.5, pro_points=7000.5))
+        [pb] = await api.get_pbs(_STEAMID64, mode, tp_type)
+        assert (pb.map_id, pb.map_name, pb.course, pb.time, pb.teleports,
+                pb.points) == (2, 'kz_grotto', 'Main',
+                               timedelta(seconds=71.71875), 0, points)
+
+async def test_get_pbs_with_run_without_points() -> None:
+    async with _running() as (api, web):
+        web.respond(_RECORDS_URL, _records('record_tp', nub_points=None))
+        [pb] = await api.get_pbs(_STEAMID64, Mode.CKZ, Type.TP)
+        assert pb.points == 0
 
 async def test_get_profile_of_unknown_player() -> None:
     async with _running() as (api, _):
@@ -467,7 +475,7 @@ _REQUESTS: list[tuple[str, Callable[[CS2API], Awaitable[object]]]] = [
     (_RECORDS_URL, lambda api: api.get_latest(_STEAMID64, Mode.CKZ)),
     (_RECORDS_URL, lambda api: api.get_wrs(_api_map())),
     (_PLAYER_URL, lambda api: api.get_profile(_STEAMID64, Mode.CKZ)),
-    (_RECORDS_URL, lambda api: api.get_completions(_STEAMID64, Mode.CKZ)),
+    (_RECORDS_URL, lambda api: api.get_pbs(_STEAMID64, Mode.CKZ)),
 ]
 
 @pytest.mark.parametrize(('url', 'call'), _REQUESTS)

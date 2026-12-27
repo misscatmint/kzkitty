@@ -10,11 +10,11 @@ from tortoise.exceptions import DoesNotExist
 from tortoise.transactions import in_transaction
 
 from kzkitty.api.http import HTTPError
-from kzkitty.api.kz._base import (API, APIDataError, APIError, APIHTTPError,
-                                  APIMap, APIMapAmbiguousError, APIMapError,
-                                  APIMapNotFoundError, CategoryCompletions,
-                                  Profile, Rank, Record, RefreshMapDBResult,
-                                  Server, TierCompletions)
+from kzkitty.api.kz._base import (API, APICourse, APIDataError, APIError,
+                                  APIHTTPError, APIMap, APIMapAmbiguousError,
+                                  APIMapError, APIMapNotFoundError, Profile,
+                                  Rank, Record, RefreshMapDBResult, Server,
+                                  ShallowRecord)
 from kzkitty.models import Game, Map, Mode, Type
 
 _logger = logging.getLogger('kzkitty.api.kz.csgo')
@@ -110,11 +110,15 @@ def _to_record(record: _APIRecord, api_map: APIMap, place: int | None=None
                   player_name=record.player_name, player_url=player_url,
                   map=api_map, time=record.time,
                   teleports=record.teleports, points=record.points,
-                  point_scale=1000, place=place, date=record.created_on,
+                  point_scale=CSGOAPI.point_scale, place=place,
+                  date=record.created_on,
                   server=record.server_name or 'unknown server')
 
 class CSGOAPI(API):
     game = Game.CSGO
+    point_scale = 1000
+    profile_types = (Type.TP, Type.PRO)
+    profile_points_are_sum = True
 
     @override
     async def close(self) -> None:
@@ -619,34 +623,25 @@ class CSGOAPI(API):
                        average=int(api_rank.average))
 
     @override
-    async def get_completions(self, steamid64: int, mode: Mode
-                              ) -> list[CategoryCompletions]:
-        records = await self._records_for_steamid64(steamid64, mode, stage=0)
-        tp_points = {r.map_id: r.points for r in records if r.teleports}
-        pro_points = {r.map_id: r.points for r in records if not r.teleports}
+    def max_possible_tier(self, mode: Mode) -> int:
+        return 8 if mode == Mode.VNL else 7
 
-        db_maps = [m for m in await Map.filter(is_cs2=False)
-                   if not _is_other_mode_map(m.name, mode)
-                   and (mode != Mode.SKZ or m.skz_possible is not False)]
-        tiers = {m.map_id: m.vnl_tier if mode == Mode.VNL else m.tier
-                 for m in db_maps}
-        pro_tiers = {m.map_id: (m.vnl_pro_tier if mode == Mode.VNL
-                                else m.pro_tier)
-                     for m in db_maps}
-        max_tier = 10 if mode == Mode.VNL else 7
-        max_possible_tier = 8 if mode == Mode.VNL else 7
-        categories: list[CategoryCompletions] = []
-        for name, map_tiers, points in (('TP', tiers, tp_points),
-                                        ('PRO', pro_tiers, pro_points)):
-            completions: list[TierCompletions] = []
-            for tier in range(1, max_possible_tier + 1):
-                map_ids = [map_id for map_id, map_tier in map_tiers.items()
-                           if map_tier == tier]
-                if map_ids:
-                    completions.append(TierCompletions(
-                        tier, len(map_ids),
-                        [points[m] for m in map_ids if m in points]))
-            total = int(sum(sum(t.points) for t in completions))
-            categories.append(CategoryCompletions(name, completions, max_tier,
-                                                  1000, total))
-        return categories
+    @override
+    async def get_courses(self, mode: Mode) -> list[APICourse]:
+        is_vnl = mode == Mode.VNL
+        return [APICourse(map_id=m.map_id, name=None,
+                          tier=m.vnl_tier if is_vnl else m.tier,
+                          pro_tier=m.vnl_pro_tier if is_vnl else m.pro_tier)
+                for m in await Map.filter(is_cs2=False)
+                if not _is_other_mode_map(m.name, mode)
+                and (mode != Mode.SKZ or m.skz_possible is not False)]
+
+    @override
+    async def get_pbs(self, steamid64: int, mode: Mode, tp_type: Type=Type.ANY
+                      ) -> list[ShallowRecord]:
+        records = await self._records_for_steamid64(steamid64, mode, tp_type,
+                                                    stage=0)
+        return [ShallowRecord(id=r.id, map_id=r.map_id, map_name=r.map_name,
+                              course=None, time=r.time, teleports=r.teleports,
+                              points=r.points, date=r.created_on)
+                for r in records]
