@@ -9,14 +9,13 @@ if TYPE_CHECKING:
     from datetime import datetime, timedelta
 
 from kzkitty.api.http import AsyncPoolManager, make_http_pool
-from kzkitty.cache import TTLCache
 from kzkitty.dns import InvalidAddressError, resolve_address
 from kzkitty.models import Game, Map, Mode, Type
 
 # Shorter than the shortest KZKITTY_REFRESH_SERVER_MINS
-_STATUS_TTL = 30
-_RECORDS_TTL = 5 * 60
-_PROFILE_TTL = 5 * 60
+STATUS_TTL = 30
+RECORDS_TTL = 5 * 60
+PROFILE_TTL = 5 * 60
 MAP_TTL = 60 * 60
 
 _logger = logging.getLogger('kzkitty.api.kz._base')
@@ -44,7 +43,7 @@ class APIMapAmbiguousError(APIMapError):
         self.db_maps: list[Map] = db_maps
         super().__init__()
 
-@dataclass
+@dataclass(frozen=True)
 class APIMap:
     name: str
     mode: Mode
@@ -143,32 +142,17 @@ class API(ABC):
     def __init__(self, timeout: int | None=None) -> None:
         self.timeout = timeout
         self._pool: AsyncPoolManager = make_http_pool(timeout=timeout)
-        self._up: TTLCache[None, bool] = TTLCache(_STATUS_TTL)
-        self._servers: TTLCache[None, list[Server]] = TTLCache(_STATUS_TTL)
-        self._wrs: TTLCache[tuple[str, Mode, str | None, int | None],
-                            list[PersonalBest]] = TTLCache(_RECORDS_TTL)
-        self._profiles: TTLCache[tuple[int, Mode], Profile] = (
-            TTLCache(_PROFILE_TTL))
-        self._completions: TTLCache[tuple[int, Mode],
-                                    list[CategoryCompletions]] = (
-            TTLCache(_PROFILE_TTL))
 
     @abstractmethod
     async def close(self) -> None:
         ...
 
-    async def is_up(self) -> bool:
-        return await self._up.get(None, self._fetch_is_up)
-
     @abstractmethod
-    async def _fetch_is_up(self) -> bool:
+    async def is_up(self) -> bool:
         ...
 
-    async def get_servers(self) -> list[Server]:
-        return await self._servers.get(None, self._fetch_servers)
-
     @abstractmethod
-    async def _fetch_servers(self) -> list[Server]:
+    async def get_servers(self) -> list[Server]:
         ...
 
     async def get_server(self, host: str, ip: str, port: int
@@ -213,31 +197,17 @@ class API(ABC):
                          tp_type: Type=Type.ANY) -> PersonalBest | None:
         ...
 
+    @abstractmethod
     async def get_wrs(self, api_map: APIMap) -> list[PersonalBest]:
-        key = api_map.name, api_map.mode, api_map.course, api_map.bonus
-        return await self._wrs.get(key, lambda: self._fetch_wrs(api_map))
-
-    @abstractmethod
-    async def _fetch_wrs(self, api_map: APIMap) -> list[PersonalBest]:
         ...
 
+    @abstractmethod
     async def get_profile(self, steamid64: int, mode: Mode) -> Profile:
-        return await self._profiles.get(
-            (steamid64, mode), lambda: self._fetch_profile(steamid64, mode))
-
-    @abstractmethod
-    async def _fetch_profile(self, steamid64: int, mode: Mode) -> Profile:
         ...
 
+    @abstractmethod
     async def get_completions(self, steamid64: int, mode: Mode
                               ) -> list[CategoryCompletions]:
         """Count the maps (or CS2 courses) that a player has finished, by TP
         and PRO in CS:GO, or overall and PRO in CS2"""
-        return await self._completions.get(
-            (steamid64, mode),
-            lambda: self._fetch_completions(steamid64, mode))
-
-    @abstractmethod
-    async def _fetch_completions(self, steamid64: int, mode: Mode
-                                 ) -> list[CategoryCompletions]:
         ...

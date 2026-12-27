@@ -2,42 +2,51 @@
 
 import asyncio
 
-import pytest
-
-from kzkitty.cache import TTLCache
+from kzkitty.cache import ttl_cache
 
 class _Source:
-    """Counts up with every fetch, once allowed to"""
+    """Counts up with every call, once allowed to"""
 
     def __init__(self) -> None:
         self.count = 0
         self.ready = asyncio.Event()
         self.ready.set()
 
-    async def fetch(self) -> int:
+    async def fetch(self, _name: str) -> int:
         self.count += 1
         count = self.count
         await self.ready.wait()
         return count
 
-    async def fail(self) -> int:
-        await self.fetch()
-        raise ValueError('failed')
+    async def fail_once(self, name: str) -> int:
+        count = await self.fetch(name)
+        if count == 1:
+            raise ValueError('failed')
+        return count
+
+    @ttl_cache(60)
+    async def cached_fetch(self, name: str) -> int:
+        return await self.fetch(name)
 
 async def test_keeps_result_until_it_expires() -> None:
-    cache: TTLCache[str, int] = TTLCache(0.1)
-    source = _Source()
-    assert await cache.get('a', source.fetch) == 1
-    assert await cache.get('a', source.fetch) == 1
-    assert await cache.get('b', source.fetch) == 2
+    fetch = ttl_cache(0.1)(_Source().fetch)
+    assert await fetch('a') == 1
+    assert await fetch('a') == 1
+    assert await fetch('b') == 2
     await asyncio.sleep(0.2)
-    assert await cache.get('a', source.fetch) == 3
+    assert await fetch('a') == 3
 
-async def test_shares_fetch_in_progress() -> None:
-    cache: TTLCache[str, int] = TTLCache(60)
+async def test_keeps_results_of_each_instance() -> None:
+    first, second = _Source(), _Source()
+    assert await first.cached_fetch('a') == 1
+    assert await first.cached_fetch('b') == 2
+    assert await second.cached_fetch('b') == 1
+    assert await first.cached_fetch('b') == 2
+
+async def test_shares_call_in_progress() -> None:
     source = _Source()
     source.ready.clear()
-    tasks = [asyncio.create_task(cache.get('a', source.fetch))
+    tasks = [asyncio.create_task(source.cached_fetch('a'))
              for _ in range(3)]
     await asyncio.sleep(0)
     tasks[0].cancel()
@@ -47,13 +56,10 @@ async def test_shares_fetch_in_progress() -> None:
     assert tasks[0].cancelled()
 
 async def test_raises_to_all_callers_and_tries_again() -> None:
-    cache: TTLCache[str, int] = TTLCache(60)
     source = _Source()
-    results = await asyncio.gather(cache.get('a', source.fail),
-                                   cache.get('a', source.fail),
+    fetch = ttl_cache(60)(source.fail_once)
+    results = await asyncio.gather(fetch('a'), fetch('a'),
                                    return_exceptions=True)
     assert [type(r) for r in results] == [ValueError, ValueError]
     assert source.count == 1
-    with pytest.raises(ValueError, match='failed'):
-        await cache.get('a', source.fail)
-    assert await cache.get('a', source.fetch) == 3
+    assert await fetch('a') == 2

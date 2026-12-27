@@ -7,7 +7,7 @@ from enum import IntEnum, StrEnum
 from little_a2s import AsyncA2S, Error as A2SError
 from pydantic import JsonValue, TypeAdapter, ValidationError
 
-from kzkitty.cache import TTLCache
+from kzkitty.cache import ttl_cache
 from kzkitty.dns import InvalidAddressError, is_hostname, resolve_address
 
 _QUERY_TTL = 10
@@ -87,8 +87,6 @@ class A2S:
         self._lock = asyncio.Lock()
         self.timeout = timeout
         self._allow_private = allow_private
-        self._queries: TTLCache[tuple[str, int], QueryServer] = (
-            TTLCache(_QUERY_TTL))
 
     async def close(self) -> None:
         async with self._lock:
@@ -104,6 +102,7 @@ class A2S:
                 self._client = client
             return self._client
 
+    @ttl_cache(_QUERY_TTL)
     async def _query(self, ip: str, port: int) -> QueryServer:
         async with asyncio.timeout(self.timeout):
             client = await self._get_client()
@@ -129,8 +128,7 @@ class A2S:
             async with asyncio.timeout(self.timeout):
                 ip, port = await resolve_address(
                     host, port, allow_private=self._allow_private)
-                server = await self._queries.get(
-                    (ip, port), lambda: self._query(ip, port))
+                server = await self._query(ip, port)
         except A2SError as e:
             raise QueryA2SError from e
         except TimeoutError as e:

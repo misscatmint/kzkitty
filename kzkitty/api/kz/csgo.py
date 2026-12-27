@@ -10,13 +10,14 @@ from tortoise.exceptions import DoesNotExist
 from tortoise.transactions import in_transaction
 
 from kzkitty.api.http import HTTPError
-from kzkitty.api.kz._base import (API, MAP_TTL, APIDataError, APIError,
+from kzkitty.api.kz._base import (API, MAP_TTL, PROFILE_TTL, RECORDS_TTL,
+                                  STATUS_TTL, APIDataError, APIError,
                                   APIHTTPError, APIMap, APIMapAmbiguousError,
                                   APIMapError, APIMapNotFoundError,
                                   CategoryCompletions, Completion, Rank,
                                   RefreshMapDBResult, PersonalBest, Profile,
                                   Server)
-from kzkitty.cache import TTLCache
+from kzkitty.cache import ttl_cache
 from kzkitty.models import Game, Map, Mode, Type
 
 _logger = logging.getLogger('kzkitty.api.kz.csgo')
@@ -119,16 +120,12 @@ class CSGOAPI(API):
     game = Game.CSGO
 
     @override
-    def __init__(self, timeout: int | None=None) -> None:
-        super().__init__(timeout)
-        self._maps: TTLCache[str, _APIMap | None] = TTLCache(MAP_TTL)
-
-    @override
     async def close(self) -> None:
         await self._pool.clear()
 
     @override
-    async def _fetch_is_up(self) -> bool:
+    @ttl_cache(STATUS_TTL)
+    async def is_up(self) -> bool:
         url = 'https://kztimerglobal.com/api/v2.0/maps?limit=1'
         try:
             r = await self._pool.request('GET', url, retries=False)
@@ -191,7 +188,7 @@ class CSGOAPI(API):
         return {m.id: (m.tp_tier, m.pro_tier) for m in vnl_maps}
 
     @override
-    async def _fetch_servers(self) -> list[Server]:
+    async def get_servers(self) -> list[Server]:
         return []
 
     @override
@@ -371,6 +368,7 @@ class CSGOAPI(API):
         except ValidationError as e:
             raise APIDataError('Malformed global API place') from e
 
+    @ttl_cache(MAP_TTL)
     async def _fetch_map(self, name: str) -> _APIMap | None:
         url = f'https://kztimerglobal.com/api/v2.0/maps/name/{quote(name)}'
         try:
@@ -412,7 +410,7 @@ class CSGOAPI(API):
             vnl_pro_tier = db_map.vnl_pro_tier
             skz_possible = db_map.skz_possible
         else:
-            api_map = await self._maps.get(name, lambda: self._fetch_map(name))
+            api_map = await self._fetch_map(name)
             if api_map is None:
                 raise APIMapNotFoundError('Map not found')
             name = api_map.name
@@ -541,7 +539,8 @@ class CSGOAPI(API):
         return pb
 
     @override
-    async def _fetch_wrs(self, api_map: APIMap) -> list[PersonalBest]:
+    @ttl_cache(RECORDS_TTL)
+    async def get_wrs(self, api_map: APIMap) -> list[PersonalBest]:
         bonus = api_map.bonus or 0
         records = [await self._record_for_map(api_map, tp_type, bonus)
                    for tp_type in (Type.TP, Type.PRO)]
@@ -549,7 +548,8 @@ class CSGOAPI(API):
                 for record in records if record]
 
     @override
-    async def _fetch_profile(self, steamid64: int, mode: Mode) -> Profile:
+    @ttl_cache(PROFILE_TTL)
+    async def get_profile(self, steamid64: int, mode: Mode) -> Profile:
         player_url = _profile_url(steamid64, mode)
         api_mode_id = {Mode.KZT: '200', Mode.SKZ: '201',
                        Mode.VNL: '202'}[mode]
@@ -626,8 +626,9 @@ class CSGOAPI(API):
                        average=int(api_rank.average))
 
     @override
-    async def _fetch_completions(self, steamid64: int, mode: Mode
-                                 ) -> list[CategoryCompletions]:
+    @ttl_cache(PROFILE_TTL)
+    async def get_completions(self, steamid64: int, mode: Mode
+                              ) -> list[CategoryCompletions]:
         records = await self._records_for_steamid64(steamid64, mode, stage=0)
         tp_points = {r.map_id: r.points for r in records if r.teleports}
         pro_points = {r.map_id: r.points for r in records if not r.teleports}
