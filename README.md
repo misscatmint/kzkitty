@@ -87,6 +87,10 @@ database with data first, since SQLite has some limits:
   `unique_together`, so add that back in the migration with
   `ops.RunSQL('CREATE UNIQUE INDEX ...')`.
 
+CS:GO mappers are listed in `kzkitty/data/mappers.json`, since the API doesn't
+have them. Each map's main mapper comes first, and bonuses made by someone else
+are listed by number. Changes are loaded the next time the bot starts.
+
 `KZKITTY_REFRESH_DB_HOURS` can optionally be used to control how frequently
 the map cache is updated from the global APIs. The default is 24 hours.
 

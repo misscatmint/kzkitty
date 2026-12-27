@@ -2,23 +2,25 @@
 
 import json
 from contextlib import asynccontextmanager
+from pathlib import Path
 from typing import TypedDict, TYPE_CHECKING
 if TYPE_CHECKING:
     from collections.abc import AsyncGenerator, Callable
 
-    from pydantic import JsonValue
-
 import pytest
+from pydantic import JsonValue, TypeAdapter
 
+import kzkitty
 from kzkitty.api.kz import close_api, init_api, refresh_map_db
 from kzkitty.api.kz._base import APIDataError, APIError, APIHTTPError
 from kzkitty.api.kz.cs2 import CS2API
 from kzkitty.api.kz.csgo import CSGOAPI
-from kzkitty.models import Course, Map, Mode
+from kzkitty.models import Course, Map, Mapper, Mode
 from tests.db import open_db
 from tests.fake_dns import fake_dns
 from tests.web import FakeWeb, fixture, run_fake_web
 
+_MAPPERS = Path(kzkitty.__file__).parent / 'data' / 'mappers.json'
 _MAPS_URL = 'https://kztimerglobal.com/api/v2.0/maps'
 _FILTERS_URL = 'https://kztimerglobal.com/api/v2.0/record_filters'
 _VNL_URL = 'https://vnlkz.com/api/maps'
@@ -41,6 +43,10 @@ _GROTTO: list[_CourseRow] = [
 ]
 _CHECKMATE: list[_CourseRow] = [(1, 'Main', 2, 2, 3, 4)]
 
+class _Mapper(TypedDict):
+    id: str
+    name: str
+
 class _Filter(TypedDict):
     nub_tier: str
     pro_tier: str
@@ -48,6 +54,7 @@ class _Filter(TypedDict):
 
 class _Course(TypedDict):
     name: str
+    mappers: list[_Mapper]
     filters: dict[str, _Filter]
 
 class _CS2Map(TypedDict):
@@ -87,6 +94,11 @@ async def _courses(map_id: int) -> list[_CourseRow]:
     return await Course.filter(map_id=map_id).order_by(
         'course_id').values_list('course_id', 'name', 'tier', 'pro_tier',
                                  'vnl_tier', 'vnl_pro_tier')
+
+async def _mappers(map_id: int, is_cs2: bool=False
+                   ) -> list[tuple[int, str, int | None]]:
+    return await Mapper.filter(map_id=map_id, is_cs2=is_cs2).order_by(
+        'id').values_list('course_id', 'name', 'steamid64')
 
 def _changed(path: str, match: tuple[str, int], **changes: JsonValue) -> str:
     """Get a recorded list, with fields of the matching entry changed"""
@@ -153,6 +165,8 @@ async def test_deletes_map_no_longer_validated() -> None:
                                         ('id', 201), validated=False))
         assert await _refresh(CSGOAPI) == (0, 0, 1)
         assert await _maps() == {200: _CSGO_MAPS[200], 202: _CSGO_MAPS[202]}
+        assert await _mappers(201) == []
+        assert await _mappers(202) != []
         assert list(await _maps(is_cs2=True)) == [201]
         assert await _refresh(CSGOAPI) == (0, 0, 0)
 
@@ -199,6 +213,32 @@ async def test_adds_maps_without_vnl_tiers() -> None:
             map_id: (*row[:3], None, None, row[5])
             for map_id, row in _CSGO_MAPS.items()}
 
+async def test_updates_csgo_mappers() -> None:
+    async with _running():
+        await _refresh(CSGOAPI)
+        mappers = await _mappers(200)
+        assert mappers != []
+        await Mapper.filter(map_id=200).update(name='Old name')
+        await Mapper.create(map_id=200, is_cs2=True, course_id=1, name='Cat')
+        assert await _refresh(CSGOAPI) == (0, 1, 0)
+        assert await _mappers(200) == mappers
+        assert await _mappers(200, is_cs2=True) == [(1, 'Cat', None)]
+
+async def test_warns_about_mappers_of_unknown_maps(
+        caplog: pytest.LogCaptureFixture) -> None:
+    async with _running() as web:
+        names = TypeAdapter(dict[str, JsonValue]).validate_json(
+            _MAPPERS.read_bytes())
+        maps = [{'id': i, 'name': name, 'difficulty': 1, 'validated': False}
+                for i, name in enumerate(names)]
+        web.respond(_MAPS_URL, json.dumps(maps))
+        await _refresh(CSGOAPI)
+        assert 'unknown maps' not in caplog.text
+        web.respond(_MAPS_URL, json.dumps(maps[1:]))
+        await _refresh(CSGOAPI)
+        assert f'Mappers listed for unknown maps: {maps[0]["name"]}\n' in (
+            caplog.text)
+
 async def test_adds_approved_cs2_maps() -> None:
     async with _running():
         assert await _refresh(CS2API) == (1, 0, 0)
@@ -217,6 +257,24 @@ async def test_refreshing_cs2_again_changes_nothing() -> None:
             'id', flat=True) == ids
         assert await _courses(1) == _CHECKMATE
         assert await _courses(2) == _GROTTO
+
+def _credit_course(grotto: _CS2Map) -> None:
+    grotto['courses'][1]['mappers'] = [
+        {'id': 'STEAM_1:0:2', 'name': 'Kitty'},
+        {'id': 'STEAM_1:1:1', 'name': 'Cat'}]
+
+async def test_updates_cs2_mappers() -> None:
+    async with _running() as web:
+        web.respond(_CS2_URL, _cs2_maps())
+        await _refresh(CS2API)
+        before = await _mappers(2, is_cs2=True)
+        assert [course_id for course_id, *_ in before] == [1, 2, 3, 4]
+        web.respond(_CS2_URL, _cs2_maps(_credit_course))
+        assert await _refresh(CS2API) == (0, 1, 0)
+        assert await _refresh(CS2API) == (0, 0, 0)
+        assert await _mappers(2, is_cs2=True) == [
+            before[0], (2, 'Kitty', 76561197960265732),
+            (2, 'Cat', 76561197960265731), *before[2:]]
 
 def _rename_map(grotto: _CS2Map) -> None:
     grotto['name'] = 'kz_new'
@@ -276,6 +334,7 @@ async def test_deletes_cs2_map_no_longer_approved() -> None:
         assert await _refresh(CS2API) == (0, 0, 1)
         assert list(await _maps(is_cs2=True)) == [2]
         assert await _courses(1) == []
+        assert await _mappers(1, is_cs2=True) == []
         assert await _courses(2) == _GROTTO
 
 async def test_cs2_refresh_leaves_csgo_maps_alone() -> None:

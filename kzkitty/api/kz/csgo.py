@@ -1,6 +1,7 @@
 import logging
 import re
 from datetime import datetime, timedelta, UTC
+from pathlib import Path
 from typing import Annotated, override
 from urllib.parse import quote, quote_plus, urlencode
 
@@ -13,8 +14,11 @@ from kzkitty.api.http import HTTPError
 from kzkitty.api.kz._base import (API, APICourse, APIDataError, APIError,
                                   APIHTTPError, APIMap, APIMapError,
                                   APIMapNotFoundError, Profile, Rank, Record,
-                                  RefreshMapDBResult, Server, ShallowRecord)
-from kzkitty.models import Game, Map, Mode, Type
+                                  RefreshMapDBResult, Server, ShallowRecord,
+                                  mappers_of)
+from kzkitty.models import Game, Map, Mapper, Mode, Type
+
+_MAPPERS = Path(__file__).parents[2] / 'data' / 'mappers.json'
 
 _logger = logging.getLogger('kzkitty.api.kz.csgo')
 
@@ -58,6 +62,14 @@ class _APIPlayerRank(BaseModel):
     points: int
     average: float
 
+class _Mapper(BaseModel):
+    name: str
+    steamid64: int | None
+
+class _MapEntry(BaseModel):
+    mappers: list[_Mapper]
+    bonuses: dict[int, list[_Mapper]] = {}
+
 _APIMapResult: TypeAdapter[_APIMap | None] = TypeAdapter(_APIMap | None)
 _APIMapList = TypeAdapter(list[_APIMap])
 _VNLMapList = TypeAdapter(list[_VNLMap])
@@ -65,6 +77,7 @@ _APIMapRecordFilterList = TypeAdapter(list[_APIMapRecordFilter])
 _APIRecordList = TypeAdapter(list[_APIRecord])
 _APIPlayerRankList = TypeAdapter(list[_APIPlayerRank])
 _APIPlace = TypeAdapter(int)
+_MapEntryByName = TypeAdapter(dict[str, _MapEntry])
 
 def _tier_name(tier: int | None, mode: Mode) -> str:
     if mode == Mode.VNL:
@@ -121,6 +134,20 @@ def _to_map(api_map: _APIMap, vnl_tiers: tuple[int | None, int | None],
                tier=api_map.difficulty, pro_tier=api_map.difficulty,
                vnl_tier=vnl_tier, vnl_pro_tier=vnl_pro_tier,
                skz_possible=skz_possible)
+
+def _load_mappers() -> dict[str, _MapEntry]:
+    """Load the mappers of each map, which the API doesn't have"""
+    return _MapEntryByName.validate_json(_MAPPERS.read_bytes())
+
+def _to_mappers(map_id: int, entry: _MapEntry | None
+                ) -> list[Mapper]:
+    """Convert a map's mappers, without saving them to the database"""
+    if entry is None:
+        return []
+    courses = {0: entry.mappers, **entry.bonuses}
+    return [Mapper(map_id=map_id, is_cs2=False, course_id=course_id,
+                   name=m.name, steamid64=m.steamid64)
+            for course_id, mappers in courses.items() for m in mappers]
 
 def _is_impossible(found: Map, mode: Mode, tier: int | None,
                    pro_tier: int | None) -> bool | None:
@@ -242,6 +269,12 @@ class CSGOAPI(API):
         except APIError:
             _logger.exception("Couldn't get VNL map tiers")
 
+        entries = _load_mappers()
+        unknown = entries.keys() - {m.name for m in api_maps}
+        if unknown:
+            _logger.warning('Mappers listed for unknown maps: %s',
+                            ', '.join(sorted(unknown)))
+
         new = updated = deleted = 0
         for api_map in api_maps:
             async with in_transaction():
@@ -253,6 +286,7 @@ class CSGOAPI(API):
                         pass
                     else:
                         _logger.info('Deleting map %s', api_map.name)
+                        await self._update_mappers(api_map.id, [])
                         await db_map.delete()
                         deleted += 1
                     continue
@@ -264,12 +298,15 @@ class CSGOAPI(API):
                                                            (10, 10))
                 else:
                     vnl_tier = vnl_pro_tier = None
+                mappers = _to_mappers(api_map.id,
+                                      entries.get(api_map.name))
                 try:
                     db_map = await Map.get(map_id=api_map.id, is_cs2=False)
                 except DoesNotExist:
                     _logger.info('Adding map %s', api_map.name)
                     await _to_map(api_map, (vnl_tier, vnl_pro_tier),
                                   skz_filters.get(api_map.id)).save()
+                    await self._update_mappers(api_map.id, mappers)
                     new += 1
                 else:
                     changed = False
@@ -301,6 +338,11 @@ class CSGOAPI(API):
                         changed = True
                     if changed:
                         await db_map.save()
+                    if await self._update_mappers(api_map.id, mappers):
+                        _logger.info('Updating mappers for map %s',
+                                     api_map.name)
+                        changed = True
+                    if changed:
                         updated += 1
         return RefreshMapDBResult(new, updated, deleted)
 
@@ -422,19 +464,22 @@ class CSGOAPI(API):
             _logger.exception('Malformed global API map record filter')
             return None
 
-    async def _find_map(self, name: str, search: bool) -> Map:
-        """Find a map in the database, or else in the API.
+    async def _find_map(self, name: str, search: bool
+                        ) -> tuple[Map, list[Mapper]]:
+        """Find a map and its mappers in the database, or else in the API.
 
         Maps from the API aren't saved, and have no VNL tiers.
         """
         db_map = await self._find_db_map(name, search)
         if db_map is not None:
-            return db_map
+            return db_map, await self._db_mappers(db_map.map_id)
         api_map = await self._fetch_map(name)
         if api_map is None:
             raise APIMapNotFoundError('Map not found')
-        return _to_map(api_map, (None, None),
-                       await self._skz_possible(api_map.id))
+        db_map = _to_map(api_map, (None, None),
+                         await self._skz_possible(api_map.id))
+        return db_map, _to_mappers(api_map.id,
+                                   _load_mappers().get(api_map.name))
 
     async def _tiers(self, found: Map, mode: Mode
                      ) -> tuple[int | None, int | None]:
@@ -455,7 +500,7 @@ class CSGOAPI(API):
         if not re.fullmatch(r'[A-Za-z0-9_]+', name):
             raise APIMapError('Invalid map name')
 
-        found = await self._find_map(name, search)
+        found, all_mappers = await self._find_map(name, search)
         # A map that isn't found may be a CS2 map, so this has to come after.
         if course is not None:
             raise APIMapError("Courses aren't supported on CS:GO. "
@@ -463,14 +508,16 @@ class CSGOAPI(API):
 
         url = _map_url(found.name, mode, bonus or 0)
         thumbnail_url = _thumbnail_url(found.name)
+        mappers = mappers_of(all_mappers, 0)
         if bonus:
             # Knowing if a bonus is possible would require downloading the
             # map's record filters from the API, but it doesn't have a way of
             # easily getting the filters for every bonus.
             return APIMap(name=found.name, mode=mode, bonus=bonus, course=None,
                           tier=None, tier_name=None, pro_tier=None,
-                          pro_tier_name=None, max_tier=7, impossible=None,
-                          has_tp_wrs=True, url=url,
+                          pro_tier_name=None, max_tier=7,
+                          mappers=mappers_of(all_mappers, bonus) or mappers,
+                          impossible=None, has_tp_wrs=True, url=url,
                           thumbnail_url=thumbnail_url)
 
         tier, pro_tier = await self._tiers(found, mode)
@@ -479,6 +526,7 @@ class CSGOAPI(API):
                       pro_tier=pro_tier,
                       pro_tier_name=_tier_name(pro_tier, mode),
                       max_tier=10 if mode == Mode.VNL else 7,
+                      mappers=mappers,
                       impossible=_is_impossible(found, mode, tier, pro_tier),
                       has_tp_wrs=True, url=url, thumbnail_url=thumbnail_url)
 

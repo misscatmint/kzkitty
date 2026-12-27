@@ -4,7 +4,7 @@ from datetime import datetime, timedelta, UTC
 from typing import override
 from urllib.parse import quote, urlencode
 
-from pydantic import BaseModel, JsonValue, ValidationError, UUID7
+from pydantic import BaseModel, Field, JsonValue, ValidationError, UUID7
 from tortoise.exceptions import DoesNotExist
 from tortoise.transactions import in_transaction
 
@@ -12,8 +12,8 @@ from kzkitty.api.http import HTTPError
 from kzkitty.api.kz._base import (API, APICourse, APIDataError, APIHTTPError,
                                   APIMap, APIMapError, APIMapNotFoundError,
                                   Profile, Rank, Record, RefreshMapDBResult,
-                                  Server, ShallowRecord)
-from kzkitty.models import Course, Game, Map, Mode, Type
+                                  Server, ShallowRecord, mappers_of)
+from kzkitty.models import Course, Game, Map, Mapper, Mode, Type
 
 _logger = logging.getLogger('kzkitty.api.kz.cs2')
 
@@ -26,8 +26,13 @@ class _APICourseFilters(BaseModel):
     classic: _APICourseFilter
     vanilla: _APICourseFilter
 
+class _APIMapper(BaseModel):
+    id: str = Field(pattern=r'^STEAM_[01]:[01]:\d+$')
+    name: str
+
 class _APICourse(BaseModel):
     name: str
+    mappers: list[_APIMapper]
     filters: _APICourseFilters
 
 class _APIMap(BaseModel):
@@ -155,6 +160,15 @@ def _to_courses(api_map: _APIMap) -> list[Course]:
             state=classic.state, vnl_state=vanilla.state))
     return courses
 
+def _to_mappers(api_map: _APIMap) -> list[Mapper]:
+    """Convert the mappers of a map's courses from the API, without saving
+    them to the database"""
+    return [Mapper(map_id=api_map.id, is_cs2=True, course_id=course_id,
+                   name=mapper.name,
+                   steamid64=_steamid_to_steamid64(mapper.id))
+            for course_id, course in enumerate(api_map.courses, start=1)
+            for mapper in course.mappers]
+
 def _pick_course(courses: list[Course], name: str | None) -> Course | None:
     """Find a course by name or part of it, or get the first one if there's no
     name, like cs2kz.org does"""
@@ -237,6 +251,7 @@ class CS2API(API):
                     else:
                         _logger.info('Deleting map %s', api_map.name)
                         await Course.filter(map_id=api_map.id).delete()
+                        await self._update_mappers(api_map.id, [])
                         await db_map.delete()
                         deleted += 1
                     continue
@@ -260,7 +275,7 @@ class CS2API(API):
                         await db_map.save()
                         is_updated = True
 
-                db_api_courses: list[_APICourse] = []
+                db_filters: list[tuple[str, _APICourseFilters]] = []
                 db_courses = (await Course.filter(map_id=api_map.id)
                                           .order_by('course_id'))
                 for db_course in db_courses:
@@ -274,10 +289,9 @@ class CS2API(API):
                         state=db_course.vnl_state)
                     filters = _APICourseFilters(classic=classic,
                                                 vanilla=vanilla)
-                    db_api_courses.append(_APICourse(name=db_course.name,
-                                                     filters=filters))
+                    db_filters.append((db_course.name, filters))
 
-                if api_map.courses != db_api_courses:
+                if [(c.name, c.filters) for c in api_map.courses] != db_filters:
                     if not is_new:
                         _logger.info('Updating courses for map %s',
                                      api_map.name)
@@ -286,6 +300,12 @@ class CS2API(API):
                         await course.save()
                     if not is_new:
                         is_updated = True
+
+                mappers_changed = await self._update_mappers(
+                    api_map.id, _to_mappers(api_map))
+                if mappers_changed and not is_new:
+                    _logger.info('Updating mappers for map %s', api_map.name)
+                    is_updated = True
 
                 if is_new:
                     new += 1
@@ -353,9 +373,9 @@ class CS2API(API):
             raise APIDataError('Malformed global API map') from e
 
     async def _find_course(self, map_name: str, name: str | None, search: bool
-                           ) -> tuple[str, Course]:
-        """Find a map's name and one of its courses in the database, or else
-        in the API.
+                           ) -> tuple[str, Course, list[Mapper]]:
+        """Find a map's name, one of its courses and the mappers of all of
+        them in the database, or else in the API.
 
         Courses from the API aren't saved.
         """
@@ -365,7 +385,8 @@ class CS2API(API):
                                       .order_by('course_id'))
             course = _pick_course(db_courses, name)
             if course is not None:
-                return db_map.name, course
+                return (db_map.name, course,
+                        await self._db_mappers(db_map.map_id))
             map_name = db_map.name
 
         api_map = await self._fetch_map(map_name)
@@ -375,7 +396,7 @@ class CS2API(API):
         if course is None:
             raise APIMapError('Map has no courses' if name is None
                               else 'Map course not found')
-        return api_map.name, course
+        return api_map.name, course, _to_mappers(api_map)
 
     @override
     async def get_map(self, name: str, mode: Mode, course: str | None=None,
@@ -383,7 +404,8 @@ class CS2API(API):
         if not re.fullmatch(r'[A-Za-z0-9_]+', name):
             raise APIMapError('Invalid map name')
 
-        map_name, found = await self._find_course(name, course, search)
+        map_name, found, mappers = await self._find_course(name, course,
+                                                            search)
         # A map that isn't found may be a CS:GO map, so this has to come after.
         if bonus is not None:
             raise APIMapError("Bonuses aren't supported on CS2. "
@@ -405,7 +427,9 @@ class CS2API(API):
         return APIMap(name=map_name, mode=mode, bonus=None, course=found.name,
                       tier=tier, tier_name=_tier_name(tier),
                       pro_tier=pro_tier, pro_tier_name=_tier_name(pro_tier),
-                      max_tier=10, has_tp_wrs=False, url=url,
+                      max_tier=10,
+                      mappers=mappers_of(mappers, found.course_id),
+                      has_tp_wrs=False, url=url,
                       impossible=impossible, thumbnail_url=thumbnail_url)
 
     @override

@@ -8,7 +8,7 @@ if TYPE_CHECKING:
 from tortoise.exceptions import DoesNotExist
 
 from kzkitty.api.http import AsyncPoolManager, make_http_pool
-from kzkitty.models import Game, Map, Mode, Type
+from kzkitty.models import Game, Map, Mapper, Mode, Type
 
 class APIError(Exception):
     pass
@@ -34,6 +34,11 @@ class APIMapAmbiguousError(APIMapError):
         super().__init__()
 
 @dataclass(frozen=True)
+class APIMapper:
+    name: str
+    steamid64: int | None
+
+@dataclass(frozen=True)
 class APIMap:
     name: str
     mode: Mode
@@ -44,6 +49,7 @@ class APIMap:
     pro_tier: int | None
     pro_tier_name: str | None
     max_tier: int
+    mappers: tuple[APIMapper, ...]
     impossible: bool | None
     has_tp_wrs: bool
     url: str
@@ -132,6 +138,12 @@ class RefreshMapDBResult(NamedTuple):
     updated: int
     deleted: int
 
+def mappers_of(mappers: list[Mapper], course_id: int
+               ) -> tuple[APIMapper, ...]:
+    """Pick out the mappers of one of a map's courses"""
+    return tuple(APIMapper(name=m.name, steamid64=m.steamid64)
+                 for m in mappers if m.course_id == course_id)
+
 class API(ABC):
     """A game's global API.
 
@@ -176,6 +188,23 @@ class API(ABC):
         if len(db_maps) > 1:
             raise APIMapAmbiguousError(db_maps)
         return db_maps[0] if db_maps else None
+
+    async def _db_mappers(self, map_id: int) -> list[Mapper]:
+        """Get the mappers of all of a map's courses from the database"""
+        return await Mapper.filter(
+            map_id=map_id, is_cs2=self.game == Game.CS2).order_by('id')
+
+    async def _update_mappers(self, map_id: int, mappers: list[Mapper]
+                              ) -> bool:
+        """Replace a map's mappers in the database, unless they're the same"""
+        db_mappers = await self._db_mappers(map_id)
+        if ([(m.course_id, m.name, m.steamid64) for m in db_mappers] ==
+            [(m.course_id, m.name, m.steamid64) for m in mappers]):
+            return False
+        await Mapper.filter(map_id=map_id,
+                            is_cs2=self.game == Game.CS2).delete()
+        await Mapper.bulk_create(mappers)
+        return True
 
     @abstractmethod
     async def get_map(self, name: str, mode: Mode, course: str | None=None,

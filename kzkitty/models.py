@@ -47,6 +47,21 @@ class Course(Model):
     class Meta: # pyright: ignore # pyrefly: ignore # ty: ignore
         unique_together = ('course_id', 'map_id')
 
+class Mapper(Model):
+    """Someone who made a map's course.
+
+    The course is a CS2 map's course_id, or in CS:GO, a bonus number (or 0 for
+    the main course). A course's main mapper has the lowest ID.
+    """
+    map_id = fields.IntField()
+    is_cs2 = fields.BooleanField()
+    course_id = fields.IntField()
+    name = fields.CharField(max_length=255)
+    steamid64: fields.Field[int | None] = fields.BigIntField(null=True)
+
+    class Meta: # pyright: ignore # pyrefly: ignore # ty: ignore
+        indexes = (('map_id', 'is_cs2'),)
+
 class Player(Model):
     user_id: fields.Field[int] = fields.BigIntField(unique=True)
     steamid64: fields.Field[int] = fields.BigIntField()

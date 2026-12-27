@@ -53,7 +53,8 @@ def _api_map(mode: Mode=Mode.CKZ, course: str | None='Main') -> APIMap:
     """Build the map that records are looked up for"""
     return APIMap(name='kz_grotto', mode=mode, bonus=None, course=course,
                   tier=2, tier_name='Easy', pro_tier=3,
-                  pro_tier_name='Medium', max_tier=10, impossible=False,
+                  pro_tier_name='Medium', max_tier=10, mappers=(),
+                  impossible=False,
                   has_tp_wrs=False, url='', thumbnail_url='')
 
 def _records(name: str, **changes: JsonValue) -> str:
@@ -97,7 +98,8 @@ async def test_get_map_from_database(mode: Mode, tier: tuple[int, str],
         assert await api.get_map('KZ_Grotto', mode) == APIMap(
             name='kz_grotto', mode=mode, bonus=None, course='Main',
             tier=tier[0], tier_name=tier[1], pro_tier=pro_tier[0],
-            pro_tier_name=pro_tier[1], max_tier=10, impossible=False,
+            pro_tier_name=pro_tier[1], max_tier=10, mappers=(),
+            impossible=False,
             has_tp_wrs=False, url=url,
             thumbnail_url=('https://raw.githubusercontent.com/KZGlobalTeam/'
                            'cs2kz-images/public/webp/full/kz_grotto/1.webp'))

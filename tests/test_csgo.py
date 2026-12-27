@@ -14,9 +14,9 @@ import pytest
 
 from kzkitty.api.kz._base import (APIDataError, APIHTTPError, APIMap,
                                   APIMapAmbiguousError, APIMapError,
-                                  APIMapNotFoundError, Rank)
+                                  APIMapNotFoundError, APIMapper, Rank)
 from kzkitty.api.kz.csgo import CSGOAPI
-from kzkitty.models import Map, Mode, Type
+from kzkitty.models import Map, Mapper, Mode, Type
 from tests.db import open_db
 from tests.fake_dns import fake_dns
 from tests.web import FakeWeb, fixture, run_fake_web
@@ -33,6 +33,8 @@ _VNL_URL = f'https://vnlkz.com/api/maps/{_NAME}'
 _STEAMID64 = 76561198000000001
 _TP_ID = 5015335
 _PRO_ID = 14351549
+_MAPPERS = (APIMapper('Badges', 76561197983438223),
+            APIMapper('Zach47', 76561197983014207))
 
 @asynccontextmanager
 async def _running(timeout: int | None=None
@@ -66,7 +68,8 @@ def _api_map(mode: Mode=Mode.KZT, bonus: int | None=None) -> APIMap:
     """Build the map that records are looked up for"""
     return APIMap(name=_NAME, mode=mode, bonus=bonus, course=None, tier=5,
                   tier_name='Very Hard', pro_tier=5,
-                  pro_tier_name='Very Hard', max_tier=7, impossible=False,
+                  pro_tier_name='Very Hard', max_tier=7, mappers=(),
+                  impossible=False,
                   has_tp_wrs=True, url='', thumbnail_url='')
 
 def _record(name: str, **changes: JsonValue) -> str:
@@ -106,10 +109,25 @@ async def test_get_map_from_api() -> None:
         assert await api.get_map(_NAME, Mode.KZT) == APIMap(
             name=_NAME, mode=Mode.KZT, bonus=None, course=None, tier=5,
             tier_name='Very Hard', pro_tier=5, pro_tier_name='Very Hard',
-            max_tier=7, impossible=False, has_tp_wrs=True,
+            max_tier=7, mappers=_MAPPERS, impossible=False,
+            has_tp_wrs=True,
             url=f'https://kzgo.eu/maps/{_NAME}?kzt',
             thumbnail_url=('https://raw.githubusercontent.com/KZGlobalTeam/'
                            f'map-images/public/webp/{_NAME}.webp'))
+
+@pytest.mark.parametrize(('bonus', 'expected'), [
+    (None, ('Cat', 'Kitty')), (1, ('Cat', 'Kitty')), (2, ('Kitten',))])
+async def test_mappers_of_bonus(bonus: int | None,
+                                expected: tuple[str, ...]) -> None:
+    async with _running() as (api, _):
+        await _add_map()
+        for course_id, name, is_cs2 in [
+                (0, 'Cat', False), (0, 'Kitty', False), (2, 'Kitten', False),
+                (0, 'Other', True)]:
+            await Mapper.create(map_id=200, is_cs2=is_cs2, name=name,
+                                course_id=course_id)
+        api_map = await api.get_map(_NAME, Mode.KZT, bonus=bonus)
+        assert tuple(m.name for m in api_map.mappers) == expected
 
 async def test_get_map_uses_api_name() -> None:
     async with _running() as (api, web):
