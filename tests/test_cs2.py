@@ -240,10 +240,11 @@ async def test_get_map_without_courses() -> None:
         with pytest.raises(APIMapError, match='Map has no courses'):
             await api.get_map('kz_grotto', Mode.CKZ)
 
-async def test_get_map_not_found() -> None:
+@pytest.mark.parametrize('bonus', [None, 1])
+async def test_get_map_not_found(bonus: int | None) -> None:
     async with _running() as (api, _):
         with pytest.raises(APIMapNotFoundError):
-            await api.get_map('kz_missing', Mode.CKZ)
+            await api.get_map('kz_missing', Mode.CKZ, bonus=bonus)
 
 @pytest.mark.parametrize(('mode', 'tp_type', 'has_teleports'), [
     (Mode.CKZ, Type.ANY, None),

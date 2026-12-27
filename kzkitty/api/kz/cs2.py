@@ -380,13 +380,15 @@ class CS2API(API):
     @override
     async def get_map(self, name: str, mode: Mode, course: str | None=None,
                       bonus: int | None=None, search: bool=False) -> APIMap:
-        if bonus is not None:
-            raise APIMapError("Bonuses aren't supported on CS2. "
-                              'Did you mean to specify a course?')
         if not re.fullmatch(r'[A-Za-z0-9_]+', name):
             raise APIMapError('Invalid map name')
 
         map_name, found = await self._find_course(name, course, search)
+        # A map that isn't found may be a CS:GO map, so this has to come after.
+        if bonus is not None:
+            raise APIMapError("Bonuses aren't supported on CS2. "
+                              'Did you mean to specify a course?')
+
         url = f'https://cs2kz.org/maps/{quote(map_name)}'
         if mode == Mode.VNL2:
             tier, pro_tier = found.vnl_tier, found.vnl_pro_tier

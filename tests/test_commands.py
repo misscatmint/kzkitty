@@ -334,6 +334,21 @@ async def test_pb_falls_back_to_the_other_game(mode: Mode, map_name: str,
         reply = await bot.command('pb', {'map': map_name})
         assert label in reply.text
 
+@pytest.mark.parametrize('command', ['pb', 'map'])
+@pytest.mark.parametrize(('mode', 'map_name', 'option', 'expected'), [
+    (Mode.KZT, _CS2_MAP, {'course': 'Garden'}, '**Course**: Garden'),
+    (Mode.CKZ, _CSGO_MAP, {'bonus': 2}, '**Bonus**: 2'),
+])
+async def test_falls_back_to_the_game_with_the_option(
+        command: str, mode: Mode, map_name: str,
+        option: dict[str, str | int], expected: str) -> None:
+    async with _running(mode=mode) as bot:
+        bot.web.respond(f'{_GLOBAL}/maps/name/{_CS2_MAP}', 'null')
+        bot.web.respond(_CS2_RECORDS, fixture('cs2kz/record_pro.json'))
+        bot.web.respond(_CSGO_RECORDS, _csgo_records('record_pro'))
+        reply = await bot.command(command, {'map': map_name, **option})
+        assert expected in reply.text
+
 @pytest.mark.parametrize(('command', 'mode', 'map_name'), [
     ('pb', 'KZT', _CS2_MAP),
     ('map', 'CKZ', _CSGO_MAP),
