@@ -8,6 +8,8 @@ from arc.abc.client import Client
 from hikari import Role, TextableGuildChannel, User
 from tortoise.expressions import Q
 
+from kzkitty.bot._lookup import (count_maps, get_mappers, mapper_key,
+                                 mapper_names)
 from kzkitty.models import Course, Map, Mode, Server, Type
 
 type _Client = Client[Any]
@@ -51,6 +53,24 @@ async def _autocomplete_course(data: AutocompleteData[_Client, str]
                            .values('name'))
     return [c['name'] for c in courses]
 
+async def _autocomplete_mapper(data: AutocompleteData[_Client, str]
+                               ) -> dict[str, str]:
+    """Autocomplete mapper names for slash commands"""
+    search = (data.focused_value or '').casefold()
+    choices: dict[str, str] = {}
+    for courses in await get_mappers():
+        name = next((name for name in mapper_names(courses)
+                     if search in name.casefold()), None)
+        if name is None:
+            continue
+        count = count_maps(courses)
+        maps = 'map' if count == 1 else 'maps'
+        choices.setdefault(f'{name[:80]} ({count} {maps})',
+                           mapper_key(courses))
+        if len(choices) == 25:
+            break
+    return choices
+
 async def _autocomplete_address(data: AutocompleteData[_Client, str]
                                 ) -> list[str]:
     """Autocomplete server addresses for slash commands"""
@@ -66,6 +86,11 @@ type SteamProfileURLOption = Annotated[str, StrParams('Steam profile URL')]
 type MapOption = Annotated[str,
                             StrParams('Map name', name='map',
                                       autocomplete_with=_autocomplete_map)]
+type MapperOption = Annotated[
+    str,
+    StrParams('Mapper name', name='name', max_length=100,
+              autocomplete_with=_autocomplete_mapper)
+]
 type ModeOption = Annotated[str,
                              StrParams('Game mode', name='mode',
                                        choices=[Mode.CKZ, Mode.KZT, Mode.SKZ,

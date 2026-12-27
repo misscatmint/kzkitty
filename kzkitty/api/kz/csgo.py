@@ -13,9 +13,9 @@ from tortoise.transactions import in_transaction
 from kzkitty.api.http import HTTPError
 from kzkitty.api.kz._base import (API, APICourse, APIDataError, APIError,
                                   APIHTTPError, APIMap, APIMapError,
-                                  APIMapNotFoundError, Profile, Rank, Record,
-                                  RefreshMapDBResult, Server, ShallowRecord,
-                                  mappers_of)
+                                  APIMapNotFoundError, APIMapper, Profile, Rank,
+                                  Record, RefreshMapDBResult, Server,
+                                  ShallowRecord, mappers_of)
 from kzkitty.models import Game, Map, Mapper, Mode, Type
 
 _MAPPERS = Path(__file__).parents[2] / 'data' / 'mappers.json'
@@ -505,7 +505,11 @@ class CSGOAPI(API):
         if course is not None:
             raise APIMapError("Courses aren't supported on CS:GO. "
                               'Did you mean to specify a bonus?')
+        return await self._to_api_map(found, all_mappers, mode, bonus)
 
+    async def _to_api_map(self, found: Map, all_mappers: list[Mapper],
+                          mode: Mode, bonus: int | None) -> APIMap:
+        """Describe a map or its bonus, given the mappers of all of them"""
         url = _map_url(found.name, mode, bonus or 0)
         thumbnail_url = _thumbnail_url(found.name)
         mappers = mappers_of(all_mappers, 0)
@@ -514,6 +518,7 @@ class CSGOAPI(API):
             # map's record filters from the API, but it doesn't have a way of
             # easily getting the filters for every bonus.
             return APIMap(name=found.name, mode=mode, bonus=bonus, course=None,
+                          is_main_course=False,
                           tier=None, tier_name=None, pro_tier=None,
                           pro_tier_name=None, max_tier=7,
                           mappers=mappers_of(all_mappers, bonus) or mappers,
@@ -522,6 +527,7 @@ class CSGOAPI(API):
 
         tier, pro_tier = await self._tiers(found, mode)
         return APIMap(name=found.name, mode=mode, bonus=None, course=None,
+                      is_main_course=True,
                       tier=tier, tier_name=_tier_name(tier, mode),
                       pro_tier=pro_tier,
                       pro_tier_name=_tier_name(pro_tier, mode),
@@ -529,6 +535,15 @@ class CSGOAPI(API):
                       mappers=mappers,
                       impossible=_is_impossible(found, mode, tier, pro_tier),
                       has_tp_wrs=True, url=url, thumbnail_url=thumbnail_url)
+
+    @override
+    async def get_maps_by(self, mapper: APIMapper, mode: Mode
+                          ) -> list[APIMap]:
+        return [await self._to_api_map(db_map,
+                                       await self._db_mappers(db_map.map_id),
+                                       mode, bonus or None)
+                for db_map, bonus in await self._courses_by(mapper,
+                                                            main_id=0)]
 
     @override
     async def get_workshop_thumbnail_url(self, name: str) -> str | None:

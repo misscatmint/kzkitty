@@ -11,8 +11,9 @@ from tortoise.transactions import in_transaction
 from kzkitty.api.http import HTTPError
 from kzkitty.api.kz._base import (API, APICourse, APIDataError, APIHTTPError,
                                   APIMap, APIMapError, APIMapNotFoundError,
-                                  Profile, Rank, Record, RefreshMapDBResult,
-                                  Server, ShallowRecord, mappers_of)
+                                  APIMapper, Profile, Rank, Record,
+                                  RefreshMapDBResult, Server, ShallowRecord,
+                                  mappers_of)
 from kzkitty.models import Course, Game, Map, Mapper, Mode, Type
 
 _logger = logging.getLogger('kzkitty.api.kz.cs2')
@@ -182,6 +183,36 @@ def _pick_course(courses: list[Course], name: str | None) -> Course | None:
         if name in course.name.lower():
             return course
     return None
+
+def _to_api_map(name: str, course: Course, mappers: list[Mapper], mode: Mode
+                ) -> APIMap:
+    """Describe a map's course, given the mappers of all of its courses"""
+    url = f'https://cs2kz.org/maps/{quote(name)}'
+    params: dict[str, str] = {}
+    if course.course_id != 1:
+        params['course'] = course.name
+    if mode == Mode.VNL2:
+        tier, pro_tier = course.vnl_tier, course.vnl_pro_tier
+        params['mode'] = 'vanilla'
+    else:
+        tier, pro_tier = course.tier, course.pro_tier
+    if params:
+        url += f'?{urlencode(params)}'
+    impossible = (tier > 8 and pro_tier > 8
+                  if tier is not None and pro_tier is not None
+                  else None)
+    thumbnail_url = ('https://raw.githubusercontent.com/KZGlobalTeam/'
+                     'cs2kz-images/public/webp/full/'
+                     f'{quote(name)}/{course.course_id}.webp')
+
+    return APIMap(name=name, mode=mode, bonus=None, course=course.name,
+                  is_main_course=course.course_id == 1,
+                  tier=tier, tier_name=_tier_name(tier),
+                  pro_tier=pro_tier, pro_tier_name=_tier_name(pro_tier),
+                  max_tier=10,
+                  mappers=mappers_of(mappers, course.course_id),
+                  has_tp_wrs=False, url=url,
+                  impossible=impossible, thumbnail_url=thumbnail_url)
 
 class CS2API(API):
     game = Game.CS2
@@ -410,32 +441,17 @@ class CS2API(API):
         if bonus is not None:
             raise APIMapError("Bonuses aren't supported on CS2. "
                               'Did you mean to specify a course?')
+        return _to_api_map(map_name, found, mappers, mode)
 
-        url = f'https://cs2kz.org/maps/{quote(map_name)}'
-        params: dict[str, str] = {}
-        if found.course_id != 1:
-            params['course'] = found.name
-        if mode == Mode.VNL2:
-            tier, pro_tier = found.vnl_tier, found.vnl_pro_tier
-            params['mode'] = 'vanilla'
-        else:
-            tier, pro_tier = found.tier, found.pro_tier
-        if params:
-            url += f'?{urlencode(params)}'
-        impossible = (tier > 8 and pro_tier > 8
-                      if tier is not None and pro_tier is not None
-                      else None)
-        thumbnail_url = ('https://raw.githubusercontent.com/KZGlobalTeam/'
-                         'cs2kz-images/public/webp/full/'
-                         f'{quote(map_name)}/{found.course_id}.webp')
-
-        return APIMap(name=map_name, mode=mode, bonus=None, course=found.name,
-                      tier=tier, tier_name=_tier_name(tier),
-                      pro_tier=pro_tier, pro_tier_name=_tier_name(pro_tier),
-                      max_tier=10,
-                      mappers=mappers_of(mappers, found.course_id),
-                      has_tp_wrs=False, url=url,
-                      impossible=impossible, thumbnail_url=thumbnail_url)
+    @override
+    async def get_maps_by(self, mapper: APIMapper, mode: Mode
+                          ) -> list[APIMap]:
+        return [_to_api_map(db_map.name,
+                            await Course.get(map_id=db_map.map_id,
+                                             course_id=course_id),
+                            await self._db_mappers(db_map.map_id), mode)
+                for db_map, course_id in await self._courses_by(mapper,
+                                                                main_id=1)]
 
     @override
     async def get_workshop_thumbnail_url(self, name: str) -> str | None:

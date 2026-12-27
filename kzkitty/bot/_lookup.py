@@ -3,6 +3,7 @@
 import asyncio
 import contextlib
 import logging
+from collections import Counter
 from typing import TYPE_CHECKING, cast
 
 from kzkitty.api.a2s import QueryAppID, QueryGame
@@ -10,7 +11,7 @@ from kzkitty.api.kz import (API, APIError, APIHTTPError, APIMap,
                             APIMapNotFoundError, api_for_game, api_for_mode)
 from kzkitty.cache import ttl_cache
 from kzkitty.dns import InvalidAddressError, resolve_address
-from kzkitty.models import Game, Mode
+from kzkitty.models import Game, Mapper, Mode
 if TYPE_CHECKING:
     from kzkitty.api.a2s import QueryServer
     from kzkitty.api.kz import Server as APIServer
@@ -27,6 +28,39 @@ _public_url: str | None = None
 def init_links(public_url: str | None) -> None:
     global _public_url
     _public_url = public_url
+
+def mapper_names(courses: list[Mapper]) -> list[str]:
+    """Get the names that someone is listed under, the most used one first"""
+    names: dict[str, str] = {}
+    for name, _ in Counter(c.name for c in courses).most_common():
+        names.setdefault(name.casefold(), name)
+    return list(names.values())
+
+def mapper_key(courses: list[Mapper]) -> str:
+    """Get what tells a mapper apart: their Steam ID, or else their name"""
+    return str(courses[0].steamid64 or courses[0].name)
+
+def count_maps(courses: list[Mapper]) -> int:
+    return len({(c.map_id, c.is_cs2) for c in courses})
+
+async def get_mappers() -> list[list[Mapper]]:
+    """Get the courses each mapper made in both games, starting with whoever
+    made the most maps"""
+    mappers: dict[int | str, list[Mapper]] = {}
+    for course in await Mapper.all().order_by('name'):
+        mappers.setdefault(course.steamid64 or course.name, []).append(course)
+    return sorted(mappers.values(), key=count_maps, reverse=True)
+
+async def find_mappers(search: str) -> list[list[Mapper]]:
+    """Find mappers by Steam ID or name, or else by part of a name"""
+    search = search.strip().casefold()
+    mappers = await get_mappers()
+    names = {mapper_key(m): [n.casefold() for n in mapper_names(m)]
+             for m in mappers}
+    return ([m for m in mappers if mapper_key(m) == search] or
+            [m for m in mappers if search in names[mapper_key(m)]] or
+            [m for m in mappers
+             if any(search in name for name in names[mapper_key(m)])])
 
 async def get_map(mode: Mode, map_name: str, course: str | None=None,
                    bonus: int | None=None, fallback: bool=True,

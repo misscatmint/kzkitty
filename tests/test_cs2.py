@@ -14,9 +14,10 @@ import pytest
 
 from kzkitty.api.kz._base import (APIDataError, APIHTTPError, APIMap,
                                   APIMapAmbiguousError, APIMapError,
-                                  APIMapNotFoundError, Rank, Server)
+                                  APIMapNotFoundError, APIMapper, Rank,
+                                  Server)
 from kzkitty.api.kz.cs2 import CS2API
-from kzkitty.models import Course, Map, Mode, Type
+from kzkitty.models import Course, Map, Mapper, Mode, Type
 from tests.db import open_db
 from tests.fake_dns import fake_dns
 from tests.web import FakeWeb, fixture, run_fake_web
@@ -52,6 +53,7 @@ async def _add_map(name: str='kz_grotto', map_id: int=2) -> None:
 def _api_map(mode: Mode=Mode.CKZ, course: str | None='Main') -> APIMap:
     """Build the map that records are looked up for"""
     return APIMap(name='kz_grotto', mode=mode, bonus=None, course=course,
+                  is_main_course=True,
                   tier=2, tier_name='Easy', pro_tier=3,
                   pro_tier_name='Medium', max_tier=10, mappers=(),
                   impossible=False,
@@ -97,6 +99,7 @@ async def test_get_map_from_database(mode: Mode, tier: tuple[int, str],
         await _add_map()
         assert await api.get_map('KZ_Grotto', mode) == APIMap(
             name='kz_grotto', mode=mode, bonus=None, course='Main',
+            is_main_course=True,
             tier=tier[0], tier_name=tier[1], pro_tier=pro_tier[0],
             pro_tier_name=pro_tier[1], max_tier=10, mappers=(),
             impossible=False,
@@ -149,6 +152,26 @@ async def test_get_map_course_from_api(course: str, expected: str,
         assert api_map.course == expected
         assert api_map.url.endswith(f'/kz_grotto?course={query}')
         assert api_map.thumbnail_url.endswith(f'/{number}.webp')
+
+async def test_get_maps_by() -> None:
+    async with _running() as (api, web):
+        await _add_map('kz_old', 1)
+        await _add_map('kz_main', 2)
+        await _add_map('kz_new', 3)
+        for map_id, course_id, name in ((1, 2, 'Cat'), (2, 1, 'Cat'),
+                                        (2, 2, 'Kitty'), (3, 1, 'Dog'),
+                                        (3, 2, 'Cat')):
+            await Mapper.create(map_id=map_id, is_cs2=True, name=name,
+                                course_id=course_id,
+                                steamid64=None if name == 'Dog' else 1)
+        await Mapper.create(map_id=3, is_cs2=False, name='Cat', course_id=0,
+                            steamid64=1)
+        maps = await api.get_maps_by(APIMapper('Cat', 1), Mode.CKZ)
+        assert [(m.name, m.course, m.is_main_course, m.tier)
+                for m in maps] == [('kz_new', 'Main Extra', False, 9),
+                                   ('kz_main', 'Main', True, 4),
+                                   ('kz_old', 'Main Extra', False, 9)]
+        assert web.requests == []
 
 async def test_get_map_prefers_exact_course_name_from_api() -> None:
     data: dict[str, JsonValue] = json.loads(

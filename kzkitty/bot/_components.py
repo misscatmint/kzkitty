@@ -6,7 +6,7 @@ if TYPE_CHECKING:
     from collections.abc import MutableMapping, Sequence
     from datetime import timedelta
 
-from hikari import Color, User
+from hikari import UNDEFINED, Color, UndefinedOr, User
 if TYPE_CHECKING:
     from hikari.files import AsyncReader, Resource
 from hikari.impl import (ContainerComponentBuilder,
@@ -15,7 +15,8 @@ from hikari.impl import (ContainerComponentBuilder,
                          ThumbnailComponentBuilder)
 
 from kzkitty.api.a2s import QueryAppID, QueryGame
-from kzkitty.api.kz import API, APIError, APIMap, Profile, Rank, Record
+from kzkitty.api.kz import (API, APIError, APIMap, APIMapper, Profile, Rank,
+                            Record)
 from kzkitty.api.steam import SteamError, get_steam
 from kzkitty.bot._markdown import escape, link
 from kzkitty.cache import ttl_cache
@@ -29,7 +30,9 @@ if TYPE_CHECKING:
 _STATUS_MAX_PLAYERS = 8
 _STATUS_MAX_PLAYER_NAME = 20
 _BAR_LENGTH = 10
+_MAX_MAPPER_IMAGES = 6
 _THUMBNAIL_TTL = 60 * 60
+_MAX_TEXT = 4000  # Discord's limit for all of a message's text
 
 _logger = logging.getLogger('kzkitty.bot._components')
 
@@ -46,25 +49,29 @@ class _Container(ContainerComponentBuilder):
         payload, _ = super().build()
         return payload, ()
 
-async def _avatar_url(player: Player) -> str | None:
+async def _avatar_url(steamid64: int) -> str | None:
     steam = get_steam()
     try:
-        steam_profile = await steam.profile_for_steamid64(player.steamid64)
+        steam_profile = await steam.profile_for_steamid64(steamid64)
     except SteamError:
         _logger.exception("Couldn't get player avatar")
         return None
     return steam_profile.avatar_url
 
-def _avatar_container(avatar_url: str | None, accent_color: Color, body: str
+def _avatar_container(avatar_url: str | None,
+                      accent_color: UndefinedOr[Color], *texts: str
                       ) -> ContainerComponentBuilder:
+    """Show an avatar next to up to 3 texts"""
     container = _Container(accent_color=accent_color)
     if avatar_url is not None:
         thumbnail = ThumbnailComponentBuilder(media=avatar_url)
         section = SectionComponentBuilder(accessory=thumbnail)
-        section.add_text_display(body)
+        for text in texts:
+            section.add_text_display(text)
         container.add_component(section)
     else:
-        container.add_text_display(body)
+        for text in texts:
+            container.add_text_display(text)
     return container
 
 def _formattime(td: timedelta, microseconds: bool=True,
@@ -193,7 +200,7 @@ async def pb_component(pb: Record, player: Player, user: User
 """
 
     accent_color = Color(0x1e90ff) if pb.teleports == 0 else Color(0xffa500)
-    avatar_url = await _avatar_url(player)
+    avatar_url = await _avatar_url(player.steamid64)
     container = _avatar_container(avatar_url, accent_color, body)
     gallery = MediaGalleryComponentBuilder()
     gallery.add_media_gallery_item(pb.map.thumbnail_url)
@@ -309,7 +316,7 @@ async def profile_component(api: API, profile: Profile,
             avatar_url = steam_profile.avatar_url
     else:
         name = profile.name
-        avatar_url = await _avatar_url(player)
+        avatar_url = await _avatar_url(player.steamid64)
     colors = {Rank.BEGINNER_MINUS: 0xffffff,
               Rank.BEGINNER: 0xffffff,
               Rank.BEGINNER_PLUS: 0xffffff,
@@ -365,12 +372,16 @@ def _wr_info(pb: Record, *, show_pro: bool=False) -> str:
         info += ' (PRO)'
     return info
 
+def _mapper_name(mapper: APIMapper) -> str:
+    if mapper.steamid64 is None:
+        return escape(mapper.name)
+    return link(mapper.name,
+                f'https://steamcommunity.com/profiles/{mapper.steamid64}')
+
 def _mappers_info(api_map: APIMap) -> str | None:
     if not api_map.mappers:
         return None
-    names = [escape(m.name) if m.steamid64 is None else
-             link(m.name, f'https://steamcommunity.com/profiles/{m.steamid64}')
-             for m in api_map.mappers]
+    names = [_mapper_name(m) for m in api_map.mappers]
     return f"**Made by**: {', '.join(names)}"
 
 def map_component(api_map: APIMap, wrs: list[Record] | None
@@ -416,6 +427,55 @@ def map_component(api_map: APIMap, wrs: list[Record] | None
     container.add_text_display(body)
     gallery = MediaGalleryComponentBuilder()
     gallery.add_media_gallery_item(api_map.thumbnail_url)
+    container.add_component(gallery)
+    return container
+
+def _made_map(api_map: APIMap, *, links: bool) -> str:
+    name = (f'[{api_map.name}]({api_map.url})' if links
+            else escape(api_map.name))
+    if api_map.bonus is not None:
+        return f'{name} (bonus {api_map.bonus})'
+    elif api_map.course is not None and not api_map.is_main_course:
+        return f'{name} ({escape(api_map.course)})'
+    return name
+
+def _made_maps_info(game: Game, maps: list[APIMap], *, links: bool) -> str:
+    """List someone's maps for a game by tier"""
+    count = len({m.name for m in maps})
+    lines = [f'**{game}** · {count} {'map' if count == 1 else 'maps'}']
+    tiers: dict[int | None, list[str]] = {}
+    for api_map in sorted(maps, key=lambda m: (m.tier or m.max_tier + 1,
+                                               m.name)):
+        tiers.setdefault(api_map.tier, []).append(_made_map(api_map,
+                                                            links=links))
+    for tier, names in tiers.items():
+        label = 'Unranked' if tier is None else f'Tier {tier}'
+        lines.append(f"**{label}**: {', '.join(names)}")
+    return '\n'.join(lines)
+
+async def mapper_component(mapper: APIMapper, other_names: list[str],
+                           csgo_maps: list[APIMap], cs2_maps: list[APIMap]
+                           ) -> ContainerComponentBuilder:
+    """Show the maps someone made (given newest first)"""
+    body = f'## {_mapper_name(mapper)}'
+    if other_names:
+        body += f"\n-# Also listed as {', '.join(map(escape, other_names))}"
+
+    games = [(game, maps) for game, maps in ((Game.CSGO, csgo_maps),
+                                             (Game.CS2, cs2_maps)) if maps]
+    infos = [_made_maps_info(game, maps, links=True) for game, maps in games]
+    if len(body) + sum(map(len, infos)) > _MAX_TEXT:
+        infos = [_made_maps_info(game, maps, links=False)
+                 for game, maps in games]
+
+    avatar_url = (await _avatar_url(mapper.steamid64)
+                  if mapper.steamid64 is not None else None)
+    container = _avatar_container(avatar_url, UNDEFINED, body, *infos)
+    # All of a CS:GO map's bonuses have the same image.
+    images = {m.thumbnail_url: m.name for m in [*cs2_maps, *csgo_maps]}
+    gallery = MediaGalleryComponentBuilder()
+    for url, name in list(images.items())[:_MAX_MAPPER_IMAGES]:
+        gallery.add_media_gallery_item(url, description=name)
     container.add_component(gallery)
     return container
 

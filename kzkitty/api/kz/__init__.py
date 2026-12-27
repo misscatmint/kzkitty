@@ -2,7 +2,7 @@ import logging
 
 from kzkitty.api.kz._base import (API, APICourse, APIDataError, APIError,
                                   APIHTTPError, APIMap, APIMapAmbiguousError,
-                                  APIMapError, APIMapNotFoundError,
+                                  APIMapError, APIMapNotFoundError, APIMapper,
                                   APIUninitializedError, Profile, Rank,
                                   Record, Server, ShallowRecord)
 from kzkitty.api.kz.csgo import CSGOAPI
@@ -11,8 +11,8 @@ from kzkitty.models import Game, Mode
 
 __all__ = ['API', 'APICourse', 'APIDataError', 'APIError', 'APIHTTPError',
            'APIMap', 'APIMapAmbiguousError', 'APIMapError',
-           'APIMapNotFoundError', 'Profile', 'Rank', 'Record', 'Server',
-           'ShallowRecord', 'api_for_game', 'api_for_mode']
+           'APIMapNotFoundError', 'APIMapper', 'Profile', 'Rank', 'Record',
+           'Server', 'ShallowRecord', 'api_for_game', 'api_for_mode']
 
 _csgo_api: CSGOAPI | None = None
 _cs2_api: CS2API | None = None

@@ -14,19 +14,21 @@ if TYPE_CHECKING:
 
 from kzkitty.api.a2s import QueryA2SError, QueryTimeoutError, get_a2s
 from kzkitty.api.kz import (API, APIError, APIHTTPError, APIMap,
-                            APIMapAmbiguousError, APIMapError, Profile,
-                            Record, api_for_mode)
+                            APIMapAmbiguousError, APIMapError, APIMapper,
+                            Profile, Record, api_for_mode)
 from kzkitty.api.steam import (SteamError, SteamProfileNotFound,
                                SteamValueError, get_steam)
 from kzkitty.bot._admin import AdminError, register_admin
 from kzkitty.bot._components import (connect_hint_component, map_component,
+                                     mapper_component,
                                      pb_component, profile_component,
                                      recent_component, server_component)
-from kzkitty.bot._lookup import (api_is_up, find_api_server,
+from kzkitty.bot._lookup import (api_is_up, find_api_server, find_mappers,
                                  get_cs2_connections, get_ip_link, get_map,
-                                 get_server_map, is_connected,
+                                 get_server_map, is_connected, mapper_names,
                                  needs_connect_hint)
-from kzkitty.bot._options import (MapOption, MaybeAddressOption,
+from kzkitty.bot._markdown import escape
+from kzkitty.bot._options import (MapOption, MapperOption, MaybeAddressOption,
                                   MaybeBonusOption, MaybeCourseOption,
                                   MaybeModeOption, MaybePlayerOption,
                                   ModeOption, SteamProfileURLOption,
@@ -241,6 +243,30 @@ async def _slash_map(ctx: _Context, map_name: MapOption,
     component = map_component(api_map, wrs)
     await ctx.respond(component=component)
 
+@slash_command('mapper', 'Show the maps someone made', autodefer=True)
+async def _slash_mapper(ctx: _Context, name: MapperOption) -> None:
+    """Look up a mapper's maps in both games"""
+    mappers = await find_mappers(name)
+    if not mappers:
+        await ctx.respond('Mapper not found', flags=MessageFlag.EPHEMERAL)
+        return
+    elif len(mappers) > 10:
+        await ctx.respond('More than 10 mappers found',
+                          flags=MessageFlag.EPHEMERAL)
+        return
+    elif len(mappers) > 1:
+        found = ', '.join(escape(mapper_names(m)[0]) for m in mappers)
+        await ctx.respond('Multiple mappers found, choose one from the '
+                          f'suggestions: {found}',
+                          flags=MessageFlag.EPHEMERAL)
+        return
+    names = mapper_names(mappers[0])
+    mapper = APIMapper(names[0], mappers[0][0].steamid64)
+    csgo_maps = await api_for_mode(Mode.KZT).get_maps_by(mapper, Mode.KZT)
+    cs2_maps = await api_for_mode(Mode.CKZ).get_maps_by(mapper, Mode.CKZ)
+    await ctx.respond(component=await mapper_component(
+        mapper, names[1:], csgo_maps, cs2_maps))
+
 @ttl_cache(_PROFILE_TTL)
 async def _get_profile(api: API, steamid64: int, mode: Mode
                        ) -> tuple[Profile, list[Completions]]:
@@ -337,6 +363,7 @@ def register(client: Client[Any]) -> None:
     client.include(_slash_latest)
     client.include(_slash_recent)
     client.include(_slash_map)
+    client.include(_slash_mapper)
     client.include(_slash_profile)
     client.include(_slash_server)
     register_admin(client)

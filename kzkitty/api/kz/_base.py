@@ -44,6 +44,7 @@ class APIMap:
     mode: Mode
     bonus: int | None
     course: str | None
+    is_main_course: bool
     tier: int | None
     tier_name: str | None
     pro_tier: int | None
@@ -194,6 +195,27 @@ class API(ABC):
         return await Mapper.filter(
             map_id=map_id, is_cs2=self.game == Game.CS2).order_by('id')
 
+    async def _courses_by(self, mapper: APIMapper, main_id: int
+                          ) -> list[tuple[Map, int]]:
+        """Get the courses someone made, and their maps, newest map first.
+
+        Other courses are left out if they made the map's main one.
+        """
+        rows = Mapper.filter(steamid64=mapper.steamid64,
+                             is_cs2=self.game == Game.CS2)
+        if mapper.steamid64 is None:
+            rows = rows.filter(name=mapper.name)
+        course_ids: dict[int, list[int]] = {}
+        for row in await rows.order_by('course_id'):
+            course_ids.setdefault(row.map_id, []).append(row.course_id)
+        db_maps = await Map.filter(
+            map_id__in=course_ids,
+            is_cs2=self.game == Game.CS2).order_by('-map_id')
+        return [(db_map, course_id) for db_map in db_maps
+                for course_id in ([main_id]
+                                  if main_id in course_ids[db_map.map_id]
+                                  else course_ids[db_map.map_id])]
+
     async def _update_mappers(self, map_id: int, mappers: list[Mapper]
                               ) -> bool:
         """Replace a map's mappers in the database, unless they're the same"""
@@ -209,6 +231,16 @@ class API(ABC):
     @abstractmethod
     async def get_map(self, name: str, mode: Mode, course: str | None=None,
                       bonus: int | None=None, search: bool=False) -> APIMap:
+        ...
+
+    @abstractmethod
+    async def get_maps_by(self, mapper: APIMapper, mode: Mode
+                          ) -> list[APIMap]:
+        """Get the maps someone made from the database, newest first.
+
+        If they didn't make a map's main course, this has each of the courses
+        or bonuses they did make.
+        """
         ...
 
     @abstractmethod

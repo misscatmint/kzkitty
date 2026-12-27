@@ -9,6 +9,7 @@ Available commands:
 - `/recent` - show the 5 most recent personal bests
 - `/profile` - show current rank, points, and completions by tier
 - `/map` - show map info, who made it, and world record times
+- `/mapper` - show the maps someone made
 - `/register` - register a steam profile url and default mode with the bot
 - `/unregister` - unregister your steam profile
 - `/mode` - change the default mode to use for commands

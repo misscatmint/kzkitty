@@ -523,6 +523,113 @@ async def test_map_mappers(mappers: list[tuple[str, int | None]],
         else:
             assert f'\n**Made by**: {expected}\n**Tier**' in reply.text
 
+async def _add_mapper(name: str, map_id: int=200, course_id: int=0,
+                      steamid64: int | None=None, is_cs2: bool=False) -> None:
+    """Add a mapper of a course to the map database"""
+    await Mapper.create(map_id=map_id, is_cs2=is_cs2, course_id=course_id,
+                        name=name, steamid64=steamid64)
+
+async def test_mapper() -> None:
+    async with _running() as bot:
+        await _add_csgo_map('kz_hard', 201, tier=6)
+        await _add_csgo_map('kz_easy', 202)
+        await _add_mapper('Cat', 200, steamid64=_STEAMID64)
+        await _add_mapper('Cat', 200, 1, steamid64=_STEAMID64)
+        await _add_mapper('Cat', 201, steamid64=_STEAMID64)
+        await _add_mapper('Cat', 202, 1, steamid64=_STEAMID64)
+        await _add_mapper('Cat', 202, 3, steamid64=_STEAMID64)
+        await _add_mapper('Mo_g', 2, 2, steamid64=_STEAMID64, is_cs2=True)
+        await _add_mapper('Kitty', 202)
+        reply = await bot.command('mapper', {'name': 'cat'})
+        assert (reply.type, reply.ephemeral) == (MESSAGE, False)
+        kzgo = 'https://kzgo.eu/maps'
+        assert reply.text == (
+            f'## [Cat]({_PROFILE})\n'
+            '-# Also listed as Mo\\_g\n'
+            '**CSGO** · 3 maps\n'
+            f'**Tier 2**: [{_CSGO_MAP}]({kzgo}/{_CSGO_MAP}?kzt)\n'
+            f'**Tier 6**: [kz_hard]({kzgo}/kz_hard?kzt)\n'
+            f'**Unranked**: [kz_easy]({kzgo}/kz_easy?kzt&bonus=1) '
+            '(bonus 1), '
+            f'[kz_easy]({kzgo}/kz_easy?kzt&bonus=3) (bonus 3)\n'
+            '**CS2** · 1 map\n'
+            '**Tier 4**: [kz_grotto]'
+            '(https://cs2kz.org/maps/kz_grotto?course=Garden) (Garden)')
+
+async def test_mapper_of_main_cs2_course() -> None:
+    async with _running() as bot:
+        await _add_mapper('Cat', 2, 1, is_cs2=True)
+        await _add_mapper('Cat', 2, 2, is_cs2=True)
+        reply = await bot.command('mapper', {'name': 'Cat'})
+        assert reply.text == (
+            '## Cat\n**CS2** · 1 map\n'
+            '**Tier 4**: [kz_grotto](https://cs2kz.org/maps/kz_grotto)')
+
+async def test_mapper_images() -> None:
+    async with _running() as bot:
+        await _add_mapper('Cat', 2, 2, is_cs2=True)
+        for map_id in range(300, 307):
+            await _add_csgo_map(f'kz_map_{map_id}', map_id)
+            await _add_mapper('Cat', map_id)
+        reply = await bot.command('mapper', {'name': 'Cat'})
+        images = re.findall(r'public/webp/([^"]+)\.webp',
+                            json.dumps(reply.data))
+        assert images == ['full/kz_grotto/2', 'kz_map_306', 'kz_map_305',
+                          'kz_map_304', 'kz_map_303', 'kz_map_302']
+
+async def test_mapper_with_too_many_maps_for_links() -> None:
+    async with _running() as bot:
+        for map_id in range(300, 400):
+            await _add_csgo_map(f'kz_map_{map_id}', map_id)
+            await _add_mapper('Cat', map_id)
+        reply = await bot.command('mapper', {'name': 'Cat'})
+        assert '**CSGO** · 100 maps' in reply.text
+        assert 'https://' not in reply.text
+        assert reply.text.endswith(r', kz\_map\_399')
+
+@pytest.mark.parametrize(('name', 'expected'), [
+    ('Cat', '## Cat\n'),
+    (' CATTY ', '## Catty\n'),
+    ('itt', '## Kitty\n'),
+    (str(_STEAMID64), f'## [Dog]({_PROFILE})\n'),
+])
+async def test_mapper_search(name: str, expected: str) -> None:
+    async with _running() as bot:
+        for mapper in ('Cat', 'Catty', 'Kitty'):
+            await _add_mapper(mapper)
+        await _add_mapper('Dog', steamid64=_STEAMID64)
+        await _add_mapper('Dog', steamid64=_OTHER_STEAMID64)
+        reply = await bot.command('mapper', {'name': name})
+        assert reply.text.startswith(expected)
+
+@pytest.mark.parametrize(('name', 'expected'), [
+    ('bird', 'Mapper not found'),
+    ('dog', ('Multiple mappers found, choose one from the suggestions: '
+             'Dog, Dog')),
+    ('cat', 'More than 10 mappers found'),
+])
+async def test_mapper_refuses(name: str, expected: str) -> None:
+    async with _running() as bot:
+        for number in range(11):
+            await _add_mapper(f'Cat{number}')
+        await _add_mapper('Dog', steamid64=_STEAMID64)
+        await _add_mapper('Dog', steamid64=_OTHER_STEAMID64)
+        _assert_private(await bot.command('mapper', {'name': name}), expected)
+
+@pytest.mark.parametrize(('value', 'expected'), [
+    ('', [str(_STEAMID64), 'Dog', 'Kitty']),
+    ('IT', ['Kitty']),
+    ('mog', [str(_STEAMID64)]),
+    ('bird', []),
+])
+async def test_autocomplete_mapper(value: str, expected: list[str]) -> None:
+    async with _running() as bot:
+        await _add_mapper('Kitty')
+        await _add_mapper('Dog')
+        await _add_mapper('Cat', steamid64=_STEAMID64)
+        await _add_mapper('Mog', 2, 1, steamid64=_STEAMID64, is_cs2=True)
+        assert await bot.autocomplete('mapper', 'name', value) == expected
+
 async def test_map_in_both_games_without_registering() -> None:
     async with _running(mode=None) as bot:
         await _add_csgo_map(_CS2_MAP, 1)

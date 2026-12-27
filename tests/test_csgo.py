@@ -66,7 +66,8 @@ async def _add_map(name: str=_NAME, map_id: int=200,
 
 def _api_map(mode: Mode=Mode.KZT, bonus: int | None=None) -> APIMap:
     """Build the map that records are looked up for"""
-    return APIMap(name=_NAME, mode=mode, bonus=bonus, course=None, tier=5,
+    return APIMap(name=_NAME, mode=mode, bonus=bonus, course=None,
+                  is_main_course=bonus is None, tier=5,
                   tier_name='Very Hard', pro_tier=5,
                   pro_tier_name='Very Hard', max_tier=7, mappers=(),
                   impossible=False,
@@ -107,7 +108,8 @@ async def test_get_map_from_api() -> None:
     async with _running() as (api, web):
         _serve_map(web)
         assert await api.get_map(_NAME, Mode.KZT) == APIMap(
-            name=_NAME, mode=Mode.KZT, bonus=None, course=None, tier=5,
+            name=_NAME, mode=Mode.KZT, bonus=None, course=None,
+            is_main_course=True, tier=5,
             tier_name='Very Hard', pro_tier=5, pro_tier_name='Very Hard',
             max_tier=7, mappers=_MAPPERS, impossible=False,
             has_tp_wrs=True,
@@ -136,6 +138,23 @@ async def test_get_map_uses_api_name() -> None:
                     fixture('kztimerglobal/map.json'))
         api_map = await api.get_map('BKZ_Apricity_V3', Mode.KZT)
         assert api_map.name == _NAME
+
+async def test_get_maps_by() -> None:
+    async with _running() as (api, web):
+        await _add_map('kz_bonuses', 201)
+        await _add_map('kz_main', 202)
+        await _add_map('kz_other', 203)
+        for map_id, bonus, steamid64 in ((201, 1, None), (201, 2, None),
+                                         (202, 0, None), (202, 1, None),
+                                         (203, 0, 1)):
+            await Mapper.create(map_id=map_id, is_cs2=False, name='Cat',
+                                course_id=bonus, steamid64=steamid64)
+        maps = await api.get_maps_by(APIMapper('Cat', None), Mode.KZT)
+        assert [(m.name, m.bonus, m.is_main_course, m.tier)
+                for m in maps] == [('kz_main', None, True, 3),
+                                   ('kz_bonuses', 1, False, None),
+                                   ('kz_bonuses', 2, False, None)]
+        assert web.requests == []
 
 async def test_get_map_from_database() -> None:
     async with _running() as (api, web):
