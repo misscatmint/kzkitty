@@ -202,6 +202,9 @@ async def pb_component(pb: Record, player: Player, user: User
                                f'on {escape(pb.server)}')
     return container
 
+def _teleports(pb: Record) -> str:
+    return '1 TP' if pb.teleports == 1 else f'{pb.teleports:,} TPs'
+
 def _recent_run(pb: Record) -> str:
     """Describe a run in a few lines, which fit next to its map's thumbnail"""
     details: list[str] = []
@@ -214,12 +217,7 @@ def _recent_run(pb: Record) -> str:
     if tier is not None:
         details.append(f'Tier {tier} · {tier_name}')
 
-    if pb.teleports == 0:
-        run_type = 'PRO'
-    elif pb.teleports == 1:
-        run_type = '1 TP'
-    else:
-        run_type = f'{pb.teleports:,} TPs'
+    run_type = 'PRO' if pb.teleports == 0 else _teleports(pb)
     points = f'{int(pb.points):,} pts'
     emoji = _points_emoji(pb)
     if emoji is not None:
@@ -357,9 +355,15 @@ async def profile_component(api: API, profile: Profile,
         container.add_text_display('\n'.join([summary, *lines]))
     return container
 
-def _wr_time(pb: Record) -> str:
+def _wr_info(pb: Record, *, show_pro: bool=False) -> str:
     player_name = pb.player_name or str(pb.steamid64)
-    return f'{_formattime(pb.time)} by {link(player_name, pb.player_url)}'
+    info = (f'{_formattime(pb.time)} by {link(player_name, pb.player_url)} '
+            f'on <t:{int(pb.date.timestamp())}>')
+    if pb.teleports:
+        info += f' ({_teleports(pb)})'
+    elif show_pro:
+        info += ' (PRO)'
+    return info
 
 def _mappers_info(api_map: APIMap) -> str | None:
     if not api_map.mappers:
@@ -388,9 +392,9 @@ def map_component(api_map: APIMap, wrs: list[Record] | None
                     tp_pb = pb
             tp_pb_time = pro_pb_time = '(none)'
             if tp_pb is not None:
-                tp_pb_time = _wr_time(tp_pb)
+                tp_pb_time = _wr_info(tp_pb)
             if pro_pb is not None:
-                pro_pb_time = _wr_time(pro_pb)
+                pro_pb_time = _wr_info(pro_pb)
         else:
             tp_pb_time = pro_pb_time = '(unknown)'
         body += f"""**TP WR**: {tp_pb_time}
@@ -398,9 +402,7 @@ def map_component(api_map: APIMap, wrs: list[Record] | None
 """
     elif wrs:
         wrs.sort(key=lambda pb: pb.time)
-        pb = wrs[0]
-        pb_type = 'PRO' if pb.teleports == 0 else 'TP'
-        body += f"""**WR**: {_wr_time(pb)} ({pb_type})
+        body += f"""**WR**: {_wr_info(wrs[0], show_pro=True)}
 """
     elif wrs is not None:
         body += """**WR**: (none)
