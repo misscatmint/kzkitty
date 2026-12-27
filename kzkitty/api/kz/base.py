@@ -127,6 +127,7 @@ class CategoryCompletions:
     or 80% of a WR's points (each is only counted once)"""
     name: str
     tiers: list[TierCompletions]
+    max_tier: int
     points: int
     average: int
     wrs: int
@@ -138,6 +139,7 @@ def _average(points: list[float]) -> int:
 
 def category_completions[K: Hashable](name: str,
                                       tiers: Mapping[K, int | None],
+                                      max_tier: int,
                                       points: Mapping[K, float],
                                       point_scale: int
                                       ) -> CategoryCompletions:
@@ -156,7 +158,7 @@ def category_completions[K: Hashable](name: str,
     wrs = sum(p >= point_scale for p in finished)
     over_90 = sum(p >= point_scale * 0.9 for p in finished) - wrs
     over_80 = sum(p >= point_scale * 0.8 for p in finished) - wrs - over_90
-    return CategoryCompletions(name, tier_list, int(sum(finished)),
+    return CategoryCompletions(name, tier_list, max_tier, int(sum(finished)),
                                _average(finished), wrs, over_90, over_80)
 
 @dataclass

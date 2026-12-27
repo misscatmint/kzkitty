@@ -27,9 +27,6 @@ if TYPE_CHECKING:
 _STATUS_MAX_PLAYERS = 8
 _STATUS_MAX_PLAYER_NAME = 20
 _BAR_LENGTH = 10
-# There are more tiers than square colors in the modes with 8 possible tiers.
-_KZT_SKZ_TIER_SQUARES = '🟩🟦🟨🟧🟫🟥🟪'
-_TIER_SQUARES = '🟩🟦🟨🟨🟧🟫🟥🟪'
 
 _logger = logging.getLogger('kzkitty.bot._components')
 
@@ -214,8 +211,8 @@ def _completions_text(completions: CategoryCompletions, mode: Mode,
     tiers = completions.tiers
     finished = sum(t.finished for t in tiers)
     total = sum(t.total for t in tiers)
-    squares = (_KZT_SKZ_TIER_SQUARES if mode in {Mode.KZT, Mode.SKZ}
-               else _TIER_SQUARES)
+    squares = ('🟩🟦🟨🟧🟫🟥🟪' if completions.max_tier == 7
+               else '🟩🟦🟨🟨🟧🟫🟥🟪')
     is_cs2 = mode in {Mode.CKZ, Mode.VNL2}
     summary = f'-# **{completions.name}** · {finished}/{total}'
     # CS2KZ's profile points aren't a sum of run points.
