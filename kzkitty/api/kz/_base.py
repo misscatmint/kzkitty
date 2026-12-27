@@ -5,6 +5,8 @@ from typing import ClassVar, NamedTuple, TYPE_CHECKING
 if TYPE_CHECKING:
     from datetime import datetime, timedelta
 
+from tortoise.exceptions import DoesNotExist
+
 from kzkitty.api.http import AsyncPoolManager, make_http_pool
 from kzkitty.models import Game, Map, Mode, Type
 
@@ -161,6 +163,19 @@ class API(ABC):
     @abstractmethod
     async def refresh_map_db(self) -> RefreshMapDBResult:
         ...
+
+    async def _find_db_map(self, name: str, search: bool) -> Map | None:
+        """Find a map in the database by name, or by part of it if searching"""
+        is_cs2 = self.game == Game.CS2
+        try:
+            return await Map.get(name__iexact=name, is_cs2=is_cs2)
+        except DoesNotExist:
+            if not search:
+                return None
+        db_maps = await Map.filter(name__icontains=name, is_cs2=is_cs2)
+        if len(db_maps) > 1:
+            raise APIMapAmbiguousError(db_maps)
+        return db_maps[0] if db_maps else None
 
     @abstractmethod
     async def get_map(self, name: str, mode: Mode, course: str | None=None,

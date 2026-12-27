@@ -11,10 +11,9 @@ from tortoise.transactions import in_transaction
 
 from kzkitty.api.http import HTTPError
 from kzkitty.api.kz._base import (API, APICourse, APIDataError, APIError,
-                                  APIHTTPError, APIMap, APIMapAmbiguousError,
-                                  APIMapError, APIMapNotFoundError, Profile,
-                                  Rank, Record, RefreshMapDBResult, Server,
-                                  ShallowRecord)
+                                  APIHTTPError, APIMap, APIMapError,
+                                  APIMapNotFoundError, Profile, Rank, Record,
+                                  RefreshMapDBResult, Server, ShallowRecord)
 from kzkitty.models import Game, Map, Mode, Type
 
 _logger = logging.getLogger('kzkitty.api.kz.csgo')
@@ -113,6 +112,29 @@ def _to_record(record: _APIRecord, api_map: APIMap, place: int | None=None
                   point_scale=CSGOAPI.point_scale, place=place,
                   date=record.created_on,
                   server=record.server_name or 'unknown server')
+
+def _to_map(api_map: _APIMap, vnl_tiers: tuple[int | None, int | None],
+            skz_possible: bool | None) -> Map:
+    """Convert a map from the API, without saving it to the database"""
+    vnl_tier, vnl_pro_tier = vnl_tiers
+    return Map(map_id=api_map.id, is_cs2=False, name=api_map.name,
+               tier=api_map.difficulty, pro_tier=api_map.difficulty,
+               vnl_tier=vnl_tier, vnl_pro_tier=vnl_pro_tier,
+               skz_possible=skz_possible)
+
+def _is_impossible(found: Map, mode: Mode, tier: int | None,
+                   pro_tier: int | None) -> bool | None:
+    """Check if a map's main course is impossible (None if unknown)"""
+    if mode == Mode.VNL:
+        if tier is None or pro_tier is None:
+            return None
+        return tier > 8 and pro_tier > 8
+    elif _is_other_mode_map(found.name, mode):
+        return True
+    elif mode == Mode.SKZ:
+        return None if found.skz_possible is None else not found.skz_possible
+    else:
+        return False
 
 class CSGOAPI(API):
     game = Game.CSGO
@@ -246,11 +268,8 @@ class CSGOAPI(API):
                     db_map = await Map.get(map_id=api_map.id, is_cs2=False)
                 except DoesNotExist:
                     _logger.info('Adding map %s', api_map.name)
-                    await Map(map_id=api_map.id, is_cs2=False,
-                              name=api_map.name, tier=api_map.difficulty,
-                              pro_tier=api_map.difficulty, vnl_tier=vnl_tier,
-                              vnl_pro_tier=vnl_pro_tier,
-                              skz_possible=skz_filters.get(api_map.id)).save()
+                    await _to_map(api_map, (vnl_tier, vnl_pro_tier),
+                                  skz_filters.get(api_map.id)).save()
                     new += 1
                 else:
                     changed = False
@@ -383,103 +402,84 @@ class CSGOAPI(API):
         except ValidationError as e:
             raise APIDataError('Malformed global API map') from e
 
+    async def _skz_possible(self, map_id: int) -> bool | None:
+        """Check if a map is possible in SKZ (None if the API fails)"""
+        url = ('https://kztimerglobal.com/api/v2.0/record_filters?'
+               f'map_ids={map_id}&mode_ids=201&stages=0&tickrates=128'
+               '&has_teleports=false&limit=1')
+        try:
+            r = await self._pool.request('GET', url)
+            if r.status != 200:
+                raise APIHTTPError("Couldn't get global API SKZ record "
+                                   f'filter (HTTP {r.status})')
+            json = await r.data
+        except (APIHTTPError, HTTPError):
+            _logger.exception("Couldn't get global API SKZ record filter")
+            return None
+        try:
+            return bool(_APIMapRecordFilterList.validate_json(json))
+        except ValidationError:
+            _logger.exception('Malformed global API map record filter')
+            return None
+
+    async def _find_map(self, name: str, search: bool) -> Map:
+        """Find a map in the database, or else in the API.
+
+        Maps from the API aren't saved, and have no VNL tiers.
+        """
+        db_map = await self._find_db_map(name, search)
+        if db_map is not None:
+            return db_map
+        api_map = await self._fetch_map(name)
+        if api_map is None:
+            raise APIMapNotFoundError('Map not found')
+        return _to_map(api_map, (None, None),
+                       await self._skz_possible(api_map.id))
+
+    async def _tiers(self, found: Map, mode: Mode
+                     ) -> tuple[int | None, int | None]:
+        """Get a map's TP and PRO tiers, asking the VNL API for missing ones"""
+        if mode != Mode.VNL:
+            return found.tier, found.pro_tier
+        if found.vnl_tier is not None and found.vnl_pro_tier is not None:
+            return found.vnl_tier, found.vnl_pro_tier
+        try:
+            return await self._vnl_tiers_for_map(found.name)
+        except APIError:
+            _logger.exception("Couldn't get VNL map tiers")
+            return None, None
+
     @override
     async def get_map(self, name: str, mode: Mode, course: str | None=None,
                       bonus: int | None=None, search: bool=False) -> APIMap:
         if not re.fullmatch(r'[A-Za-z0-9_]+', name):
             raise APIMapError('Invalid map name')
 
-        db_map = None
-        try:
-            db_map = await Map.get(name__iexact=name, is_cs2=False)
-        except DoesNotExist:
-            if search:
-                db_maps = list(await Map.filter(name__icontains=name,
-                                                is_cs2=False))
-                if len(db_maps) > 1:
-                    raise APIMapAmbiguousError(db_maps)
-                elif db_maps:
-                    db_map = db_maps[0]
-
-        if db_map is not None:
-            name = db_map.name
-            tier = db_map.tier
-            pro_tier = db_map.pro_tier
-            vnl_tier = db_map.vnl_tier
-            vnl_pro_tier = db_map.vnl_pro_tier
-            skz_possible = db_map.skz_possible
-        else:
-            api_map = await self._fetch_map(name)
-            if api_map is None:
-                raise APIMapNotFoundError('Map not found')
-            name = api_map.name
-            tier = pro_tier = api_map.difficulty
-            vnl_tier = vnl_pro_tier = None
-
-            url = ('https://kztimerglobal.com/api/v2.0/record_filters?'
-                   f'map_ids={api_map.id}&mode_ids=201&stages=0&tickrates=128'
-                   '&has_teleports=false&limit=1')
-            try:
-                r = await self._pool.request('GET', url)
-                if r.status != 200:
-                    raise APIHTTPError("Couldn't get global API SKZ record "
-                                       f'filter (HTTP {r.status})')
-                json = await r.data
-            except (APIHTTPError, HTTPError):
-                _logger.exception("Couldn't get global API SKZ record filter")
-                skz_possible = None
-            else:
-                try:
-                    filters = _APIMapRecordFilterList.validate_json(json)
-                except ValidationError:
-                    _logger.exception('Malformed global API map record filter')
-                    skz_possible = None
-                else:
-                    skz_possible = bool(filters)
-
+        found = await self._find_map(name, search)
+        # A map that isn't found may be a CS2 map, so this has to come after.
         if course is not None:
             raise APIMapError("Courses aren't supported on CS:GO. "
                               'Did you mean to specify a bonus?')
-        bonus = bonus or None
 
-        max_tier = 7
+        url = _map_url(found.name, mode, bonus or 0)
+        thumbnail_url = _thumbnail_url(found.name)
         if bonus:
             # Knowing if a bonus is possible would require downloading the
             # map's record filters from the API, but it doesn't have a way of
             # easily getting the filters for every bonus.
-            tier = tier_name = pro_tier = pro_tier_name = impossible = None
-        else:
-            if mode == Mode.VNL:
-                max_tier = 10
-                if vnl_tier is None or vnl_pro_tier is None:
-                    try:
-                        tier, pro_tier = await self._vnl_tiers_for_map(name)
-                    except APIError:
-                        _logger.exception("Couldn't get VNL map tiers")
-                        tier = pro_tier = None
-                else:
-                    tier = vnl_tier
-                    pro_tier = vnl_pro_tier
-                impossible = (tier > 8 and pro_tier > 8
-                              if tier is not None and pro_tier is not None
-                              else None)
-            elif _is_other_mode_map(name, mode):
-                impossible = True
-            elif mode == mode.SKZ:
-                impossible = (not skz_possible
-                              if skz_possible is not None else None)
-            else:
-                impossible = False
-            tier_name = _tier_name(tier, mode)
-            pro_tier_name = _tier_name(pro_tier, mode)
+            return APIMap(name=found.name, mode=mode, bonus=bonus, course=None,
+                          tier=None, tier_name=None, pro_tier=None,
+                          pro_tier_name=None, max_tier=7, impossible=None,
+                          has_tp_wrs=True, url=url,
+                          thumbnail_url=thumbnail_url)
 
-        url = _map_url(name, mode, bonus or 0)
-        thumbnail_url = _thumbnail_url(name)
-
-        return APIMap(name=name, mode=mode, bonus=bonus or None,
-                      course=None, tier=tier, tier_name=tier_name,
-                      pro_tier=pro_tier, pro_tier_name=pro_tier_name,
-                      max_tier=max_tier, impossible=impossible,
+        tier, pro_tier = await self._tiers(found, mode)
+        return APIMap(name=found.name, mode=mode, bonus=None, course=None,
+                      tier=tier, tier_name=_tier_name(tier, mode),
+                      pro_tier=pro_tier,
+                      pro_tier_name=_tier_name(pro_tier, mode),
+                      max_tier=10 if mode == Mode.VNL else 7,
+                      impossible=_is_impossible(found, mode, tier, pro_tier),
                       has_tp_wrs=True, url=url, thumbnail_url=thumbnail_url)
 
     @override
