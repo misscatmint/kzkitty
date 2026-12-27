@@ -111,15 +111,20 @@ def _map_color(api_map: APIMap) -> int:
                 5: 0xfd7e14, 6: 0xe74c3c, 7: 0xc52412, 8: 0xd22ce5,
                 9: 0x555555, 10: 0x000000}.get(api_map.tier or 0, 0xcccccc)
 
+def short_tiers(api_map: APIMap) -> str | None:
+    """Show a map's TP and PRO tiers, or just one if they're the same"""
+    if (api_map.tier is not None and api_map.pro_tier is not None and
+        api_map.tier != api_map.pro_tier):
+        return f'T{api_map.tier}/T{api_map.pro_tier}'
+    elif api_map.tier is not None:
+        return f'T{api_map.tier}'
+    return None
+
 def _short_tier_info(api_map: APIMap) -> str | None:
     mode = {Mode.VNL: 'VNL', Mode.VNL2: 'VNL'}.get(api_map.mode,
                                                    api_map.mode)
-    if (api_map.tier is not None and api_map.pro_tier is not None and
-        api_map.tier != api_map.pro_tier):
-        return f'{mode} T{api_map.tier}/T{api_map.pro_tier}'
-    elif api_map.tier is not None:
-        return f'{mode} T{api_map.tier}'
-    return None
+    tiers = short_tiers(api_map)
+    return None if tiers is None else f'{mode} {tiers}'
 
 def _tier_info(api_map: APIMap, tp_type: Type=Type.ANY) -> str | None:
     mode = {Mode.VNL: 'VNL', Mode.VNL2: 'VNL'}.get(api_map.mode,

@@ -1,5 +1,6 @@
 """Slash command options and their autocompletion"""
 
+import logging
 from typing import Annotated, Any
 
 from arc import (AutocompleteData, BoolParams, ChannelParams, IntParams,
@@ -7,67 +8,112 @@ from arc import (AutocompleteData, BoolParams, ChannelParams, IntParams,
 from arc.abc.client import Client
 from hikari import Role, TextableGuildChannel, User
 
-from kzkitty.bot._lookup import (count_maps, get_mappers, mapper_key,
-                                 mapper_names)
-from kzkitty.models import Course, Game, Map, Mode, Server, Type
+from kzkitty.api.kz import APIError, api_for_mode
+from kzkitty.bot._components import short_tiers
+from kzkitty.bot._lookup import (count_maps, get_map, get_mappers, map_game,
+                                 map_key, mapper_key, mapper_names,
+                                 mode_in_game, parse_map_key)
+from kzkitty.models import Course, Game, Map, Mode, Player, Server, Type
 
 type _Client = Client[Any]
 
+_logger = logging.getLogger('kzkitty.bot._options')
+
+def _other_options(data: AutocompleteData[_Client, str]) -> dict[str, object]:
+    """Get the values of the other options given so far, by name"""
+    return {o.name: o.value for o in data.options if not o.is_focused}
+
+def _chosen_mode(data: AutocompleteData[_Client, str]) -> Mode | None:
+    mode = str(_other_options(data).get('mode'))
+    return Mode(mode) if mode in Mode else None
+
 def _chosen_game(data: AutocompleteData[_Client, str]) -> Game | None:
     """Get the only game that works with the other options given so far"""
-    options = {o.name: o.value for o in data.options if not o.is_focused}
-    mode = options.get('mode')
-    if mode in {Mode.CKZ, Mode.VNL2}:
-        return Game.CS2
-    if mode in {Mode.KZT, Mode.SKZ, Mode.VNL}:
-        return Game.CSGO
+    mode = _chosen_mode(data)
+    if mode is not None:
+        return api_for_mode(mode).game
+    options = _other_options(data)
     if options.get('course'):
         return Game.CS2
     if options.get('bonus'):
         return Game.CSGO
     return None
 
-async def _autocomplete_map(data: AutocompleteData[_Client, str]) -> list[str]:
+async def _default_mode(data: AutocompleteData[_Client, str]) -> Mode:
+    """Get the default mode of the player a command looks up"""
+    user_id = str(_other_options(data).get('player', data.interaction.user.id))
+    if not user_id.isdecimal():
+        return Mode.KZT
+    player = await Player.get_or_none(user_id=int(user_id))
+    return Mode.KZT if player is None else player.mode
+
+async def _map_label(db_map: Map, course: str | None, mode: Mode,
+                     impossible_fallback: bool) -> str:
+    """Describe a map or its course with the tiers a command would show, and
+    their mode if it isn't the player's"""
+    game_mode = shown_mode = mode_in_game(mode, map_game(db_map))
+    tiers = None
+    try:
+        _, api_map = await get_map(game_mode, db_map.name, course,
+                                   fallback=False,
+                                   impossible_fallback=impossible_fallback,
+                                   search=False)
+    except APIError:
+        _logger.exception('API error during map autocompletion')
+    else:
+        shown_mode = api_map.mode
+        tiers = short_tiers(api_map)
+    details: list[str] = []
+    # Courses are only in CS2, so the other game's players don't need the mode.
+    if shown_mode != (mode if course is None else game_mode):
+        details.append({Mode.VNL: 'CSGO VNL', Mode.VNL2: 'CS2 VNL'}
+                       .get(shown_mode, shown_mode))
+    if tiers is not None:
+        details.append(tiers)
+    name = course or db_map.name
+    return f'{name} ({' '.join(details)})' if details else name
+
+async def _autocomplete_map(data: AutocompleteData[_Client, str]
+                            ) -> dict[str, str]:
     """Autocomplete map names for slash commands"""
-    if not data.focused_value:
-        return []
-    name = data.focused_value.lower()
+    # The text of a suggestion that was already picked has more than a name.
+    name = (data.focused_value or '').lower().partition(' ')[0]
     if len(name) < 3 or name in {'kz_', 'bkz', 'bkz_'}:
-        return []
+        return {}
     maps = Map.filter(name__icontains=name)
     game = _chosen_game(data)
     if game is not None:
         maps = maps.filter(is_cs2=game == Game.CS2)
-    names = (await maps.order_by('name')
-                       .distinct()
-                       .limit(25)
-                       .values('name'))
-    return [m['name'] for m in names]
+    chosen_mode = _chosen_mode(data)
+    mode = chosen_mode or await _default_mode(data)
+    own_game_first = ('-is_cs2' if api_for_mode(mode).game == Game.CS2
+                      else 'is_cs2')
+    db_maps = await maps.order_by('name', own_game_first).limit(25)
+    return {await _map_label(db_map, None, mode, chosen_mode is None):
+            map_key(db_map) for db_map in db_maps}
 
 async def _autocomplete_course(data: AutocompleteData[_Client, str]
-                               ) -> list[str]:
+                               ) -> dict[str, str]:
     """Autocomplete CS2 course names for slash commands"""
-    if _chosen_game(data) == Game.CSGO:
-        return []
-    options = [o for o in data.options
-               if o.name == 'map' and isinstance(o.value, str)]
-    if not options:
-        return []
-    map_name = str(options[0].value).lower()
-    if not map_name:
-        return []
+    map_name, game = parse_map_key(str(_other_options(data).get('map', '')))
+    if Game.CSGO in {game, _chosen_game(data)}:
+        return {}
     # This might be better as a foreign key at some point, but this works for
     # now.
-    db_map = await Map.get_or_none(name=map_name, is_cs2=True)
+    db_map = await Map.get_or_none(name=map_name.lower(), is_cs2=True)
     if db_map is None:
-        return []
-    search = (data.focused_value or '').casefold()
+        return {}
+    chosen_mode = _chosen_mode(data)
+    mode = chosen_mode or await _default_mode(data)
+    labels = {await _map_label(db_map, c.name, mode,
+                               chosen_mode is None): c.name
+              for c in await Course.filter(map_id=db_map.map_id)
+                                   .order_by('name')}
     # Not filtered in the query, since SQLite only ignores the case of ASCII.
-    courses = (await Course.filter(map_id=db_map.map_id)
-                           .order_by('name')
-                           .distinct()
-                           .values('name'))
-    return [c['name'] for c in courses if search in c['name'].casefold()][:25]
+    search = (data.focused_value or '').casefold()
+    return dict([(label, name) for label, name in labels.items()
+                 if search in name.casefold()
+                 or label.casefold().startswith(search)][:25])
 
 async def _autocomplete_mapper(data: AutocompleteData[_Client, str]
                                ) -> dict[str, str]:

@@ -26,7 +26,8 @@ from kzkitty.bot._components import (connect_hint_component, map_component,
 from kzkitty.bot._lookup import (api_is_up, find_api_server, find_mappers,
                                  get_cs2_connections, get_ip_link, get_map,
                                  get_server_map, is_connected, mapper_names,
-                                 needs_connect_hint)
+                                 mode_in_game, needs_connect_hint,
+                                 parse_map_key)
 from kzkitty.bot._markdown import escape
 from kzkitty.bot._options import (MapOption, MapperOption, MaybeAddressOption,
                                   MaybeBonusOption, MaybeCourseOption,
@@ -69,6 +70,19 @@ async def _resolve_player(ctx: _Context, player_user: User | None,
     player = await _get_player(ctx, player_user)
     mode = player.mode if mode_name is None else Mode(mode_name)
     return player, player_user or ctx.user, mode
+
+async def _get_chosen_map(mode: Mode, is_explicit_mode: bool, map_name: str,
+                          course: str | None, bonus: int | None
+                          ) -> tuple[API, APIMap]:
+    """Look up a command's map, in a suggestion's game unless a mode was
+    chosen"""
+    name, game = parse_map_key(map_name)
+    if is_explicit_mode:
+        return await get_map(mode, name, course, bonus, fallback=False,
+                             impossible_fallback=False)
+    if game is not None:
+        mode = mode_in_game(mode, game)
+    return await get_map(mode, name, course, bonus, fallback=game is None)
 
 async def _handle_error(ctx: _Context, exc: Exception) -> None:
     """Turn certain exceptions into friendly error messages"""
@@ -171,10 +185,8 @@ async def _slash_pb(ctx: _Context, map_name: MapOption,
                     player_user: MaybePlayerOption=None) -> None:
     """Look up a personal best time"""
     player, user, mode = await _resolve_player(ctx, player_user, mode_name)
-    fallback = impossible_fallback = mode_name is None
-    api, api_map = await get_map(mode, map_name, course, bonus,
-                                  fallback=fallback,
-                                  impossible_fallback=impossible_fallback)
+    api, api_map = await _get_chosen_map(mode, mode_name is not None, map_name,
+                                         course, bonus)
     pb = await api.get_pb(player.steamid64, api_map, Type(type_name))
     if not pb:
         await ctx.respond('No times found', flags=MessageFlag.EPHEMERAL)
@@ -231,10 +243,8 @@ async def _slash_map(ctx: _Context, map_name: MapOption,
         else:
             mode = player.mode
 
-    fallback = impossible_fallback = mode_name is None
-    api, api_map = await get_map(mode, map_name, course, bonus,
-                                  fallback=fallback,
-                                  impossible_fallback=impossible_fallback)
+    api, api_map = await _get_chosen_map(mode, mode_name is not None, map_name,
+                                         course, bonus)
     try:
         wrs = await _get_wrs(api, api_map)
     except APIHTTPError:

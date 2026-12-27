@@ -648,6 +648,21 @@ async def test_map_in_both_games_without_registering() -> None:
         reply = await bot.command('map', {'map': _CS2_MAP})
         assert '(KZT)' in reply.text
 
+@pytest.mark.parametrize(('mode', 'options', 'site', 'shown_mode'), [
+    (Mode.KZT, {'map': 'kz_grotto (CS2)'}, 'cs2kz.org', 'CKZ'),
+    (Mode.VNL, {'map': 'KZ_Grotto (cs2)'}, 'cs2kz.org', 'VNL'),
+    (Mode.CKZ, {'map': 'kz_grotto (CSGO)'}, 'kzgo.eu', 'KZT'),
+    (Mode.CKZ, {'map': 'kz_grotto (CS2)'}, 'cs2kz.org', 'CKZ'),
+    (Mode.CKZ, {'map': 'kz_grotto (CS2)', 'mode': Mode.SKZ}, 'kzgo.eu', 'SKZ'),
+])
+async def test_map_in_chosen_game(mode: Mode, options: dict[str, str],
+                                  site: str, shown_mode: str) -> None:
+    async with _running(mode=mode) as bot:
+        await _add_csgo_map(_CS2_MAP, 1)
+        reply = await bot.command('map', options)
+        assert f'## [kz_grotto](https://{site}/maps/kz_grotto' in reply.text
+        assert f'({shown_mode})' in reply.text
+
 @pytest.mark.parametrize('mode', [Mode.KZT, Mode.CKZ])
 async def test_map_with_exclamation_mark(mode: Mode) -> None:
     async with _running(mode=mode) as bot:
@@ -954,36 +969,91 @@ async def test_rejects_bad_signature() -> None:
     ('gr', []),
     ('kz_', []),
     ('BKZ_', []),
-    ('GRO', ['kz_grotto', 'kz_grove']),
-    ('apr', [_CSGO_MAP]),
+    ('GRO', ['kz_grotto (CSGO)', 'kz_grotto (CS2)', 'kz_grove (CS2)']),
+    ('kz_grove (CKZ T4)', ['kz_grove (CS2)']),
+    ('apr', [f'{_CSGO_MAP} (CSGO)']),
 ])
 async def test_autocomplete_map(value: str, expected: list[str]) -> None:
     async with _running() as bot:
         await _add_cs2_map('kz_grove', 3)
-        # A map in both games is only offered once.
         await _add_csgo_map(_CS2_MAP, 1)
         assert await bot.autocomplete('map', 'map', value) == expected
 
 @pytest.mark.parametrize(('options', 'expected'), [
-    ({'mode': Mode.CKZ}, ['kz_grotto']),
-    ({'mode': Mode.VNL2}, ['kz_grotto']),
-    ({'mode': Mode.KZT}, ['kz_grove']),
-    ({'mode': Mode.SKZ}, ['kz_grove']),
-    ({'mode': Mode.VNL}, ['kz_grove']),
-    ({'mode': 'C'}, ['kz_grotto', 'kz_grove']),
-    ({'course': 'Main'}, ['kz_grotto']),
-    ({'bonus': '1'}, ['kz_grove']),
+    ({'mode': Mode.CKZ}, ['kz_grotto (T4)']),
+    ({'mode': Mode.VNL2}, ['kz_grotto (T6)']),
+    ({'mode': Mode.KZT}, ['kz_grove (T2)']),
+    ({'mode': Mode.SKZ}, ['kz_grove (T2)']),
+    ({'mode': Mode.VNL}, ['kz_grove (T3)']),
+    ({'mode': 'C'}, ['kz_grotto (CKZ T4)', 'kz_grove (T2)']),
+    ({'course': 'Main'}, ['kz_grotto (CKZ T4)']),
+    ({'bonus': '1'}, ['kz_grove (T2)']),
+    ({'player': str(OTHER.id)}, ['kz_grotto (T6)', 'kz_grove (CSGO VNL T3)']),
+    ({'player': 'cat'}, ['kz_grotto (CKZ T4)', 'kz_grove (T2)']),
 ])
 async def test_autocomplete_map_for_options(options: dict[str, str],
                                             expected: list[str]) -> None:
     async with _running() as bot:
+        await _register(OTHER, _OTHER_STEAMID64, Mode.VNL2)
         await _add_csgo_map('kz_grove', 201)
-        assert (await bot.autocomplete('map', 'map', 'gro', options)
-                == expected)
+        assert list(await bot.autocomplete_choices('pb', 'map', 'gro', options)
+                    ) == expected
+
+@pytest.mark.parametrize(('mode', 'expected'), [
+    (Mode.KZT, {'kz_grotto (T2)': 'kz_grotto (CSGO)',
+                'kz_grotto (CKZ T4)': 'kz_grotto (CS2)'}),
+    (Mode.VNL2, {'kz_grotto (T6)': 'kz_grotto (CS2)',
+                 'kz_grotto (CSGO VNL T3)': 'kz_grotto (CSGO)'}),
+    (Mode.VNL, {'kz_grotto (T3)': 'kz_grotto (CSGO)',
+                'kz_grotto (CS2 VNL T6)': 'kz_grotto (CS2)'}),
+    (None, {'kz_grotto (T2)': 'kz_grotto (CSGO)',
+            'kz_grotto (CKZ T4)': 'kz_grotto (CS2)'}),
+])
+async def test_autocomplete_map_in_both_games(mode: Mode | None,
+                                              expected: dict[str, str]
+                                              ) -> None:
+    async with _running(mode=mode) as bot:
+        await _add_csgo_map(_CS2_MAP, 1)
+        choices = await bot.autocomplete_choices('map', 'map', 'gro')
+        assert list(choices.items()) == list(expected.items())
+
+@pytest.mark.parametrize(('mode', 'options', 'expected'), [
+    (Mode.VNL, {}, ['kz_hard (KZT T2)', 'kz_harder (CKZ T4)']),
+    (Mode.VNL2, {}, ['kz_hard (KZT T2)', 'kz_harder (CKZ T4)']),
+    (Mode.KZT, {'mode': Mode.VNL}, ['kz_hard (T10)']),
+])
+async def test_autocomplete_impossible_map(mode: Mode, options: dict[str, str],
+                                           expected: list[str]) -> None:
+    async with _running(mode=mode) as bot:
+        await _add_csgo_map('kz_hard', 201, vnl_tier=10)
+        await _add_cs2_map('kz_harder', 3, vnl_tier=10)
+        assert list(await bot.autocomplete_choices('map', 'map', 'hard',
+                                                   options)) == expected
+
+async def test_autocomplete_map_with_different_tiers() -> None:
+    async with _running() as bot:
+        await Map.filter(name=_CSGO_MAP).update(pro_tier=3)
+        assert list(await bot.autocomplete_choices('map', 'map', 'apricity')
+                    ) == [f'{_CSGO_MAP} (T2/T3)']
+
+@pytest.mark.parametrize('mode', [Mode.VNL, Mode.VNL2])
+async def test_autocomplete_impossible_course(mode: Mode) -> None:
+    async with _running(mode=mode) as bot:
+        await Course.filter(name='Garden').update(vnl_tier=10, vnl_pro_tier=10)
+        assert await bot.autocomplete_choices(
+            'map', 'course', '', {'map': 'kz_grotto (CS2)'}) == {
+                'Garden (CKZ T4)': 'Garden', 'Main (T6)': 'Main'}
+        # Only the course's name is searched, unless it was already picked.
+        assert await bot.autocomplete('map', 'course', 'ckz',
+                                      {'map': _CS2_MAP}) == []
+        assert await bot.autocomplete('map', 'course', 'Garden (CKZ T4)',
+                                      {'map': _CS2_MAP}) == ['Garden']
 
 @pytest.mark.parametrize(('map_name', 'value', 'expected'), [
     ('KZ_Grotto', '', ['Garden', 'Main']),
     (_CS2_MAP, 'gar', ['Garden']),
+    ('kz_grotto (CS2)', '', ['Garden', 'Main']),
+    ('kz_grotto (CSGO)', '', []),
     (_CSGO_MAP, '', []),
     ('', '', []),
 ])

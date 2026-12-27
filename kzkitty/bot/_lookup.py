@@ -3,6 +3,7 @@
 import asyncio
 import contextlib
 import logging
+import re
 from collections import Counter
 from typing import TYPE_CHECKING, cast
 
@@ -11,7 +12,7 @@ from kzkitty.api.kz import (API, APIError, APIHTTPError, APIMap,
                             APIMapNotFoundError, api_for_game, api_for_mode)
 from kzkitty.cache import ttl_cache
 from kzkitty.dns import InvalidAddressError, resolve_address
-from kzkitty.models import Game, Mapper, Mode
+from kzkitty.models import Game, Map, Mapper, Mode
 if TYPE_CHECKING:
     from kzkitty.api.a2s import QueryServer
     from kzkitty.api.kz import Server as APIServer
@@ -62,6 +63,31 @@ async def find_mappers(search: str) -> list[list[Mapper]]:
             [m for m in mappers
              if any(search in name for name in names[mapper_key(m)])])
 
+def map_game(db_map: Map) -> Game:
+    return Game.CS2 if db_map.is_cs2 else Game.CSGO
+
+def map_key(db_map: Map) -> str:
+    """Get text that identifies a map, since both games can have the name"""
+    return f'{db_map.name} ({map_game(db_map)})'
+
+def parse_map_key(text: str) -> tuple[str, Game | None]:
+    """Split a map's key into its name and game (None for just a name)"""
+    match = re.fullmatch(r'(\S+) \((CSGO|CS2)\)', text, re.IGNORECASE)
+    if match is None:
+        return text, None
+    return match[1], Game(match[2].upper())
+
+def _other_game_mode(mode: Mode) -> Mode:
+    return {Mode.KZT: Mode.CKZ,
+            Mode.SKZ: Mode.CKZ,
+            Mode.VNL: Mode.VNL2,
+            Mode.CKZ: Mode.KZT,
+            Mode.VNL2: Mode.VNL}[mode]
+
+def mode_in_game(mode: Mode, game: Game) -> Mode:
+    """Get a mode, or the closest one to it in the other game"""
+    return mode if api_for_mode(mode).game == game else _other_game_mode(mode)
+
 async def get_map(mode: Mode, map_name: str, course: str | None=None,
                    bonus: int | None=None, fallback: bool=True,
                    impossible_fallback: bool=True, search: bool=True
@@ -78,11 +104,7 @@ async def get_map(mode: Mode, map_name: str, course: str | None=None,
     except (APIHTTPError, APIMapNotFoundError) as e:
         if not fallback:
             raise
-        mode = {Mode.KZT: Mode.CKZ,
-                Mode.SKZ: Mode.CKZ,
-                Mode.VNL: Mode.VNL2,
-                Mode.CKZ: Mode.KZT,
-                Mode.VNL2: Mode.VNL}[mode]
+        mode = _other_game_mode(mode)
         if isinstance(e, APIHTTPError):
             _logger.exception('API HTTP error during map lookup')
         api = api_for_mode(mode)
