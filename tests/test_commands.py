@@ -636,6 +636,14 @@ async def test_map_in_both_games_without_registering() -> None:
         reply = await bot.command('map', {'map': _CS2_MAP})
         assert '(KZT)' in reply.text
 
+@pytest.mark.parametrize('mode', [Mode.KZT, Mode.CKZ])
+async def test_map_with_exclamation_mark(mode: Mode) -> None:
+    async with _running(mode=mode) as bot:
+        await _add_csgo_map('kz_wow!', 201)
+        reply = await bot.command('map', {'map': 'kz_wow!'})
+        assert ('## [kz_wow!](https://kzgo.eu/maps/kz_wow%21?kzt)'
+                in reply.text)
+
 async def test_map_of_bonus() -> None:
     async with _running() as bot:
         _serve_wrs(bot, stage='2')

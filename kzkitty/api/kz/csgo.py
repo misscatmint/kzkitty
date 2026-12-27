@@ -497,7 +497,7 @@ class CSGOAPI(API):
     @override
     async def get_map(self, name: str, mode: Mode, course: str | None=None,
                       bonus: int | None=None, search: bool=False) -> APIMap:
-        if not re.fullmatch(r'[A-Za-z0-9_]+', name):
+        if not re.fullmatch(r'[A-Za-z0-9_!]+', name):
             raise APIMapError('Invalid map name')
 
         found, all_mappers = await self._find_map(name, search)

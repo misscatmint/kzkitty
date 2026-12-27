@@ -432,7 +432,7 @@ class CS2API(API):
     @override
     async def get_map(self, name: str, mode: Mode, course: str | None=None,
                       bonus: int | None=None, search: bool=False) -> APIMap:
-        if not re.fullmatch(r'[A-Za-z0-9_]+', name):
+        if not re.fullmatch(r'[A-Za-z0-9_!]+', name):
             raise APIMapError('Invalid map name')
 
         map_name, found, mappers = await self._find_course(name, course,
