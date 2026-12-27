@@ -58,6 +58,15 @@ async def _get_player(ctx: _Context, player_user: User | None=None
     except DoesNotExist:
         raise _PlayerNotFound
 
+async def _resolve_player(ctx: _Context, player_user: User | None,
+                          mode_name: str | None
+                          ) -> tuple[Player, User, Mode]:
+    """Look up a registered player (the caller if none was chosen), their
+    Discord user, and the chosen game mode or else the player's default"""
+    player = await _get_player(ctx, player_user)
+    mode = player.mode if mode_name is None else Mode(mode_name)
+    return player, player_user or ctx.user, mode
+
 async def _handle_error(ctx: _Context, exc: Exception) -> None:
     """Turn certain exceptions into friendly error messages"""
     if isinstance(exc, _PlayerNotFound):
@@ -158,8 +167,7 @@ async def _slash_pb(ctx: _Context, map_name: MapOption,
                     bonus: MaybeBonusOption=None,
                     player_user: MaybePlayerOption=None) -> None:
     """Look up a personal best time"""
-    player = await _get_player(ctx, player_user)
-    mode = player.mode if mode_name is None else Mode(mode_name)
+    player, user, mode = await _resolve_player(ctx, player_user, mode_name)
     fallback = impossible_fallback = mode_name is None
     api, api_map = await get_map(mode, map_name, course, bonus,
                                   fallback=fallback,
@@ -168,7 +176,7 @@ async def _slash_pb(ctx: _Context, map_name: MapOption,
     if not pb:
         await ctx.respond('No times found', flags=MessageFlag.EPHEMERAL)
         return
-    component = await pb_component(pb, player, player_user or ctx.user)
+    component = await pb_component(pb, player, user)
     await ctx.respond(component=component)
 
 @slash_command('latest', 'Show most recent personal best', autodefer=True)
@@ -176,15 +184,14 @@ async def _slash_latest(ctx: _Context, type_name: TypeOption=Type.ANY,
                         mode_name: MaybeModeOption=None,
                         player_user: MaybePlayerOption=None) -> None:
     """Look up the user's latest personal best for a given game mode"""
-    player = await _get_player(ctx, player_user)
-    mode = player.mode if mode_name is None else Mode(mode_name)
+    player, user, mode = await _resolve_player(ctx, player_user, mode_name)
     api = api_for_mode(mode)
     pb = await api.get_latest(player.steamid64, mode, Type(type_name))
     if not pb:
         await ctx.respond('No times found', flags=MessageFlag.EPHEMERAL)
         return
 
-    component = await pb_component(pb, player, player_user or ctx.user)
+    component = await pb_component(pb, player, user)
     await ctx.respond(component=component)
 
 @ttl_cache(_WRS_TTL)
@@ -230,8 +237,7 @@ async def _get_profile(api: API, steamid64: int, mode: Mode
 async def _slash_profile(ctx: _Context, mode_name: MaybeModeOption=None,
                          player_user: MaybePlayerOption=None) -> None:
     """Look up the user's profile information"""
-    player = await _get_player(ctx, player_user)
-    mode = player.mode if mode_name is None else Mode(mode_name)
+    player, user, mode = await _resolve_player(ctx, player_user, mode_name)
     api = api_for_mode(mode)
     try:
         profile, completions = await _get_profile(api, player.steamid64, mode)
@@ -239,8 +245,7 @@ async def _slash_profile(ctx: _Context, mode_name: MaybeModeOption=None,
         _logger.exception('API error during completions lookup')
         profile = await api.get_profile(player.steamid64, mode)
         completions = list[CategoryCompletions]()
-    component = await profile_component(profile, completions, player,
-                                        player_user or ctx.user)
+    component = await profile_component(profile, completions, player, user)
     await ctx.respond(component=component)
 
 @with_hook(user_limiter(period=30, limit=5))
