@@ -1,4 +1,5 @@
 import logging
+from dataclasses import dataclass
 from datetime import UTC, datetime
 from typing import Any, TYPE_CHECKING, override
 if TYPE_CHECKING:
@@ -14,8 +15,8 @@ from hikari.impl import (ContainerComponentBuilder,
                          ThumbnailComponentBuilder)
 
 from kzkitty.api.a2s import QueryAppID, QueryGame
-from kzkitty.api.kz import (API, APIMap, CategoryCompletions,
-                            PersonalBest, Profile, Rank, TierCompletions)
+from kzkitty.api.kz import (API, APIMap, CategoryCompletions, Completion,
+                            PersonalBest, Profile, Rank)
 from kzkitty.api.steam import SteamError, get_steam
 from kzkitty.bot._markdown import escape, link
 from kzkitty.dns import InvalidAddressError, parse_address
@@ -192,42 +193,64 @@ async def pb_component(pb: PersonalBest, player: Player, user: User
                                f'on {escape(pb.server)}')
     return container
 
-def _completion_bar(completions: TierCompletions, squares: str) -> str:
+@dataclass
+class _TierRow:
+    tier: int
+    count: str
+    bar: str
+    average: str
+
+def _finished_points(maps: list[Completion]) -> list[float]:
+    return [m.points for m in maps if m.points is not None]
+
+def _average(points: list[float]) -> int:
+    return int(sum(points) / len(points)) if points else 0
+
+def _completion_bar(square: str, finished: int, total: int) -> str:
     """Draw a bar that's only empty or full if the tier's completions are"""
-    if completions.finished in {0, completions.total}:
-        length = _BAR_LENGTH if completions.finished else 0
+    if finished in {0, total}:
+        length = _BAR_LENGTH if finished else 0
     else:
-        length = round(completions.finished / completions.total * _BAR_LENGTH)
+        length = round(finished / total * _BAR_LENGTH)
         length = min(max(length, 1), _BAR_LENGTH - 1)
-    return (squares[completions.tier - 1] * length
-            + '⬛' * (_BAR_LENGTH - length))
+    return square * length + '⬛' * (_BAR_LENGTH - length)
 
-def _tier_count(completions: TierCompletions) -> str:
-    return f'{completions.finished}/{completions.total}'
-
-def _completions_text(completions: CategoryCompletions, count_width: int,
-                      average_width: int) -> str:
-    """Graph the completions of each tier"""
-    tiers = completions.tiers
-    finished = sum(t.finished for t in tiers)
-    total = sum(t.total for t in tiers)
+def _tier_rows(completions: CategoryCompletions) -> list[_TierRow]:
+    """Graph the completions of each tier that has maps"""
     squares = ('🟩🟦🟨🟧🟫🟥🟪' if completions.max_tier == 7
                else '🟩🟦🟨🟨🟧🟫🟥🟪')
-    summary = f'-# **{completions.name}** · {finished}/{total}'
-    if completions.points is not None:
-        summary += f' · {completions.points:,} pts'
-    summary += f' · {completions.average:,} avg'
-    if completions.wrs or completions.over_90 or completions.over_80:
-        over_90 = completions.point_scale - (completions.point_scale // 10)
-        over_80 = completions.point_scale - (completions.point_scale // 10
-                                             * 2)
-        summary += (f'\n-# :first_place: WRs: {completions.wrs} · '
-                    f':fire: {over_90:,}+: {completions.over_90} · '
-                    f':sparkles: {over_80:,}+: {completions.over_80}')
-    lines = [f'-# `T{t.tier}` `{_tier_count(t):>{count_width}}` '
-             f'{_completion_bar(t, squares)} '
-             f'`{t.average:>{average_width}} avg`' for t in tiers]
-    return '\n'.join([summary, *lines])
+    rows: list[_TierRow] = []
+    for tier, square in enumerate(squares, start=1):
+        maps = [m for m in completions.maps if m.tier == tier]
+        if maps:
+            points = _finished_points(maps)
+            rows.append(_TierRow(
+                tier, f'{len(points)}/{len(maps)}',
+                _completion_bar(square, len(points), len(maps)),
+                str(_average(points))))
+    return rows
+
+def _completions_summary(completions: CategoryCompletions) -> str:
+    """Show the totals of every tier, and how many runs are WRs or worth at
+    least 90% or 80% of a WR's points (each is only counted once)"""
+    points = _finished_points(completions.maps)
+    summary = (f'-# **{completions.name}** · '
+               f'{len(points)}/{len(completions.maps)}')
+    if completions.total_points is not None:
+        summary += f' · {completions.total_points:,} pts'
+    summary += f' · {_average(points):,} avg'
+
+    scale = completions.point_scale
+    over_90 = scale - scale // 10
+    over_80 = scale - scale // 10 * 2
+    wrs = sum(p >= scale for p in points)
+    over_90_runs = sum(over_90 <= p < scale for p in points)
+    over_80_runs = sum(over_80 <= p < over_90 for p in points)
+    if wrs or over_90_runs or over_80_runs:
+        summary += (f'\n-# :first_place: WRs: {wrs} · '
+                    f':fire: {over_90:,}+: {over_90_runs} · '
+                    f':sparkles: {over_80:,}+: {over_80_runs}')
+    return summary
 
 async def profile_component(profile: Profile,
                             completions: list[CategoryCompletions],
@@ -280,13 +303,15 @@ async def profile_component(profile: Profile,
         body += f"""**Average**: {profile.average}
 """
     container = _avatar_container(avatar_url, accent_color, body)
-    tiers = [t for category in completions for t in category.tiers]
-    count_width = max((len(_tier_count(t)) for t in tiers), default=0)
-    average_width = max((len(str(t.average)) for t in tiers), default=0)
-    for category in completions:
-        if category.tiers:
-            container.add_text_display(
-                _completions_text(category, count_width, average_width))
+    graphs = [(_completions_summary(category), _tier_rows(category))
+              for category in completions if category.maps]
+    rows = [row for _, graph_rows in graphs for row in graph_rows]
+    count_width = max((len(row.count) for row in rows), default=0)
+    average_width = max((len(row.average) for row in rows), default=0)
+    for summary, graph_rows in graphs:
+        lines = [f'-# `T{row.tier}` `{row.count:>{count_width}}` {row.bar} '
+                 f'`{row.average:>{average_width}} avg`' for row in graph_rows]
+        container.add_text_display('\n'.join([summary, *lines]))
     return container
 
 def _wr_time(pb: PersonalBest) -> str:

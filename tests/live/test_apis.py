@@ -43,9 +43,8 @@ async def test_completions(mode: Mode, name: str) -> None:
         wr = (await api.get_wrs(await api.get_map(name, mode)))[-1]
         completions = await api.get_completions(wr.steamid64, mode)
         for category in completions:
-            assert sum(t.finished for t in category.tiers) > 0
-            assert category.points is None or category.points > 0
-            assert category.average > 0
+            assert any(m.points for m in category.maps)
+            assert category.total_points is None or category.total_points > 0
 
 async def test_skz_and_vnl_map_info() -> None:
     async with run_clients():

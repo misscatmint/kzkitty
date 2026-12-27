@@ -13,8 +13,8 @@ from kzkitty.api.http import HTTPError
 from kzkitty.api.kz._base import (API, MAP_TTL, APIDataError, APIHTTPError,
                                   APIMap, APIMapAmbiguousError, APIMapError,
                                   APIMapNotFoundError, CategoryCompletions,
-                                  Rank, RefreshMapDBResult, PersonalBest,
-                                  Profile, Server, category_completions)
+                                  Completion, Rank, RefreshMapDBResult,
+                                  PersonalBest, Profile, Server)
 from kzkitty.cache import TTLCache
 from kzkitty.models import Course, Game, Map, Mode, Type
 
@@ -580,7 +580,13 @@ class CS2API(API):
         pro_tiers = {(c.map_id, c.name): (c.vnl_pro_tier if is_vnl
                                           else c.pro_tier)
                      for c in db_courses}
-        return [category_completions('Overall', tiers, 10, points, 10000,
-                                     False),
-                category_completions('PRO', pro_tiers, 10, pro_points, 10000,
-                                     False)]
+        max_possible_tier = 8
+        categories: list[CategoryCompletions] = []
+        for name, course_tiers, course_points in (
+                ('Overall', tiers, points), ('PRO', pro_tiers, pro_points)):
+            courses = [Completion(tier, course_points.get(course))
+                       for course, tier in course_tiers.items()
+                       if tier is not None and tier <= max_possible_tier]
+            categories.append(CategoryCompletions(name, courses, 10, 10000,
+                                                  None))
+        return categories
