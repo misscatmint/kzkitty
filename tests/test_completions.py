@@ -73,7 +73,7 @@ async def test_cs2_completions() -> None:
                                 pro_tier=pro_tier, state='ranked')
         web.respond_query(
             _CS2_RECORDS, {'has_teleports': None},
-            _cs2_runs('record_tp', {'One': 9000.9, 'Two': 8999.1,
+            _cs2_runs('record_tp', {'One': 9000.75, 'Two': 8999.5,
                                     'Unranked': 10000.0}))
         web.respond_query(_CS2_RECORDS, {'has_teleports': 'false'},
                           _cs2_runs('record_pro', {'Two': 7999.0}))
@@ -83,7 +83,8 @@ async def test_cs2_completions() -> None:
         finally:
             await api.close()
     assert completions == [
-        Completions(Type.ANY, [TierCompletions(4, 2, 3, 9000)], points=18000,
-                    average=9000, wrs=0, over_90=1, over_80=1),
+        Completions(Type.ANY, [TierCompletions(4, 2, 3, 9000.125)],
+                    points=18000.25, average=9000.125, wrs=0, over_90=1,
+                    over_80=1),
         Completions(Type.PRO, [TierCompletions(5, 1, 2, 7999)], points=7999,
                     average=7999, wrs=0, over_90=0, over_80=0)]

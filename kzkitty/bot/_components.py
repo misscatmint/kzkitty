@@ -159,18 +159,17 @@ async def pb_component(pb: Record, player: Player, user: User
         medal = None
         top_100 = False
 
+    points = f'{int(pb.points):,}'
     if pb.points == pb.point_scale:
-        points = f'{pb.points:,} :trophy:'
+        points += ' :trophy:'
     elif pb.points >= pb.point_scale - (pb.point_scale / 10):
-        points = f'{pb.points:,} :fire:'
+        points += ' :fire:'
         if medal is None:
             medal = ':fire:'
     elif pb.points >= pb.point_scale - (pb.point_scale / 10 * 2):
-        points = f'{pb.points:,} :sparkles:'
+        points += ' :sparkles:'
         if medal is None:
             medal = ':sparkles:'
-    else:
-        points = f'{pb.points:,}'
 
     body = f'## {medal} ' if medal is not None else '## '
     body += (f'{link(player_name, pb.player_url)} on '
@@ -216,7 +215,7 @@ def _tier_rows(completions: Completions, max_tier: int) -> list[_TierRow]:
     squares = '🟩🟦🟨🟧🟫🟥🟪' if max_tier == 7 else '🟩🟦🟨🟨🟧🟫🟥🟪'
     return [_TierRow(t.tier, f'{t.finished}/{t.total}',
                      _completion_bar(squares[t.tier - 1], t.finished, t.total),
-                     str(t.average))
+                     str(int(t.average)))
             for t in completions.tiers]
 
 def _completions_summary(api: API, completions: Completions) -> str:
@@ -228,8 +227,8 @@ def _completions_summary(api: API, completions: Completions) -> str:
     total = sum(t.total for t in completions.tiers)
     summary = f'-# **{name}** · {finished}/{total}'
     if api.profile_points_are_sum:
-        summary += f' · {completions.points:,} pts'
-    summary += f' · {completions.average:,} avg'
+        summary += f' · {int(completions.points):,} pts'
+    summary += f' · {int(completions.average):,} avg'
 
     if completions.wrs or completions.over_90 or completions.over_80:
         scale = api.point_scale
@@ -283,10 +282,10 @@ async def profile_component(api: API, profile: Profile,
 
 **Mode**: {profile.mode}
 **Rank**: {profile.rank}
-**Points**: {profile.points:,}
+**Points**: {int(profile.points):,}
 """
     if profile.average is not None:
-        body += f"""**Average**: {profile.average}
+        body += f"""**Average**: {int(profile.average)}
 """
     container = _avatar_container(avatar_url, accent_color, body)
     max_tier = api.max_possible_tier(profile.mode)

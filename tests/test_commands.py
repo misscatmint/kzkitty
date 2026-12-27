@@ -277,6 +277,13 @@ async def test_pb_tier_of_run_type(record: str, tier: str) -> None:
         reply = await bot.command('pb', {'map': 'kz_split'})
         assert tier in reply.text
 
+async def test_pb_rounds_points_down() -> None:
+    async with _running(mode=Mode.CKZ) as bot:
+        bot.web.respond(_CS2_RECORDS,
+                        _cs2_records('record_tp', nub_points=8999.9))
+        reply = await bot.command('pb', {'map': _CS2_MAP})
+        assert '**Points**: 8,999 :sparkles:' in reply.text
+
 async def test_pb_of_bonus() -> None:
     async with _running() as bot:
         bot.web.respond_query(_CSGO_RECORDS, {'stage': '2'},
@@ -551,7 +558,7 @@ async def test_profile_completions_on_cs2() -> None:
         for tier in (7, 8):
             await Course.create(name=f'T{tier}', course_id=tier, map_id=2,
                                 tier=tier, pro_tier=tier, state='ranked')
-        runs = [run for name, points in (('T7', 500.0), ('T8', 9000.0))
+        runs = [run for name, points in (('T7', 500.9), ('T8', 9000.9))
                 for run in json.loads(_cs2_records(
                     'record_tp', course={'name': name},
                     nub_points=points))['values']]

@@ -56,7 +56,7 @@ class Record:
     map: APIMap
     time: timedelta
     teleports: int
-    points: int
+    points: float
     point_scale: int
     place: int | None
     date: datetime
@@ -114,8 +114,8 @@ class Profile:
     name: str | None
     mode: Mode
     rank: Rank
-    points: int
-    average: int | None
+    points: float
+    average: float | None
     url: str
 
 @dataclass

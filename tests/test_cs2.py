@@ -269,7 +269,7 @@ async def test_get_pb(mode: Mode, tp_type: Type,
         assert pb.map is api_map
         assert pb.time == timedelta(seconds=78.765625)
         assert (pb.teleports, pb.points, pb.point_scale, pb.place) == (
-            2, 9462, 10000, 11)
+            2, 9462.150353191433, 10000, 11)
         assert pb.date == datetime(2025, 2, 10, 17, 56, 12, tzinfo=UTC)
         assert pb.server == 'BounceHouse'
 
@@ -378,29 +378,28 @@ async def test_get_wrs_without_records() -> None:
         web.respond(_RECORDS_URL, '{"values": []}')
         assert await api.get_wrs(_api_map()) == []
 
-@pytest.mark.parametrize(('mode', 'rating', 'rank', 'points'), [
-    (Mode.CKZ, -1.0, Rank.NEW, -1),
-    (Mode.CKZ, 0.0, Rank.BEGINNER, 0),
-    (Mode.CKZ, 4999.9, Rank.BEGINNER, 4999),
-    (Mode.CKZ, 5000.0, Rank.CASUAL, 5000),
-    (Mode.CKZ, 10000.0, Rank.REGULAR, 10000),
-    (Mode.CKZ, 15000.0, Rank.SKILLED, 15000),
-    (Mode.CKZ, 20000.0, Rank.EXPERT, 20000),
-    (Mode.CKZ, 25000.0, Rank.SEMIPRO, 25000),
-    (Mode.CKZ, 30000.0, Rank.PRO, 30000),
-    (Mode.CKZ, 35000.0, Rank.MASTER, 35000),
-    (Mode.CKZ, 37500.0, Rank.LEGEND, 37500),
-    (Mode.VNL2, 15000.0, Rank.SKILLED, 15000),
+@pytest.mark.parametrize(('mode', 'rating', 'rank'), [
+    (Mode.CKZ, -1.0, Rank.NEW),
+    (Mode.CKZ, 0.0, Rank.BEGINNER),
+    (Mode.CKZ, 4999.9, Rank.BEGINNER),
+    (Mode.CKZ, 5000.0, Rank.CASUAL),
+    (Mode.CKZ, 10000.0, Rank.REGULAR),
+    (Mode.CKZ, 15000.0, Rank.SKILLED),
+    (Mode.CKZ, 20000.0, Rank.EXPERT),
+    (Mode.CKZ, 25000.0, Rank.SEMIPRO),
+    (Mode.CKZ, 30000.0, Rank.PRO),
+    (Mode.CKZ, 35000.0, Rank.MASTER),
+    (Mode.CKZ, 37500.0, Rank.LEGEND),
+    (Mode.VNL2, 15000.0, Rank.SKILLED),
 ])
-async def test_get_profile(mode: Mode, rating: float, rank: Rank,
-                           points: int) -> None:
+async def test_get_profile(mode: Mode, rating: float, rank: Rank) -> None:
     data: dict[str, JsonValue] = json.loads(fixture('cs2kz/player.json'))
     data['ckz_rating' if mode == Mode.CKZ else 'vnl_rating'] = rating
     async with _running() as (api, web):
         web.respond_json(_PLAYER_URL, data)
         profile = await api.get_profile(_STEAMID64, mode)
         assert (profile.name, profile.mode, profile.rank, profile.points,
-                profile.average) == ('Cat', mode, rank, points, None)
+                profile.average) == ('Cat', mode, rank, rating, None)
         assert profile.url == f'https://cs2kz.org/profile/{_STEAMID64}'
 
 @pytest.mark.parametrize(('mode', 'expected'), [

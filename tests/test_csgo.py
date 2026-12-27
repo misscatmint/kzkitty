@@ -459,7 +459,7 @@ async def test_get_profile(mode: Mode, mode_id: str, points: int,
         }, json.dumps(data))
         profile = await api.get_profile(_STEAMID64, mode)
         assert (profile.name, profile.mode, profile.rank, profile.points,
-                profile.average) == ('Cat', mode, rank, points, 893)
+                profile.average) == ('Cat', mode, rank, points, 893.0742)
 
 @pytest.mark.parametrize(('mode', 'url'), [
     (Mode.KZT, f'https://kzgo.eu/players/{_STEAMID64}?kzt'),

@@ -620,7 +620,7 @@ class CSGOAPI(API):
                 break
         return Profile(name=api_rank.player_name, url=player_url,
                        mode=mode, rank=player_rank, points=api_rank.points,
-                       average=int(api_rank.average))
+                       average=api_rank.average)
 
     @override
     def max_possible_tier(self, mode: Mode) -> int:

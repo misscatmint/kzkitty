@@ -14,7 +14,7 @@ class TierCompletions:
     tier: int
     finished: int
     total: int
-    average: int
+    average: float
 
 @dataclass
 class Completions:
@@ -26,14 +26,14 @@ class Completions:
     """
     tp_type: Type
     tiers: list[TierCompletions]
-    points: int
-    average: int
+    points: float
+    average: float
     wrs: int
     over_90: int
     over_80: int
 
-def _average(points: list[float]) -> int:
-    return int(sum(points) / len(points)) if points else 0
+def _average(points: list[float]) -> float:
+    return sum(points) / len(points) if points else 0
 
 def _count(api: API, mode: Mode, tp_type: Type, courses: list[APICourse],
            pbs: list[ShallowRecord]) -> Completions:
@@ -53,8 +53,8 @@ def _count(api: API, mode: Mode, tp_type: Type, courses: list[APICourse],
     scale = api.point_scale
     over_90 = scale * 9 // 10
     over_80 = scale * 8 // 10
-    return Completions(tp_type=tp_type, tiers=tiers,
-                       points=int(sum(points)), average=_average(points),
+    return Completions(tp_type=tp_type, tiers=tiers, points=sum(points),
+                       average=_average(points),
                        wrs=sum(p >= scale for p in points),
                        over_90=sum(over_90 <= p < scale for p in points),
                        over_80=sum(over_80 <= p < over_90 for p in points))

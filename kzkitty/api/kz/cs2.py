@@ -136,7 +136,7 @@ def _to_record(record: _APIRecord, api_map: APIMap) -> Record:
     return Record(id=record.id.int, steamid64=steamid64,
                   player_name=record.player.name, player_url=player_url,
                   map=api_map, time=record.time,
-                  teleports=record.teleports, points=int(points),
+                  teleports=record.teleports, points=points,
                   point_scale=CS2API.point_scale, place=place,
                   date=_record_date(record), server=record.server.name)
 
@@ -526,7 +526,7 @@ class CS2API(API):
                 player_rank = rank
                 break
         return Profile(name=profile.name, url=player_url, mode=mode,
-                       rank=player_rank, points=int(points), average=None)
+                       rank=player_rank, points=points, average=None)
 
     @override
     def max_possible_tier(self, mode: Mode) -> int:
