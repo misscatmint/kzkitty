@@ -143,8 +143,10 @@ async def _autocomplete_address(data: AutocompleteData[_Client, str]
     search = (data.focused_value or '').casefold()
     servers = (await Server.filter(server_id=data.guild_id)
                            .order_by('-is_default', 'address'))
-    choices = {f'{s.name[:70]} ({s.address})'[:100]: s.address
-               for s in servers}
+    choices: dict[str, str] = {}
+    for server in servers:
+        info = f'{server.address}{', default' if server.is_default else ''}'
+        choices[f'{server.name[:60]} ({info})'[:100]] = server.address
     return {label: address for label, address in choices.items()
             if search in label.casefold()}
 

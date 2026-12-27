@@ -1105,10 +1105,10 @@ async def test_autocomplete_address(value: str,
 async def test_autocomplete_address_with_long_name() -> None:
     async with _running() as bot:
         await _add_server('a.example', name='a' * 255)
-        await _add_server('b.example')
+        await _add_server('b.example', is_default=True)
         assert await bot.autocomplete_choices('server', 'address', '') == {
-            f'{'a' * 70} (a.example)': 'a.example',
-            'Saved (b.example)': 'b.example'}
+            'Saved (b.example, default)': 'b.example',
+            f'{'a' * 60} (a.example)': 'a.example'}
 
 async def test_server_default() -> None:
     async with (_running() as bot,
