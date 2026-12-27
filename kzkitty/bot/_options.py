@@ -9,9 +9,23 @@ from hikari import Role, TextableGuildChannel, User
 
 from kzkitty.bot._lookup import (count_maps, get_mappers, mapper_key,
                                  mapper_names)
-from kzkitty.models import Course, Map, Mode, Server, Type
+from kzkitty.models import Course, Game, Map, Mode, Server, Type
 
 type _Client = Client[Any]
+
+def _chosen_game(data: AutocompleteData[_Client, str]) -> Game | None:
+    """Get the only game that works with the other options given so far"""
+    options = {o.name: o.value for o in data.options if not o.is_focused}
+    mode = options.get('mode')
+    if mode in {Mode.CKZ, Mode.VNL2}:
+        return Game.CS2
+    if mode in {Mode.KZT, Mode.SKZ, Mode.VNL}:
+        return Game.CSGO
+    if options.get('course'):
+        return Game.CS2
+    if options.get('bonus'):
+        return Game.CSGO
+    return None
 
 async def _autocomplete_map(data: AutocompleteData[_Client, str]) -> list[str]:
     """Autocomplete map names for slash commands"""
@@ -20,15 +34,21 @@ async def _autocomplete_map(data: AutocompleteData[_Client, str]) -> list[str]:
     name = data.focused_value.lower()
     if len(name) < 3 or name in {'kz_', 'bkz', 'bkz_'}:
         return []
-    maps = (await Map.filter(name__icontains=name)
-                     .order_by('name')
-                     .distinct()
-                     .limit(25)
-                     .values('name'))
-    return [m['name'] for m in maps]
+    maps = Map.filter(name__icontains=name)
+    game = _chosen_game(data)
+    if game is not None:
+        maps = maps.filter(is_cs2=game == Game.CS2)
+    names = (await maps.order_by('name')
+                       .distinct()
+                       .limit(25)
+                       .values('name'))
+    return [m['name'] for m in names]
 
 async def _autocomplete_course(data: AutocompleteData[_Client, str]
                                ) -> list[str]:
+    """Autocomplete CS2 course names for slash commands"""
+    if _chosen_game(data) == Game.CSGO:
+        return []
     options = [o for o in data.options
                if o.name == 'map' and isinstance(o.value, str)]
     if not options:

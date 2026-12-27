@@ -964,6 +964,23 @@ async def test_autocomplete_map(value: str, expected: list[str]) -> None:
         await _add_csgo_map(_CS2_MAP, 1)
         assert await bot.autocomplete('map', 'map', value) == expected
 
+@pytest.mark.parametrize(('options', 'expected'), [
+    ({'mode': Mode.CKZ}, ['kz_grotto']),
+    ({'mode': Mode.VNL2}, ['kz_grotto']),
+    ({'mode': Mode.KZT}, ['kz_grove']),
+    ({'mode': Mode.SKZ}, ['kz_grove']),
+    ({'mode': Mode.VNL}, ['kz_grove']),
+    ({'mode': 'C'}, ['kz_grotto', 'kz_grove']),
+    ({'course': 'Main'}, ['kz_grotto']),
+    ({'bonus': '1'}, ['kz_grove']),
+])
+async def test_autocomplete_map_for_options(options: dict[str, str],
+                                            expected: list[str]) -> None:
+    async with _running() as bot:
+        await _add_csgo_map('kz_grove', 201)
+        assert (await bot.autocomplete('map', 'map', 'gro', options)
+                == expected)
+
 @pytest.mark.parametrize(('map_name', 'value', 'expected'), [
     ('KZ_Grotto', '', ['Garden', 'Main']),
     (_CS2_MAP, 'gar', ['Garden']),
@@ -982,6 +999,17 @@ async def test_autocomplete_course_ignores_case(value: str) -> None:
         await Course.create(name='Путь Straße', course_id=3, map_id=2)
         assert await bot.autocomplete('map', 'course', value,
                                       {'map': _CS2_MAP}) == ['Путь Straße']
+
+@pytest.mark.parametrize(('options', 'expected'), [
+    ({'mode': Mode.VNL2}, ['Garden', 'Main']),
+    ({'mode': Mode.KZT}, []),
+    ({'bonus': '1'}, []),
+])
+async def test_autocomplete_course_for_options(options: dict[str, str],
+                                               expected: list[str]) -> None:
+    async with _running() as bot:
+        assert await bot.autocomplete('map', 'course', '',
+                                      {'map': _CS2_MAP, **options}) == expected
 
 async def test_autocomplete_course_without_map() -> None:
     async with _running() as bot:
