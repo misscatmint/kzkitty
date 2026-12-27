@@ -175,12 +175,12 @@ def _pick_course(courses: list[Course], name: str | None) -> Course | None:
     name, like cs2kz.org does"""
     if name is None:
         return courses[0] if courses else None
-    name = name.lower()
+    name = name.casefold()
     for course in courses:
-        if course.name.lower() == name:
+        if course.name.casefold() == name:
             return course
     for course in courses:
-        if name in course.name.lower():
+        if name in course.name.casefold():
             return course
     return None
 

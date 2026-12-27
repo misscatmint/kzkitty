@@ -6,7 +6,6 @@ from arc import (AutocompleteData, BoolParams, ChannelParams, IntParams,
                  MentionableParams, StrParams, UserParams)
 from arc.abc.client import Client
 from hikari import Role, TextableGuildChannel, User
-from tortoise.expressions import Q
 
 from kzkitty.bot._lookup import (count_maps, get_mappers, mapper_key,
                                  mapper_names)
@@ -42,16 +41,13 @@ async def _autocomplete_course(data: AutocompleteData[_Client, str]
     db_map = await Map.get_or_none(name=map_name, is_cs2=True)
     if db_map is None:
         return []
-    course_filter = Q(map_id=db_map.map_id)
-    if data.focused_value:
-        name = data.focused_value.lower()
-        course_filter &= Q(name__icontains=name)
-    courses = (await Course.filter(course_filter)
+    search = (data.focused_value or '').casefold()
+    # Not filtered in the query, since SQLite only ignores the case of ASCII.
+    courses = (await Course.filter(map_id=db_map.map_id)
                            .order_by('name')
                            .distinct()
-                           .limit(25)
                            .values('name'))
-    return [c['name'] for c in courses]
+    return [c['name'] for c in courses if search in c['name'].casefold()][:25]
 
 async def _autocomplete_mapper(data: AutocompleteData[_Client, str]
                                ) -> dict[str, str]:

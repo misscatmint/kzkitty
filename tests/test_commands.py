@@ -964,6 +964,13 @@ async def test_autocomplete_course(map_name: str, value: str,
         assert await bot.autocomplete('map', 'course', value,
                                       {'map': map_name}) == expected
 
+@pytest.mark.parametrize('value', ['ПУТЬ', 'пут', 'STRASSE'])
+async def test_autocomplete_course_ignores_case(value: str) -> None:
+    async with _running() as bot:
+        await Course.create(name='Путь Straße', course_id=3, map_id=2)
+        assert await bot.autocomplete('map', 'course', value,
+                                      {'map': _CS2_MAP}) == ['Путь Straße']
+
 async def test_autocomplete_course_without_map() -> None:
     async with _running() as bot:
         assert await bot.autocomplete('pb', 'course', '') == []

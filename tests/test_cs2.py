@@ -173,6 +173,13 @@ async def test_get_maps_by() -> None:
                                    ('kz_old', 'Main Extra', False, 9)]
         assert web.requests == []
 
+async def test_get_map_course_ignores_case() -> None:
+    async with _running() as (api, _):
+        await _add_map()
+        await Course.create(name='Straße', course_id=3, map_id=2)
+        api_map = await api.get_map('kz_grotto', Mode.CKZ, course='STRASSE')
+        assert api_map.course == 'Straße'
+
 async def test_get_map_prefers_exact_course_name_from_api() -> None:
     data: dict[str, JsonValue] = json.loads(
         fixture('cs2kz/map_kz_grotto.json'))
