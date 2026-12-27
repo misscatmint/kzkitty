@@ -72,15 +72,15 @@ async def _autocomplete_mapper(data: AutocompleteData[_Client, str]
     return choices
 
 async def _autocomplete_address(data: AutocompleteData[_Client, str]
-                                ) -> list[str]:
+                                ) -> dict[str, str]:
     """Autocomplete server addresses for slash commands"""
-    servers = (Server.filter(server_id=data.guild_id)
-                     .order_by('-is_default', 'address')
-                     .limit(25))
-    if data.focused_value:
-        address = data.focused_value.lower()
-        servers = servers.filter(address__istartswith=address)
-    return [s['address'] for s in await servers.values('address')]
+    search = (data.focused_value or '').casefold()
+    servers = (await Server.filter(server_id=data.guild_id)
+                           .order_by('-is_default', 'address'))
+    choices = {f'{s.name[:70]} ({s.address})'[:100]: s.address
+               for s in servers}
+    return {label: address for label, address in choices.items()
+            if search in label.casefold()}
 
 type SteamProfileURLOption = Annotated[str, StrParams('Steam profile URL')]
 type MapOption = Annotated[str,

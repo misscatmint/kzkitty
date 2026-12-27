@@ -82,9 +82,10 @@ async def _running(mode: Mode | None=Mode.KZT, public_url: str | None=None
 async def _add_server(address: str, server_id: int=GUILD_ID,
                       is_default: bool=False, game: Game=Game.CS2,
                       cs2_server_id: int | None=None,
-                      preferred_mode: Mode | None=None) -> None:
+                      preferred_mode: Mode | None=None,
+                      name: str='Saved') -> None:
     """Save a server for a Discord server"""
-    await Server.create(name='Saved', address=address, game=game,
+    await Server.create(name=name, address=address, game=game,
                         location='Testville', server_id=server_id,
                         is_default=is_default, cs2_server_id=cs2_server_id,
                         preferred_mode=preferred_mode)
@@ -989,17 +990,27 @@ async def test_autocomplete_course_without_map() -> None:
 @pytest.mark.parametrize(('value', 'expected'), [
     ('', ['z.example', 'a.example:27016', 'b.example']),
     ('B.', ['b.example']),
-    ('example', []),
+    ('путь', ['a.example:27016']),
+    ('Climb (b.example)', ['b.example']),
+    ('bird', []),
 ])
 async def test_autocomplete_address(value: str,
                                     expected: list[str]) -> None:
     async with _running() as bot:
-        await _add_server('b.example')
-        await _add_server('a.example:27016')
+        await _add_server('b.example', name='Climb')
+        await _add_server('a.example:27016', name='Путь')
         await _add_server('z.example', is_default=True)
         await _add_server('c.example', server_id=8)
         assert (await bot.autocomplete('server', 'address', value)
                 == expected)
+
+async def test_autocomplete_address_with_long_name() -> None:
+    async with _running() as bot:
+        await _add_server('a.example', name='a' * 255)
+        await _add_server('b.example')
+        assert await bot.autocomplete_choices('server', 'address', '') == {
+            f'{'a' * 70} (a.example)': 'a.example',
+            'Saved (b.example)': 'b.example'}
 
 async def test_server_default() -> None:
     async with (_running() as bot,
