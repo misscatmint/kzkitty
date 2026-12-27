@@ -309,5 +309,5 @@ scopes. For bot permissions, only `send messages` and `send messages in
 threads` are needed.
 
 On the application's Installation page, enable both "User Install" and "Guild
-Install". Users who add the bot to their own account can use its commands in
-any server or DM.
+Install". Users who add the bot to their own account can use all of its
+commands except `/setup` in any server or DM.
