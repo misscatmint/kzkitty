@@ -228,13 +228,23 @@ Create `./caddy/Caddyfile`:
 kzkitty.example.com {
 	handle /interactions {
 		rewrite * /
-		reverse_proxy kzkitty:8080
+		reverse_proxy kzkitty:8080 {
+			lb_try_duration 2500ms
+			lb_try_interval 100ms
+		}
 	}
 	handle {
-		reverse_proxy kzkitty-sidecar:8081
+		reverse_proxy kzkitty-sidecar:8081 {
+			lb_try_duration 10s
+			lb_try_interval 100ms
+		}
 	}
 }
 ```
+
+The `lb_try` options make Caddy hold requests while kzkitty restarts, so most
+of them still work during an update. The bot's limit is shorter because
+Discord only waits 3 seconds for a response.
 
 Build and start everything:
 
