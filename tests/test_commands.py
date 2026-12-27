@@ -235,6 +235,14 @@ async def test_pb(options: dict[str, str], time: str, teleports: int | None,
             assert f'**Teleports**: {teleports}' in reply.text
         assert reply.text.endswith(f'on {server}')
 
+async def test_pb_with_many_teleports() -> None:
+    async with _running() as bot:
+        bot.web.respond(_CSGO_RECORDS,
+                        _csgo_records('record_tp', teleports=1204))
+        _serve_places(bot)
+        reply = await bot.command('pb', {'map': _CSGO_MAP})
+        assert '**Teleports**: 1,204\n' in reply.text
+
 @pytest.mark.parametrize(('mode', 'option', 'api_mode', 'label'), [
     (Mode.SKZ, {}, 'kz_simple', 'SKZ'),
     (Mode.KZT, {'mode': 'VNL (CSGO)'}, 'kz_vanilla', 'VNL'),

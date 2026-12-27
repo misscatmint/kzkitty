@@ -187,7 +187,7 @@ async def pb_component(pb: Record, player: Player, user: User
 **Time**: {_formattime(pb.time)}{f' (#{pb.place})' if top_100 else ''}
 """
     if pb.teleports:
-        body += f"""**Teleports**: {pb.teleports}
+        body += f"""**Teleports**: {pb.teleports:,}
 """
     body += f"""**Points**: {points}
 """
