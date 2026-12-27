@@ -21,7 +21,7 @@ from kzkitty.api.steam import (SteamError, SteamProfileNotFound,
 from kzkitty.bot._admin import AdminError, register_admin
 from kzkitty.bot._components import (connect_hint_component, map_component,
                                      pb_component, profile_component,
-                                     server_component)
+                                     recent_component, server_component)
 from kzkitty.bot._lookup import (api_is_up, find_api_server,
                                  get_cs2_connections, get_ip_link, get_map,
                                  get_server_map, is_connected,
@@ -36,6 +36,7 @@ from kzkitty.completions import Completions, get_completions
 from kzkitty.dns import InvalidAddressError, parse_address
 from kzkitty.models import Mode, Player, Server, Type
 
+_RECENT_PBS = 5
 _WRS_TTL = 5 * 60
 _PROFILE_TTL = 5 * 60
 
@@ -194,6 +195,20 @@ async def _slash_latest(ctx: _Context, type_name: TypeOption=Type.ANY,
     component = await pb_component(pb, player, user)
     await ctx.respond(component=component)
 
+@slash_command('recent', 'Show most recent personal bests', autodefer=True)
+async def _slash_recent(ctx: _Context, type_name: TypeOption=Type.ANY,
+                        mode_name: MaybeModeOption=None,
+                        player_user: MaybePlayerOption=None) -> None:
+    """Look up the user's most recent personal bests for a given game mode"""
+    player, user, mode = await _resolve_player(ctx, player_user, mode_name)
+    tp_type = Type(type_name)
+    pbs = await api_for_mode(mode).get_recent(player.steamid64, mode,
+                                              _RECENT_PBS, tp_type)
+    if not pbs:
+        await ctx.respond('No times found', flags=MessageFlag.EPHEMERAL)
+        return
+    await ctx.respond(component=recent_component(pbs, tp_type, user))
+
 @ttl_cache(_WRS_TTL)
 async def _get_wrs(api: API, api_map: APIMap) -> list[Record]:
     return await api.get_wrs(api_map)
@@ -320,6 +335,7 @@ def register(client: Client[Any]) -> None:
     client.include(_slash_mode)
     client.include(_slash_pb)
     client.include(_slash_latest)
+    client.include(_slash_recent)
     client.include(_slash_map)
     client.include(_slash_profile)
     client.include(_slash_server)

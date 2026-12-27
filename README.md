@@ -6,6 +6,7 @@ Available commands:
 
 - `/pb` - show a personal best run for a given map/mode/player
 - `/latest` - show the most recent run
+- `/recent` - show the 5 most recent personal bests
 - `/profile` - show current rank, points and completions by tier
 - `/map` - show map info and world record times
 - `/register` - register a steam profile url and default mode with the bot

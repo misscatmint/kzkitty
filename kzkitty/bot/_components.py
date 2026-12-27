@@ -146,6 +146,16 @@ def _map_info(api_map: APIMap, tp_type: Type=Type.ANY) -> str:
 {tier_info}"""
     return info
 
+def _points_emoji(record: Record) -> str | None:
+    """Get the emoji for a run worth at least 80% of a WR's points"""
+    if record.points == record.point_scale:
+        return ':trophy:'
+    elif record.points >= record.point_scale * 9 // 10:
+        return ':fire:'
+    elif record.points >= record.point_scale * 8 // 10:
+        return ':sparkles:'
+    return None
+
 async def pb_component(pb: Record, player: Player, user: User
                        ) -> ContainerComponentBuilder:
     player_name = pb.player_name or str(user.display_name)
@@ -160,16 +170,11 @@ async def pb_component(pb: Record, player: Player, user: User
         top_100 = False
 
     points = f'{int(pb.points):,}'
-    if pb.points == pb.point_scale:
-        points += ' :trophy:'
-    elif pb.points >= pb.point_scale - (pb.point_scale / 10):
-        points += ' :fire:'
-        if medal is None:
-            medal = ':fire:'
-    elif pb.points >= pb.point_scale - (pb.point_scale / 10 * 2):
-        points += ' :sparkles:'
-        if medal is None:
-            medal = ':sparkles:'
+    emoji = _points_emoji(pb)
+    if emoji is not None:
+        points += f' {emoji}'
+        if medal is None and emoji != ':trophy:':
+            medal = emoji
 
     body = f'## {medal} ' if medal is not None else '## '
     body += (f'{link(player_name, pb.player_url)} on '
@@ -192,6 +197,55 @@ async def pb_component(pb: Record, player: Player, user: User
     container.add_component(gallery)
     container.add_text_display(f'-# <t:{int(pb.date.timestamp())}> '
                                f'on {escape(pb.server)}')
+    return container
+
+def _recent_run(pb: Record) -> str:
+    """Describe a run in a few lines, which fit next to its map's thumbnail"""
+    details: list[str] = []
+    if pb.map.course is not None:
+        details.append(escape(pb.map.course))
+    if pb.teleports == 0:
+        tier, tier_name = pb.map.pro_tier, pb.map.pro_tier_name
+    else:
+        tier, tier_name = pb.map.tier, pb.map.tier_name
+    if tier is not None:
+        details.append(f'Tier {tier} · {tier_name}')
+
+    if pb.teleports == 0:
+        run_type = 'PRO'
+    elif pb.teleports == 1:
+        run_type = '1 TP'
+    else:
+        run_type = f'{pb.teleports:,} TPs'
+    points = f'{int(pb.points):,} pts'
+    emoji = _points_emoji(pb)
+    if emoji is not None:
+        points += f' {emoji}'
+
+    lines = [f'**[{pb.map.name}]({pb.map.url})**']
+    if details:
+        lines.append(f"-# {' · '.join(details)}")
+    lines += [f'-# {_formattime(pb.time)} · {run_type} · {points}',
+              f'-# <t:{int(pb.date.timestamp())}:R> on {escape(pb.server)}']
+    return '\n'.join(lines)
+
+def recent_component(pbs: list[Record], tp_type: Type, user: User
+                     ) -> ContainerComponentBuilder:
+    """Show a player's most recent personal bests of a type"""
+    player_name = pbs[0].player_name or str(user.display_name)
+    mode = pbs[0].map.mode
+    mode_name = {Mode.VNL: 'CSGO VNL', Mode.VNL2: 'CS2 VNL'}.get(mode, mode)
+    runs = 'runs' if tp_type == Type.ANY else f'{tp_type} runs'
+    accent_color = {Type.PRO: 0x1e90ff, Type.TP: 0xffa500,
+                    Type.ANY: 0xcccccc}[tp_type]
+    container = _Container(accent_color=Color(accent_color))
+    container.add_text_display(f"## {link(player_name, pbs[0].player_url)}'s "
+                               f'recent {runs} ({mode_name})')
+    for pb in pbs:
+        thumbnail = ThumbnailComponentBuilder(media=pb.map.thumbnail_url)
+        section = SectionComponentBuilder(accessory=thumbnail)
+        section.add_text_display(_recent_run(pb))
+        container.add_component(section)
     return container
 
 @dataclass

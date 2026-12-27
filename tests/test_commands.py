@@ -16,6 +16,7 @@ from aiohttp import web
 from kzkitty.api.a2s import QueryAppID, QueryGame, QueryServer
 from kzkitty.models import Course, Game, Map, Mode, Player, Server
 from tests.a2s_server import A2SServer, run_a2s_server
+from tests.discord import texts
 from tests.rest_bot import (CALLER, COMMAND, DEFERRED, GUILD_ID, MESSAGE,
                             OTHER, Bot, Reply, User, run_bot)
 from tests.web import fixture
@@ -394,11 +395,77 @@ async def test_latest_on_cs2(mode: Mode, option: dict[str, str],
         assert f'on [{_CS2_MAP}](' in reply.text
         assert '**Teleports**: 2' in reply.text
 
+async def test_recent() -> None:
+    async with _running() as bot:
+        name = 'House Of Climb 24/7 |FastDL|'
+        bot.web.respond_query(
+            _CSGO_RECORDS, {'steamid64': str(_STEAMID64), 'stage': '0',
+                            'has_teleports': None},
+            json.dumps([*json.loads(_csgo_records('record_tp', points=899)),
+                        *json.loads(_csgo_records('record_pro',
+                                                  server_name=name))]))
+        reply = await bot.command('recent')
+        assert (reply.type, reply.ephemeral) == (MESSAGE, False)
+        url = f'https://kzgo.eu/maps/{_CSGO_MAP}?kzt'
+        title, pro, tp = texts(reply.data)
+        assert title == ('## [Cat](https://kzgo.eu/players/'
+                         "76561198000000001?kzt)'s recent runs (KZT)")
+        assert re.fullmatch(
+            re.escape(f'**[{_CSGO_MAP}]({url})**\n'
+                      '-# Tier 2 · Easy\n'
+                      '-# 2:49.422 · PRO · 1,000 pts :trophy:\n-# ')
+            + r'<t:\d+:R> on House Of Climb 24\\/7 \\\|FastDL\\\|', pro)
+        assert '-# 2:59.953 · 5 TPs · 899 pts :sparkles:\n' in tp
+        assert tp.endswith(' on cat paradise')
+
+async def test_recent_on_cs2() -> None:
+    async with _running(mode=Mode.CKZ) as bot:
+        await _register(OTHER, _OTHER_STEAMID64, Mode.CKZ)
+        bot.web.respond_query(
+            _CS2_RECORDS,
+            {'player': str(_OTHER_STEAMID64), 'mode': 'vanilla',
+             'has_teleports': 'true', 'limit': '5'},
+            _cs2_records('record_tp', course={'name': 'Garden'}))
+        reply = await bot.command(
+            'recent', {'mode': 'VNL (CS2)', 'type': 'TP'}, player=OTHER)
+        assert "'s recent TP runs (CS2 VNL)\n" in reply.text
+        assert '-# Garden · Tier 6 · Very Hard\n' in reply.text
+        assert '· 2 TPs · 9,462 pts :fire:\n' in reply.text
+
+@pytest.mark.parametrize(('teleports', 'expected'), [
+    (0, 'PRO'), (1, '1 TP'), (1204, '1,204 TPs'),
+])
+async def test_recent_teleports(teleports: int, expected: str) -> None:
+    async with _running() as bot:
+        bot.web.respond(_CSGO_RECORDS,
+                        _csgo_records('record_tp', teleports=teleports))
+        reply = await bot.command('recent')
+        assert f' · {expected} · ' in reply.text
+
+@pytest.mark.parametrize(('option', 'title', 'accent_color'), [
+    ({}, 'recent runs (KZT)', 0xcccccc),
+    ({'type': 'TP'}, 'recent TP runs (KZT)', 0xffa500),
+    ({'type': 'PRO'}, 'recent PRO runs (KZT)', 0x1e90ff),
+])
+async def test_recent_of_type(option: dict[str, str], title: str,
+                              accent_color: int) -> None:
+    async with _running() as bot:
+        bot.web.respond(_CSGO_RECORDS, _csgo_records('record_tp'))
+        reply = await bot.command('recent', option)
+        assert title in reply.text
+        components = reply.data['components']
+        assert isinstance(components, list)
+        container = components[0]
+        assert isinstance(container, dict)
+        assert container.get('accent_color') == accent_color
+
 @pytest.mark.parametrize(('command', 'mode', 'records', 'empty'), [
     ('pb', Mode.KZT, _CSGO_RECORDS, '[]'),
     ('pb', Mode.CKZ, _CS2_RECORDS, '{"values": []}'),
     ('latest', Mode.KZT, _CSGO_RECORDS, '[]'),
     ('latest', Mode.CKZ, _CS2_RECORDS, '{"values": []}'),
+    ('recent', Mode.KZT, _CSGO_RECORDS, '[]'),
+    ('recent', Mode.CKZ, _CS2_RECORDS, '{"values": []}'),
 ])
 async def test_no_times_found(command: str, mode: Mode, records: str,
                               empty: str) -> None:
@@ -646,6 +713,7 @@ async def test_register_errors(profile: str, text: str, status: int,
     ('pb', Mode.CKZ, {'map': _CS2_MAP}, _CS2_RECORDS),
     ('latest', Mode.KZT, {}, _CSGO_RECORDS),
     ('latest', Mode.CKZ, {}, _CS2_RECORDS),
+    ('recent', Mode.KZT, {}, _CSGO_RECORDS),
     ('profile', Mode.KZT, {}, _CSGO_RANKS),
     ('map', Mode.KZT, {'map': 'kz_nothing', 'mode': 'KZT'},
      f'{_GLOBAL}/maps/name/kz_nothing'),
