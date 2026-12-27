@@ -15,7 +15,7 @@ from kzkitty.api.kz._base import (API, MAP_TTL, PROFILE_TTL, RECORDS_TTL,
                                   APIHTTPError, APIMap, APIMapAmbiguousError,
                                   APIMapError, APIMapNotFoundError,
                                   CategoryCompletions, Rank,
-                                  RefreshMapDBResult, PersonalBest, Profile,
+                                  RefreshMapDBResult, Record, Profile,
                                   Server, TierCompletions)
 from kzkitty.cache import ttl_cache
 from kzkitty.models import Game, Map, Mode, Type
@@ -106,15 +106,15 @@ def _thumbnail_url(name: str) -> str:
     return ('https://raw.githubusercontent.com/KZGlobalTeam/map-images/'
             f'public/webp/{quote(name)}.webp')
 
-def _record_to_pb(record: _APIRecord, api_map: APIMap, place: int | None=None
-                  ) -> PersonalBest:
+def _to_record(record: _APIRecord, api_map: APIMap, place: int | None=None
+               ) -> Record:
     player_url = _profile_url(record.steamid64, api_map.mode)
-    return PersonalBest(id=record.id, steamid64=record.steamid64,
-                        player_name=record.player_name, player_url=player_url,
-                        map=api_map, time=record.time,
-                        teleports=record.teleports, points=record.points,
-                        point_scale=1000, place=place, date=record.created_on,
-                        server=record.server_name or 'unknown server')
+    return Record(id=record.id, steamid64=record.steamid64,
+                  player_name=record.player_name, player_url=player_url,
+                  map=api_map, time=record.time,
+                  teleports=record.teleports, points=record.points,
+                  point_scale=1000, place=place, date=record.created_on,
+                  server=record.server_name or 'unknown server')
 
 class CSGOAPI(API):
     game = Game.CSGO
@@ -353,7 +353,7 @@ class CSGOAPI(API):
             raise APIDataError('Malformed global API PBs') from e
         return records[0] if records else None
 
-    async def _place_for_pb(self, pb: PersonalBest) -> int:
+    async def _place_for_pb(self, pb: Record) -> int:
         url = f'https://kztimerglobal.com/api/v2.0/records/place/{pb.id}'
         try:
             r = await self._pool.request('GET', url)
@@ -489,12 +489,12 @@ class CSGOAPI(API):
 
     @override
     async def get_pb(self, steamid64: int, api_map: APIMap,
-                     tp_type: Type=Type.ANY) -> PersonalBest | None:
+                     tp_type: Type=Type.ANY) -> Record | None:
         records = await self._records_for_steamid64(steamid64, api_map.mode,
                                                     map_name=api_map.name,
                                                     stage=api_map.bonus or 0,
                                                     limit=2)
-        pbs = [_record_to_pb(record, api_map) for record in records]
+        pbs = [_to_record(record, api_map) for record in records]
         if not pbs:
             return None
 
@@ -515,7 +515,7 @@ class CSGOAPI(API):
 
     @override
     async def get_latest(self, steamid64: int, mode: Mode,
-                         tp_type: Type=Type.ANY) -> PersonalBest | None:
+                         tp_type: Type=Type.ANY) -> Record | None:
         records = await self._records_for_steamid64(steamid64, mode, tp_type,
                                                     stage=0)
         records.sort(key=lambda r: r.created_on, reverse=True)
@@ -531,7 +531,7 @@ class CSGOAPI(API):
             api_map = await self.get_map(map_name, mode)
         except APIMapError as e:
             raise APIDataError('Invalid map name from API PB') from e
-        pb = _record_to_pb(record, api_map)
+        pb = _to_record(record, api_map)
         try:
             pb.place = await self._place_for_pb(pb)
         except APIError:
@@ -540,11 +540,11 @@ class CSGOAPI(API):
 
     @override
     @ttl_cache(RECORDS_TTL)
-    async def get_wrs(self, api_map: APIMap) -> list[PersonalBest]:
+    async def get_wrs(self, api_map: APIMap) -> list[Record]:
         bonus = api_map.bonus or 0
         records = [await self._record_for_map(api_map, tp_type, bonus)
                    for tp_type in (Type.TP, Type.PRO)]
-        return [_record_to_pb(record, api_map, place=1)
+        return [_to_record(record, api_map, place=1)
                 for record in records if record]
 
     @override

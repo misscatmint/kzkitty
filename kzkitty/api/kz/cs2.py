@@ -14,7 +14,7 @@ from kzkitty.api.kz._base import (API, MAP_TTL, PROFILE_TTL, RECORDS_TTL,
                                   STATUS_TTL, APIDataError, APIHTTPError,
                                   APIMap, APIMapAmbiguousError, APIMapError,
                                   APIMapNotFoundError, CategoryCompletions,
-                                  Rank, RefreshMapDBResult, PersonalBest,
+                                  Rank, RefreshMapDBResult, Record,
                                   Profile, Server, TierCompletions)
 from kzkitty.cache import ttl_cache
 from kzkitty.models import Course, Game, Map, Mode, Type
@@ -120,7 +120,7 @@ def _workshop_thumbnail_url(name: str) -> str:
     return ('https://raw.githubusercontent.com/jonahbearde/'
             f'cs2kz-workshop-images/main/images/{name}.jpg')
 
-def _record_to_pb(record: _APIRecord, api_map: APIMap) -> PersonalBest:
+def _to_record(record: _APIRecord, api_map: APIMap) -> Record:
     try:
         steamid64 = _steamid_to_steamid64(record.player.id)
     except ValueError as e:
@@ -135,12 +135,12 @@ def _record_to_pb(record: _APIRecord, api_map: APIMap) -> PersonalBest:
     if not isinstance(points, float) or not isinstance(place, int):
         raise APIDataError('Malformed global API PB')
     submitted_at = datetime.fromtimestamp(record.id.time / 1000.0, tz=UTC)
-    return PersonalBest(id=record.id.int, steamid64=steamid64,
-                        player_name=record.player.name, player_url=player_url,
-                        map=api_map, time=record.time,
-                        teleports=record.teleports, points=int(points),
-                        point_scale=10000, place=place, date=submitted_at,
-                        server=record.server.name)
+    return Record(id=record.id.int, steamid64=steamid64,
+                  player_name=record.player.name, player_url=player_url,
+                  map=api_map, time=record.time,
+                  teleports=record.teleports, points=int(points),
+                  point_scale=10000, place=place, date=submitted_at,
+                  server=record.server.name)
 
 class CS2API(API):
     game = Game.CS2
@@ -458,40 +458,40 @@ class CS2API(API):
 
     @override
     async def get_pb(self, steamid64: int, api_map: APIMap,
-                     tp_type: Type=Type.ANY) -> PersonalBest | None:
+                     tp_type: Type=Type.ANY) -> Record | None:
         record = await self._top_record(mode=api_map.mode,
                                         steamid64=steamid64, api_map=api_map,
                                         tp_type=tp_type)
         if record is None:
             return None
-        return _record_to_pb(record, api_map)
+        return _to_record(record, api_map)
 
     @override
     async def get_latest(self, steamid64: int, mode: Mode,
-                         tp_type: Type=Type.ANY) -> PersonalBest | None:
+                         tp_type: Type=Type.ANY) -> Record | None:
         record = await self._top_record(mode=mode, steamid64=steamid64,
                                         tp_type=tp_type)
         if record is None:
             return None
         api_map = await self.get_map(record.map.name, mode,
                                      course=record.course.name)
-        return _record_to_pb(record, api_map)
+        return _to_record(record, api_map)
 
     @override
     @ttl_cache(RECORDS_TTL)
-    async def get_wrs(self, api_map: APIMap) -> list[PersonalBest]:
+    async def get_wrs(self, api_map: APIMap) -> list[Record]:
         record = await self._top_record(mode=api_map.mode, api_map=api_map,
                                         latest=False)
         if record is None:
             return []
-        pbs = [_record_to_pb(record, api_map)]
+        pbs = [_to_record(record, api_map)]
         if record.pro_rank is not None:
             return pbs
         pro_record = await self._top_record(mode=api_map.mode,
                                             api_map=api_map, tp_type=Type.PRO,
                                             latest=False)
         if pro_record is not None:
-            pbs.append(_record_to_pb(pro_record, api_map))
+            pbs.append(_to_record(pro_record, api_map))
         return pbs
 
     @override

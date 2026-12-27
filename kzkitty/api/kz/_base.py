@@ -60,7 +60,7 @@ class APIMap:
     thumbnail_url: str
 
 @dataclass
-class PersonalBest:
+class Record:
     id: int
     steamid64: int
     player_name: str | None
@@ -192,16 +192,16 @@ class API(ABC):
 
     @abstractmethod
     async def get_pb(self, steamid64: int, api_map: APIMap,
-                     tp_type: Type=Type.ANY) -> PersonalBest | None:
+                     tp_type: Type=Type.ANY) -> Record | None:
         ...
 
     @abstractmethod
     async def get_latest(self, steamid64: int, mode: Mode,
-                         tp_type: Type=Type.ANY) -> PersonalBest | None:
+                         tp_type: Type=Type.ANY) -> Record | None:
         ...
 
     @abstractmethod
-    async def get_wrs(self, api_map: APIMap) -> list[PersonalBest]:
+    async def get_wrs(self, api_map: APIMap) -> list[Record]:
         ...
 
     @abstractmethod

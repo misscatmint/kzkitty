@@ -3,15 +3,15 @@ import logging
 from kzkitty.api.kz._base import (API, APIDataError, APIError, APIHTTPError,
                                   APIMap, APIMapAmbiguousError, APIMapError,
                                   APIMapNotFoundError, APIUninitializedError,
-                                  CategoryCompletions, Rank, PersonalBest,
-                                  Profile, TierCompletions)
+                                  CategoryCompletions, Profile, Rank,
+                                  Record, TierCompletions)
 from kzkitty.api.kz.csgo import CSGOAPI
 from kzkitty.api.kz.cs2 import CS2API
 from kzkitty.models import Game, Mode
 
 __all__ = ['API', 'APIDataError', 'APIError', 'APIHTTPError', 'APIMap',
            'APIMapAmbiguousError', 'APIMapError', 'APIMapNotFoundError',
-           'CategoryCompletions', 'PersonalBest', 'Profile', 'Rank',
+           'CategoryCompletions', 'Profile', 'Rank', 'Record',
            'TierCompletions', 'api_for_game', 'api_for_mode']
 
 _csgo_api: CSGOAPI | None = None

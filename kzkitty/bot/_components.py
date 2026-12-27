@@ -16,7 +16,7 @@ from hikari.impl import (ContainerComponentBuilder,
 
 from kzkitty.api.a2s import QueryAppID, QueryGame
 from kzkitty.api.kz import (API, APIMap, CategoryCompletions,
-                            PersonalBest, Profile, Rank)
+                            Profile, Rank, Record)
 from kzkitty.api.steam import SteamError, get_steam
 from kzkitty.bot._markdown import escape, link
 from kzkitty.dns import InvalidAddressError, parse_address
@@ -144,7 +144,7 @@ def _map_info(api_map: APIMap, tp_type: Type=Type.ANY) -> str:
 {tier_info}"""
     return info
 
-async def pb_component(pb: PersonalBest, player: Player, user: User
+async def pb_component(pb: Record, player: Player, user: User
                        ) -> ContainerComponentBuilder:
     player_name = pb.player_name or str(user.display_name)
     map_info = _map_info(pb.map, Type.PRO if pb.teleports == 0 else Type.TP)
@@ -306,11 +306,11 @@ async def profile_component(profile: Profile,
         container.add_text_display('\n'.join([summary, *lines]))
     return container
 
-def _wr_time(pb: PersonalBest) -> str:
+def _wr_time(pb: Record) -> str:
     player_name = pb.player_name or str(pb.steamid64)
     return f'{_formattime(pb.time)} by {link(player_name, pb.player_url)}'
 
-def map_component(api_map: APIMap, wrs: list[PersonalBest] | None
+def map_component(api_map: APIMap, wrs: list[Record] | None
                   ) -> ContainerComponentBuilder:
     map_info = _map_info(api_map)
     body = f"""## [{api_map.name}]({api_map.url})
