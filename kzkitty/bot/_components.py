@@ -15,10 +15,11 @@ from hikari.impl import (ContainerComponentBuilder,
                          ThumbnailComponentBuilder)
 
 from kzkitty.api.a2s import QueryAppID, QueryGame
-from kzkitty.api.kz import (API, APIMap, CategoryCompletions,
+from kzkitty.api.kz import (API, APIError, APIMap, CategoryCompletions,
                             Profile, Rank, Record)
 from kzkitty.api.steam import SteamError, get_steam
 from kzkitty.bot._markdown import escape, link
+from kzkitty.cache import ttl_cache
 from kzkitty.dns import InvalidAddressError, parse_address
 from kzkitty.models import Game, Mode, QueryFailure, Type
 if TYPE_CHECKING:
@@ -28,6 +29,7 @@ if TYPE_CHECKING:
 _STATUS_MAX_PLAYERS = 8
 _STATUS_MAX_PLAYER_NAME = 20
 _BAR_LENGTH = 10
+_THUMBNAIL_TTL = 60 * 60
 
 _logger = logging.getLogger('kzkitty.bot._components')
 
@@ -374,6 +376,10 @@ def api_status_component(api_statuses: list[tuple[Game, bool]],
         statuses.insert(0, _connection_status(api_connected))
     return TextDisplayComponentBuilder(content=f"-# {' · '.join(statuses)}")
 
+@ttl_cache(_THUMBNAIL_TTL)
+async def _get_workshop_thumbnail_url(api: API, name: str) -> str | None:
+    return await api.get_workshop_thumbnail_url(name)
+
 async def server_component(server: QueryServer, api: API | None,
                            api_map: APIMap | None, location: str | None=None,
                            truncate: bool=False, show_time: bool=True,
@@ -427,7 +433,12 @@ async def server_component(server: QueryServer, api: API | None,
     if api_map is not None:
         thumbnail_url = api_map.thumbnail_url
     elif api is not None:
-        thumbnail_url = await api.get_workshop_thumbnail_url(server.map_name)
+        try:
+            thumbnail_url = await _get_workshop_thumbnail_url(api,
+                                                              server.map_name)
+        except APIError:
+            _logger.exception("Couldn't get workshop thumbnail for %s",
+                              server.map_name)
 
     container = _Container()
     if thumbnail_url is not None:

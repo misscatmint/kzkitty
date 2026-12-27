@@ -457,7 +457,8 @@ async def test_get_workshop_thumbnail_url(status: int,
 async def test_get_workshop_thumbnail_url_when_unreachable() -> None:
     async with _running() as (api, _):
         del fake_dns().https_ports['raw.githubusercontent.com']
-        assert await api.get_workshop_thumbnail_url('kz_grotto') is None
+        with pytest.raises(APIHTTPError):
+            await api.get_workshop_thumbnail_url('kz_grotto')
 
 _REQUESTS: list[tuple[str, Callable[[CS2API], Awaitable[object]]]] = [
     (_SERVERS_URL, lambda api: api.get_servers()),

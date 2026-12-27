@@ -13,24 +13,31 @@ if TYPE_CHECKING:
     from arc.abc.client import Client
 
 from kzkitty.api.a2s import QueryA2SError, QueryTimeoutError, get_a2s
-from kzkitty.api.kz import (API, APIError, APIHTTPError, APIMapAmbiguousError,
-                            APIMapError, CategoryCompletions, api_for_mode)
+from kzkitty.api.kz import (API, APIError, APIHTTPError, APIMap,
+                            APIMapAmbiguousError, APIMapError,
+                            CategoryCompletions, Profile, Record,
+                            api_for_mode)
 from kzkitty.api.steam import (SteamError, SteamProfileNotFound,
                                SteamValueError, get_steam)
 from kzkitty.bot._admin import AdminError, register_admin
 from kzkitty.bot._components import (connect_hint_component, map_component,
                                      pb_component, profile_component,
                                      server_component)
-from kzkitty.bot._lookup import (api_is_up, get_cs2_connections, get_ip_link,
-                                 get_map, get_server_map, is_connected,
+from kzkitty.bot._lookup import (api_is_up, find_api_server,
+                                 get_cs2_connections, get_ip_link, get_map,
+                                 get_server_map, is_connected,
                                  needs_connect_hint)
 from kzkitty.bot._options import (MapOption, MaybeAddressOption,
                                   MaybeBonusOption, MaybeCourseOption,
                                   MaybeModeOption, MaybePlayerOption,
                                   ModeOption, SteamProfileURLOption,
                                   TypeOption)
+from kzkitty.cache import ttl_cache
 from kzkitty.dns import InvalidAddressError, parse_address
 from kzkitty.models import Mode, Player, Server, Type
+
+_WRS_TTL = 5 * 60
+_PROFILE_TTL = 5 * 60
 
 type _Context = Context[Any]
 
@@ -180,6 +187,10 @@ async def _slash_latest(ctx: _Context, type_name: TypeOption=Type.ANY,
     component = await pb_component(pb, player, player_user or ctx.user)
     await ctx.respond(component=component)
 
+@ttl_cache(_WRS_TTL)
+async def _get_wrs(api: API, api_map: APIMap) -> list[Record]:
+    return await api.get_wrs(api_map)
+
 @slash_command('map', 'Show map info and world record times', autodefer=True)
 async def _slash_map(ctx: _Context, map_name: MapOption,
                      mode_name: MaybeModeOption=None,
@@ -201,20 +212,18 @@ async def _slash_map(ctx: _Context, map_name: MapOption,
                                   fallback=fallback,
                                   impossible_fallback=impossible_fallback)
     try:
-        wrs = await api.get_wrs(api_map)
+        wrs = await _get_wrs(api, api_map)
     except APIHTTPError:
         _logger.exception('API HTTP error during map WR lookup')
         wrs = None
     component = map_component(api_map, wrs)
     await ctx.respond(component=component)
 
-async def _get_completions(api: API, steamid64: int, mode: Mode
-                           ) -> list[CategoryCompletions]:
-    try:
-        return await api.get_completions(steamid64, mode)
-    except APIError:
-        _logger.exception('API error during completions lookup')
-        return []
+@ttl_cache(_PROFILE_TTL)
+async def _get_profile(api: API, steamid64: int, mode: Mode
+                       ) -> tuple[Profile, list[CategoryCompletions]]:
+    return await asyncio.gather(api.get_profile(steamid64, mode),
+                                api.get_completions(steamid64, mode))
 
 @slash_command('profile', 'Show rank, points and completions',
                autodefer=True)
@@ -224,9 +233,12 @@ async def _slash_profile(ctx: _Context, mode_name: MaybeModeOption=None,
     player = await _get_player(ctx, player_user)
     mode = player.mode if mode_name is None else Mode(mode_name)
     api = api_for_mode(mode)
-    profile, completions = await asyncio.gather(
-        api.get_profile(player.steamid64, mode),
-        _get_completions(api, player.steamid64, mode))
+    try:
+        profile, completions = await _get_profile(api, player.steamid64, mode)
+    except APIError:
+        _logger.exception('API error during completions lookup')
+        profile = await api.get_profile(player.steamid64, mode)
+        completions = list[CategoryCompletions]()
     component = await profile_component(profile, completions, player,
                                         player_user or ctx.user)
     await ctx.respond(component=component)
@@ -262,14 +274,14 @@ async def _slash_server(ctx: _Context, address: MaybeAddressOption=None
     host, port = parse_address(address)
     server = await get_a2s().query_server(host, port)
     api, api_map = await get_server_map(server, preferred_mode)
-    api_up = await api_is_up(api.game) if api is not None else None
+    api_up = await api_is_up(api) if api is not None else None
     api_connected = None
     if db_server is not None and db_server.cs2_server_id is not None:
         api_connected = is_connected(db_server, await get_cs2_connections())
     elif api is not None:
         try:
-            api_server = await api.get_server(server.host, server.ip,
-                                              server.port)
+            api_server = await find_api_server(api, server.host, server.ip,
+                                               server.port)
         except APIError:
             _logger.exception('API error during server lookup')
         else:

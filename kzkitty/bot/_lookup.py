@@ -1,5 +1,6 @@
 """Map, API and server lookups shared by commands and refreshes"""
 
+import asyncio
 import contextlib
 import logging
 from typing import TYPE_CHECKING, cast
@@ -7,10 +8,17 @@ from typing import TYPE_CHECKING, cast
 from kzkitty.api.a2s import QueryAppID, QueryGame
 from kzkitty.api.kz import (API, APIError, APIHTTPError, APIMap,
                             APIMapNotFoundError, api_for_game, api_for_mode)
+from kzkitty.cache import ttl_cache
+from kzkitty.dns import InvalidAddressError, resolve_address
 from kzkitty.models import Game, Mode
 if TYPE_CHECKING:
     from kzkitty.api.a2s import QueryServer
+    from kzkitty.api.kz import Server as APIServer
     from kzkitty.models import Server
+
+# Shorter than the shortest KZKITTY_REFRESH_SERVER_MINS
+_STATUS_TTL = 30
+_MAP_TTL = 5 * 60
 
 _logger = logging.getLogger('kzkitty.bot._lookup')
 
@@ -80,6 +88,13 @@ async def get_map(mode: Mode, map_name: str, course: str | None=None,
 
     return api, api_map
 
+@ttl_cache(_MAP_TTL)
+async def _find_map(mode: Mode, name: str) -> tuple[API, APIMap] | None:
+    try:
+        return await get_map(mode, name, fallback=False, search=False)
+    except APIMapNotFoundError:
+        return None
+
 async def get_server_map(server: QueryServer, mode: Mode | None
                           ) -> tuple[API | None, APIMap | None]:
     api = api_map = None
@@ -88,28 +103,49 @@ async def get_server_map(server: QueryServer, mode: Mode | None
                 .get(cast('QueryGame', server.game)))
     if mode is not None:
         try:
-            with contextlib.suppress(APIMapNotFoundError):
-                api, api_map = await get_map(mode, server.map_name,
-                                              fallback=False, search=False)
+            found = await _find_map(mode, server.map_name)
         except APIError:
             _logger.exception('API error during server query')
-        if api is None:
-            api = api_for_mode(mode)
+            found = None
+        api, api_map = found or (api_for_mode(mode), None)
     return api, api_map
 
-async def api_is_up(game: Game) -> bool:
-    api = api_for_game(game)
+@ttl_cache(_STATUS_TTL)
+async def api_is_up(api: API) -> bool:
     try:
         return await api.is_up()
     except Exception:
-        _logger.exception('Checking the %s API failed', game)
+        _logger.exception('Checking the %s API failed', api.game)
         return False
+
+@ttl_cache(_STATUS_TTL)
+async def _get_api_servers(api: API) -> list[APIServer]:
+    return await api.get_servers()
+
+async def find_api_server(api: API, host: str, ip: str, port: int
+                          ) -> APIServer | None:
+    """Find a game server in the API's server list"""
+    servers = [s for s in await _get_api_servers(api) if s.port == port]
+    servers.sort(key=lambda s: not s.connected)
+    for server in servers:
+        if server.host.lower() in {host.lower(), ip}:
+            return server
+    try:
+        async with asyncio.timeout(api.timeout):
+            for server in servers:
+                with contextlib.suppress(InvalidAddressError):
+                    server_ip, _ = await resolve_address(server.host, port)
+                    if server_ip == ip:
+                        return server
+    except TimeoutError:
+        _logger.info('Looking up API servers for %s:%d timed out', host, port)
+    return None
 
 async def get_cs2_connections() -> dict[int, bool] | None:
     """Get whether each CS2 server is connected to the API, by server ID (or
     None if the API is unavailable)"""
     try:
-        servers = await api_for_game(Game.CS2).get_servers()
+        servers = await _get_api_servers(api_for_game(Game.CS2))
     except Exception:
         _logger.exception('Getting CS2 API servers failed')
         return None

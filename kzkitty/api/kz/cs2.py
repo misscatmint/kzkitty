@@ -10,13 +10,11 @@ from tortoise.exceptions import DoesNotExist
 from tortoise.transactions import in_transaction
 
 from kzkitty.api.http import HTTPError
-from kzkitty.api.kz._base import (API, MAP_TTL, PROFILE_TTL, RECORDS_TTL,
-                                  STATUS_TTL, APIDataError, APIHTTPError,
-                                  APIMap, APIMapAmbiguousError, APIMapError,
+from kzkitty.api.kz._base import (API, APIDataError, APIHTTPError, APIMap,
+                                  APIMapAmbiguousError, APIMapError,
                                   APIMapNotFoundError, CategoryCompletions,
-                                  Rank, RefreshMapDBResult, Record,
-                                  Profile, Server, TierCompletions)
-from kzkitty.cache import ttl_cache
+                                  Profile, Rank, Record, RefreshMapDBResult,
+                                  Server, TierCompletions)
 from kzkitty.models import Course, Game, Map, Mode, Type
 
 _logger = logging.getLogger('kzkitty.api.kz.cs2')
@@ -150,7 +148,6 @@ class CS2API(API):
         await self._pool.clear()
 
     @override
-    @ttl_cache(STATUS_TTL)
     async def is_up(self) -> bool:
         url = 'https://api.cs2kz.org/maps?limit=1'
         try:
@@ -160,7 +157,6 @@ class CS2API(API):
         return r.status == 200
 
     @override
-    @ttl_cache(STATUS_TTL)
     async def get_servers(self) -> list[Server]:
         url = 'https://api.cs2kz.org/servers?limit=10000&offset=0'
         try:
@@ -317,7 +313,6 @@ class CS2API(API):
             raise APIDataError('Malformed global API PBs') from e
         return records.values[0] if records.values else None
 
-    @ttl_cache(MAP_TTL)
     async def _fetch_map(self, name: str) -> _APIMap | None:
         url = f'https://api.cs2kz.org/maps/{quote(name)}'
         try:
@@ -438,17 +433,11 @@ class CS2API(API):
 
     @override
     async def get_workshop_thumbnail_url(self, name: str) -> str | None:
-        try:
-            return await self._fetch_workshop_thumbnail_url(name)
-        except (APIHTTPError, HTTPError):
-            _logger.exception('Failed to get workshop thumbnail URL for %s',
-                              name)
-            return None
-
-    @ttl_cache(MAP_TTL)
-    async def _fetch_workshop_thumbnail_url(self, name: str) -> str | None:
         url = _workshop_thumbnail_url(name)
-        r = await self._pool.request('HEAD', url)
+        try:
+            r = await self._pool.request('HEAD', url)
+        except HTTPError as e:
+            raise APIHTTPError("Couldn't get workshop thumbnail") from e
         if r.status == 200:
             return url
         elif r.status == 404:
@@ -478,7 +467,6 @@ class CS2API(API):
         return _to_record(record, api_map)
 
     @override
-    @ttl_cache(RECORDS_TTL)
     async def get_wrs(self, api_map: APIMap) -> list[Record]:
         record = await self._top_record(mode=api_map.mode, api_map=api_map,
                                         latest=False)
@@ -495,7 +483,6 @@ class CS2API(API):
         return pbs
 
     @override
-    @ttl_cache(PROFILE_TTL)
     async def get_profile(self, steamid64: int, mode: Mode) -> Profile:
         player_url = _profile_url(steamid64)
         url = f'https://api.cs2kz.org/players/{steamid64}'
@@ -559,7 +546,6 @@ class CS2API(API):
             raise APIDataError('Malformed global API PBs') from e
 
     @override
-    @ttl_cache(PROFILE_TTL)
     async def get_completions(self, steamid64: int, mode: Mode
                               ) -> list[CategoryCompletions]:
         # The API doesn't rank a TP run slower than the player's PRO run, so

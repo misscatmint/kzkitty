@@ -7,6 +7,7 @@ if TYPE_CHECKING:
 import pytest
 
 from kzkitty.api.kz.cs2 import CS2API
+from kzkitty.bot._lookup import find_api_server
 from tests.fake_dns import fake_dns
 from tests.web import run_fake_web
 
@@ -26,7 +27,7 @@ async def _find(servers: list[JsonValue], host: str, ip: str=_IP,
         web.respond_json(_URL, {'values': servers})
         api = CS2API(timeout=5)
         try:
-            server = await api.get_server(host, ip, port)
+            server = await find_api_server(api, host, ip, port)
         finally:
             await api.close()
     return None if server is None else server.id

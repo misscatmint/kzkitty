@@ -10,14 +10,11 @@ from tortoise.exceptions import DoesNotExist
 from tortoise.transactions import in_transaction
 
 from kzkitty.api.http import HTTPError
-from kzkitty.api.kz._base import (API, MAP_TTL, PROFILE_TTL, RECORDS_TTL,
-                                  STATUS_TTL, APIDataError, APIError,
-                                  APIHTTPError, APIMap, APIMapAmbiguousError,
-                                  APIMapError, APIMapNotFoundError,
-                                  CategoryCompletions, Rank,
-                                  RefreshMapDBResult, Record, Profile,
+from kzkitty.api.kz._base import (API, APIDataError, APIError, APIHTTPError,
+                                  APIMap, APIMapAmbiguousError, APIMapError,
+                                  APIMapNotFoundError, CategoryCompletions,
+                                  Profile, Rank, Record, RefreshMapDBResult,
                                   Server, TierCompletions)
-from kzkitty.cache import ttl_cache
 from kzkitty.models import Game, Map, Mode, Type
 
 _logger = logging.getLogger('kzkitty.api.kz.csgo')
@@ -124,7 +121,6 @@ class CSGOAPI(API):
         await self._pool.clear()
 
     @override
-    @ttl_cache(STATUS_TTL)
     async def is_up(self) -> bool:
         url = 'https://kztimerglobal.com/api/v2.0/maps?limit=1'
         try:
@@ -368,7 +364,6 @@ class CSGOAPI(API):
         except ValidationError as e:
             raise APIDataError('Malformed global API place') from e
 
-    @ttl_cache(MAP_TTL)
     async def _fetch_map(self, name: str) -> _APIMap | None:
         url = f'https://kztimerglobal.com/api/v2.0/maps/name/{quote(name)}'
         try:
@@ -539,7 +534,6 @@ class CSGOAPI(API):
         return pb
 
     @override
-    @ttl_cache(RECORDS_TTL)
     async def get_wrs(self, api_map: APIMap) -> list[Record]:
         bonus = api_map.bonus or 0
         records = [await self._record_for_map(api_map, tp_type, bonus)
@@ -548,7 +542,6 @@ class CSGOAPI(API):
                 for record in records if record]
 
     @override
-    @ttl_cache(PROFILE_TTL)
     async def get_profile(self, steamid64: int, mode: Mode) -> Profile:
         player_url = _profile_url(steamid64, mode)
         api_mode_id = {Mode.KZT: '200', Mode.SKZ: '201',
@@ -626,7 +619,6 @@ class CSGOAPI(API):
                        average=int(api_rank.average))
 
     @override
-    @ttl_cache(PROFILE_TTL)
     async def get_completions(self, steamid64: int, mode: Mode
                               ) -> list[CategoryCompletions]:
         records = await self._records_for_steamid64(steamid64, mode, stage=0)

@@ -22,7 +22,8 @@ from kzkitty.bot._components import (api_down_component,
                                      connect_hint_component, ping_mention,
                                      server_component,
                                      server_unavailable_component)
-from kzkitty.bot._lookup import (api_is_up, get_cs2_connections, get_ip_link,
+from kzkitty.bot._lookup import (api_is_up, find_api_server,
+                                 get_cs2_connections, get_ip_link,
                                  get_server_map, is_connected,
                                  needs_connect_hint)
 from kzkitty.dns import InvalidAddressError, parse_address
@@ -136,8 +137,8 @@ async def _update_cs2_server_id(db_server: Server,
         return
     try:
         server = QueryServer.from_dict(db_server.last_query)
-        api_server = await api_for_game(Game.CS2).get_server(
-            server.host, server.ip, server.port)
+        api_server = await find_api_server(
+            api_for_game(Game.CS2), server.host, server.ip, server.port)
     except Exception:
         _logger.exception('Looking up the API ID of %s failed',
                           db_server.address)
@@ -317,7 +318,7 @@ async def _refresh_servers(client: _Client, interval: float) -> None:
     query_results, are_up, connections = await asyncio.gather(
         asyncio.gather(*(_query_server(s) for s in db_servers),
                        return_exceptions=True),
-        asyncio.gather(*(api_is_up(g) for g in games)),
+        asyncio.gather(*(api_is_up(api_for_game(g)) for g in games)),
         get_cs2_connections())
     for db_server, result in zip(db_servers, query_results, strict=True):
         if isinstance(result, BaseException):

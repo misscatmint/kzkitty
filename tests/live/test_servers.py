@@ -6,7 +6,7 @@ import pytest
 
 from kzkitty.api.a2s import QueryGame, get_a2s
 from kzkitty.bot._components import server_component
-from kzkitty.bot._lookup import get_server_map
+from kzkitty.bot._lookup import find_api_server, get_server_map
 from kzkitty.bot._markdown import escape
 from kzkitty.dns import parse_address
 from tests.discord import texts
@@ -26,7 +26,8 @@ async def test_server(variable: str, default: str, game: QueryGame,
 
         api, api_map = await get_server_map(server, None)
         assert api is not None
-        api_server = await api.get_server(server.host, server.ip, server.port)
+        api_server = await find_api_server(api, server.host, server.ip,
+                                           server.port)
         # Only the CS2 API has a list of servers.
         assert (api_server is not None) == (game == QueryGame.CS2)
 

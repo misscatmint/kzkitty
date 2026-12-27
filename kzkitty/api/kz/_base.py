@@ -1,6 +1,3 @@
-import asyncio
-import contextlib
-import logging
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
 from enum import StrEnum
@@ -9,16 +6,7 @@ if TYPE_CHECKING:
     from datetime import datetime, timedelta
 
 from kzkitty.api.http import AsyncPoolManager, make_http_pool
-from kzkitty.dns import InvalidAddressError, resolve_address
 from kzkitty.models import Game, Map, Mode, Type
-
-# Shorter than the shortest KZKITTY_REFRESH_SERVER_MINS
-STATUS_TTL = 30
-RECORDS_TTL = 5 * 60
-PROFILE_TTL = 5 * 60
-MAP_TTL = 60 * 60
-
-_logger = logging.getLogger('kzkitty.api.kz._base')
 
 class APIError(Exception):
     pass
@@ -157,25 +145,6 @@ class API(ABC):
     @abstractmethod
     async def get_servers(self) -> list[Server]:
         ...
-
-    async def get_server(self, host: str, ip: str, port: int
-                         ) -> Server | None:
-        servers = [s for s in await self.get_servers() if s.port == port]
-        servers.sort(key=lambda s: not s.connected)
-        for server in servers:
-            if server.host.lower() in {host.lower(), ip}:
-                return server
-        try:
-            async with asyncio.timeout(self.timeout):
-                for server in servers:
-                    with contextlib.suppress(InvalidAddressError):
-                        server_ip, _ = await resolve_address(server.host, port)
-                        if server_ip == ip:
-                            return server
-        except TimeoutError:
-            _logger.info('Looking up API servers for %s:%d timed out', host,
-                         port)
-        return None
 
     @abstractmethod
     async def refresh_map_db(self) -> RefreshMapDBResult:
