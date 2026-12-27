@@ -12,9 +12,9 @@ if TYPE_CHECKING:
 
 import pytest
 
-from kzkitty.api.kz.base import (APIDataError, APIHTTPError, APIMap,
-                                 APIMapAmbiguousError, APIMapError,
-                                 APIMapNotFoundError, Rank, Server)
+from kzkitty.api.kz._base import (APIDataError, APIHTTPError, APIMap,
+                                  APIMapAmbiguousError, APIMapError,
+                                  APIMapNotFoundError, Rank, Server)
 from kzkitty.api.kz.cs2 import CS2API
 from kzkitty.models import Course, Map, Mode, Type
 from tests.db import open_db

@@ -10,12 +10,12 @@ from tortoise.exceptions import DoesNotExist
 from tortoise.transactions import in_transaction
 
 from kzkitty.api.http import HTTPError
-from kzkitty.api.kz.base import (API, MAP_TTL, APIDataError, APIError,
-                                 APIHTTPError, APIMap, APIMapAmbiguousError,
-                                 APIMapError, APIMapNotFoundError,
-                                 CategoryCompletions, Rank, RefreshMapDBResult,
-                                 PersonalBest, Profile, Server,
-                                 category_completions)
+from kzkitty.api.kz._base import (API, MAP_TTL, APIDataError, APIError,
+                                  APIHTTPError, APIMap, APIMapAmbiguousError,
+                                  APIMapError, APIMapNotFoundError,
+                                  CategoryCompletions, Rank,
+                                  RefreshMapDBResult, PersonalBest, Profile,
+                                  Server, category_completions)
 from kzkitty.cache import TTLCache
 from kzkitty.models import Game, Map, Mode, Type
 

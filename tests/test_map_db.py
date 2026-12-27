@@ -11,7 +11,7 @@ if TYPE_CHECKING:
 import pytest
 
 from kzkitty.api.kz import close_api, init_api, refresh_map_db
-from kzkitty.api.kz.base import APIDataError, APIError, APIHTTPError
+from kzkitty.api.kz._base import APIDataError, APIError, APIHTTPError
 from kzkitty.api.kz.cs2 import CS2API
 from kzkitty.api.kz.csgo import CSGOAPI
 from kzkitty.models import Course, Map

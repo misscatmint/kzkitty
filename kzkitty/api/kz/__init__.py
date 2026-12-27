@@ -1,10 +1,10 @@
 import logging
 
-from kzkitty.api.kz.base import (API, APIDataError, APIError, APIHTTPError,
-                                 APIMap, APIMapAmbiguousError, APIMapError,
-                                 APIMapNotFoundError, APIUninitializedError,
-                                 CategoryCompletions, Rank, PersonalBest,
-                                 Profile, TierCompletions)
+from kzkitty.api.kz._base import (API, APIDataError, APIError, APIHTTPError,
+                                  APIMap, APIMapAmbiguousError, APIMapError,
+                                  APIMapNotFoundError, APIUninitializedError,
+                                  CategoryCompletions, Rank, PersonalBest,
+                                  Profile, TierCompletions)
 from kzkitty.api.kz.csgo import CSGOAPI
 from kzkitty.api.kz.cs2 import CS2API
 from kzkitty.models import Game, Mode

@@ -21,7 +21,7 @@ _PROFILE_TTL = 5 * 60
 _MAX_POSSIBLE_TIER = 8
 MAP_TTL = 60 * 60
 
-_logger = logging.getLogger('kzkitty.api.kz.base')
+_logger = logging.getLogger('kzkitty.api.kz._base')
 
 class APIError(Exception):
     pass
