@@ -10,9 +10,9 @@ from tortoise.transactions import in_transaction
 
 from kzkitty.api.http import HTTPError
 from kzkitty.api.kz._base import (API, APICourse, APIDataError, APIHTTPError,
-                                  APIMap, APIMapAmbiguousError, APIMapError,
-                                  APIMapNotFoundError, Profile, Rank, Record,
-                                  RefreshMapDBResult, Server, ShallowRecord)
+                                  APIMap, APIMapError, APIMapNotFoundError,
+                                  Profile, Rank, Record, RefreshMapDBResult,
+                                  Server, ShallowRecord)
 from kzkitty.models import Course, Game, Map, Mode, Type
 
 _logger = logging.getLogger('kzkitty.api.kz.cs2')
@@ -140,6 +140,35 @@ def _to_record(record: _APIRecord, api_map: APIMap) -> Record:
                   point_scale=CS2API.point_scale, place=place,
                   date=_record_date(record), server=record.server.name)
 
+def _to_courses(api_map: _APIMap) -> list[Course]:
+    """Convert a map's courses from the API, without saving them to the
+    database"""
+    courses: list[Course] = []
+    for course_id, course in enumerate(api_map.courses, start=1):
+        classic, vanilla = course.filters.classic, course.filters.vanilla
+        courses.append(Course(
+            name=course.name, course_id=course_id, map_id=api_map.id,
+            tier=_tier_num(classic.nub_tier),
+            pro_tier=_tier_num(classic.pro_tier),
+            vnl_tier=_tier_num(vanilla.nub_tier),
+            vnl_pro_tier=_tier_num(vanilla.pro_tier),
+            state=classic.state, vnl_state=vanilla.state))
+    return courses
+
+def _pick_course(courses: list[Course], name: str | None) -> Course | None:
+    """Find a course by name or part of it, or get the first one if there's no
+    name, like cs2kz.org does"""
+    if name is None:
+        return courses[0] if courses else None
+    name = name.lower()
+    for course in courses:
+        if course.name.lower() == name:
+            return course
+    for course in courses:
+        if name in course.name.lower():
+            return course
+    return None
+
 class CS2API(API):
     game = Game.CS2
     point_scale = 10000
@@ -253,19 +282,8 @@ class CS2API(API):
                         _logger.info('Updating courses for map %s',
                                      api_map.name)
                     await Course.filter(map_id=api_map.id).delete()
-                    for course_id, course in enumerate(api_map.courses,
-                                                       start=1):
-                        filters = course.filters
-                        tier = _tier_num(filters.classic.nub_tier)
-                        pro_tier = _tier_num(filters.classic.pro_tier)
-                        vnl_tier = _tier_num(filters.vanilla.nub_tier)
-                        vnl_pro_tier = _tier_num(filters.vanilla.pro_tier)
-                        await Course(name=course.name, course_id=course_id,
-                                     map_id=api_map.id, tier=tier,
-                                     pro_tier=pro_tier, vnl_tier=vnl_tier,
-                                     vnl_pro_tier=vnl_pro_tier,
-                                     state=filters.classic.state,
-                                     vnl_state=filters.vanilla.state).save()
+                    for course in _to_courses(api_map):
+                        await course.save()
                     if not is_new:
                         is_updated = True
 
@@ -334,6 +352,31 @@ class CS2API(API):
         except ValidationError as e:
             raise APIDataError('Malformed global API map') from e
 
+    async def _find_course(self, map_name: str, name: str | None, search: bool
+                           ) -> tuple[str, Course]:
+        """Find a map's name and one of its courses in the database, or else
+        in the API.
+
+        Courses from the API aren't saved.
+        """
+        db_map = await self._find_db_map(map_name, search)
+        if db_map is not None:
+            db_courses = (await Course.filter(map_id=db_map.map_id)
+                                      .order_by('course_id'))
+            course = _pick_course(db_courses, name)
+            if course is not None:
+                return db_map.name, course
+            map_name = db_map.name
+
+        api_map = await self._fetch_map(map_name)
+        if api_map is None:
+            raise APIMapNotFoundError('Map not found')
+        course = _pick_course(_to_courses(api_map), name)
+        if course is None:
+            raise APIMapError('Map has no courses' if name is None
+                              else 'Map course not found')
+        return api_map.name, course
+
     @override
     async def get_map(self, name: str, mode: Mode, course: str | None=None,
                       bonus: int | None=None, search: bool=False) -> APIMap:
@@ -343,95 +386,23 @@ class CS2API(API):
         if not re.fullmatch(r'[A-Za-z0-9_]+', name):
             raise APIMapError('Invalid map name')
 
-        db_map = None
-        try:
-            db_map = await Map.get(name__iexact=name, is_cs2=True)
-        except DoesNotExist:
-            if search:
-                db_maps = list(await Map.filter(name__icontains=name,
-                                                is_cs2=True))
-                if len(db_maps) > 1:
-                    raise APIMapAmbiguousError(db_maps)
-                elif db_maps:
-                    db_map = db_maps[0]
-
-        course_id = course_name = tier = pro_tier = None
-        if db_map is not None:
-            name = db_map.name
-            if course is None:
-                db_course = (await Course.filter(course_id=1,
-                                                 map_id=db_map.map_id)
-                                         .first())
-            else:
-                db_course = (await Course.filter(name__iexact=course,
-                                                 map_id=db_map.map_id)
-                                         .order_by('course_id')
-                                         .first())
-                if db_course is None:
-                    db_course = (await Course.filter(name__icontains=course,
-                                                     map_id=db_map.map_id)
-                                             .order_by('course_id')
-                                             .first())
-            if db_course is not None:
-                course_id = db_course.course_id
-                course_name = db_course.name
-                if mode == Mode.VNL2:
-                    tier = db_course.vnl_tier
-                    pro_tier = db_course.vnl_pro_tier
-                else:
-                    tier = db_course.tier
-                    pro_tier = db_course.pro_tier
-
-        if course_id is None:
-            api_map = await self._fetch_map(name)
-            if api_map is None:
-                raise APIMapNotFoundError('Map not found')
-            name = api_map.name
-
-            courses = api_map.courses
-            if course is None:
-                if courses:
-                    course_id = 1
-                    course_info = courses[0]
-                    course_name = course_info.name
-                else:
-                    raise APIMapError('Map has no courses')
-            else:
-                course = course.lower()
-                for course_id, course_info in enumerate(courses, start=1):
-                    course_name = course_info.name
-                    if course_name.lower() == course:
-                        break
-                else:
-                    for course_id, course_info in enumerate(courses, start=1):
-                        course_name = course_info.name
-                        if course in course_name.lower():
-                            break
-                    else:
-                        raise APIMapError('Map course not found')
-
-            course_filters = course_info.filters
-            course_filter = {Mode.CKZ: course_filters.classic,
-                             Mode.VNL2: course_filters.vanilla}[mode]
-            tier = _tier_num(course_filter.nub_tier)
-            pro_tier = _tier_num(course_filter.pro_tier)
-
-        tier_name = _tier_name(tier)
-        pro_tier_name = _tier_name(pro_tier)
+        map_name, found = await self._find_course(name, course, search)
+        url = f'https://cs2kz.org/maps/{quote(map_name)}'
+        if mode == Mode.VNL2:
+            tier, pro_tier = found.vnl_tier, found.vnl_pro_tier
+            url += '?mode=vanilla'
+        else:
+            tier, pro_tier = found.tier, found.pro_tier
         impossible = (tier > 8 and pro_tier > 8
                       if tier is not None and pro_tier is not None
                       else None)
-
-        url = f'https://cs2kz.org/maps/{quote(name)}'
-        if mode == Mode.VNL2:
-            url += '?mode=vanilla'
         thumbnail_url = ('https://raw.githubusercontent.com/KZGlobalTeam/'
                          'cs2kz-images/public/webp/full/'
-                         f'{quote(name)}/{course_id}.webp')
+                         f'{quote(map_name)}/{found.course_id}.webp')
 
-        return APIMap(name=name, mode=mode, bonus=None,
-                      course=course_name, tier=tier, tier_name=tier_name,
-                      pro_tier=pro_tier, pro_tier_name=pro_tier_name,
+        return APIMap(name=map_name, mode=mode, bonus=None, course=found.name,
+                      tier=tier, tier_name=_tier_name(tier),
+                      pro_tier=pro_tier, pro_tier_name=_tier_name(pro_tier),
                       max_tier=10, has_tp_wrs=False, url=url,
                       impossible=impossible, thumbnail_url=thumbnail_url)
 
