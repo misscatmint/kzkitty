@@ -149,6 +149,13 @@ async def test_get_map_not_found() -> None:
         with pytest.raises(APIMapNotFoundError):
             await api.get_map(_NAME, Mode.KZT, search=True)
 
+async def test_get_map_not_found_with_course() -> None:
+    """Only a missing map makes the bot look for a CS2 map instead"""
+    async with _running() as (api, web):
+        web.respond(_MAP_URL, 'null')
+        with pytest.raises(APIMapNotFoundError):
+            await api.get_map(_NAME, Mode.KZT, course='Main')
+
 @pytest.mark.parametrize(('name', 'course', 'message'), [
     ('bkz apricity', None, 'Invalid map name'),
     ('../maps', None, 'Invalid map name'),

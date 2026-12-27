@@ -14,7 +14,7 @@ from kzkitty.api.kz import close_api, init_api, refresh_map_db
 from kzkitty.api.kz._base import APIDataError, APIError, APIHTTPError
 from kzkitty.api.kz.cs2 import CS2API
 from kzkitty.api.kz.csgo import CSGOAPI
-from kzkitty.models import Course, Map
+from kzkitty.models import Course, Map, Mode
 from tests.db import open_db
 from tests.fake_dns import fake_dns
 from tests.web import FakeWeb, fixture, run_fake_web
@@ -323,3 +323,52 @@ async def test_refresh_continues_after_one_api_fails(
             await close_api()
         assert sorted(await _maps()) == csgo
         assert sorted(await _maps(is_cs2=True)) == cs2
+
+@pytest.mark.parametrize('map_id', _CSGO_MAPS)
+@pytest.mark.parametrize('mode', [Mode.KZT, Mode.SKZ, Mode.VNL])
+async def test_csgo_map_is_the_same_before_and_after_refresh(
+        mode: Mode, map_id: int) -> None:
+    """Maps that aren't in the database yet are looked up in the APIs"""
+    def entries(path: str, key: str) -> list[dict[str, JsonValue]]:
+        data: list[dict[str, JsonValue]] = json.loads(fixture(path))
+        return [entry for entry in data if entry[key] == map_id]
+
+    [api_map] = entries('kztimerglobal/maps.json', 'id')
+    name = str(api_map['name'])
+    async with _running() as web:
+        web.respond_json(f'{_MAPS_URL}/name/{name}', api_map)
+        web.respond_query(
+            _FILTERS_URL, {'map_ids': str(map_id), 'mode_ids': '201'},
+            json.dumps(entries('kztimerglobal/record_filters.json',
+                               'map_id')))
+        for vnl_map in entries('vnlkz/maps.json', 'id'):
+            web.respond_json(f'{_VNL_URL}/{name}', vnl_map)
+        api = CSGOAPI(timeout=1)
+        try:
+            before = await api.get_map(name, mode)
+            await api.refresh_map_db()
+            web.requests.clear()
+            assert await api.get_map(name, mode) == before
+            assert web.requests == []
+        finally:
+            await api.close()
+
+@pytest.mark.parametrize('course', [None, *(name for _, name, *_ in _GROTTO)])
+@pytest.mark.parametrize('mode', [Mode.CKZ, Mode.VNL2])
+async def test_cs2_map_is_the_same_before_and_after_refresh(
+        mode: Mode, course: str | None) -> None:
+    """Maps that aren't in the database yet are looked up in the API"""
+    data: dict[str, list[_CS2Map]] = json.loads(fixture('cs2kz/maps.json'))
+    [grotto] = [m for m in data['values'] if m['name'] == 'kz_grotto']
+    async with _running() as web:
+        web.respond(f'{_CS2_URL}/kz_grotto', json.dumps(grotto))
+        api = CS2API(timeout=1)
+        try:
+            before = await api.get_map('kz_grotto', mode, course=course)
+            await api.refresh_map_db()
+            web.requests.clear()
+            assert (await api.get_map('kz_grotto', mode, course=course)
+                    == before)
+            assert web.requests == []
+        finally:
+            await api.close()
