@@ -78,7 +78,7 @@ async def _running() -> AsyncGenerator[FakeWeb]:
 
 async def _refresh(api_class: type[CSGOAPI | CS2API]
                    ) -> tuple[int, int, int]:
-    """Refresh, and get the numbers of new, updated and deleted maps"""
+    """Refresh, and get the numbers of new, updated, and deleted maps"""
     api = api_class(timeout=1)
     try:
         return await api.refresh_map_db()

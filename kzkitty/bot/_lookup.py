@@ -1,4 +1,4 @@
-"""Map, API and server lookups shared by commands and refreshes"""
+"""Map, API, and server lookups shared by commands and refreshes"""
 
 import asyncio
 import contextlib

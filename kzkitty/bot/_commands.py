@@ -247,7 +247,7 @@ async def _get_profile(api: API, steamid64: int, mode: Mode
     return await asyncio.gather(api.get_profile(steamid64, mode),
                                 get_completions(api, steamid64, mode))
 
-@slash_command('profile', 'Show rank, points and completions',
+@slash_command('profile', 'Show rank, points, and completions',
                autodefer=True)
 async def _slash_profile(ctx: _Context, mode_name: MaybeModeOption=None,
                          player_user: MaybePlayerOption=None) -> None:
@@ -327,7 +327,7 @@ async def _slash_server(ctx: _Context, address: MaybeAddressOption=None
     await ctx.respond(component=component)
 
 def register(client: Client[Any]) -> None:
-    """Add the commands, their rate limit and error handler to a client"""
+    """Add the commands, their rate limit, and error handler to a client"""
     client.set_error_handler(_handle_error)
     client.add_hook(user_limiter(period=30, limit=10))
     client.include(_slash_register)

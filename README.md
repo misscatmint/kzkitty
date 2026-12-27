@@ -7,8 +7,8 @@ Available commands:
 - `/pb` - show a personal best run for a given map/mode/player
 - `/latest` - show the most recent run
 - `/recent` - show the 5 most recent personal bests
-- `/profile` - show current rank, points and completions by tier
-- `/map` - show map info, who made it and world record times
+- `/profile` - show current rank, points, and completions by tier
+- `/map` - show map info, who made it, and world record times
 - `/register` - register a steam profile url and default mode with the bot
 - `/unregister` - unregister your steam profile
 - `/mode` - change the default mode to use for commands
@@ -20,8 +20,8 @@ Members with the Manage Server permission can also use:
 
 - `/setup add-server` - add a game server (the first one is the default for
   `/server`)
-- `/setup edit-server` - change a server's name, location, preferred mode or
-  whether it's the default
+- `/setup edit-server` - change a server's name, location, preferred mode,
+  or whether it's the default
 - `/setup remove-server` - remove a server
 - `/setup add-server-status` - show a server in a channel's status message,
   which updates automatically
@@ -289,7 +289,7 @@ with the backup.
 ### Rootless Docker
 
 Under rootless Docker, change `user` in `x-hardening` to `"0:0"`. Container
-root maps to your own (unprivileged) user, which owns `./data`, `./backups`
+root maps to your own (unprivileged) user, which owns `./data`, `./backups`,
 and `./caddy`, while uid 1000 would map to a subordinate ID that can't write
 them. Rootless Docker also can't publish host ports below 1024 by default, so
 allow them for Caddy on the host:

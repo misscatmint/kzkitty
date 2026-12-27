@@ -1,4 +1,4 @@
-"""Periodic map database and server refreshes, status messages and alerts"""
+"""Periodic map database and server refreshes, status messages, and alerts"""
 
 import asyncio
 import logging

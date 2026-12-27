@@ -374,7 +374,7 @@ class CS2API(API):
 
     async def _find_course(self, map_name: str, name: str | None, search: bool
                            ) -> tuple[str, Course, list[Mapper]]:
-        """Find a map's name, one of its courses and the mappers of all of
+        """Find a map's name, one of its courses, and the mappers of all of
         them in the database, or else in the API.
 
         Courses from the API aren't saved.

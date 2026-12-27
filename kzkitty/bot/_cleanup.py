@@ -16,7 +16,7 @@ _DELETE_AFTER = timedelta(days=7)
 _logger = logging.getLogger('kzkitty.bot._cleanup')
 
 async def _delete_discord_server(server_id: int) -> None:
-    """Delete a Discord server's servers, status messages and alert
+    """Delete a Discord server's servers, status messages, and alert
     settings"""
     db_messages = await (ServerMessage.filter(servers__server_id=server_id)
                                       .distinct())

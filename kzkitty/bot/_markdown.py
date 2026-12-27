@@ -3,7 +3,7 @@
 import re
 
 _special = re.compile(r'([\\*_~`|\[\]<>#/.-])')
-# Line breaks, control characters and text direction overrides
+# Line breaks, control characters, and text direction overrides
 _control = re.compile(r'[\x00-\x1f\x7f-\x9f\u2028-\u202e\u2066-\u2069]+')
 _scheme = re.compile(r'(?:https?)?[:\uff1a]+/{2,}', re.IGNORECASE)
 

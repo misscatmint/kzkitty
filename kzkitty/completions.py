@@ -18,7 +18,7 @@ class TierCompletions:
 
 @dataclass
 class Completions:
-    """A player's TP, PRO or overall completions of each possible tier that
+    """A player's TP, PRO, or overall completions of each possible tier that
     has maps.
 
     Each run is only counted once as a WR, or as worth at least 90% or 80% of
