@@ -263,7 +263,7 @@
   "kz_dethroned": {"mappers": [{"name": "Cyclo", "steamid64": 76561198024466262}]},
   "kz_devon": {"mappers": [{"name": "benZ", "steamid64": 76561198423770290}]},
   "kz_diajonal": {"mappers": [{"name": "Rush2sk8", "steamid64": 76561198082904691}]},
-  "kz_difficultas_discendi": {"mappers": [{"name": "Dogwar", "steamid64": null}, {"name": "Jak", "steamid64": 76561198051108171}]},
+  "kz_difficultas_discendi": {"mappers": [{"name": "Dogwar", "steamid64": 76561198043334569}, {"name": "Jak", "steamid64": 76561198051108171}]},
   "kz_dimensions_v1": {"mappers": [{"name": "zPrince", "steamid64": 76561198047032125}]},
   "kz_diryaviy_cotow": {"mappers": [{"name": "trolgo", "steamid64": 76561199231843399}]},
   "kz_dishonest": {"mappers": [{"name": "8DD", "steamid64": 76561198113837673}], "bonuses": {"1": [{"name": "vlm", "steamid64": 76561198132761269}]}},
