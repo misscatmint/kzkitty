@@ -412,11 +412,16 @@ class CS2API(API):
                               'Did you mean to specify a course?')
 
         url = f'https://cs2kz.org/maps/{quote(map_name)}'
+        params: dict[str, str] = {}
+        if found.course_id != 1:
+            params['course'] = found.name
         if mode == Mode.VNL2:
             tier, pro_tier = found.vnl_tier, found.vnl_pro_tier
-            url += '?mode=vanilla'
+            params['mode'] = 'vanilla'
         else:
             tier, pro_tier = found.tier, found.pro_tier
+        if params:
+            url += f'?{urlencode(params)}'
         impossible = (tier > 8 and pro_tier > 8
                       if tier is not None and pro_tier is not None
                       else None)

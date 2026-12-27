@@ -136,17 +136,18 @@ async def test_get_map_from_api(mode: Mode, tiers: tuple[int, str, int, str],
                 api_map.url) == ('kz_grotto', 'Main', False, url)
         assert api_map.thumbnail_url.endswith('/kz_grotto/1.webp')
 
-@pytest.mark.parametrize(('course', 'expected', 'number'), [
-    ('GARDEN', 'Garden', 2),
-    ('backyard', "word's backyard", 3),
-    ('grotto', 'Old grotto (hard)', 4),
+@pytest.mark.parametrize(('course', 'expected', 'number', 'query'), [
+    ('GARDEN', 'Garden', 2, 'Garden'),
+    ('backyard', "word's backyard", 3, 'word%27s+backyard'),
+    ('grotto', 'Old grotto (hard)', 4, 'Old+grotto+%28hard%29'),
 ])
 async def test_get_map_course_from_api(course: str, expected: str,
-                                       number: int) -> None:
+                                       number: int, query: str) -> None:
     async with _running() as (api, web):
         web.respond(_MAP_URL, fixture('cs2kz/map_kz_grotto.json'))
         api_map = await api.get_map('kz_grotto', Mode.CKZ, course=course)
         assert api_map.course == expected
+        assert api_map.url.endswith(f'/kz_grotto?course={query}')
         assert api_map.thumbnail_url.endswith(f'/{number}.webp')
 
 async def test_get_map_prefers_exact_course_name_from_api() -> None:
