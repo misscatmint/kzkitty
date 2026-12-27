@@ -533,8 +533,8 @@ async def test_profile_completions() -> None:
                               json.dumps(records))
         reply = await bot.command('profile')
         assert ('-# **TP** · 1/12 · 90 pts · 90 avg\n'
-                f'-# `T1` `1/11` \U0001f7e9{'\u2b1b' * 9} `90 avg`\n'
-                f'-# `T2` ` 0/1` {'\u2b1b' * 10} ` 0 avg`\n'
+                f'-# `T1` ` 1/11` \U0001f7e9{'\u2b1b' * 9} ` 90 avg`\n'
+                f'-# `T2` `  0/1` {'\u2b1b' * 10} `  0 avg`\n'
                 '-# **PRO** · 11/12 · 6,655 pts · 605 avg\n'
                 f'-# `T1` `11/11` {'\U0001f7e9' * 10} `605 avg`\n'
                 f'-# `T2` `  0/1` {'\u2b1b' * 10} `  0 avg`') in reply.text

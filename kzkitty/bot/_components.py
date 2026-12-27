@@ -205,27 +205,25 @@ def _completion_bar(completions: TierCompletions, squares: str) -> str:
     return (squares[completions.tier - 1] * length
             + '⬛' * (_BAR_LENGTH - length))
 
-def _completions_text(completions: CategoryCompletions, mode: Mode) -> str:
+def _tier_count(completions: TierCompletions) -> str:
+    return f'{completions.finished}/{completions.total}'
+
+def _completions_text(completions: CategoryCompletions, mode: Mode,
+                      count_width: int, average_width: int) -> str:
     """Graph the completions of each tier"""
     tiers = completions.tiers
     finished = sum(t.finished for t in tiers)
     total = sum(t.total for t in tiers)
-    counts = [f'{t.finished}/{t.total}' for t in tiers]
-    averages = [str(t.average) for t in tiers]
     squares = (_KZT_SKZ_TIER_SQUARES if mode in {Mode.KZT, Mode.SKZ}
                else _TIER_SQUARES)
-    count_width = max(map(len, counts))
-    average_width = max(map(len, averages))
     summary = f'-# **{completions.name}** · {finished}/{total}'
     # CS2KZ's profile points aren't a sum of run points.
     if mode not in {Mode.CKZ, Mode.VNL2}:
         summary += f' · {completions.points:,} pts'
     summary += f' · {completions.average:,} avg'
-    lines = [f'-# `T{t.tier}` `{count:>{count_width}}` '
-              f'{_completion_bar(t, squares)} '
-              f'`{average:>{average_width}} avg`'
-              for t, count, average in zip(tiers, counts, averages,
-                                           strict=True)]
+    lines = [f'-# `T{t.tier}` `{_tier_count(t):>{count_width}}` '
+             f'{_completion_bar(t, squares)} '
+             f'`{t.average:>{average_width}} avg`' for t in tiers]
     return '\n'.join([summary, *lines])
 
 async def profile_component(profile: Profile,
@@ -279,10 +277,14 @@ async def profile_component(profile: Profile,
         body += f"""**Average**: {profile.average}
 """
     container = _avatar_container(avatar_url, accent_color, body)
+    tiers = [t for category in completions for t in category.tiers]
+    count_width = max((len(_tier_count(t)) for t in tiers), default=0)
+    average_width = max((len(str(t.average)) for t in tiers), default=0)
     for category in completions:
         if category.tiers:
             container.add_text_display(
-                _completions_text(category, profile.mode))
+                _completions_text(category, profile.mode, count_width,
+                                  average_width))
     return container
 
 def _wr_time(pb: PersonalBest) -> str:
