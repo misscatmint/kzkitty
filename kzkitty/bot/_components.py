@@ -29,6 +29,7 @@ if TYPE_CHECKING:
 _STATUS_MAX_PLAYERS = 8
 _STATUS_MAX_PLAYER_NAME = 20
 _BAR_LENGTH = 10
+_MAX_MAPPERS = 5
 _THUMBNAIL_TTL = 60 * 60
 
 _logger = logging.getLogger('kzkitty.bot._components')
@@ -358,12 +359,25 @@ def _wr_time(pb: Record) -> str:
     player_name = pb.player_name or str(pb.steamid64)
     return f'{_formattime(pb.time)} by {link(player_name, pb.player_url)}'
 
+def _mappers_info(api_map: APIMap) -> str:
+    names = [escape(m.name) if m.steamid64 is None else
+             link(m.name, f'https://steamcommunity.com/profiles/{m.steamid64}')
+             for m in api_map.mappers[:_MAX_MAPPERS]]
+    info = f"**Made by**: {', '.join(names)}"
+    more = len(api_map.mappers) - len(names)
+    if more:
+        info += f' and {more} more'
+    return info
+
 def map_component(api_map: APIMap, wrs: list[Record] | None
                   ) -> ContainerComponentBuilder:
     map_info = _map_info(api_map)
     body = f"""## [{api_map.name}]({api_map.url})
 
 {map_info}
+"""
+    if api_map.mappers:
+        body += f"""{_mappers_info(api_map)}
 """
 
     if api_map.has_tp_wrs:

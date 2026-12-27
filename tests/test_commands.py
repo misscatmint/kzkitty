@@ -14,7 +14,8 @@ import pytest
 from aiohttp import web
 
 from kzkitty.api.a2s import QueryAppID, QueryGame, QueryServer
-from kzkitty.models import Course, Game, Map, Mode, Player, Server
+from kzkitty.models import (Course, Game, Map, Mapper, Mode, Player,
+                            Server)
 from tests.a2s_server import A2SServer, run_a2s_server
 from tests.discord import texts
 from tests.rest_bot import (CALLER, COMMAND, DEFERRED, GUILD_ID, MESSAGE,
@@ -491,6 +492,27 @@ async def test_map(mode: Mode | None, option: dict[str, str], tier: str,
         assert tier in reply.text
         assert '**TP WR**: 2:59.953 by [Kitty](' in reply.text
         assert '**PRO WR**: 2:49.422 by [Cat](' in reply.text
+
+@pytest.mark.parametrize(('mappers', 'expected'), [
+    ([], None),
+    ([('a_b', None)], r'a\_b'),
+    ([('Cat', _STEAMID64), ('Kitty', None)], f'[Cat]({_PROFILE}), Kitty'),
+    ([(c, None) for c in 'abcde'], 'a, b, c, d, e'),
+    ([(c, None) for c in 'abcdefg'], 'a, b, c, d, e and 2 more'),
+])
+async def test_map_mappers(mappers: list[tuple[str, int | None]],
+                           expected: str | None) -> None:
+    async with _running() as bot:
+        _serve_wrs(bot)
+        for name, steamid64 in mappers:
+            await Mapper.create(map_id=200, is_cs2=False, course_id=0,
+                                name=name, steamid64=steamid64)
+        reply = await bot.command('map', {'map': _CSGO_MAP})
+        if expected is None:
+            assert 'Made by' not in reply.text
+        else:
+            assert (f'(KZT)\n**Made by**: {expected}\n**TP WR**'
+                    in reply.text)
 
 async def test_map_in_both_games_without_registering() -> None:
     async with _running(mode=None) as bot:
