@@ -560,7 +560,7 @@ async def test_profile_completions_on_cs2() -> None:
         assert ('-# **Overall** · 2/2 · 4,750 avg\n'
                 '-# :first_place: WRs: 0 · :fire: 9,000+: 1 · '
                 ':sparkles: 8,000+: 0\n'
-                f'-# `T7` `1/1` {'\U0001f7eb' * 10} ` 500 avg`\n'
+                f'-# `T7` `1/1` {'\U0001f7e5' * 10} ` 500 avg`\n'
                 f'-# `T8` `1/1` {'\U0001f7ea' * 10} `9000 avg`') in reply.text
 
 async def test_profile_without_completions() -> None:

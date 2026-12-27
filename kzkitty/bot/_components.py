@@ -28,8 +28,8 @@ _STATUS_MAX_PLAYERS = 8
 _STATUS_MAX_PLAYER_NAME = 20
 _BAR_LENGTH = 10
 # There are more tiers than square colors in the modes with 8 possible tiers.
-_KZT_SKZ_TIER_SQUARES = '🟩🟦🟨🟧🟥🟫🟪'
-_TIER_SQUARES = '🟩🟦🟨🟨🟧🟥🟫🟪'
+_KZT_SKZ_TIER_SQUARES = '🟩🟦🟨🟧🟫🟥🟪'
+_TIER_SQUARES = '🟩🟦🟨🟨🟧🟫🟥🟪'
 
 _logger = logging.getLogger('kzkitty.bot._components')
 
