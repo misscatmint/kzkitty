@@ -630,6 +630,17 @@ async def test_autocomplete_mapper(value: str, expected: list[str]) -> None:
         await _add_mapper('Mog', 2, 1, steamid64=_STEAMID64, is_cs2=True)
         assert await bot.autocomplete('mapper', 'name', value) == expected
 
+async def test_autocomplete_mappers_with_the_same_name() -> None:
+    async with _running() as bot:
+        await _add_mapper('Dog', 200, steamid64=_STEAMID64)
+        await _add_mapper('Dog', 2, 1, steamid64=_STEAMID64, is_cs2=True)
+        await _add_mapper('Dog', 200, steamid64=_OTHER_STEAMID64)
+        await _add_mapper('Dog', 200)
+        assert await bot.autocomplete_choices('mapper', 'name', 'dog') == {
+            'Dog (2 maps)': str(_STEAMID64),
+            'Dog (1 map)': str(_OTHER_STEAMID64),
+            'Dog (1 map, Dog)': 'Dog'}
+
 async def test_map_in_both_games_without_registering() -> None:
     async with _running(mode=None) as bot:
         await _add_csgo_map(_CS2_MAP, 1)

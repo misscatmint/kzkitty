@@ -59,10 +59,14 @@ async def _autocomplete_mapper(data: AutocompleteData[_Client, str]
                      if search in name.casefold()), None)
         if name is None:
             continue
+        key = mapper_key(courses)
         count = count_maps(courses)
-        maps = 'map' if count == 1 else 'maps'
-        choices.setdefault(f'{name[:80]} ({count} {maps})',
-                           mapper_key(courses))
+        info = f'{count} {'map' if count == 1 else 'maps'}'
+        label = f'{name[:70]} ({info})'
+        # Someone else can have the same name and number of maps.
+        if label in choices:
+            label = f'{name[:70]} ({info}, {key})'
+        choices[label] = key
         if len(choices) == 25:
             break
     return choices

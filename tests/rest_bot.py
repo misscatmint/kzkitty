@@ -202,7 +202,16 @@ class Bot:
     async def autocomplete(self, command: str, focused: str, value: str,
                            options: Mapping[str, str] | None=None
                            ) -> list[str]:
-        """Get the choices offered for a partly typed option"""
+        """Get the values of the choices offered for a partly typed option"""
+        choices = await self.autocomplete_choices(command, focused, value,
+                                                  options)
+        return list(choices.values())
+
+    async def autocomplete_choices(self, command: str, focused: str,
+                                   value: str,
+                                   options: Mapping[str, str] | None=None
+                                   ) -> dict[str, str]:
+        """Get the names and values of the choices for a partly typed option"""
         payload: list[dict[str, JsonValue]] = [
             {'name': k, 'type': 3, 'value': v}
             for k, v in (options or {}).items()]
@@ -211,7 +220,8 @@ class Bot:
         status, body = await self.post(AUTOCOMPLETE, command, payload)
         assert status == 200, body
         response: dict[str, dict[str, list[dict[str, str]]]] = json.loads(body)
-        return [choice['value'] for choice in response['data']['choices']]
+        return {choice['name']: choice['value']
+                for choice in response['data']['choices']}
 
     def followups(self, interaction: str='one', status: int=200
                   ) -> asyncio.Queue[Reply]:
