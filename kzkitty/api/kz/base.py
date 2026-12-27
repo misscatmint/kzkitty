@@ -56,7 +56,7 @@ class APIMap:
     tier_name: str | None
     pro_tier: int | None
     pro_tier_name: str | None
-    max_tier: int | None
+    max_tier: int
     impossible: bool | None
     has_tp_wrs: bool
     url: str
