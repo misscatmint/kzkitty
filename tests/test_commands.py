@@ -497,8 +497,7 @@ async def test_map(mode: Mode | None, option: dict[str, str], tier: str,
     ([], None),
     ([('a_b', None)], r'a\_b'),
     ([('Cat', _STEAMID64), ('Kitty', None)], f'[Cat]({_PROFILE}), Kitty'),
-    ([(c, None) for c in 'abcde'], 'a, b, c, d, e'),
-    ([(c, None) for c in 'abcdefg'], 'a, b, c, d, e and 2 more'),
+    ([(c, None) for c in 'abcdefg'], 'a, b, c, d, e, f, g'),
 ])
 async def test_map_mappers(mappers: list[tuple[str, int | None]],
                            expected: str | None) -> None:
@@ -511,8 +510,7 @@ async def test_map_mappers(mappers: list[tuple[str, int | None]],
         if expected is None:
             assert 'Made by' not in reply.text
         else:
-            assert (f'(KZT)\n**Made by**: {expected}\n**TP WR**'
-                    in reply.text)
+            assert f'\n**Made by**: {expected}\n**Tier**' in reply.text
 
 async def test_map_in_both_games_without_registering() -> None:
     async with _running(mode=None) as bot:
