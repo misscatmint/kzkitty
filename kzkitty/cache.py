@@ -1,9 +1,8 @@
 import asyncio
 from functools import wraps
-from typing import Any, TYPE_CHECKING, cast
+from typing import Any, TYPE_CHECKING
 if TYPE_CHECKING:
     from collections.abc import Callable, Coroutine
-    from types import CoroutineType
 
 class ttl_cache:
     """Keeps an async function's results for a number of seconds.
@@ -19,7 +18,7 @@ class ttl_cache:
         self._ttl = ttl
 
     def __call__[**P, R](self, func: Callable[P, Coroutine[Any, Any, R]]
-                         ) -> Callable[P, CoroutineType[Any, Any, R]]:
+                         ) -> Callable[P, Coroutine[Any, Any, R]]:
         tasks: dict[object, asyncio.Task[R]] = {}
 
         @wraps(func)
@@ -41,5 +40,4 @@ class ttl_cache:
             # One caller giving up shouldn't cancel the call for the others.
             return await asyncio.shield(task)
 
-        # Type checkers disagree on which of these an async function returns.
-        return cast('Callable[P, CoroutineType[Any, Any, R]]', wrapper)
+        return wrapper
