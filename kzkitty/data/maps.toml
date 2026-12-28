@@ -4960,7 +4960,6 @@ times_moved = true
 by = "kz_forchi"
 times_moved = true
 
-# Probably, going by the names and dates
 [replaced.kz_bhop_ice_od]
 by = "kz_nix_od"
 times_moved = false
