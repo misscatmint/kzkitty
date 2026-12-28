@@ -93,7 +93,7 @@ have them. Each map's main mapper comes first, and bonuses made by someone else
 are listed by number. `/mapper` also finds people by the other names listed
 under `aliases`. Changes are loaded the next time the bot starts. The file also
 lists release dates, the maps that ports are based on (for CS2 maps too), and
-deglobaled, replaced, and never-global maps, which the bot ignores.
+deglobaled, replaced, and nonglobal maps, which the bot ignores.
 
 `KZKITTY_REFRESH_DB_HOURS` can optionally be used to control how frequently
 the map cache is updated from the global APIs. The default is 24 hours.

@@ -7581,1343 +7581,1344 @@ by = "xc_supermario_go_gfix"
 times_moved = true
 released = 2018-01-09
 
-# CS:GO maps that were never on the global API. This only covers maps that were
-# on one old server, and the mappers of some are unknown.
+# CS:GO maps that aren't known to have been global, going by the global API and
+# map release announcements. This only covers maps that were on one old server,
+# and the mappers of some are unknown.
 
-[never_global.bkz_7ds_greed]
+[nonglobal.bkz_7ds_greed]
 
-[never_global.bkz_absurd]
+[nonglobal.bkz_absurd]
 mappers = [{name = "vesq_", steamid64 = 76561198067033036}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1258709936"
 
-[never_global.bkz_cyclone]
+[nonglobal.bkz_cyclone]
 mappers = [{name = "J4BEE", steamid64 = 76561198168982111}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1688199894"
 
-[[never_global.bkz_cyclone.originals]]
+[[nonglobal.bkz_cyclone.originals]]
 game = "CS:GO"
 name = "bhop_cyclone"
 link = "https://steamcommunity.com/sharedfiles/filedetails/?id=849883856"
 
-[never_global.bkz_fuckingwork_beta]
+[nonglobal.bkz_fuckingwork_beta]
 mappers = [{name = "pb", steamid64 = 76561197971221508}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=390154129"
 
-[never_global.bkz_sabzi]
+[nonglobal.bkz_sabzi]
 mappers = [{name = "DrunkenYoda", steamid64 = 76561198003141738}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1702176479"
 
-[never_global.bkz_wolfenstein_v1]
+[nonglobal.bkz_wolfenstein_v1]
 mappers = [{name = "SKoF^", steamid64 = 76561198019948309}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=575082777"
 
-[never_global.kz_1247398300]
+[nonglobal.kz_1247398300]
 
-[never_global.kz_1stmap]
+[nonglobal.kz_1stmap]
 mappers = [{name = "dima", steamid64 = 76561198198062889}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2245568789"
 
-[never_global.kz_22]
+[nonglobal.kz_22]
 mappers = [{name = "BATYA", steamid64 = 76561198076514366}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=638857107"
 
-[never_global.kz_2d_runner]
+[nonglobal.kz_2d_runner]
 
-[never_global.kz_64]
+[nonglobal.kz_64]
 mappers = [{name = "Samuel", steamid64 = 76561198191875674}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1804202074"
 
-[never_global.kz_7ds_gluttony]
+[nonglobal.kz_7ds_gluttony]
 
-[[never_global.kz_7ds_gluttony.originals]]
+[[nonglobal.kz_7ds_gluttony.originals]]
 game = "CS:GO"
 name = "kz_gluttony"
 
-[never_global.kz_7ds_lust]
+[nonglobal.kz_7ds_lust]
 
-[never_global.kz_7ds_sloth]
+[nonglobal.kz_7ds_sloth]
 
-[never_global.kz_abridged]
+[nonglobal.kz_abridged]
 mappers = [{name = "Tealkine", steamid64 = 76561198057466008}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=399076083"
 
-[never_global.kz_acceleration]
+[nonglobal.kz_acceleration]
 mappers = [{name = "Sockerkorn", steamid64 = 76561197965330380}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2220875709"
 
-[never_global.kz_after_neon_surf_final]
+[nonglobal.kz_after_neon_surf_final]
 
-[never_global.kz_alco]
+[nonglobal.kz_alco]
 mappers = [{name = "alcoholvarine", steamid64 = 76561198070472475}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2323100703"
 
-[never_global.kz_alleyways]
+[nonglobal.kz_alleyways]
 mappers = [{name = "Chappiemwoan", steamid64 = 76561199027803962}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2646828673"
 
-[never_global.kz_ambulate]
+[nonglobal.kz_ambulate]
 mappers = [{name = "Makis", steamid64 = 76561198201492663}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2540268012"
 
-[never_global.kz_another_one]
+[nonglobal.kz_another_one]
 
-[never_global.kz_antibhop_hard]
+[nonglobal.kz_antibhop_hard]
 
-[never_global.kz_apex]
+[nonglobal.kz_apex]
 mappers = [{name = "Steelo", steamid64 = 76561198279205361}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1126593512"
 
-[never_global.kz_apricity_v32]
+[nonglobal.kz_apricity_v32]
 mappers = [{name = "GameChaos", steamid64 = 76561198165203332}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1202137283"
 
-[never_global.kz_arcane]
+[nonglobal.kz_arcane]
 mappers = [{name = "Espoon", steamid64 = 76561198055373574}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1766699143"
 
-[never_global.kz_archaic]
+[nonglobal.kz_archaic]
 mappers = [{name = "Espoon", steamid64 = 76561198055373574}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1948770558"
 
-[never_global.kz_artful]
+[nonglobal.kz_artful]
 mappers = [{name = "epic", steamid64 = 76561198028317188}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=454293795"
 
-[never_global.kz_artherus]
+[nonglobal.kz_artherus]
 mappers = [{name = "Ogzd", steamid64 = 76561198353516937}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1798561447"
 
-[never_global.kz_atrophy_final]
+[nonglobal.kz_atrophy_final]
 mappers = [{name = "bowsr", steamid64 = 76561198047682808}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=636220059"
 
-[never_global.kz_bainz_zig]
+[nonglobal.kz_bainz_zig]
 
-[never_global.kz_bambooclimb]
+[nonglobal.kz_bambooclimb]
 mappers = [{name = "alcoholvarine", steamid64 = 76561198070472475}]
 
-[never_global.kz_basicskills]
+[nonglobal.kz_basicskills]
 mappers = [{name = "DannyE", steamid64 = 76561198178232629}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=483333352"
 
-[never_global.kz_bathroom]
+[nonglobal.kz_bathroom]
 mappers = [{name = "king", steamid64 = 76561198065414384}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=676159722"
 
-[never_global.kz_bb]
+[nonglobal.kz_bb]
 mappers = [{name = "BATYA", steamid64 = 76561198076514366}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=635807084"
 
-[never_global.kz_benzoylmethylecgonine]
+[nonglobal.kz_benzoylmethylecgonine]
 mappers = [{name = "Mark", steamid64 = 76561198045869085}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2309047651"
 
-[never_global.kz_bhop_eazy]
+[nonglobal.kz_bhop_eazy]
 
-[never_global.kz_bhop_m4dara]
+[nonglobal.kz_bhop_m4dara]
 
-[never_global.kz_bhop_peaceful]
+[nonglobal.kz_bhop_peaceful]
 mappers = [
     {name = "M4dara"},
     {name = "da0lang", steamid64 = 76561198814294487},
 ]
 
-[never_global.kz_bhop_strafe_reborn]
+[nonglobal.kz_bhop_strafe_reborn]
 
-[never_global.kz_blacknwhite]
+[nonglobal.kz_blacknwhite]
 mappers = [{name = "Gull", steamid64 = 76561198137589262}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1252388093"
 
-[never_global.kz_blk_first]
+[nonglobal.kz_blk_first]
 mappers = [{name = "kBlankii", steamid64 = 76561198044506382}]
 
-[never_global.kz_blocc]
+[nonglobal.kz_blocc]
 
-[never_global.kz_blockeasy]
+[nonglobal.kz_blockeasy]
 mappers = [
     {name = "pr3da", steamid64 = 76561198021246024},
     {name = "Fafnir", steamid64 = 76561198072210646},
 ]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1232291678"
 
-[never_global.kz_bluebrick]
+[nonglobal.kz_bluebrick]
 mappers = [{name = "Tatt", steamid64 = 76561198051262379}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1950252249"
 
-[never_global.kz_blueprint]
+[nonglobal.kz_blueprint]
 mappers = [{name = "Endro", steamid64 = 76561198110232228}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2223136024"
 
-[never_global.kz_boomers]
+[nonglobal.kz_boomers]
 mappers = [
     {name = "noko", steamid64 = 76561198013202660},
     {name = "Chichin", steamid64 = 76561197991555455},
 ]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2271278214"
 
-[never_global.kz_boomtown_bhop]
+[nonglobal.kz_boomtown_bhop]
 mappers = [{name = "ice", steamid64 = 76561198050702782}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=456283828"
 
-[never_global.kz_boris]
+[nonglobal.kz_boris]
 mappers = [
     {name = "BorisXIV"},
     {name = "_max", steamid64 = 76561198083065598},
 ]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1702517465"
 
-[never_global.kz_boxdin_final]
+[nonglobal.kz_boxdin_final]
 mappers = [{name = "DannyE-DayZ", steamid64 = 76561198122086887}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=402668007"
 
-[never_global.kz_brickz]
+[nonglobal.kz_brickz]
 mappers = [{name = "Tosia", steamid64 = 76561198071428733}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=495817035"
 
-[never_global.kz_bruv]
+[nonglobal.kz_bruv]
 mappers = [{name = "Eeyos", steamid64 = 76561198194517170}]
 
-[never_global.kz_by_caja_and_persona]
+[nonglobal.kz_by_caja_and_persona]
 mappers = [
     {name = "caja", steamid64 = 76561198068278361},
     {name = "persona", steamid64 = 76561198143205331},
 ]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1699794696"
 
-[never_global.kz_cachet]
+[nonglobal.kz_cachet]
 mappers = [{name = "cnc3ep1", steamid64 = 76561198143741877}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1198755299"
 
-[never_global.kz_cadenza_beta42]
+[nonglobal.kz_cadenza_beta42]
 mappers = [{name = "cnc3ep1", steamid64 = 76561198143741877}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1257151766"
 
-[never_global.kz_cannabis_qq]
+[nonglobal.kz_cannabis_qq]
 mappers = [{name = "typhades", steamid64 = 76561198044256303}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=474808665"
 
-[never_global.kz_cardbox]
+[nonglobal.kz_cardbox]
 mappers = [{name = "DropInMilk", steamid64 = 76561198033385282}]
 
-[never_global.kz_castillito]
+[nonglobal.kz_castillito]
 
-[never_global.kz_caverns_deep_go]
+[nonglobal.kz_caverns_deep_go]
 mappers = [
     {name = "SoUlFaThEr", steamid64 = 76561197965266419},
     {name = "fl0w", steamid64 = 76561197991750093},
 ]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=256748761"
 
-[[never_global.kz_caverns_deep_go.originals]]
+[[nonglobal.kz_caverns_deep_go.originals]]
 game = "CS:S"
 name = "kz_caverns_deep"
 
-[never_global.kz_cbt]
+[nonglobal.kz_cbt]
 mappers = [{name = "Rush2sk8", steamid64 = 76561198082904691}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2175750699"
 
-[never_global.kz_cdr_notnamedyet]
+[nonglobal.kz_cdr_notnamedyet]
 mappers = [{name = "A", steamid64 = 76561198268224683}]
 
-[never_global.kz_cement_city_f2]
+[nonglobal.kz_cement_city_f2]
 mappers = [{name = "da0lang", steamid64 = 76561198814294487}]
 
-[never_global.kz_chedder]
+[nonglobal.kz_chedder]
 
-[never_global.kz_chicken]
+[nonglobal.kz_chicken]
 mappers = [{name = "Hagribb", steamid64 = 76561198050366353}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=483767934"
 
-[never_global.kz_circular]
+[nonglobal.kz_circular]
 mappers = [{name = "Tatska", steamid64 = 76561198433558585}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2023436343"
 
-[never_global.kz_cljmb]
+[nonglobal.kz_cljmb]
 
-[never_global.kz_clouds_od]
+[nonglobal.kz_clouds_od]
 mappers = [{name = "Overdose", steamid64 = 76561198142809343}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1628554293"
 
-[never_global.kz_collab]
+[nonglobal.kz_collab]
 
-[never_global.kz_colorblind]
+[nonglobal.kz_colorblind]
 mappers = [{name = "Rush2sk8", steamid64 = 76561198082904691}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1620899324"
 
-[never_global.kz_colors_ez]
+[nonglobal.kz_colors_ez]
 mappers = [
     {name = "Wally", steamid64 = 76561197967777192},
     {name = "Fafnir", steamid64 = 76561198072210646},
 ]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2532565384"
 
-[[never_global.kz_colors_ez.originals]]
+[[nonglobal.kz_colors_ez.originals]]
 game = "CS:GO"
 name = "kz_colors_v2"
 
-[never_global.kz_colour_final]
+[nonglobal.kz_colour_final]
 mappers = [{name = "Child from hell", steamid64 = 76561198176196823}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=539694230"
 
-[never_global.kz_computer]
+[nonglobal.kz_computer]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=509298402"
 
-[never_global.kz_concise_finall]
+[nonglobal.kz_concise_finall]
 mappers = [{name = "gamer21", steamid64 = 76561198142100858}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=597830723"
 
-[never_global.kz_consistency]
+[nonglobal.kz_consistency]
 mappers = [{name = "cnc3ep1", steamid64 = 76561198143741877}]
 
-[never_global.kz_consong]
+[nonglobal.kz_consong]
 mappers = [{name = "Lux", steamid64 = 76561198055771460}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2110888985"
 
-[never_global.kz_continent]
+[nonglobal.kz_continent]
 mappers = [{name = "Lux", steamid64 = 76561198055771460}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2176195424"
 
-[never_global.kz_cookclimbers_hard]
+[nonglobal.kz_cookclimbers_hard]
 mappers = [{name = "Fafnir", steamid64 = 76561198072210646}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2532595521"
 
-[never_global.kz_cyberhop]
+[nonglobal.kz_cyberhop]
 
-[never_global.kz_cypher]
+[nonglobal.kz_cypher]
 mappers = [{name = "Rush2sk8", steamid64 = 76561198082904691}]
 
-[never_global.kz_dang_v3]
+[nonglobal.kz_dang_v3]
 mappers = [{name = "当乱", steamid64 = 76561198287372285}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2126760425"
 
-[never_global.kz_deadrote_zashkvar]
+[nonglobal.kz_deadrote_zashkvar]
 
-[never_global.kz_deepgray_final]
+[nonglobal.kz_deepgray_final]
 mappers = [{name = "灵空", steamid64 = 76561198929823666}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2006481274"
 
-[never_global.kz_delight]
+[nonglobal.kz_delight]
 mappers = [{name = "Gamzky", steamid64 = 76561198262673963}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1532129915"
 
-[never_global.kz_desert]
+[nonglobal.kz_desert]
 mappers = [{name = "Snorix", steamid64 = 76561197996538878}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=705488780"
 
-[never_global.kz_devslide]
+[nonglobal.kz_devslide]
 mappers = [{name = "<>_<>", steamid64 = 76561198109648363}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2404254928"
 
-[never_global.kz_dft_trap]
+[nonglobal.kz_dft_trap]
 mappers = [{name = "dr.FALOS", steamid64 = 76561197997308934}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=289924918"
 
-[never_global.kz_dft_weirdcastle]
+[nonglobal.kz_dft_weirdcastle]
 mappers = [{name = "dr.FALOS", steamid64 = 76561197997308934}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=283875163"
 
-[never_global.kz_didnt_ask]
+[nonglobal.kz_didnt_ask]
 mappers = [{name = "Coastae", steamid64 = 76561198163170562}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2363280195"
 
-[never_global.kz_dl_math]
+[nonglobal.kz_dl_math]
 mappers = [{name = "当乱", steamid64 = 76561198287372285}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2157548251"
 
-[never_global.kz_effortless]
+[nonglobal.kz_effortless]
 
-[never_global.kz_emmt_hard]
+[nonglobal.kz_emmt_hard]
 
-[never_global.kz_epsteindidntkillhimself]
+[nonglobal.kz_epsteindidntkillhimself]
 mappers = [{name = "persona", steamid64 = 76561198143205331}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1901733001"
 
-[never_global.kz_f_medhard]
+[nonglobal.kz_f_medhard]
 mappers = [{name = "y3f", steamid64 = 76561198063386904}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2036596443"
 
-[never_global.kz_faycefinal2]
+[nonglobal.kz_faycefinal2]
 mappers = [{name = "ClutchBucket", steamid64 = 76561198154413013}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=365485023"
 
-[never_global.kz_feeblez_v1]
+[nonglobal.kz_feeblez_v1]
 
-[never_global.kz_fennu]
+[nonglobal.kz_fennu]
 mappers = [{name = "Mark", steamid64 = 76561198045869085}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2138904961"
 
-[never_global.kz_fervens]
+[nonglobal.kz_fervens]
 mappers = [{name = "Cookim", steamid64 = 76561198177164385}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1491455319"
 
-[never_global.kz_fireskies]
+[nonglobal.kz_fireskies]
 mappers = [{name = "pr0te", steamid64 = 76561197979295042}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2045502577"
 
-[never_global.kz_firstclimbfinal2]
+[nonglobal.kz_firstclimbfinal2]
 mappers = [{name = "ClutchBucket", steamid64 = 76561198154413013}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=365488946"
 
-[never_global.kz_flatland]
+[nonglobal.kz_flatland]
 mappers = [{name = "noko", steamid64 = 76561198013202660}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2412230891"
 
-[never_global.kz_flip_retribution_v2_final]
+[nonglobal.kz_flip_retribution_v2_final]
 mappers = [{name = "Flux", steamid64 = 76561198040691989}]
 
-[[never_global.kz_flip_retribution_v2_final.originals]]
+[[nonglobal.kz_flip_retribution_v2_final.originals]]
 game = "CS:GO"
 name = "kz_retribution_v2_final"
 
-[never_global.kz_flip_spacemario_h]
+[nonglobal.kz_flip_spacemario_h]
 mappers = [{name = "Eightb0", steamid64 = 76561198010762038}]
 
-[never_global.kz_fr_3buildings_fix]
+[nonglobal.kz_fr_3buildings_fix]
 mappers = [{name = "Fafnir", steamid64 = 76561198072210646}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2532551633"
 
-[never_global.kz_fr_concrete]
+[nonglobal.kz_fr_concrete]
 mappers = [{name = "Fafnir", steamid64 = 76561198072210646}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2532554403"
 
-[never_global.kz_fr_desert]
+[nonglobal.kz_fr_desert]
 mappers = [{name = "Fafnir", steamid64 = 76561198072210646}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1374281202"
 
-[never_global.kz_fr_drytower_h]
+[nonglobal.kz_fr_drytower_h]
 mappers = [{name = "Fafnir", steamid64 = 76561198072210646}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1714876059"
 
-[never_global.kz_fr_ljrun]
+[nonglobal.kz_fr_ljrun]
 mappers = [{name = "Fafnir", steamid64 = 76561198072210646}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2532555901"
 
-[never_global.kz_fr_mountez]
+[nonglobal.kz_fr_mountez]
 mappers = [{name = "Fafnir", steamid64 = 76561198072210646}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1398428774"
 
-[never_global.kz_fr_one1]
+[nonglobal.kz_fr_one1]
 mappers = [{name = "Fafnir", steamid64 = 76561198072210646}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1807454574"
 
-[never_global.kz_fr_phrbq]
+[nonglobal.kz_fr_phrbq]
 mappers = [{name = "Fafnir", steamid64 = 76561198072210646}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1714876781"
 
-[never_global.kz_fr_relay]
+[nonglobal.kz_fr_relay]
 mappers = [{name = "Fafnir", steamid64 = 76561198072210646}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2141200311"
 
-[never_global.kz_fr_sandblock]
+[nonglobal.kz_fr_sandblock]
 mappers = [{name = "Fafnir", steamid64 = 76561198072210646}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2532543134"
 
-[never_global.kz_fr_toughmetal]
+[nonglobal.kz_fr_toughmetal]
 mappers = [{name = "Fafnir", steamid64 = 76561198072210646}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2532561979"
 
-[never_global.kz_fr_winterspeed]
+[nonglobal.kz_fr_winterspeed]
 mappers = [{name = "Fafnir", steamid64 = 76561198072210646}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2532562771"
 
-[never_global.kz_free_zane]
+[nonglobal.kz_free_zane]
 mappers = [{name = "persona", steamid64 = 76561198143205331}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2165294323"
 
-[never_global.kz_freestyle]
+[nonglobal.kz_freestyle]
 mappers = [{name = "Wolve", steamid64 = 76561198143592523}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2059074759"
 
-[never_global.kz_frpt_annals]
+[nonglobal.kz_frpt_annals]
 mappers = [{name = "Fafnir", steamid64 = 76561198072210646}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2532538813"
 
-[[never_global.kz_frpt_annals.originals]]
+[[nonglobal.kz_frpt_annals.originals]]
 game = "CS 1.6"
 name = "kz_kzsca_oasis"
 link = "https://kreedz.com/record/kz_kzsca_oasis"
 
-[[never_global.kz_frpt_annals.originals]]
+[[nonglobal.kz_frpt_annals.originals]]
 game = "CS 1.6"
 name = "skitz_bean_valley"
 link = "https://kreedz.com/record/skitz_bean_valley"
 
-[[never_global.kz_frpt_annals.originals]]
+[[nonglobal.kz_frpt_annals.originals]]
 game = "CS 1.6"
 name = "clintmo_bhopwarehouse"
 link = "https://kreedz.com/record/clintmo_bhopwarehouse"
 
-[[never_global.kz_frpt_annals.originals]]
+[[nonglobal.kz_frpt_annals.originals]]
 game = "KZMod"
 name = "kz_datatransfer"
 
-[[never_global.kz_frpt_annals.originals]]
+[[nonglobal.kz_frpt_annals.originals]]
 game = "CS 1.6"
 name = "kz_cfl_brickblock"
 
-[[never_global.kz_frpt_annals.originals]]
+[[nonglobal.kz_frpt_annals.originals]]
 game = "CS 1.6"
 name = "kz_deanhawkins_b01"
 link = "https://kreedz.com/record/kz_deanhawkins_b01"
 
-[[never_global.kz_frpt_annals.originals]]
+[[nonglobal.kz_frpt_annals.originals]]
 game = "CS 1.6"
 name = "cg_strafejumpZ"
 link = "https://kreedz.com/record/cg_strafejumpZ"
 
-[[never_global.kz_frpt_annals.originals]]
+[[nonglobal.kz_frpt_annals.originals]]
 game = "CS 1.6"
 name = "nfs_longjumps"
 
-[[never_global.kz_frpt_annals.originals]]
+[[nonglobal.kz_frpt_annals.originals]]
 game = "CS 1.6"
 name = "kz_xj_doubleblock"
 link = "https://kreedz.com/record/kz_xj_doubleblock"
 
-[never_global.kz_frpt_bhop_agartha_f]
+[nonglobal.kz_frpt_bhop_agartha_f]
 mappers = [
     {name = "M4dara"},
     {name = "Fafnir", steamid64 = 76561198072210646},
 ]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2532610236"
 
-[[never_global.kz_frpt_bhop_agartha_f.originals]]
+[[nonglobal.kz_frpt_bhop_agartha_f.originals]]
 game = "CS:S"
 name = "kz_bhop_agartha"
 link = "https://gamebanana.com/mods/126440"
 
-[never_global.kz_frpt_bhop_proxynull_f]
+[nonglobal.kz_frpt_bhop_proxynull_f]
 mappers = [
     {name = "Proxychains", steamid64 = 76561198001578923},
     {name = "Fafnir", steamid64 = 76561198072210646},
 ]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2532605854"
 
-[[never_global.kz_frpt_bhop_proxynull_f.originals]]
+[[nonglobal.kz_frpt_bhop_proxynull_f.originals]]
 game = "CS:S"
 name = "kz_bhop_proxy_null"
 link = "https://gamebanana.com/mods/126480"
 
-[never_global.kz_frpt_journey_f]
+[nonglobal.kz_frpt_journey_f]
 mappers = [{name = "Fafnir", steamid64 = 76561198072210646}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2532529437"
 
-[[never_global.kz_frpt_journey_f.originals]]
+[[nonglobal.kz_frpt_journey_f.originals]]
 game = "KZMod"
 name = "kz_cg_wigbl0ck"
 
-[[never_global.kz_frpt_journey_f.originals]]
+[[nonglobal.kz_frpt_journey_f.originals]]
 game = "KZMod"
 name = "bla_basementblock"
 
-[[never_global.kz_frpt_journey_f.originals]]
+[[nonglobal.kz_frpt_journey_f.originals]]
 game = "KZMod"
 name = "chip_bhopnoob"
 
-[[never_global.kz_frpt_journey_f.originals]]
+[[nonglobal.kz_frpt_journey_f.originals]]
 game = "KZMod"
 name = "kz_linejump"
 
-[[never_global.kz_frpt_journey_f.originals]]
+[[nonglobal.kz_frpt_journey_f.originals]]
 game = "KZMod"
 name = "kz_mix_etherealmovement"
 
-[[never_global.kz_frpt_journey_f.originals]]
+[[nonglobal.kz_frpt_journey_f.originals]]
 game = "KZMod"
 name = "kz_marble"
 
-[[never_global.kz_frpt_journey_f.originals]]
+[[nonglobal.kz_frpt_journey_f.originals]]
 game = "KZMod"
 name = "kz_bhop_coldbhops_v2"
 
-[[never_global.kz_frpt_journey_f.originals]]
+[[nonglobal.kz_frpt_journey_f.originals]]
 game = "KZMod"
 name = "kz_bhop_dementia"
 
-[never_global.kz_frpt_rutces]
+[nonglobal.kz_frpt_rutces]
 mappers = [
     {name = "Spider1", steamid64 = 76561198042146961},
     {name = "Fafnir", steamid64 = 76561198072210646},
 ]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2093220741"
 
-[[never_global.kz_frpt_rutces.originals]]
+[[nonglobal.kz_frpt_rutces.originals]]
 game = "KZMod"
 name = "kz_rutces"
 
-[never_global.kz_fuckvictoria_real]
+[nonglobal.kz_fuckvictoria_real]
 mappers = [{name = "Mark", steamid64 = 76561198045869085}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1755734988"
 
-[never_global.kz_gambol]
+[nonglobal.kz_gambol]
 mappers = [{name = "rrrbruce", steamid64 = 76561197996331990}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=911572217"
 
-[never_global.kz_gnamecnhaos]
+[nonglobal.kz_gnamecnhaos]
 mappers = [{name = "GameChaos", steamid64 = 76561198165203332}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2191198630"
 
-[never_global.kz_goddamn_right]
+[nonglobal.kz_goddamn_right]
 mappers = [{name = "lenny", steamid64 = 76561198145963095}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2120306993"
 
-[never_global.kz_grassblock]
+[nonglobal.kz_grassblock]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1536772379"
 
-[never_global.kz_grassclimb_b4]
+[nonglobal.kz_grassclimb_b4]
 mappers = [{name = "Temmie", steamid64 = 76561198137502865}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2116425028"
 
-[never_global.kz_great_wall_alpha]
+[nonglobal.kz_great_wall_alpha]
 
-[never_global.kz_haze]
+[nonglobal.kz_haze]
 
-[never_global.kz_headbangers]
+[nonglobal.kz_headbangers]
 mappers = [{name = "GameChaos", steamid64 = 76561198165203332}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1862879140"
 
-[never_global.kz_hongkong_finale]
+[nonglobal.kz_hongkong_finale]
 mappers = [{name = "Gemayue", steamid64 = 76561198019909186}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2000796170"
 
-[never_global.kz_hophop]
+[nonglobal.kz_hophop]
 mappers = [{name = "Tosia", steamid64 = 76561198071428733}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=495581211"
 
-[never_global.kz_hopi_caged_b1]
+[nonglobal.kz_hopi_caged_b1]
 mappers = [{name = "Cpt. Hopi", steamid64 = 76561197983385726}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=546653221"
 
-[never_global.kz_htc_havefun]
+[nonglobal.kz_htc_havefun]
 mappers = [{name = "HtC^w"}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=417925780"
 
-[never_global.kz_i_will_name_this_later]
+[nonglobal.kz_i_will_name_this_later]
 mappers = [{name = "Chappiemwoan", steamid64 = 76561199027803962}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2638990157"
 
-[never_global.kz_idfk]
+[nonglobal.kz_idfk]
 mappers = [{name = "Makis", steamid64 = 76561198201492663}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2213073785"
 
-[never_global.kz_idktbh]
+[nonglobal.kz_idktbh]
 mappers = [{name = "fucker", steamid64 = 76561198243661942}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1906645736"
 
-[never_global.kz_ifuckgirls]
+[nonglobal.kz_ifuckgirls]
 mappers = [{name = "Mark", steamid64 = 76561198045869085}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2215969893"
 
-[never_global.kz_imao_final]
+[nonglobal.kz_imao_final]
 mappers = [{name = "Fafnir", steamid64 = 76561198072210646}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2532597397"
 
-[never_global.kz_inesculent]
+[nonglobal.kz_inesculent]
 mappers = [{name = "fucker", steamid64 = 76561198243661942}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2096033376"
 
-[never_global.kz_intense]
+[nonglobal.kz_intense]
 mappers = [{name = "berlín", steamid64 = 76561198095637877}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2176587979"
 
-[never_global.kz_invictus_gg]
+[nonglobal.kz_invictus_gg]
 mappers = [{name = "typhades", steamid64 = 76561198044256303}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=439695423"
 
-[never_global.kz_itz_ancient]
+[nonglobal.kz_itz_ancient]
 mappers = [{name = "iTz", steamid64 = 76561198104765796}]
 
-[never_global.kz_itz_ferocity]
+[nonglobal.kz_itz_ferocity]
 mappers = [{name = "iTz", steamid64 = 76561198104765796}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2194528073"
 
-[never_global.kz_itz_fibonacciwave_gen]
+[nonglobal.kz_itz_fibonacciwave_gen]
 mappers = [{name = "iTz", steamid64 = 76561198104765796}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2213386956"
 
-[never_global.kz_itz_sparta]
+[nonglobal.kz_itz_sparta]
 mappers = [{name = "iTz", steamid64 = 76561198104765796}]
 
-[never_global.kz_itz_widepeepohappy]
+[nonglobal.kz_itz_widepeepohappy]
 mappers = [{name = "iTz", steamid64 = 76561198104765796}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2239593877"
 
-[never_global.kz_jahy]
+[nonglobal.kz_jahy]
 mappers = [{name = "Miiii", steamid64 = 76561198170435721}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1964864359"
 
-[never_global.kz_jakkes_dream]
+[nonglobal.kz_jakkes_dream]
 mappers = [
     {name = "DeadRote", steamid64 = 76561198034507626},
     {name = "Nero", steamid64 = 76561197990987311},
 ]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2427587275"
 
-[[never_global.kz_jakkes_dream.originals]]
+[[nonglobal.kz_jakkes_dream.originals]]
 game = "CS:GO"
 name = "kz_list_gnida_v2"
 
-[never_global.kz_joke]
+[nonglobal.kz_joke]
 mappers = [{name = "Blacky", steamid64 = 76561198091592005}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2303500915"
 
-[never_global.kz_jr_slidecloud]
+[nonglobal.kz_jr_slidecloud]
 
-[never_global.kz_jumprun]
+[nonglobal.kz_jumprun]
 
-[never_global.kz_jumpspace_easy]
+[nonglobal.kz_jumpspace_easy]
 mappers = [{name = "DannyE", steamid64 = 76561198178232629}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=459365356"
 
-[never_global.kz_jung3le_final]
+[nonglobal.kz_jung3le_final]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2275574713"
 
-[never_global.kz_killmeplease]
+[nonglobal.kz_killmeplease]
 mappers = [{name = "Mark", steamid64 = 76561198045869085}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=637307894"
 
-[never_global.kz_kiwi_final]
+[nonglobal.kz_kiwi_final]
 
-[never_global.kz_kiwivoid]
+[nonglobal.kz_kiwivoid]
 
-[never_global.kz_ksh_powder_beta]
+[nonglobal.kz_ksh_powder_beta]
 
-[never_global.kz_kz_kz]
+[nonglobal.kz_kz_kz]
 mappers = [{name = "Chichin", steamid64 = 76561197991555455}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2296391771"
 
-[never_global.kz_kzu_jz]
+[nonglobal.kz_kzu_jz]
 mappers = [{name = "Joshua", steamid64 = 76561198050496295}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=565685504"
 
-[never_global.kz_ladderfunk_u]
+[nonglobal.kz_ladderfunk_u]
 mappers = [{name = "Funkadelic", steamid64 = 76561198360920931}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2450164643"
 
-[never_global.kz_ladders_1024]
+[nonglobal.kz_ladders_1024]
 mappers = [{name = "Johnny.R", steamid64 = 76561198154561859}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2530610933"
 
-[never_global.kz_lasonas]
+[nonglobal.kz_lasonas]
 mappers = [{name = "Kozzer", steamid64 = 76561198139408154}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=720631946"
 
-[never_global.kz_lastrun_dp1]
+[nonglobal.kz_lastrun_dp1]
 mappers = [{name = "bYdamag3", steamid64 = 76561198121101428}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=889155897"
 
-[never_global.kz_leanworld]
+[nonglobal.kz_leanworld]
 mappers = [{name = "ƒinna", steamid64 = 76561198081560318}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1188449178"
 
-[never_global.kz_lenny]
+[nonglobal.kz_lenny]
 mappers = [{name = "Tosia", steamid64 = 76561198071428733}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=507842146"
 
-[never_global.kz_leto_v1]
+[nonglobal.kz_leto_v1]
 mappers = [{name = "leto", steamid64 = 76561198133582718}]
 
-[never_global.kz_levelbone]
+[nonglobal.kz_levelbone]
 
-[never_global.kz_lioneasier]
+[nonglobal.kz_lioneasier]
 mappers = [{name = "nutsdoodle", steamid64 = 76561198150143219}]
 
-[never_global.kz_literally_the_best_map_ever]
+[nonglobal.kz_literally_the_best_map_ever]
 
-[never_global.kz_lob_boredom]
+[nonglobal.kz_lob_boredom]
 
-[never_global.kz_lob_jumpstats]
+[nonglobal.kz_lob_jumpstats]
 
-[never_global.kz_lob_project_wammu]
+[nonglobal.kz_lob_project_wammu]
 
-[never_global.kz_lob_seaofthieves]
+[nonglobal.kz_lob_seaofthieves]
 
-[never_global.kz_lob_space]
+[nonglobal.kz_lob_space]
 mappers = [{name = "talshemen", steamid64 = 76561198248643710}]
 
-[never_global.kz_lob_vacant]
+[nonglobal.kz_lob_vacant]
 
-[never_global.kz_longjumps_ascension]
+[nonglobal.kz_longjumps_ascension]
 mappers = [{name = "Splaggaddahbaggaddah", steamid64 = 76561198028564726}]
 
-[never_global.kz_longjumps_hard]
+[nonglobal.kz_longjumps_hard]
 mappers = [{name = "Extremerz", steamid64 = 76561197965479288}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=409720380"
 
-[never_global.kz_longjumps_v4096]
+[nonglobal.kz_longjumps_v4096]
 mappers = [{name = "GameChaos", steamid64 = 76561198165203332}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1707360214"
 
-[never_global.kz_lost_final]
+[nonglobal.kz_lost_final]
 mappers = [{name = "m-tet"}]
 
-[[never_global.kz_lost_final.originals]]
+[[nonglobal.kz_lost_final.originals]]
 game = "CS:S"
 name = "xc_Lost2"
 link = "https://gamebanana.com/mods/123747"
 
-[never_global.kz_makkara]
+[nonglobal.kz_makkara]
 mappers = [{name = "Tatska", steamid64 = 76561198433558585}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1923807193"
 
-[never_global.kz_malesnotfinish]
+[nonglobal.kz_malesnotfinish]
 mappers = [{name = "vanitas", steamid64 = 76561198143093263}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2011090082"
 
-[never_global.kz_meh]
+[nonglobal.kz_meh]
 mappers = [{name = "Kingga", steamid64 = 76561198124791743}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=716144761"
 
-[never_global.kz_messverfahren]
+[nonglobal.kz_messverfahren]
 mappers = [{name = "schneemann", steamid64 = 76561198091919014}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=746205361"
 
-[never_global.kz_meta_final]
+[nonglobal.kz_meta_final]
 mappers = [{name = "BeastF", steamid64 = 76561197992587981}]
 
-[never_global.kz_mexwsucks]
+[nonglobal.kz_mexwsucks]
 mappers = [{name = "ash", steamid64 = 76561198125825177}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2207552736"
 
-[never_global.kz_midbar_early]
+[nonglobal.kz_midbar_early]
 mappers = [{name = "clear"}]
 
-[never_global.kz_milk_and_jumps_d]
+[nonglobal.kz_milk_and_jumps_d]
 mappers = [{name = "DropInMilk", steamid64 = 76561198033385282}]
 
-[never_global.kz_minecraft_k5]
+[nonglobal.kz_minecraft_k5]
 mappers = [{name = "Krxnlid", steamid64 = 76561198059859675}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=896054652"
 
-[never_global.kz_mix_journeys]
+[nonglobal.kz_mix_journeys]
 mappers = [
     {name = "SoUlFaThEr", steamid64 = 76561197965266419},
     {name = "_max", steamid64 = 76561198083065598},
 ]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2382617367"
 
-[[never_global.kz_mix_journeys.originals]]
+[[nonglobal.kz_mix_journeys.originals]]
 game = "KZMod"
 name = "kz_mix_journeys"
 
-[never_global.kz_mmxx_fixed]
+[nonglobal.kz_mmxx_fixed]
 mappers = [{name = "Blacky", steamid64 = 76561198091592005}]
 
-[never_global.kz_moreladders]
+[nonglobal.kz_moreladders]
 mappers = [{name = "Samuel", steamid64 = 76561198191875674}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1448423237"
 
-[never_global.kz_mosspit]
+[nonglobal.kz_mosspit]
 mappers = [{name = "vesq_", steamid64 = 76561198067033036}]
 
-[never_global.kz_myra_4]
+[nonglobal.kz_myra_4]
 
-[never_global.kz_n1m]
+[nonglobal.kz_n1m]
 mappers = [{name = "aaaaaaaaaaaaaaaaaaaaaaaaa", steamid64 = 76561198311726757}]
 
-[never_global.kz_narf]
+[nonglobal.kz_narf]
 mappers = [{name = "Rosquilla Guy", steamid64 = 76561198102575797}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=621946374"
 
-[never_global.kz_neoplasie]
+[nonglobal.kz_neoplasie]
 
-[never_global.kz_nerdneck]
+[nonglobal.kz_nerdneck]
 mappers = [{name = "rov", steamid64 = 76561198132236283}]
 
-[never_global.kz_new1]
+[nonglobal.kz_new1]
 
-[never_global.kz_newstuff]
+[nonglobal.kz_newstuff]
 mappers = [{name = "Makis", steamid64 = 76561198201492663}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2301808064"
 
-[never_global.kz_next_level]
+[nonglobal.kz_next_level]
 mappers = [{name = "xy", steamid64 = 76561197963446908}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=268319145"
 
-[never_global.kz_ngrpss]
+[nonglobal.kz_ngrpss]
 mappers = [{name = "BATYA", steamid64 = 76561198076514366}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=626639743"
 
-[never_global.kz_nibba]
+[nonglobal.kz_nibba]
 mappers = [{name = "Unoriginal and Unfunny", steamid64 = 76561198045973228}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=883777288"
 
-[never_global.kz_nuckfoobs_n01]
+[nonglobal.kz_nuckfoobs_n01]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=491359467"
 
-[never_global.kz_numb]
+[nonglobal.kz_numb]
 mappers = [{name = "DropInMilk", steamid64 = 76561198033385282}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=418438011"
 
-[[never_global.kz_numb.originals]]
+[[nonglobal.kz_numb.originals]]
 game = "CS:S"
 name = "xc_numb_b1"
 
-[never_global.kz_obras_cumbres]
+[nonglobal.kz_obras_cumbres]
 mappers = [{name = "lenny", steamid64 = 76561198145963095}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2462117414"
 
-[never_global.kz_oeoa]
+[nonglobal.kz_oeoa]
 mappers = [{name = "jens", steamid64 = 76561198110357840}]
 
-[never_global.kz_omerta]
+[nonglobal.kz_omerta]
 mappers = [{name = "rov", steamid64 = 76561198132236283}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2146481072"
 
-[never_global.kz_one3]
+[nonglobal.kz_one3]
 mappers = [{name = "y3f", steamid64 = 76561198063386904}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1360699989"
 
-[never_global.kz_oney0]
+[nonglobal.kz_oney0]
 mappers = [{name = "y3f", steamid64 = 76561198063386904}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1361537721"
 
-[never_global.kz_orionsbelt_lj]
+[nonglobal.kz_orionsbelt_lj]
 mappers = [{name = "ρ", steamid64 = 76561198002830622}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=682422479"
 
-[[never_global.kz_orionsbelt_lj.originals]]
+[[nonglobal.kz_orionsbelt_lj.originals]]
 game = "CS:S"
 name = "bhop_orionsbelt_lj"
 
-[never_global.kz_orz_kn1]
+[nonglobal.kz_orz_kn1]
 mappers = [{name = "Knove", steamid64 = 76561198109227174}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2532573362"
 
-[never_global.kz_orz_rotate]
+[nonglobal.kz_orz_rotate]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2532575391"
 
-[never_global.kz_orz_skyscraper]
+[nonglobal.kz_orz_skyscraper]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2532574475"
 
-[never_global.kz_overtuned]
+[nonglobal.kz_overtuned]
 mappers = [{name = "fucker", steamid64 = 76561198243661942}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1968500074"
 
-[never_global.kz_painthop_linear]
+[nonglobal.kz_painthop_linear]
 mappers = [{name = "GOCCO", steamid64 = 76561198028609318}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1440445873"
 
-[never_global.kz_pandacastle]
+[nonglobal.kz_pandacastle]
 mappers = [{name = "GnargarN", steamid64 = 76561198009902429}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1260538479"
 
-[never_global.kz_paper_v2_global]
+[nonglobal.kz_paper_v2_global]
 mappers = [{name = "HeartStuff", steamid64 = 76561197976189856}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=437075826"
 
-[never_global.kz_particles]
+[nonglobal.kz_particles]
 mappers = [{name = "PayThePro", steamid64 = 76561198070130117}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1539013986"
 
-[never_global.kz_passage_beta10]
+[nonglobal.kz_passage_beta10]
 mappers = [{name = "cnc3ep1", steamid64 = 76561198143741877}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1228461845"
 
-[never_global.kz_pastel]
+[nonglobal.kz_pastel]
 mappers = [{name = "kARKo", steamid64 = 76561198846255522}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2220897038"
 
-[never_global.kz_peachcanyon]
+[nonglobal.kz_peachcanyon]
 mappers = [{name = "jord", steamid64 = 76561198066952826}]
 
-[never_global.kz_peakcsgokz]
+[nonglobal.kz_peakcsgokz]
 mappers = [{name = "GnargarN", steamid64 = 76561198009902429}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1392390144"
 
-[never_global.kz_pepega]
+[nonglobal.kz_pepega]
 mappers = [{name = "Zhall", steamid64 = 76561198067817101}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1749031931"
 
-[never_global.kz_perfblocks]
+[nonglobal.kz_perfblocks]
 mappers = [{name = "Nooral", steamid64 = 76561197965541518}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2499708750"
 
-[never_global.kz_perplexity_perfection]
+[nonglobal.kz_perplexity_perfection]
 
-[never_global.kz_pipeline]
+[nonglobal.kz_pipeline]
 mappers = [{name = "cnc3ep1", steamid64 = 76561198143741877}]
 
-[never_global.kz_pop]
+[nonglobal.kz_pop]
 mappers = [{name = "Unoriginal and Unfunny", steamid64 = 76561198045973228}]
 
-[never_global.kz_priority]
+[nonglobal.kz_priority]
 
-[never_global.kz_prodigy]
+[nonglobal.kz_prodigy]
 mappers = [{name = "Chief", steamid64 = 76561198211438104}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=648578734"
 
-[never_global.kz_protein]
+[nonglobal.kz_protein]
 mappers = [{name = "Raunox", steamid64 = 76561198254175551}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2327673618"
 
-[never_global.kz_psychedelic_colors]
+[nonglobal.kz_psychedelic_colors]
 mappers = [{name = "bYdamag3", steamid64 = 76561198121101428}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=899366104"
 
-[never_global.kz_qck_forbid]
+[nonglobal.kz_qck_forbid]
 mappers = [{name = "Mark", steamid64 = 76561198045869085}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1577321432"
 
-[never_global.kz_qck_phenylalanine]
+[nonglobal.kz_qck_phenylalanine]
 mappers = [{name = "Mark", steamid64 = 76561198045869085}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1570733057"
 
-[never_global.kz_quaked]
+[nonglobal.kz_quaked]
 mappers = [{name = "PayThePro", steamid64 = 76561198070130117}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2049737974"
 
-[never_global.kz_quarantine]
+[nonglobal.kz_quarantine]
 mappers = [{name = "kaldren.", steamid64 = 76561197972347749}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=654381060"
 
-[never_global.kz_rainytemple]
+[nonglobal.kz_rainytemple]
 mappers = [{name = "N1uddey", steamid64 = 76561198120621502}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2169293673"
 
-[never_global.kz_randomnamegenerator]
+[nonglobal.kz_randomnamegenerator]
 mappers = [{name = "Kingga", steamid64 = 76561198124791743}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=696957155"
 
-[never_global.kz_rat_kitchen]
+[nonglobal.kz_rat_kitchen]
 mappers = [
     {name = "PrawnLovesPorn"},
     {name = "DropInMilk", steamid64 = 76561198033385282},
 ]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=386876682"
 
-[[never_global.kz_rat_kitchen.originals]]
+[[nonglobal.kz_rat_kitchen.originals]]
 game = "CS:S"
 name = "xc_rat_kit_v2"
 link = "https://gamebanana.com/mods/123786"
 
-[never_global.kz_rednwhite]
+[nonglobal.kz_rednwhite]
 mappers = [{name = "BeastF", steamid64 = 76561197992587981}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=711993651"
 
-[never_global.kz_riffraff]
+[nonglobal.kz_riffraff]
 
-[never_global.kz_rockcave_v1]
+[nonglobal.kz_rockcave_v1]
 mappers = [{name = "drastic", steamid64 = 76561198025778150}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=884354701"
 
-[never_global.kz_rooms]
+[nonglobal.kz_rooms]
 mappers = [{name = "AnGeLo", steamid64 = 76561198245303910}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2338056595"
 
-[never_global.kz_rosy_clouds]
+[nonglobal.kz_rosy_clouds]
 
-[never_global.kz_sagfasdf]
+[nonglobal.kz_sagfasdf]
 mappers = [{name = "Mark", steamid64 = 76561198045869085}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2019618771"
 
-[never_global.kz_samblock]
+[nonglobal.kz_samblock]
 mappers = [{name = "persona", steamid64 = 76561198143205331}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2260767450"
 
-[never_global.kz_sand_final]
+[nonglobal.kz_sand_final]
 
-[never_global.kz_sandgarden]
+[nonglobal.kz_sandgarden]
 mappers = [{name = "jord", steamid64 = 76561198066952826}]
 
-[never_global.kz_sanjo]
+[nonglobal.kz_sanjo]
 
-[never_global.kz_sc_combo]
+[nonglobal.kz_sc_combo]
 mappers = [{name = "Hoshimiya_Eiji", steamid64 = 76561198162325464}]
 
-[never_global.kz_sc_mess]
+[nonglobal.kz_sc_mess]
 mappers = [{name = "Temmie", steamid64 = 76561198137502865}]
 
-[[never_global.kz_sc_mess.originals]]
+[[nonglobal.kz_sc_mess.originals]]
 game = "CS:GO"
 name = "kz_mess"
 
-[never_global.kz_scetch]
+[nonglobal.kz_scetch]
 
-[never_global.kz_scrotum37246]
+[nonglobal.kz_scrotum37246]
 mappers = [{name = "rov", steamid64 = 76561198132236283}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2463469616"
 
-[never_global.kz_season]
+[nonglobal.kz_season]
 
-[never_global.kz_shortbonus]
+[nonglobal.kz_shortbonus]
 mappers = [{name = "dima", steamid64 = 76561198198062889}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2143976574"
 
-[never_global.kz_sick]
+[nonglobal.kz_sick]
 mappers = [{name = "PayThePro", steamid64 = 76561198070130117}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1534605910"
 
-[never_global.kz_sillyfort_beta_v5]
+[nonglobal.kz_sillyfort_beta_v5]
 mappers = [{name = "George", steamid64 = 76561198048053522}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=484536121"
 
-[never_global.kz_simple_climb]
+[nonglobal.kz_simple_climb]
 mappers = [{name = "gee", steamid64 = 76561197999373606}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1784588792"
 
-[never_global.kz_simpsons]
+[nonglobal.kz_simpsons]
 mappers = [{name = "low cortisol", steamid64 = 76561198941396911}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2442428417"
 
-[never_global.kz_skyfall]
+[nonglobal.kz_skyfall]
 
-[never_global.kz_skyjump_final]
+[nonglobal.kz_skyjump_final]
 mappers = [{name = "Johnny.R", steamid64 = 76561198154561859}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2609202583"
 
-[never_global.kz_skz_gc_death_map_alpha_v_0_2]
+[nonglobal.kz_skz_gc_death_map_alpha_v_0_2]
 mappers = [{name = "GameChaos", steamid64 = 76561198165203332}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1065490382"
 
-[never_global.kz_slide_nostalgia]
+[nonglobal.kz_slide_nostalgia]
 mappers = [{name = "Sehk", steamid64 = 76561198037724970}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2247673224"
 
-[never_global.kz_slidehop]
+[nonglobal.kz_slidehop]
 mappers = [{name = "CK_man", steamid64 = 76561198247097484}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2408982984"
 
-[never_global.kz_slope]
+[nonglobal.kz_slope]
 mappers = [{name = "gee", steamid64 = 76561197999373606}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1805175659"
 
-[never_global.kz_small_temple]
+[nonglobal.kz_small_temple]
 
-[never_global.kz_snowcastle_sp_fix]
+[nonglobal.kz_snowcastle_sp_fix]
 mappers = [{name = "saicho91", steamid64 = 76561197995141366}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2074418258"
 
-[never_global.kz_snowylego]
+[nonglobal.kz_snowylego]
 mappers = [{name = "pb", steamid64 = 76561197971221508}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=388026268"
 
-[never_global.kz_sp1_smileyslide]
+[nonglobal.kz_sp1_smileyslide]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2698613072"
 
-[never_global.kz_sp1_someblocks]
+[nonglobal.kz_sp1_someblocks]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2298645242"
 
-[never_global.kz_spacemario_x]
+[nonglobal.kz_spacemario_x]
 mappers = [{name = "Eightb0", steamid64 = 76561198010762038}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=659255510"
 
-[never_global.kz_stansfunhouse]
+[nonglobal.kz_stansfunhouse]
 mappers = [{name = "Steen", steamid64 = 76561198182675222}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=575630517"
 
-[never_global.kz_stomp_v1]
+[nonglobal.kz_stomp_v1]
 mappers = [{name = "Def_Jr", steamid64 = 76561198015225859}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=494197524"
 
-[never_global.kz_stonga]
+[nonglobal.kz_stonga]
 
-[never_global.kz_strafe_practice]
+[nonglobal.kz_strafe_practice]
 mappers = [{name = "JWL", steamid64 = 76561197999982390}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=642747753"
 
-[never_global.kz_stubborn_brush]
+[nonglobal.kz_stubborn_brush]
 mappers = [{name = "talshemen", steamid64 = 76561198248643710}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2293177510"
 
-[never_global.kz_surfmap_amazing]
+[nonglobal.kz_surfmap_amazing]
 mappers = [{name = "GameChaos", steamid64 = 76561198165203332}]
 
-[never_global.kz_swav]
+[nonglobal.kz_swav]
 
-[never_global.kz_teh]
+[nonglobal.kz_teh]
 mappers = [{name = "teh | jamez", steamid64 = 76561197960673141}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=352165347"
 
-[never_global.kz_through_hole]
+[nonglobal.kz_through_hole]
 mappers = [{name = "Bird", steamid64 = 76561198061987188}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1923155905"
 
-[never_global.kz_tirion_tower]
+[nonglobal.kz_tirion_tower]
 mappers = [
     {name = "Tirion"},
     {name = "muta", steamid64 = 76561198017280473},
 ]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2169771648"
 
-[never_global.kz_tmnf_c08]
+[nonglobal.kz_tmnf_c08]
 mappers = [{name = "GameChaos", steamid64 = 76561198165203332}]
 
-[never_global.kz_toonrun1]
+[nonglobal.kz_toonrun1]
 mappers = [
     {name = "BigBangQuint", steamid64 = 76561197963005466},
     {name = "DropInMilk", steamid64 = 76561198033385282},
 ]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=379686112"
 
-[[never_global.kz_toonrun1.originals]]
+[[nonglobal.kz_toonrun1.originals]]
 game = "CS:S"
 name = "xc_toonrun"
 link = "https://gamebanana.com/mods/123818"
 
-[never_global.kz_toonrun2_v2]
+[nonglobal.kz_toonrun2_v2]
 mappers = [
     {name = "BigBangQuint", steamid64 = 76561197963005466},
     {name = "DropInMilk", steamid64 = 76561198033385282},
 ]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=379732737"
 
-[[never_global.kz_toonrun2_v2.originals]]
+[[nonglobal.kz_toonrun2_v2.originals]]
 game = "CS:S"
 name = "xc_toonrun2"
 link = "https://gamebanana.com/mods/123819"
 
-[never_global.kz_tpose]
+[nonglobal.kz_tpose]
 mappers = [{name = "Tatska", steamid64 = 76561198433558585}]
 
-[never_global.kz_trepol]
+[nonglobal.kz_trepol]
 mappers = [{name = "Molotovski", steamid64 = 76561198007893886}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=669939177"
 
-[never_global.kz_tryit_v2]
+[nonglobal.kz_tryit_v2]
 mappers = [{name = "G O A", steamid64 = 76561197990887735}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=498289944"
 
-[[never_global.kz_tryit_v2.originals]]
+[[nonglobal.kz_tryit_v2.originals]]
 game = "CS:S"
 name = "xc_croak"
 link = "https://gamebanana.com/mods/123694"
 
-[never_global.kz_trynoduckallofthisyouwont]
+[nonglobal.kz_trynoduckallofthisyouwont]
 mappers = [{name = "Samuel", steamid64 = 76561198191875674}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1918426214"
 
-[never_global.kz_tunnels_go]
+[nonglobal.kz_tunnels_go]
 mappers = [{name = "Ovi"}]
 
-[never_global.kz_uglyblocks]
+[nonglobal.kz_uglyblocks]
 
-[never_global.kz_undergarden]
+[nonglobal.kz_undergarden]
 mappers = [{name = "ProAqua", steamid64 = 76561198051496034}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=690599851"
 
-[never_global.kz_underworld]
+[nonglobal.kz_underworld]
 mappers = [{name = "Ogzd", steamid64 = 76561198353516937}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1773844943"
 
-[never_global.kz_veritas_cc]
+[nonglobal.kz_veritas_cc]
 
-[never_global.kz_vicious]
+[nonglobal.kz_vicious]
 mappers = [{name = "crixzzi", steamid64 = 76561198046307458}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=936935541"
 
-[never_global.kz_wafflehouse]
+[nonglobal.kz_wafflehouse]
 mappers = [{name = "Waff1eDonut", steamid64 = 76561198119029559}]
 
-[never_global.kz_walk]
+[nonglobal.kz_walk]
 mappers = [{name = "jelly", steamid64 = 76561198965717444}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1927971657"
 
-[never_global.kz_walpurgisnacht]
+[nonglobal.kz_walpurgisnacht]
 mappers = [{name = "saint of salmonella", steamid64 = 76561197972055496}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=401750932"
 
-[never_global.kz_waterstrafe]
+[nonglobal.kz_waterstrafe]
 mappers = [{name = "Mark", steamid64 = 76561198045869085}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2038922358"
 
-[never_global.kz_wintermemory_v3]
+[nonglobal.kz_wintermemory_v3]
 mappers = [{name = "winter", steamid64 = 76561198294568460}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=806869442"
 
-[never_global.kz_winterroom_v1]
+[nonglobal.kz_winterroom_v1]
 mappers = [{name = "winter", steamid64 = 76561198294568460}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=797205436"
 
-[never_global.kz_woodclimb]
+[nonglobal.kz_woodclimb]
 mappers = [{name = "Temmie", steamid64 = 76561198137502865}]
 
-[never_global.kz_wsp_mariolandv2]
+[nonglobal.kz_wsp_mariolandv2]
 mappers = [
     {name = "BlinkerZ"},
     {name = "Number 1 fictional polygamy fan", steamid64 = 76561198372060874},
 ]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2098417813"
 
-[[never_global.kz_wsp_mariolandv2.originals]]
+[[nonglobal.kz_wsp_mariolandv2.originals]]
 game = "CS 1.6"
 name = "kz_wsp_marioland"
 link = "https://kreedz.com/record/kz_wsp_marioland"
 
-[never_global.kz_xino]
+[nonglobal.kz_xino]
 mappers = [{name = "Mr_Feebles", steamid64 = 76561198069526794}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1351815974"
 
-[never_global.kz_yumpink]
+[nonglobal.kz_yumpink]
 
-[never_global.kz_yvne]
+[nonglobal.kz_yvne]
 mappers = [{name = "iBUYFL0WER Birgit", steamid64 = 76561198078014747}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2290422750"
 
-[[never_global.kz_yvne.originals]]
+[[nonglobal.kz_yvne.originals]]
 game = "CS:GO"
 name = "kz_envy"
 
-[never_global.kz_zaritalcdtm]
+[nonglobal.kz_zaritalcdtm]
 mappers = [{name = "aaaaaaaaaaaaaaaaaaaaaaaaa", steamid64 = 76561198311726757}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2306054126"
 
-[never_global.kz_zeta_z3]
+[nonglobal.kz_zeta_z3]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=509296371"
 
-[never_global.kz_zleep]
+[nonglobal.kz_zleep]
 mappers = [{name = "kARKo", steamid64 = 76561198846255522}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1860518269"
 
-[never_global.kzpro_bhop_communityjump2]
+[nonglobal.kzpro_bhop_communityjump2]
 mappers = [
     {name = "george.", steamid64 = 76561197975854215},
     {name = "Tony Montana", steamid64 = 76561197969050296},
 ]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=945338720"
 
-[[never_global.kzpro_bhop_communityjump2.originals]]
+[[nonglobal.kzpro_bhop_communityjump2.originals]]
 game = "CS:S"
 name = "kz_bhop_strafe_comjump2_v2"
 link = "https://gamebanana.com/mods/126490"
 
-[never_global.kzpro_falldamage]
+[nonglobal.kzpro_falldamage]
 
-[never_global.vnl_chocolate_cat]
+[nonglobal.vnl_chocolate_cat]
 mappers = [{name = "Schrødna", steamid64 = 76561198067192262}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1822993749"
 
-[never_global.xc_dtt_anthologie3_csgo]
+[nonglobal.xc_dtt_anthologie3_csgo]
 mappers = [
     {name = "Dogers", steamid64 = 76561197986747461},
     {name = "M V K Z", steamid64 = 76561197994697540},
 ]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=388621384"
 
-[[never_global.xc_dtt_anthologie3_csgo.originals]]
+[[nonglobal.xc_dtt_anthologie3_csgo.originals]]
 game = "CS:S"
 name = "xc_dtt_anthologie3"
 link = "https://gamebanana.com/mods/123704"
 
-[never_global.xc_j1nx]
+[nonglobal.xc_j1nx]
 mappers = [{name = "J1NX"}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2517102398"
 
-[[never_global.xc_j1nx.originals]]
+[[nonglobal.xc_j1nx.originals]]
 game = "CS:S"
 name = "xc_j1nx"
 link = "https://gamebanana.com/mods/123737"
 
-[never_global.xc_tones]
+[nonglobal.xc_tones]
 mappers = [
     {name = "Aoki"},
     {name = "Tony Montana", steamid64 = 76561197969050296},
 ]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=440422117"
 
-[[never_global.xc_tones.originals]]
+[[nonglobal.xc_tones.originals]]
 game = "CS:S"
 name = "xc_tones"
 link = "https://gamebanana.com/mods/123816"
