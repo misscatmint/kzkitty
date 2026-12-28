@@ -1,4 +1,5 @@
-# CS:GO maps and who made them, with the main mapper first.
+# CS:GO maps and who made them, with the main mapper first. CS2 maps based on
+# other maps are listed at the end.
 #
 # Bonuses are only listed, by number, if someone else made them. Links to the
 # workshop are left out if the page is gone.
@@ -7410,3 +7411,352 @@ released = 2018-04-20
 by = "xc_supermario_go_gfix"
 times_moved = true
 released = 2018-01-09
+
+# CS2 maps based on other maps. The CS2 API has their mappers.
+
+[cs2.kz_angina]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3636272568"
+
+[[cs2.kz_angina.originals]]
+game = "CS:GO"
+name = "kz_angina_final"
+
+[cs2.kz_angina_x]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3746453872"
+
+[[cs2.kz_angina_x.originals]]
+game = "CS:GO"
+name = "kz_angina_x"
+
+[cs2.kz_antimony]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3609954118"
+
+[[cs2.kz_antimony.originals]]
+game = "CS:GO"
+name = "kz_antimony"
+
+[cs2.kz_apiisnotresponding]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3835890711"
+
+[[cs2.kz_apiisnotresponding.originals]]
+game = "CS:GO"
+name = "kz_apiisnotresponding"
+
+[cs2.kz_ascend_hv]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3835152316"
+
+[[cs2.kz_ascend_hv.originals]]
+game = "CS:GO"
+name = "kz_ascend_hv"
+
+[cs2.kz_avalon]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3583337319"
+
+[[cs2.kz_avalon.originals]]
+game = "CS:GO"
+name = "kz_avalon"
+
+[cs2.kz_azure]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3835360980"
+
+[[cs2.kz_azure.originals]]
+game = "CS:GO"
+name = "kz_azure"
+
+[cs2.kz_bhop_apricity]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3514400945"
+
+[[cs2.kz_bhop_apricity.originals]]
+game = "CS:S"
+name = "bhop_apricity"
+link = "https://gamebanana.com/mods/124457"
+
+[cs2.kz_bhop_slide]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3636997995"
+
+[[cs2.kz_bhop_slide.originals]]
+game = "CS:GO"
+name = "kz_bhop_slide"
+
+[cs2.kz_bored]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3672143345"
+
+[[cs2.kz_bored.originals]]
+game = "CS:GO"
+name = "kz_bored"
+
+[cs2.kz_checkmate]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3070194623"
+
+[[cs2.kz_checkmate.originals]]
+game = "CS:GO"
+name = "kz_checkmate"
+
+[cs2.kz_colors]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3160120310"
+
+[[cs2.kz_colors.originals]]
+game = "CS:GO"
+name = "kz_colors_v2"
+
+[cs2.kz_d_decompile]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3630741626"
+
+[[cs2.kz_d_decompile.originals]]
+game = "CS:GO"
+name = "kz_d_decompile"
+
+[cs2.kz_devon]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3434238689"
+
+[[cs2.kz_devon.originals]]
+game = "CS:GO"
+name = "kz_devon"
+
+[cs2.kz_difficultas_discendi]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3683028893"
+
+[[cs2.kz_difficultas_discendi.originals]]
+game = "CS:GO"
+name = "kz_difficultas_discendi"
+
+[cs2.kz_divert]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3692108902"
+
+[[cs2.kz_divert.originals]]
+game = "CS:GO"
+name = "kz_divert"
+
+[cs2.kz_dojo]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3616333913"
+
+[[cs2.kz_dojo.originals]]
+game = "CS 1.6"
+name = "kz_dojo"
+link = "https://kreedz.com/record/kz_dojo"
+
+[cs2.kz_func_detail]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3798986356"
+
+[[cs2.kz_func_detail.originals]]
+game = "CS:GO"
+name = "kz_func_detail_v2"
+
+[cs2.kz_gfy_limit_sct2]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3834136573"
+
+[[cs2.kz_gfy_limit_sct2.originals]]
+game = "CS:GO"
+name = "kz_gfy_limit_sct2"
+
+[cs2.kz_ghs]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3278824777"
+
+[[cs2.kz_ghs.originals]]
+game = "CS:GO"
+name = "kz_ghs"
+
+[cs2.kz_hitech]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3841711501"
+
+[[cs2.kz_hitech.originals]]
+game = "CS:GO"
+name = "kz_hitech"
+
+[cs2.kz_igneous]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3102712799"
+
+[[cs2.kz_igneous.originals]]
+game = "CS:GO"
+name = "kz_igneous"
+
+[cs2.kz_insomnia]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3654069326"
+
+[[cs2.kz_insomnia.originals]]
+game = "CS:GO"
+name = "kz_insomnia_fix"
+
+[cs2.kz_kiwiconsecration]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3648160400"
+
+[[cs2.kz_kiwiconsecration.originals]]
+game = "CS:GO"
+name = "kz_kiwiconsecration"
+
+[cs2.kz_kiwitech]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3602610300"
+
+[[cs2.kz_kiwitech.originals]]
+game = "CS:GO"
+name = "kz_kiwitech"
+
+[cs2.kz_kiwivision]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3639644156"
+
+[[cs2.kz_kiwivision.originals]]
+game = "CS:GO"
+name = "kz_kiwivision"
+
+[cs2.kz_kzro_mountainsein]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3656317465"
+
+[[cs2.kz_kzro_mountainsein.originals]]
+game = "CS:GO"
+name = "kz_kzro_mountainsein"
+
+[cs2.kz_mescaline]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3781516256"
+
+[[cs2.kz_mescaline.originals]]
+game = "CS:GO"
+name = "kz_mescaline_f"
+
+[cs2.kz_moorish]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3590615475"
+
+[[cs2.kz_moorish.originals]]
+game = "CS:GO"
+name = "kz_moorish"
+
+[cs2.kz_natureblock]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3587639210"
+
+[[cs2.kz_natureblock.originals]]
+game = "CS:GO"
+name = "kz_natureblock_scte"
+
+[cs2.kz_nix]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3587750305"
+
+[[cs2.kz_nix.originals]]
+game = "CS 1.6"
+name = "kz_nix"
+link = "https://kreedz.com/record/kz_nix"
+
+[cs2.kz_okaychamp]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3830792499"
+
+[[cs2.kz_okaychamp.originals]]
+game = "CS:GO"
+name = "kz_okaychamp"
+
+[cs2.kz_phamous]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3780087724"
+
+[[cs2.kz_phamous.originals]]
+game = "CS:GO"
+name = "kz_phamous"
+
+[cs2.kz_refurinfunflay]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3485831149"
+
+[[cs2.kz_refurinfunflay.originals]]
+game = "CS:GO"
+name = "kz_refurinfunflay"
+
+[cs2.kz_sahara]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3718317934"
+
+[[cs2.kz_sahara.originals]]
+game = "CS:GO"
+name = "bkz_sahara"
+
+[cs2.kz_sc_ruins]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3767757448"
+
+[[cs2.kz_sc_ruins.originals]]
+game = "CS:GO"
+name = "kz_sc_ruins"
+
+[cs2.kz_slide_rov_od]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3830131528"
+
+[[cs2.kz_slide_rov_od.originals]]
+game = "CS:GO"
+name = "kz_slide_rovod"
+
+[cs2.kz_sp1_strafechampion]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3603657658"
+
+[[cs2.kz_sp1_strafechampion.originals]]
+game = "CS:GO"
+name = "kz_sp1_strafechampion"
+
+[cs2.kz_summercliff2]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3353950265"
+
+[[cs2.kz_summercliff2.originals]]
+game = "CS:GO"
+name = "kz_summercliff2_go"
+
+[cs2.kz_sxb2_biewan]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3076000218"
+
+[[cs2.kz_sxb2_biewan.originals]]
+game = "CS:GO"
+name = "kz_sxb_biewan"
+
+[cs2.kz_sxb2_isbhop]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3357361972"
+
+[[cs2.kz_sxb2_isbhop.originals]]
+game = "CS:GO"
+name = "kz_sxb_isbhop"
+
+[cs2.kz_sxb2_misato]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3082850001"
+
+[[cs2.kz_sxb2_misato.originals]]
+game = "CS:GO"
+name = "kz_sxb_misato"
+
+[cs2.kz_sxb2_onlyslide]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3370381464"
+
+[[cs2.kz_sxb2_onlyslide.originals]]
+game = "CS:GO"
+name = "kz_sxb_onlyslide"
+
+[cs2.kz_sxb2_remake]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3071551126"
+
+[[cs2.kz_sxb2_remake.originals]]
+game = "CS:GO"
+name = "kz_sxb_remake"
+
+[cs2.kz_sxb2_xbcmzl]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3729339057"
+
+[[cs2.kz_sxb2_xbcmzl.originals]]
+game = "CS:GO"
+name = "kz_sxb_xbcmzl"
+
+[cs2.kz_unmake]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3843455539"
+
+[[cs2.kz_unmake.originals]]
+game = "CS:GO"
+name = "kz_unmake"
+
+[cs2.kz_victoria]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3086304337"
+
+[[cs2.kz_victoria.originals]]
+game = "CS:GO"
+name = "kz_victoria"
+
+[cs2.kz_why]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3603577252"
+
+[[cs2.kz_why.originals]]
+game = "CS:GO"
+name = "kz_why"
+
+[cs2.kz_xc_dtt_nasty]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3673283473"
+
+[[cs2.kz_xc_dtt_nasty.originals]]
+game = "CS:S"
+name = "xc_dtt_nasty"
+link = "https://gamebanana.com/mods/123709"
