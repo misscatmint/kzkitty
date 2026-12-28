@@ -8648,6 +8648,7 @@ mappers = [{name = "灵空", steamid64 = 76561198929823666}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2006481274"
 
 [nonglobal.kz_defrost]
+mappers = [{name = "jord", steamid64 = 76561198066952826}]
 
 [nonglobal.kz_deko]
 
@@ -8769,6 +8770,7 @@ mappers = [{name = "SinFuL", steamid64 = 76561197970838363}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=495777614"
 
 [nonglobal.kz_extraterrestrial]
+mappers = [{name = "Snake", steamid64 = 76561198188237007}]
 
 [nonglobal.kz_ez]
 mappers = [{name = "Чіпка", steamid64 = 76561198045828627}]
@@ -9098,6 +9100,7 @@ mappers = [{name = "GameChaos", steamid64 = 76561198165203332}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1096310120"
 
 [nonglobal.kz_fusion]
+mappers = [{name = "nutsdoodle", steamid64 = 76561198150143219}]
 
 [nonglobal.kz_g8d_multiple_z4]
 mappers = [{name = "奈奈生♪", steamid64 = 76561198868892682}]
@@ -9172,6 +9175,7 @@ mappers = [{name = "bob l'éponge", steamid64 = 76561198033763194}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1301831173"
 
 [nonglobal.kz_gravitation]
+mappers = [{name = "archon", steamid64 = 76561198034601835}]
 
 [nonglobal.kz_graybox]
 mappers = [{name = "ty3zend", steamid64 = 76561199086417782}]
@@ -10684,6 +10688,7 @@ mappers = [{name = "talshemen", steamid64 = 76561198248643710}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2162651101"
 
 [nonglobal.kz_spacelab]
+mappers = [{name = "Coot"}]
 
 [nonglobal.kz_spaceladders]
 mappers = [{name = "cybur", steamid64 = 76561198062384407}]
@@ -11110,6 +11115,7 @@ mappers = [{name = "STUPIDDUMBASS", steamid64 = 76561198123808040}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3573539913"
 
 [nonglobal.kz_xyovi]
+mappers = [{name = "Snake", steamid64 = 76561198188237007}]
 
 [nonglobal.kz_yolo]
 mappers = [{name = "Degubi", steamid64 = 76561198165982977}]
