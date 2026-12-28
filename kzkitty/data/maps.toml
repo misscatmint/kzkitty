@@ -43,6 +43,11 @@ steamid64 = 76561198013202660
 aliases = ["easy bot"]
 
 [[aliases]]
+name = "persona"
+steamid64 = 76561198143205331
+aliases = ["so"]
+
+[[aliases]]
 name = "Samuel"
 steamid64 = 76561198191875674
 aliases = ["Jeremyiah"]
@@ -7751,7 +7756,10 @@ workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2309047651"
 [nonglobal.kz_bhop_eazy]
 
 [nonglobal.kz_bhop_m4dara]
-mappers = [{name = "M4dara"}]
+mappers = [
+    {name = "M4dara"},
+    {name = "persona", steamid64 = 76561198143205331},
+]
 
 [[nonglobal.kz_bhop_m4dara.originals]]
 game = "CS:S"
@@ -7765,7 +7773,10 @@ mappers = [
 ]
 
 [nonglobal.kz_bhop_strafe_reborn]
-mappers = [{name = "M4dara"}]
+mappers = [
+    {name = "M4dara"},
+    {name = "persona", steamid64 = 76561198143205331},
+]
 
 [[nonglobal.kz_bhop_strafe_reborn.originals]]
 game = "CS:S"
@@ -8308,7 +8319,10 @@ workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2303500915"
 [nonglobal.kz_jr_slidecloud]
 
 [nonglobal.kz_jumprun]
-mappers = [{name = "kayne"}]
+mappers = [
+    {name = "kayne"},
+    {name = "persona", steamid64 = 76561198143205331},
+]
 
 [[nonglobal.kz_jumprun.originals]]
 game = "CS:S"
