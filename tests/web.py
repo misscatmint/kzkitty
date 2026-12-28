@@ -25,8 +25,9 @@ from tests.fake_dns import fake_dns
 type Handler = Callable[[web.BaseRequest], Awaitable[web.StreamResponse]]
 
 _FIXTURES = Path(__file__).parent / 'fixtures'
-_HOSTS = ('api.cs2kz.org', 'discord.com', 'kztimerglobal.com',
-          'raw.githubusercontent.com', 'steamcommunity.com', 'vnlkz.com')
+_HOSTS = ('api.cs2kz.org', 'api.steampowered.com', 'discord.com',
+          'kztimerglobal.com', 'raw.githubusercontent.com',
+          'steamcommunity.com', 'vnlkz.com')
 
 def fixture(name: str) -> str:
     return (_FIXTURES / name).read_text()

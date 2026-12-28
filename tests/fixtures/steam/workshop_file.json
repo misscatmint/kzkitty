@@ -1,0 +1,41 @@
+{
+  "response": {
+    "result": 1,
+    "resultcount": 1,
+    "publishedfiledetails": [
+      {
+        "publishedfileid": "491358151",
+        "result": 1,
+        "creator": "76561197963066386",
+        "creator_app_id": 730,
+        "consumer_app_id": 730,
+        "filename": "mymaps/bkz_blackrockshooter_vzp.bsp",
+        "file_size": "9322622",
+        "file_url": "https://cdn.steamusercontent.com/ugc/436073184355552661/C8B821CF939F7132279B1CBAC7708670BBCA201C/",
+        "hcontent_file": "436073184355552661",
+        "preview_url": "https://images.steamusercontent.com/ugc/436073184355552751/194688D62228EFD50FC9A62EC51954D1CD3701D9/",
+        "hcontent_preview": "436073184355552751",
+        "title": "bkz_blackrockshooter_vzp",
+        "description": "I am not the original author of this map. Uploaded for KZ servers. Enjoy :)",
+        "time_created": 1438330554,
+        "time_updated": 1438330554,
+        "visibility": 0,
+        "banned": 0,
+        "ban_reason": "",
+        "subscriptions": 960,
+        "favorited": 5,
+        "lifetime_subscriptions": 2340,
+        "lifetime_favorited": 6,
+        "views": 1067,
+        "tags": [
+          {
+            "tag": "Custom"
+          },
+          {
+            "tag": "Map"
+          }
+        ]
+      }
+    ]
+  }
+}

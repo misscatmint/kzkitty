@@ -64,9 +64,11 @@ preview = true
 
 [tool.ruff.lint.per-file-ignores]
 "kzkitty/migrations/**" = ["line-too-long", "mutable-class-default"]
+"scripts/**" = ["print"]
 "tests/**" = ["assert"]
 
 [tool.ruff.lint.flake8-type-checking]
+runtime-evaluated-base-classes = ["pydantic.BaseModel"]
 runtime-evaluated-decorators = ["arc.slash_command", "arc.slash_subcommand"]
 
 [tool.pyrefly]

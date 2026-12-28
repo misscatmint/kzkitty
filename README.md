@@ -98,6 +98,16 @@ The bot ignores the release dates, the maps that ports are based on (for CS2
 maps too), and the other files, which list nonglobal, replaced, and deglobaled
 maps.
 
+To update these files from the global APIs, such as after a map release:
+
+```sh
+make syncmaps
+```
+
+This adds new CS:GO maps to `global.toml`, and moves maps that became global or
+no longer are. It doesn't change any other entries. Mappers of new maps have to
+be filled in by hand, along with why a map was deglobaled or what replaced it.
+
 `KZKITTY_REFRESH_DB_HOURS` can optionally be used to control how frequently
 the map cache is updated from the global APIs. The default is 24 hours.
 

@@ -23,4 +23,7 @@ test:
 livetest:
 	uv run pytest tests/live
 
-.PHONY: all clean check lint livetest test
+syncmaps:
+	uv run -m scripts.sync_maps
+
+.PHONY: all clean check lint livetest syncmaps test
