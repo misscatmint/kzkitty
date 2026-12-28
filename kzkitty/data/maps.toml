@@ -10104,6 +10104,10 @@ workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=877229367"
 mappers = [{name = "GOCCO", steamid64 = 76561198028609318}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1440445873"
 
+[nonglobal.kz_panda]
+mappers = [{name = "Panda", steamid64 = 76561198004491689}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=400818612"
+
 [nonglobal.kz_pandacastle]
 mappers = [{name = "GnargarN", steamid64 = 76561198009902429}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1260538479"
