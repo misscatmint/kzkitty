@@ -24,6 +24,11 @@ steamid64 = 76561198068278361
 aliases = ["geryuganshoop"]
 
 [[aliases]]
+name = "Chinny"
+steamid64 = 76561198082880577
+aliases = ["Lameskydiver"]
+
+[[aliases]]
 name = "Daniel_Lyness"
 aliases = ["XenoX"]
 
@@ -5645,7 +5650,7 @@ workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=407752167"
 released = 2018-01-09
 
 [maps.kz_symmetry]
-mappers = [{name = "Lameskydiver", steamid64 = 76561198082880577}]
+mappers = [{name = "Chinny", steamid64 = 76561198082880577}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2169425331"
 released = 2020-09-07
 
