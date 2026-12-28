@@ -57,6 +57,11 @@ name = "stz"
 steamid64 = 76561198261992780
 aliases = ["Steez"]
 
+[[aliases]]
+name = "tupo"
+steamid64 = 76561198175383698
+aliases = ["botsito"]
+
 [maps.bkz_apricity_v3]
 mappers = [
     {name = "Badges", steamid64 = 76561197983438223},
@@ -2007,6 +2012,11 @@ bonuses.2 = [{name = "talshemen", steamid64 = 76561198248643710}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2968616938"
 released = 2023-05-07
 
+[[maps.kz_dystopia_h.originals]]
+game = "CS:GO"
+name = "skz_dystopia"
+link = "https://steamcommunity.com/sharedfiles/filedetails/?id=2869289068"
+
 [maps.kz_dzy_beyond_v2]
 mappers = [{name = "DanZay", steamid64 = 76561197989817982}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=454227310"
@@ -3002,6 +3012,10 @@ mappers = [
 ]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2277557067"
 released = 2020-11-28
+
+[[maps.kz_kat_colorblind.originals]]
+game = "CS:GO"
+name = "kz_colorblind"
 
 [maps.kz_kays]
 mappers = [{name = "rov", steamid64 = 76561198132236283}]
@@ -4670,7 +4684,6 @@ mappers = [{name = "nykaN", steamid64 = 76561198014491259}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2260756501"
 released = 2020-11-28
 
-# "by botsito" in the map, maybe tupo
 [maps.kz_refurinfunflay]
 mappers = [{name = "tupo", steamid64 = 76561198175383698}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3467507089"
@@ -7604,6 +7617,7 @@ released = 2018-01-09
 # and the mappers of some are unknown.
 
 [nonglobal.bkz_7ds_greed]
+mappers = [{name = "iBUYFL0WER Birgit", steamid64 = 76561198078014747}]
 
 [nonglobal.bkz_absurd]
 mappers = [{name = "vesq_", steamid64 = 76561198067033036}]
@@ -7647,14 +7661,17 @@ mappers = [{name = "Samuel", steamid64 = 76561198191875674}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1804202074"
 
 [nonglobal.kz_7ds_gluttony]
+mappers = [{name = "iBUYFL0WER Birgit", steamid64 = 76561198078014747}]
 
 [[nonglobal.kz_7ds_gluttony.originals]]
 game = "CS:GO"
 name = "kz_gluttony"
 
 [nonglobal.kz_7ds_lust]
+mappers = [{name = "iBUYFL0WER Birgit", steamid64 = 76561198078014747}]
 
 [nonglobal.kz_7ds_sloth]
+mappers = [{name = "iBUYFL0WER Birgit", steamid64 = 76561198078014747}]
 
 [nonglobal.kz_abridged]
 mappers = [{name = "Tealkine", steamid64 = 76561198057466008}]
@@ -7734,6 +7751,12 @@ workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2309047651"
 [nonglobal.kz_bhop_eazy]
 
 [nonglobal.kz_bhop_m4dara]
+mappers = [{name = "M4dara"}]
+
+[[nonglobal.kz_bhop_m4dara.originals]]
+game = "CS:S"
+name = "kz_bhop_m4dara"
+link = "https://gamebanana.com/mods/126474"
 
 [nonglobal.kz_bhop_peaceful]
 mappers = [
@@ -7742,6 +7765,12 @@ mappers = [
 ]
 
 [nonglobal.kz_bhop_strafe_reborn]
+mappers = [{name = "M4dara"}]
+
+[[nonglobal.kz_bhop_strafe_reborn.originals]]
+game = "CS:S"
+name = "kz_bhop_strafe_reborn"
+link = "https://gamebanana.com/mods/126491"
 
 [nonglobal.kz_blacknwhite]
 mappers = [{name = "Gull", steamid64 = 76561198137589262}]
@@ -8279,6 +8308,12 @@ workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2303500915"
 [nonglobal.kz_jr_slidecloud]
 
 [nonglobal.kz_jumprun]
+mappers = [{name = "kayne"}]
+
+[[nonglobal.kz_jumprun.originals]]
+game = "CS:S"
+name = "kz_jumprun"
+link = "https://gamebanana.com/mods/123644"
 
 [nonglobal.kz_jumpspace_easy]
 mappers = [{name = "DannyE", steamid64 = 76561198178232629}]
@@ -8294,6 +8329,7 @@ workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=637307894"
 [nonglobal.kz_kiwi_final]
 
 [nonglobal.kz_kiwivoid]
+mappers = [{name = "Kiwi", steamid64 = 76561198077353609}]
 
 [nonglobal.kz_ksh_powder_beta]
 
@@ -8338,6 +8374,7 @@ mappers = [{name = "leto", steamid64 = 76561198133582718}]
 mappers = [{name = "nutsdoodle", steamid64 = 76561198150143219}]
 
 [nonglobal.kz_literally_the_best_map_ever]
+mappers = [{name = "GameChaos", steamid64 = 76561198165203332}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2353528126"
 
 [nonglobal.kz_lob_boredom]
@@ -8436,6 +8473,7 @@ mappers = [{name = "Rosquilla Guy", steamid64 = 76561198102575797}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=621946374"
 
 [nonglobal.kz_neoplasie]
+mappers = [{name = "jens", steamid64 = 76561198110357840}]
 
 [nonglobal.kz_nerdneck]
 mappers = [{name = "rov", steamid64 = 76561198132236283}]
@@ -8637,6 +8675,7 @@ workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2260767450"
 mappers = [{name = "jord", steamid64 = 76561198066952826}]
 
 [nonglobal.kz_sanjo]
+mappers = [{name = "nykaN", steamid64 = 76561198014491259}]
 
 [nonglobal.kz_sc_combo]
 mappers = [{name = "Hoshimiya_Eiji", steamid64 = 76561198162325464}]
@@ -8900,6 +8939,7 @@ name = "kz_bhop_strafe_comjump2_v2"
 link = "https://gamebanana.com/mods/126490"
 
 [nonglobal.kzpro_falldamage]
+mappers = [{name = "Nooral", steamid64 = 76561197965541518}]
 
 [nonglobal.vnl_chocolate_cat]
 mappers = [{name = "Schrødna", steamid64 = 76561198067192262}]
