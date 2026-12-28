@@ -4742,3 +4742,567 @@ workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1939578036"
 [maps.xc_umbrella_global]
 mappers = [{name = "ProAqua", steamid64 = 76561198051496034}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=419054050"
+
+# Maps that were taken off the global API and not replaced. Some of their
+# mappers are unknown.
+
+[deglobaled.bkz_cakewalk]
+
+[deglobaled.bkz_sahara]
+mappers = [{name = "easy bot"}]
+
+[deglobaled.kz_11342]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1155205561"
+
+[deglobaled.kz_agility_v2_fix]
+
+[deglobaled.kz_alt_cargo]
+
+[deglobaled.kz_angina_x]
+
+[deglobaled.kz_antiquity]
+mappers = [
+    {name = "JustErroR^"},
+    {name = "GameChaos", steamid64 = 76561198165203332},
+]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2275579584"
+
+[deglobaled.kz_betapmaps]
+mappers = [{name = "ρ", steamid64 = 76561198002830622}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2325269071"
+
+[deglobaled.kz_bhop_monsterjam]
+
+[deglobaled.kz_byrem]
+mappers = [{name = "Rem", steamid64 = 76561198072336874}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2327576026"
+
+[deglobaled.kz_checkmate]
+
+[deglobaled.kz_combobreaker]
+
+[deglobaled.kz_conifer]
+
+[deglobaled.kz_custos]
+mappers = [{name = "xq", steamid64 = 76561198094382485}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2505812866"
+
+[deglobaled.kz_dyd_ladderjumps]
+mappers = [
+    {name = "dydka", steamid64 = 76561198010747369},
+    {name = "GameChaos", steamid64 = 76561198165203332},
+]
+
+[deglobaled.kz_farm_v2]
+
+[deglobaled.kz_fly_lovers]
+mappers = [
+    {name = "deppy"},
+    {name = "persona", steamid64 = 76561198143205331},
+]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2012561467"
+
+[deglobaled.kz_grate]
+
+[deglobaled.kz_grey]
+
+[deglobaled.kz_headbongo]
+mappers = [{name = "Kiwijord", steamid64 = 76561198107801800}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2538857356"
+
+[deglobaled.kz_high_socks]
+mappers = [
+    {name = "Samuel", steamid64 = 76561198191875674},
+    {name = "GameChaos", steamid64 = 76561198165203332},
+]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1984921434"
+
+[deglobaled.kz_htc_purgatory]
+
+[deglobaled.kz_kingsbay_v2]
+
+[deglobaled.kz_kzro_hardvalley]
+mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2215405289"
+
+[deglobaled.kz_luonto]
+
+[deglobaled.kz_marblewalls_fixed]
+
+[deglobaled.kz_northkorean_censorship]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2382813554"
+original = "https://steamcommunity.com/sharedfiles/filedetails/?id=2369705405"
+
+[deglobaled.kz_pamehcilc]
+
+[deglobaled.kz_piranha]
+
+[deglobaled.kz_slide_isnt_kz_f]
+mappers = [{name = "kARKo", steamid64 = 76561198846255522}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2425170637"
+
+[deglobaled.kz_slide_rawr_xdeee]
+mappers = [{name = "dima", steamid64 = 76561198198062889}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2190416060"
+
+[deglobaled.kz_snowcastle_sp]
+
+[deglobaled.kz_snowtrain_fix]
+
+[deglobaled.kz_solace]
+
+[deglobaled.kz_spores_go]
+mappers = [{name = "G O A", steamid64 = 76561197990887735}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=418447771"
+
+[deglobaled.kz_sxb_misato]
+
+[deglobaled.kz_talmaniac]
+mappers = [{name = "AREDONE", steamid64 = 76561198082306844}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=875664112"
+
+[deglobaled.kz_thps4_london]
+mappers = [{name = "Syuks", steamid64 = 76561198267993933}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2780549254"
+
+[deglobaled.kz_timo]
+mappers = [{name = "noko", steamid64 = 76561198013202660}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2446642785"
+
+[deglobaled.kz_tmnf_e05]
+
+[deglobaled.kz_village]
+
+[deglobaled.kz_visralzxc_]
+mappers = [{name = "downeel", steamid64 = 76561198160259346}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2593394349"
+
+[deglobaled.kz_xmas2022]
+
+[deglobaled.kz_yoink]
+mappers = [{name = "bainz", steamid64 = 76561198183817078}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1308906365"
+
+[deglobaled.skz_malaka]
+mappers = [{name = "GameChaos", steamid64 = 76561198165203332}]
+
+# Maps that were replaced on the global API, mostly by fixed versions, and
+# whether their times were moved to the new map (left out if unknown). Moved
+# times are from map release announcements.
+
+[replaced.bkz_apricity_v2_gfix]
+by = "bkz_apricity_v3"
+times_moved = true
+
+[replaced.bkz_synergy_ez]
+by = "kz_synergy_ez"
+times_moved = true
+
+[replaced.bkz_synergy_x]
+by = "kz_synergy_x"
+times_moved = true
+
+[replaced.kz_adventure]
+by = "kz_adventure_v2"
+times_moved = true
+
+[replaced.kz_alectasis]
+by = "kz_atelectasis_sct"
+times_moved = true
+
+[replaced.kz_alleviate]
+by = "kz_acores"
+times_moved = false
+
+[replaced.kz_ambition]
+by = "kz_ambition_fix"
+times_moved = false
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1765997996"
+
+[replaced.kz_atlantis_od]
+by = "kz_atlantis_od3"
+times_moved = false
+
+[replaced.kz_autumn_valley]
+by = "kz_autumn_valley_fix"
+
+[replaced.kz_babycat]
+by = "kz_babycat_fix"
+times_moved = true
+
+[replaced.kz_bananaysoda]
+by = "kz_bananaysoda_v2"
+times_moved = true
+
+[replaced.kz_bananaysoda_fix]
+by = "kz_bananaysoda_v2"
+times_moved = true
+
+[replaced.kz_beyond]
+by = "kz_beyond_fix"
+times_moved = true
+
+[replaced.kz_beyond_fix]
+by = "kz_beyond_v3"
+times_moved = false
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2589204328"
+
+[replaced.kz_bhop_badg3s]
+by = "kz_bhop_badges3"
+times_moved = true
+
+[replaced.kz_bhop_composure]
+by = "kz_bhop_composure_f"
+times_moved = true
+
+[replaced.kz_bhop_forchi]
+by = "kz_forchi"
+times_moved = true
+
+# Probably, going by the names and dates
+[replaced.kz_bhop_ice_od]
+by = "kz_nix_od"
+times_moved = false
+
+[replaced.kz_bhop_mosaic_od]
+by = "kz_bhop_mosaic_od2"
+
+[replaced.kz_bir_dont]
+by = "kz_bir_dont_fix"
+
+[replaced.kz_birrita]
+by = "kz_birrita_fix"
+times_moved = false
+
+[replaced.kz_bluu]
+by = "kz_bluuu"
+times_moved = true
+
+[replaced.kz_cabin]
+by = "kz_cabin_fix"
+times_moved = true
+
+[replaced.kz_cascade_v3]
+by = "kz_cascade_v4"
+times_moved = false
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=638212929"
+
+[replaced.kz_castle_hops]
+by = "kz_castlehops_v3"
+times_moved = true
+
+[replaced.kz_castlehops_v2]
+by = "kz_castlehops_v3"
+times_moved = true
+
+[replaced.kz_cg_lighthops_go]
+by = "kz_cg_lighthops"
+times_moved = true
+
+[replaced.kz_cheetos]
+by = "kz_cheetos_fix"
+times_moved = true
+
+[replaced.kz_choka]
+by = "kz_choka_fix"
+times_moved = true
+
+[replaced.kz_cliffjump]
+by = "xc_cliffjump_fix"
+times_moved = true
+
+[replaced.kz_coastline_gl]
+by = "kz_coastline_fix"
+times_moved = true
+
+[replaced.kz_correguachin_final]
+by = "kz_correguachin_reisido"
+times_moved = true
+
+[replaced.kz_cyberspace_fix]
+by = "kz_cybersand"
+times_moved = true
+
+[replaced.kz_d_decompile_d]
+by = "kz_d_decompile"
+# Announced as transferred, but the API still has them under the old map.
+times_moved = false
+
+[replaced.kz_dabitu]
+by = "kz_dabitu_fix2"
+times_moved = true
+
+[replaced.kz_dabitu_fix]
+by = "kz_dabitu_fix2"
+times_moved = true
+
+[replaced.kz_dam]
+by = "kz_dam_fix"
+times_moved = true
+
+[replaced.kz_diryavi_cotow]
+by = "kz_diryaviy_cotow"
+times_moved = false
+
+[replaced.kz_drunks_mental_patch_v2]
+by = "kz_drunkards"
+times_moved = true
+
+[replaced.kz_exemplum]
+by = "kz_exemplum_fix"
+times_moved = true
+
+[replaced.kz_farm]
+by = "kz_farm_v2"
+times_moved = true
+
+[replaced.kz_fas2map]
+by = "kz_fast2map"
+times_moved = false
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1699101066"
+
+[replaced.kz_fastcombowombo]
+by = "kz_fastcombowombo_v2"
+times_moved = true
+
+[replaced.kz_func_detail]
+by = "kz_func_detail_v2"
+times_moved = true
+
+[replaced.kz_genesis_go2]
+by = "kz_genesis"
+times_moved = false
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=491406427"
+
+[replaced.kz_gfy_c0mb0king]
+by = "kz_comboking7k"
+times_moved = true
+
+[replaced.kz_gfy_fortroca_finallll]
+by = "kz_gfy_fortroca"
+times_moved = true
+
+[replaced.kz_gfy_limit]
+by = "kz_gfy_limit_sct2"
+times_moved = true
+
+[replaced.kz_gus]
+by = "kz_gus_sct2"
+times_moved = true
+
+[replaced.kz_halicarnassus]
+by = "kz_halicarnassus_fs"
+times_moved = true
+
+[replaced.kz_hightech]
+by = "kz_hitech"
+times_moved = true
+
+[replaced.kz_hoist]
+by = "kz_hoist_fix"
+times_moved = true
+
+[replaced.kz_how2slide]
+by = "kz_how2slide_fix"
+times_moved = true
+
+[replaced.kz_ice_od]
+by = "kz_nix_od"
+times_moved = true
+
+[replaced.kz_kohzesucks]
+by = "kz_kohze_sucks"
+times_moved = true
+
+[replaced.kz_kzra_shortclimb]
+by = "kz_kzra_shortclimb_v2"
+times_moved = true
+
+[replaced.kz_kzro_brickstgrass]
+by = "kz_kzro_brickstgrass_v2"
+times_moved = true
+
+[replaced.kz_kzro_cavernste]
+by = "kz_kzro_cavernste_v2"
+times_moved = false
+
+[replaced.kz_laddermayhem]
+by = "kz_laddermayhem_fix"
+
+[replaced.kz_lost_marketplace_v1]
+by = "kz_lost_marketplace_gfix"
+
+[replaced.kz_matilda_v2]
+by = "kz_matilda_np"
+
+[replaced.kz_minimountain]
+by = "kz_minimountain_f"
+times_moved = true
+
+[replaced.kz_moon]
+by = "kz_moon_fix"
+times_moved = true
+
+[replaced.kz_mushrruption]
+by = "kz_mushrruption_v8"
+times_moved = true
+
+[replaced.kz_nature_csgo]
+by = "kz_nature_remaster"
+times_moved = true
+
+[replaced.kz_natureblock]
+by = "kz_natureblock_sct"
+times_moved = true
+
+[replaced.kz_natureblock_go]
+by = "kz_natureblock_scte"
+times_moved = true
+
+[replaced.kz_natureblock_sct]
+by = "kz_natureblock_scte"
+times_moved = true
+
+[replaced.kz_nightfall_fixed]
+by = "kz_nightfall"
+times_moved = true
+
+[replaced.kz_overencumbered]
+by = "kz_overencumbered_fix"
+times_moved = false
+
+[replaced.kz_perplexity]
+by = "kz_perplexity_v2"
+times_moved = true
+
+[replaced.kz_pharos]
+by = "kz_pharos_fix"
+times_moved = true
+
+[replaced.kz_portal]
+by = "kz_portal_fix"
+times_moved = true
+
+[replaced.kz_procrastination]
+by = "kz_procrastination_f"
+times_moved = true
+
+[replaced.kz_psychosomatic_exhaustion]
+by = "kz_psychosomatic"
+times_moved = true
+
+[replaced.kz_rompenutrias]
+by = "kz_rompenutrias_asheglado"
+times_moved = true
+
+[replaced.kz_sc_collapse]
+by = "kz_sc_collapsed"
+
+# GameChaos asked for this version to be removed, so nykaN rereleased the
+# original.
+[replaced.kz_shark_gc]
+by = "kz_shark"
+times_moved = true
+
+[replaced.kz_silk]
+by = "kz_silk_e"
+times_moved = false
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2888115331"
+
+[replaced.kz_simple]
+by = "kz_simple_sp"
+times_moved = true
+
+[replaced.kz_slide_isnt_kz]
+by = "kz_slide_isnt_kz_f"
+times_moved = false
+
+[replaced.kz_slide_rov_od]
+by = "kz_slide_rovod"
+times_moved = true
+
+[replaced.kz_slide_rov_od_fix]
+by = "kz_slide_rovod"
+times_moved = true
+
+[replaced.kz_slide_rov_od_fix_final_v2]
+by = "kz_slide_rovod"
+times_moved = true
+
+[replaced.kz_slidemap]
+by = "kz_slidemap_fix"
+times_moved = true
+
+[replaced.kz_slidemap_ez]
+by = "kz_slidemap_fix"
+times_moved = true
+
+[replaced.kz_slidemap_ez_v2_rmk_final]
+by = "kz_slidemap_fix"
+times_moved = true
+
+[replaced.kz_sp1_bloodyljs]
+by = "kz_sp1_bloodyljs_v2"
+times_moved = true
+
+[replaced.kz_splopkopsc_frickricky_v2]
+by = "kz_splopkopsc_loverick"
+times_moved = true
+
+[replaced.kz_splopkopsc_loverick_extreme]
+by = "kz_splopkopsc_loverick"
+times_moved = true
+
+[replaced.kz_sunset_od]
+by = "kz_twilight_od"
+times_moved = true
+
+[replaced.kz_toughluck_v2]
+by = "kz_toughluck_fix"
+
+[replaced.kz_trazodon]
+by = "kz_trazodon_fix"
+times_moved = true
+
+[replaced.kz_variety_100tick_overhaul]
+by = "kz_variety_fix"
+times_moved = true
+
+[replaced.kz_wafflehouse_ez]
+by = "kz_wafflehouse_easy"
+times_moved = true
+
+[replaced.kz_wafflehouse_h]
+by = "kz_wafflehouse_hard"
+times_moved = true
+
+[replaced.kz_zoomer]
+by = "kz_zoomer_fix"
+times_moved = true
+
+[replaced.skz_makalaka]
+by = "skz_malaka"
+times_moved = false
+
+[replaced.skz_odious]
+by = "skz_odious_v2"
+times_moved = true
+
+[replaced.vnl_sewage]
+by = "vnl_sewers"
+# Announced as transferred, but the API still has them under the old map.
+times_moved = false
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2269740502"
+
+[replaced.vnl_sewerage]
+by = "vnl_sewer"
+times_moved = false
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3378509952"
+
+[replaced.vnl_sewers]
+by = "vnl_sewerage"
+times_moved = false
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2860451443"
+
+[replaced.vnl_sewers_depricated]
+by = "vnl_sewers"
