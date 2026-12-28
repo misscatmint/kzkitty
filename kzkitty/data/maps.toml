@@ -1017,6 +1017,11 @@ mappers = [
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=519457034"
 released = 2018-01-09
 
+[[maps.kz_bhop_watertemple.originals]]
+game = "CS 1.6"
+name = "kzsca_watertemple"
+link = "https://kreedz.com/record/kzsca_watertemple"
+
 [maps.kz_bhop_zenith]
 mappers = [
     {name = "Zorb", steamid64 = 76561198144259350},
@@ -3315,6 +3320,11 @@ mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2429392401"
 released = 2021-05-03
 
+[[maps.kz_kzro_2boxes1room.originals]]
+game = "CS 1.6"
+name = "kzra_2boxes1room"
+link = "https://kz-rush.ru/en/maps/cs16/kzra_2boxes1room"
+
 [maps.kz_kzro_basalt]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2435018302"
@@ -3364,6 +3374,11 @@ released = 2021-08-05
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2502861980"
 released = 2021-08-05
+
+[[maps.kz_kzro_chairs.originals]]
+game = "CS 1.6"
+name = "sp1_chairs"
+link = "https://kz-rush.ru/en/maps/cs16/sp1_chairs"
 
 [maps.kz_kzro_cryscosrun]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
@@ -3514,6 +3529,11 @@ released = 2021-08-05
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2239093087"
 released = 2020-11-28
+
+[[maps.kz_kzro_slidesmear.originals]]
+game = "CS 1.6"
+name = "kzro_slidesmear"
+link = "https://kz-rush.ru/en/maps/cs16/kzro_slidesmear"
 
 [maps.kz_kzro_smallcanyon]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
@@ -5265,6 +5285,11 @@ mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2428204565"
 released = 2021-05-03
 
+[[maps.kz_sp1_kyuubisroom.originals]]
+game = "CS 1.6"
+name = "sp1_kyuubisroom"
+link = "https://kz-rush.ru/en/maps/cs16/sp1_kyuubisroom"
+
 [maps.kz_sp1_parallelblocks]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2674208497"
@@ -6291,6 +6316,11 @@ mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2209883717"
 released = 2020-09-07
 
+[[maps.vnl_whiterun.originals]]
+game = "CS 1.6"
+name = "kzra_whiterun"
+link = "https://kz-rush.ru/en/maps/cs16/kzra_whiterun"
+
 [maps.xc_alt_nephilim]
 mappers = [
     {name = "G O A", steamid64 = 76561197990887735},
@@ -6558,8 +6588,8 @@ released = 2020-02-11
 
 [[deglobaled.kz_dyd_ladderjumps.originals]]
 game = "CS 1.6"
-name = "dyd_ladderjumps_h"
-link = "https://kz-endo.com/map.html?m=dyd_ladderjumps_h"
+name = "dyd_ladderjumps"
+link = "https://kz-rush.ru/en/maps/cs16/dyd_ladderjumps"
 
 [deglobaled.kz_farm_v2]
 reason = "Mapper's request"
@@ -7757,6 +7787,14 @@ workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3767757448"
 [[cs2.kz_sc_ruins.originals]]
 game = "CS:GO"
 name = "kz_sc_ruins"
+
+[cs2.kz_slide_dydanhomon2]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3801640043"
+
+[[cs2.kz_slide_dydanhomon2.originals]]
+game = "CS 1.6"
+name = "slide_dyd_dydanhomon2"
+link = "https://kz-rush.ru/en/maps/cs16/slide_dyd_dydanhomon2"
 
 [cs2.kz_slide_rov_od]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3830131528"
