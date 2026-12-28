@@ -358,6 +358,11 @@ mappers = [{name = "Ivansky", steamid64 = 76561198057742312}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1102436466"
 released = 2018-01-09
 
+[[maps.kz_4u_nature.originals]]
+game = "CS 1.6"
+name = "4u_nature"
+link = "https://kz-endo.com/map.html?m=4u_nature"
+
 [maps.kz_7in1]
 mappers = [
     {name = "Woozie"},
@@ -2655,6 +2660,11 @@ mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2437175873"
 released = 2021-06-05
 
+[[maps.kz_hb_anduu.originals]]
+game = "CS 1.6"
+name = "hb_Anduuu"
+link = "https://kz-endo.com/map.html?m=hb_Anduuu"
+
 [maps.kz_hb_bacon]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2448450290"
@@ -3175,6 +3185,11 @@ mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2425366753"
 released = 2021-05-03
 
+[[maps.kz_kzra_greycliff.originals]]
+game = "CS 1.6"
+name = "kzra_greycliff"
+link = "https://kz-endo.com/map.html?m=kzra_greycliff"
+
 [maps.kz_kzra_hohum]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1877338856"
@@ -3189,6 +3204,11 @@ released = 2019-09-19
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2105252723"
 released = 2020-07-05
+
+[[maps.kz_kzra_oddland.originals]]
+game = "CS 1.6"
+name = "kzra_oddland"
+link = "https://kz-endo.com/map.html?m=kzra_oddland"
 
 [maps.kz_kzra_rockloy]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
@@ -3240,15 +3260,30 @@ mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2429389657"
 released = 2021-05-03
 
+[[maps.kz_kzra_stonebhop.originals]]
+game = "CS 1.6"
+name = "kzra_stonebhop"
+link = "https://kz-endo.com/map.html?m=kzra_stonebhop"
+
 [maps.kz_kzra_stoneishbhop]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2207370784"
 released = 2020-10-03
 
+[[maps.kz_kzra_stoneishbhop.originals]]
+game = "CS 1.6"
+name = "kzra_stoneishbhop"
+link = "https://kz-endo.com/map.html?m=kzra_stoneishbhop"
+
 [maps.kz_kzra_suhu]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2518327302"
 released = 2021-08-05
+
+[[maps.kz_kzra_suhu.originals]]
+game = "CS 1.6"
+name = "kzra_suhubhop"
+link = "https://kz-endo.com/map.html?m=kzra_suhubhop"
 
 [maps.kz_kzra_undercastle]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
@@ -3285,15 +3320,30 @@ mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2392049508"
 released = 2021-05-03
 
+[[maps.kz_kzro_beknowater.originals]]
+game = "CS 1.6"
+name = "kzra_bekwater"
+link = "https://kz-endo.com/map.html?m=kzra_bekwater"
+
 [maps.kz_kzro_brickstgrass_v2]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2235348857"
 released = 2020-10-03
 
+[[maps.kz_kzro_brickstgrass_v2.originals]]
+game = "CS 1.6"
+name = "kzro_brickstgrass"
+link = "https://kz-endo.com/map.html?m=kzro_brickstgrass"
+
 [maps.kz_kzro_bronea]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2237646194"
 released = 2020-10-30
+
+[[maps.kz_kzro_bronea.originals]]
+game = "CS 1.6"
+name = "kzro_bronea"
+link = "https://kz-endo.com/map.html?m=kzro_bronea"
 
 [maps.kz_kzro_cavehole]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
@@ -3385,6 +3435,11 @@ mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2430477071"
 released = 2021-05-03
 
+[[maps.kz_kzro_jaashs.originals]]
+game = "CS 1.6"
+name = "kzro_jaashsbhop"
+link = "https://kz-endo.com/map.html?m=kzro_jaashsbhop"
+
 [maps.kz_kzro_justgrab]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2673087210"
@@ -3394,6 +3449,11 @@ released = 2022-02-16
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2118958853"
 released = 2020-07-05
+
+[[maps.kz_kzro_mountainbhop.originals]]
+game = "CS 1.6"
+name = "kzro_mountainbhop"
+link = "https://kz-endo.com/map.html?m=kzro_mountainbhop"
 
 [maps.kz_kzro_mountainhaya]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
@@ -3438,6 +3498,7 @@ released = 2021-08-05
 [[maps.kz_kzro_shima_v2.originals]]
 game = "CS 1.6"
 name = "kzro_island"
+link = "https://kreedz.com/record/kzro_island"
 
 [maps.kz_kzro_skyrocks]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
@@ -3454,6 +3515,11 @@ mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2425559523"
 released = 2021-05-03
 
+[[maps.kz_kzro_smallcanyon.originals]]
+game = "CS 1.6"
+name = "kzra_smallcanyon"
+link = "https://kz-endo.com/map.html?m=kzra_smallcanyon"
+
 [maps.kz_kzro_speedcavescape]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2436521771"
@@ -3468,6 +3534,11 @@ link = "https://kreedz.com/record/kzro_speedcavescape"
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2222540470"
 released = 2020-10-03
+
+[[maps.kz_kzro_sunmountainset.originals]]
+game = "CS 1.6"
+name = "kzro_sunmountainset"
+link = "https://kz-endo.com/map.html?m=kzro_sunmountainset"
 
 [maps.kz_kzro_syotiles]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
@@ -4892,6 +4963,7 @@ released = 2019-01-18
 [[maps.kz_slide_dydanhomon.originals]]
 game = "CS 1.6"
 name = "slide_dyd_dydanhomon"
+link = "https://kz-endo.com/map.html?m=slide_dyd_dydanhomon"
 
 [maps.kz_slide_era]
 mappers = [{name = "leto", steamid64 = 76561198133582718}]
@@ -4944,6 +5016,7 @@ released = 2019-11-23
 [[maps.kz_slide_purple_x.originals]]
 game = "CS 1.6"
 name = "slide_purple_x"
+link = "https://kz-endo.com/map.html?m=slide_purple_x"
 
 [maps.kz_slide_red]
 mappers = [{name = "vlm", steamid64 = 76561198132761269}]
@@ -4969,6 +5042,7 @@ released = 2018-11-28
 [[maps.kz_slide_svn_extreme.originals]]
 game = "CS 1.6"
 name = "slide_svn_extreme"
+link = "https://kz-endo.com/map.html?m=slide_svn_extreme"
 
 [maps.kz_slide_svn_temple]
 mappers = [
@@ -4981,6 +5055,7 @@ released = 2019-11-23
 [[maps.kz_slide_svn_temple.originals]]
 game = "CS 1.6"
 name = "kz-endo_slide_svn_temple"
+link = "https://kz-endo.com/map.html?m=kz-endo_slide_svn_temple"
 
 [maps.kz_slide_vaahtera]
 mappers = [{name = "Tatska", steamid64 = 76561198433558585}]
@@ -6472,6 +6547,11 @@ mappers = [
 ]
 reason = "Mapper's request"
 released = 2020-02-11
+
+[[deglobaled.kz_dyd_ladderjumps.originals]]
+game = "CS 1.6"
+name = "dyd_ladderjumps_h"
+link = "https://kz-endo.com/map.html?m=dyd_ladderjumps_h"
 
 [deglobaled.kz_farm_v2]
 reason = "Mapper's request"
