@@ -20,7 +20,7 @@ from kzkitty.api.kz._base import (API, APICourse, APIDataError, APIError,
                                   ShallowRecord, mappers_of)
 from kzkitty.models import Game, Map, Mapper, Mode, Type
 
-_MAPPERS = Path(__file__).parents[2] / 'data' / 'mappers.toml'
+_MAPS = Path(__file__).parents[2] / 'data' / 'maps.toml'
 
 _logger = logging.getLogger('kzkitty.api.kz.csgo')
 
@@ -148,7 +148,7 @@ def _to_map(api_map: _APIMap, vnl_tiers: tuple[int | None, int | None],
 @cache
 def _load_mappers() -> _MapperList:
     """Load the mappers of each map, which the API doesn't have"""
-    return _MapperList.model_validate(tomllib.loads(_MAPPERS.read_text()))
+    return _MapperList.model_validate(tomllib.loads(_MAPS.read_text()))
 
 def get_mapper_aliases() -> dict[int | str, list[str]]:
     """Get the other names that mappers have used, by Steam ID, or else by

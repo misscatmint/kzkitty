@@ -1,6 +1,8 @@
-# Who made each CS:GO map, with the main mapper first.
+# CS:GO maps and who made them, with the main mapper first.
 #
-# Bonuses are only listed, by number, if someone else made them.
+# Bonuses are only listed, by number, if someone else made them. Workshop links
+# are left out if the page is gone, and original links to the map in another
+# game or version that this one is based on.
 
 # Other names that mappers have gone by
 
@@ -43,66 +45,82 @@ mappers = [
     {name = "Badges", steamid64 = 76561197983438223},
     {name = "Zach47", steamid64 = 76561197983014207},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1986459033"
 
 [maps.bkz_blackrockshooter_vzp]
 mappers = [{name = "Reborn", steamid64 = 76561197992700411}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=491358151"
 
 [maps.bkz_bonus_z1]
 mappers = [{name = "zPrince", steamid64 = 76561198047032125}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=509297499"
 
 [maps.bkz_canadaszn]
 mappers = [{name = "leto", steamid64 = 76561198133582718}]
 
 [maps.bkz_cauz_final]
 mappers = [{name = "Cau", steamid64 = 76561198041208499}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=535665232"
 
 [maps.bkz_cauz_short]
 mappers = [{name = "Cau", steamid64 = 76561198041208499}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=535645053"
 
 [maps.bkz_caves_go]
 mappers = [
     {name = "pAtq", steamid64 = 76561197997468889},
     {name = "fl0w", steamid64 = 76561197991750093},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=395902107"
 
 [maps.bkz_cg_coldbhop]
 mappers = [
     {name = "DaMp", steamid64 = 76561197966962616},
     {name = "OldHead", steamid64 = 76561198009989298},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=346170878"
 
 [maps.bkz_chillhop_go]
 mappers = [
     {name = "FoF", steamid64 = 76561197991832101},
     {name = "DropInMilk", steamid64 = 76561198033385282},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=418435525"
 
 [maps.bkz_dontstop]
 mappers = [{name = "Blixx", steamid64 = 76561198017413484}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=449657758"
 
 [maps.bkz_dydhop]
 mappers = [{name = "dydka", steamid64 = 76561198010747369}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=784515943"
 
 [maps.bkz_evanstep]
 mappers = [{name = "Evanstep", steamid64 = 76561198067339661}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=842652467"
 
 [maps.bkz_fapzor]
 mappers = [{name = "ρ", steamid64 = 76561198002830622}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1304605829"
+original = "https://gamebanana.com/mods/124993"
 
 [maps.bkz_fear4]
 mappers = [{name = "Gull", steamid64 = 76561198137589262}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1251914494"
 
 [maps.bkz_goldbhop_csgo]
 mappers = [
     {name = "Sprite", steamid64 = 76561197996878728},
     {name = "fl0w", steamid64 = 76561197991750093},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=245286254"
 
 [maps.bkz_goldbhop_v2go]
 mappers = [
     {name = "Sprite", steamid64 = 76561197996878728},
     {name = "OldHead", steamid64 = 76561198009989298},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=343824673"
 
 [maps.bkz_greed]
 mappers = [
@@ -115,54 +133,67 @@ mappers = [
     {name = "Kore"},
     {name = "Rainbow", steamid64 = 76561197963066386},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=688361403"
 
 [maps.bkz_impulse]
 mappers = [
     {name = "Chichin", steamid64 = 76561197991555455},
     {name = "DropInMilk", steamid64 = 76561198033385282},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=418436480"
 
 [maps.bkz_iota_v3]
 mappers = [{name = "_max", steamid64 = 76561198083065598}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1734579951"
 
 [maps.bkz_itz_h25l]
 mappers = [{name = "iTz", steamid64 = 76561198104765796}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2076525905"
 
 [maps.bkz_kartrider]
 mappers = [
     {name = "CD"},
     {name = "Reeed", steamid64 = 76561199067702427},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2855774377"
 
 [maps.bkz_levite_v2]
 mappers = [
     {name = "Levite", steamid64 = 76561198031166668},
     {name = "Zach47", steamid64 = 76561197983014207},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1667950111"
 
 [maps.bkz_lewlysex]
 mappers = [{name = "Samuel", steamid64 = 76561198191875674}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1904095585"
 
 [maps.bkz_measure]
 mappers = [{name = "Extremerz", steamid64 = 76561197965479288}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=366676751"
 
 [maps.bkz_measure2_b03]
 mappers = [{name = "Extremerz", steamid64 = 76561197965479288}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=498288711"
 
 [maps.bkz_nocturns_blue_gfix]
 mappers = [{name = "Levite", steamid64 = 76561198031166668}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1939575460"
 
 [maps.bkz_pogo]
 mappers = [{name = "xq", steamid64 = 76561198094382485}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2505796622"
 
 [maps.bkz_underground_crypt_v3]
 mappers = [
     {name = "Yaznee"},
     {name = "fl0w", steamid64 = 76561197991750093},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=491359928"
 
 [maps.bkz_uninspired_trash]
 mappers = [{name = "Felicienne"}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=406053096"
 
 [maps.bkz_volcanohop]
 mappers = [
@@ -170,6 +201,7 @@ mappers = [
     {name = "Blind", steamid64 = 76561198148285339},
     {name = "geryuganshoop", steamid64 = 76561198068278361},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=868101976"
 
 [maps.bkz_zephyr_v2]
 mappers = [
@@ -182,6 +214,7 @@ mappers = [
     {name = "geryuganshoop", steamid64 = 76561198068278361},
     {name = "persona", steamid64 = 76561198143205331},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1333248573"
 
 [maps.kz_16pillars]
 mappers = [
@@ -191,27 +224,33 @@ mappers = [
 
 [maps.kz_21loop_final_fix]
 mappers = [{name = "Gemayue", steamid64 = 76561198019909186}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=431789622"
 
 [maps.kz_2fast]
 mappers = [{name = "Gull", steamid64 = 76561198137589262}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=636149777"
 
 [maps.kz_2seasons_spring_final]
 mappers = [
     {name = "Gemayue", steamid64 = 76561198019909186},
     {name = "Lillen", steamid64 = 76561198077858937},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1242447001"
 
 [maps.kz_2seasons_winter_final]
 mappers = [
     {name = "Gemayue", steamid64 = 76561198019909186},
     {name = "Lillen", steamid64 = 76561198077858937},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=793414645"
 
 [maps.kz_420b]
 mappers = [{name = "Gull", steamid64 = 76561198137589262}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=527350529"
 
 [maps.kz_4u_nature]
 mappers = [{name = "Ivansky", steamid64 = 76561198057742312}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1102436466"
 
 [maps.kz_7in1]
 mappers = [
@@ -219,6 +258,7 @@ mappers = [
     {name = "SinFuL", steamid64 = 76561197970838363},
     {name = "Zach47", steamid64 = 76561197983014207},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1667950835"
 
 [maps.kz_8b1_brickngrass]
 mappers = [
@@ -229,24 +269,30 @@ mappers = [
 
 [maps.kz_aaaa]
 mappers = [{name = "Tatska", steamid64 = 76561198433558585}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1934946150"
 
 [maps.kz_abandoned]
 mappers = [{name = "Lillen", steamid64 = 76561198077858937}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1581715482"
 
 [maps.kz_abstruse_od2]
 mappers = [{name = "Overdose", steamid64 = 76561198142809343}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=841710228"
 
 [maps.kz_acores]
 mappers = [{name = "Reeed", steamid64 = 76561199067702427}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2860249917"
 
 [maps.kz_adeline]
 mappers = [
     {name = "milkR1ce", steamid64 = 76561198122623232},
     {name = "dima", steamid64 = 76561198198062889},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2089572031"
 
 [maps.kz_adv_cursedjourney]
 mappers = [{name = "SinFuL", steamid64 = 76561197970838363}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=248583000"
 
 [maps.kz_adventure_v2]
 mappers = [
@@ -257,39 +303,48 @@ mappers = [
 
 [maps.kz_aether_fix]
 mappers = [{name = "kARKo", steamid64 = 76561198846255522}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1901960163"
 
 [maps.kz_after_agitation_easy_fix]
 mappers = [
     {name = "Gemayue", steamid64 = 76561198019909186},
     {name = "Lillen", steamid64 = 76561198077858937},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=793417352"
 
 [maps.kz_afterlife]
 mappers = [{name = "Jony", steamid64 = 76561198000829729}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1625094133"
 
 [maps.kz_ahful]
 mappers = [{name = "Ahful", steamid64 = 76561198177735294}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=580309446"
 
 [maps.kz_akrh_warehouse_v3]
 mappers = [{name = "AssKicR"}]
 
 [maps.kz_alfama]
 mappers = [{name = "Rush2sk8", steamid64 = 76561198082904691}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2327257272"
 
 [maps.kz_alfie]
 mappers = [{name = "Samuel", steamid64 = 76561198191875674}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1360984181"
 
 [maps.kz_alice_fix]
 mappers = [{name = "VVoodchip", steamid64 = 76561198061948302}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=478203041"
 
 [maps.kz_alien_city]
 mappers = [{name = "Chichin", steamid64 = 76561197991555455}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2017349111"
 
 [maps.kz_allure]
 mappers = [
     {name = "Orbit", steamid64 = 76561198057269402},
     {name = "Jak", steamid64 = 76561198051108171},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2423290876"
 
 [maps.kz_alouette_fix]
 mappers = [
@@ -299,33 +354,41 @@ mappers = [
 
 [maps.kz_alpha]
 mappers = [{name = "dima", steamid64 = 76561198198062889}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2030049320"
 
 [maps.kz_alt_aztec]
 mappers = [
     {name = "SinFuL", steamid64 = 76561197970838363},
     {name = "fucker", steamid64 = 76561198243661942},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2069005326"
 
 [maps.kz_altum_od]
 mappers = [{name = "Overdose", steamid64 = 76561198142809343}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2241212276"
 
 [maps.kz_amandincastle]
 mappers = [{name = "kARKo", steamid64 = 76561198846255522}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3434440155"
 
 [maps.kz_amber_od]
 mappers = [{name = "Overdose", steamid64 = 76561198142809343}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1651410465"
 
 [maps.kz_ambition_fix]
 mappers = [
     {name = "Ricky", steamid64 = 76561198321179633},
     {name = "trolgo", steamid64 = 76561199231843399},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3154506045"
 
 [maps.kz_ancient_v3]
 mappers = [{name = "Verifyy", steamid64 = 76561197995535364}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=576216273"
 
 [maps.kz_andromeda]
 mappers = [{name = "TheLlamaKing", steamid64 = 76561197993284480}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2193435024"
 
 [maps.kz_angina_final]
 mappers = [
@@ -341,111 +404,143 @@ mappers = [
 
 [maps.kz_antharas]
 mappers = [{name = "Fksch", steamid64 = 76561198142682783}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2137813215"
 
 [maps.kz_antigeneric]
 mappers = [
     {name = "Rush2sk8", steamid64 = 76561198082904691},
     {name = "EchoFrost", steamid64 = 76561198121144282},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2136461557"
 
 [maps.kz_antimony]
 mappers = [{name = "archon", steamid64 = 76561198034601835}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2027793498"
 
 [maps.kz_anus]
 mappers = [{name = "suna", steamid64 = 76561198845462726}]
 
 [maps.kz_apiisnotresponding]
 mappers = [{name = "redka", steamid64 = 76561197988159841}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2902270306"
 
 [maps.kz_arbitrary_words]
 mappers = [{name = "Samuel", steamid64 = 76561198191875674}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1658130511"
 
 [maps.kz_arcadium]
 mappers = [{name = "Ivansky", steamid64 = 76561198057742312}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1178668090"
 
 [maps.kz_arcturus]
 mappers = [{name = "Espoon", steamid64 = 76561198055373574}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1587362542"
 
 [maps.kz_armored_core]
 mappers = [{name = "J3wDice", steamid64 = 76561198208729343}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2381741747"
 
 [maps.kz_arrebol]
 mappers = [{name = "Nthng", steamid64 = 76561198124649132}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=846831175"
 
 [maps.kz_ascend_hv]
 mappers = [{name = "masque", steamid64 = 76561197979436335}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=357729700"
 
 [maps.kz_ashen]
 mappers = [{name = "_max", steamid64 = 76561198083065598}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2308615315"
 
 [maps.kz_asphyxiate]
 mappers = [{name = "sqrt", steamid64 = 76561198166088965}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1694955173"
 
 [maps.kz_asteroid_field_go]
 mappers = [
     {name = "SoUlFaThEr", steamid64 = 76561197965266419},
     {name = "Blind", steamid64 = 76561198148285339},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=333421749"
 
 [maps.kz_atelectasis_sct]
 mappers = [{name = "Samuel", steamid64 = 76561198191875674}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1887458950"
 
 [maps.kz_athena]
 mappers = [{name = "ShadowBladeXtrm", steamid64 = 76561198044055747}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1753252198"
 
 [maps.kz_atlantis_od3]
 mappers = [{name = "Overdose", steamid64 = 76561198142809343}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1996497943"
 
 [maps.kz_autobadges]
 mappers = [{name = "Badges", steamid64 = 76561197983438223}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=509624370"
 
 [maps.kz_automata]
 mappers = [{name = "Nooral", steamid64 = 76561197965541518}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2937336185"
 
 [maps.kz_autumn_valley_fix]
 mappers = [{name = "iBUYFL0WER Birgit", steamid64 = 76561198078014747}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1747171037"
 
 [maps.kz_auuughh]
 mappers = [{name = "vlm", steamid64 = 76561198132761269}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2779959644"
 
 [maps.kz_avalon]
 mappers = [{name = "Michael", steamid64 = 76561198004229810}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2191500128"
 
 [maps.kz_avoria]
 mappers = [{name = "Smex", steamid64 = 76561197961558198}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1199062647"
 
 [maps.kz_aztec]
 mappers = [{name = "SinFuL", steamid64 = 76561197970838363}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=156057488"
 
 [maps.kz_azure]
 mappers = [{name = "masque", steamid64 = 76561197979436335}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1563199395"
 
 [maps.kz_babycat_fix]
 mappers = [{name = "Schrødna", steamid64 = 76561198067192262}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1708424560"
 
 [maps.kz_bacho]
 mappers = [{name = "Sodawater", steamid64 = 76561198180483758}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1481626092"
 
 [maps.kz_backwards]
 mappers = [{name = "Emzatin", steamid64 = 76561198393292046}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2236890476"
 
 [maps.kz_bananaysoda_v2]
 mappers = [
     {name = "Jony", steamid64 = 76561198000829729},
     {name = "fucker", steamid64 = 76561198243661942},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2156821612"
 
 [maps.kz_banjo]
 mappers = [{name = "Rush2sk8", steamid64 = 76561198082904691}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1753959953"
 
 [maps.kz_basicnoon]
 mappers = [{name = "RVE", steamid64 = 76561198014015385}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=379026993"
 
 [maps.kz_basics_b02]
 mappers = [{name = "zPrince", steamid64 = 76561198047032125}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=519499813"
 
 [maps.kz_baxter]
 mappers = [{name = "Samuel", steamid64 = 76561198191875674}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1366794864"
 
 [maps.kz_beanguy_v2]
 mappers = [
@@ -455,12 +550,15 @@ mappers = [
 
 [maps.kz_beginnerblock_go]
 mappers = [{name = "Ovi"}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=156057667"
 
 [maps.kz_betterdunjun]
 mappers = [{name = "DannyE", steamid64 = 76561198178232629}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=523852277"
 
 [maps.kz_beyond_v3]
 mappers = [{name = "SneakY", steamid64 = 76561198251129150}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3375491179"
 
 [maps.kz_bhop_algetic]
 mappers = [
@@ -473,78 +571,99 @@ mappers = [
     {name = "Badges", steamid64 = 76561197983438223},
     {name = "ρ", steamid64 = 76561198002830622},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1899371128"
+original = "https://gamebanana.com/maps/176651"
 
 [maps.kz_bhop_badges3]
 mappers = [
     {name = "Badges", steamid64 = 76561197983438223},
     {name = "ρ", steamid64 = 76561198002830622},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1726813996"
+original = "https://gamebanana.com/maps/182803"
 
 [maps.kz_bhop_benchmark]
 mappers = [
     {name = "Badges", steamid64 = 76561197983438223},
     {name = "ρ", steamid64 = 76561198002830622},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1776449850"
+original = "https://gamebanana.com/maps/163727"
 
 [maps.kz_bhop_composure_f]
 mappers = [
     {name = "Orbit", steamid64 = 76561198057269402},
     {name = "lenny", steamid64 = 76561198145963095},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2560090172"
 
 [maps.kz_bhop_dusk_go]
 mappers = [
     {name = "CraizZ", steamid64 = 76561197993271570},
     {name = "ρ", steamid64 = 76561198002830622},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1617628780"
 
 [maps.kz_bhop_essence]
 mappers = [
     {name = "vay", steamid64 = 76561198131632059},
     {name = "burny", steamid64 = 76561197989457424},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=788665755"
 
 [maps.kz_bhop_exodus]
 mappers = [{name = "ρ", steamid64 = 76561198002830622}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2062204426"
 
 [maps.kz_bhop_horseshit_9]
 mappers = [{name = "ρ", steamid64 = 76561198002830622}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2409564309"
 
 [maps.kz_bhop_koki_niwa]
 mappers = [{name = "noko", steamid64 = 76561198013202660}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2303161020"
 
 [maps.kz_bhop_lego]
 mappers = [{name = "Tony Montana"}]
 
 [maps.kz_bhop_lj]
 mappers = [{name = "Badges", steamid64 = 76561197983438223}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=406077055"
 
 [maps.kz_bhop_lucid]
 mappers = [
     {name = "keyuu", steamid64 = 76561198003202977},
     {name = "ρ", steamid64 = 76561198002830622},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1871085547"
+original = "https://gamebanana.com/maps/177480"
 
 [maps.kz_bhop_mentalism]
 mappers = [{name = "Temmie", steamid64 = 76561198137502865}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2727337316"
 
 [maps.kz_bhop_mosaic_od2]
 mappers = [{name = "Overdose", steamid64 = 76561198142809343}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=646510868"
 
 [maps.kz_bhop_northface]
 mappers = [{name = "Orbit", steamid64 = 76561198057269402}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=642020842"
 
 [maps.kz_bhop_nothing_go]
 mappers = [{name = "ρ", steamid64 = 76561198002830622}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1204096299"
 
 [maps.kz_bhop_proxy_null]
 mappers = [
     {name = "Proxychains", steamid64 = 76561198001578923},
     {name = "Rem", steamid64 = 76561198072336874},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2659908590"
 
 [maps.kz_bhop_rotebal3]
 mappers = [{name = "Rem", steamid64 = 76561198072336874}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2645645160"
 
 [maps.kz_bhop_sakura]
 mappers = [
@@ -553,12 +672,15 @@ mappers = [
     {name = "murray", steamid64 = 76561198019551123},
     {name = "persona", steamid64 = 76561198143205331},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2124488428"
+original = "https://gamebanana.com/mods/126483"
 
 [maps.kz_bhop_skyworld_go]
 mappers = [
     {name = "ρ", steamid64 = 76561198002830622},
     {name = "Orbit", steamid64 = 76561198057269402},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=678315907"
 
 [maps.kz_bhop_slide]
 mappers = [{name = "da0lang", steamid64 = 76561198814294487}]
@@ -569,138 +691,175 @@ mappers = [
     {name = "SoUlFaThEr", steamid64 = 76561197965266419},
     {name = "zPrince", steamid64 = 76561198047032125},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=519457034"
 
 [maps.kz_bhop_zenith]
 mappers = [
     {name = "Zorb", steamid64 = 76561198144259350},
     {name = "Cyclo", steamid64 = 76561198024466262},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=715243400"
 
 [maps.kz_bible_black]
 mappers = [{name = "victoria248", steamid64 = 76561198026839022}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1617624549"
 
 [maps.kz_bigcastle]
 mappers = [{name = "kARKo", steamid64 = 76561198846255522}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2303795750"
 
 [maps.kz_bing]
 mappers = [{name = "kARKo", steamid64 = 76561198846255522}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2801057370"
 
 [maps.kz_binseebak]
 mappers = [{name = "L1nus", steamid64 = 76561198835361052}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2096008736"
 
 [maps.kz_bionic]
 mappers = [{name = "Zorb", steamid64 = 76561198144259350}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=598309769"
 
 [maps.kz_bir_dont_fix]
 mappers = [{name = "Bird", steamid64 = 76561198061987188}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2002208768"
 
 [maps.kz_birrita_fix]
 mappers = [{name = "HermeticA", steamid64 = 76561198082476569}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2240515420"
 
 [maps.kz_blackness]
 mappers = [{name = "Jony", steamid64 = 76561198000829729}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1582682050"
 
 [maps.kz_blatherskite_v1]
 mappers = [{name = "DannyE", steamid64 = 76561198178232629}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1201400569"
 
 [maps.kz_blindcity_easy_fix]
 mappers = [
     {name = "Gemayue", steamid64 = 76561198019909186},
     {name = "geryuganshoop", steamid64 = 76561198068278361},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=673671001"
 
 [maps.kz_blindcity_hard_final]
 mappers = [{name = "Gemayue", steamid64 = 76561198019909186}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=450945426"
 
 [maps.kz_blockhardy2k]
 mappers = [{name = "pr3da", steamid64 = 76561198021246024}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2658704780"
 
 [maps.kz_blocks2006]
 mappers = [
     {name = "FoF", steamid64 = 76561197991832101},
     {name = "ρ", steamid64 = 76561198002830622},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1627115733"
 
 [maps.kz_bloodline]
 mappers = [{name = "Makis", steamid64 = 76561198201492663}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2169096895"
 
 [maps.kz_bloodlust]
 mappers = [{name = "nuoony", steamid64 = 76561199093909182}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3685809505"
 
 [maps.kz_bluehop_mq]
 mappers = [{name = "masque", steamid64 = 76561197979436335}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1241443665"
 
 [maps.kz_bluerace_v2]
 mappers = [
     {name = "tr4mp"},
     {name = "Zach47", steamid64 = 76561197983014207},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1667952586"
 
 [maps.kz_bluuu]
 mappers = [{name = "kARKo", steamid64 = 76561198846255522}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2416991755"
 
 [maps.kz_bombu]
 mappers = [{name = "Bombu", steamid64 = 76561198217095940}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=742494584"
 
 [maps.kz_boomblock]
 mappers = [{name = "Szwagi", steamid64 = 76561198857828380}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2206472013"
 
 [maps.kz_bored]
 mappers = [
     {name = "Jak", steamid64 = 76561198051108171},
     {name = "Netcode", steamid64 = 76561198083399596},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2425874955"
 
 [maps.kz_bounce]
 mappers = [{name = "Makis", steamid64 = 76561198201492663}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2118830049"
 
 [maps.kz_bozo]
 mappers = [{name = "vlm", steamid64 = 76561198132761269}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2799144363"
 
 [maps.kz_breezeblocks]
 mappers = [{name = "BreeZ", steamid64 = 76561198339346625}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=898027127"
 
 [maps.kz_brickblock_v2]
 mappers = [
     {name = "masque", steamid64 = 76561197979436335},
     {name = "DanZay", steamid64 = 76561197989817982},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=621434939"
 
 [maps.kz_bridge17_fix]
 mappers = [
     {name = "pr3da", steamid64 = 76561198021246024},
     {name = "_max", steamid64 = 76561198083065598},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2309106000"
 
 [maps.kz_brightblock]
 mappers = [{name = "bboc", steamid64 = 76561198000159327}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=653272914"
 
 [maps.kz_buildings_final]
 mappers = [{name = "Vypur", steamid64 = 76561198027553039}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=406077441"
 
 [maps.kz_burnished]
 mappers = [{name = "L1nus", steamid64 = 76561198835361052}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2120360302"
 
 [maps.kz_cabin_fix]
 mappers = [{name = "mjb", steamid64 = 76561198093921774}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2240379784"
 
 [maps.kz_cajou]
 mappers = [{name = "leto", steamid64 = 76561198133582718}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2786547693"
 
 [maps.kz_camembert]
 mappers = [{name = "BOWql", steamid64 = 76561198190304705}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=808050906"
 
 [maps.kz_canyon]
 mappers = [{name = "Jurkelis", steamid64 = 76561198071655291}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=621630951"
 
 [maps.kz_carbon]
 mappers = [{name = "archon", steamid64 = 76561198034601835}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1398723898"
 
 [maps.kz_cargo]
 mappers = [
     {name = "eiRa", steamid64 = 76561197977069783},
     {name = "Alouette", steamid64 = 76561198044981479},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=279210694"
 
 [maps.kz_carp_v2]
 mappers = [
@@ -710,12 +869,14 @@ mappers = [
 
 [maps.kz_carpet]
 mappers = [{name = "CK_man", steamid64 = 76561198247097484}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2623914673"
 
 [maps.kz_cartooncastle_go]
 mappers = [
     {name = "s0liD", steamid64 = 76561197980460370},
     {name = "karatekafer"},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1170804936"
 
 [maps.kz_cascade_v4]
 mappers = [
@@ -725,36 +886,47 @@ mappers = [
 
 [maps.kz_castlehops_v3]
 mappers = [{name = "ρ", steamid64 = 76561198002830622}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2575855953"
 
 [maps.kz_cataclysm]
 mappers = [{name = "Blixx", steamid64 = 76561198017413484}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=370545981"
 
 [maps.kz_catalyst_gfix]
 mappers = [{name = "umbrella"}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1939576543"
 
 [maps.kz_catharsis_global]
 mappers = [{name = "kaldren.", steamid64 = 76561197972347749}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=615332047"
 
 [maps.kz_caulis_v2]
 mappers = [{name = "Millet", steamid64 = 76561197965115815}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=156058093"
 
 [maps.kz_cdr_myst]
 mappers = [{name = "Dunk", steamid64 = 76561197987174004}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1391753126"
 
 [maps.kz_cdr_rustenborg]
 mappers = [{name = "Dunk", steamid64 = 76561197987174004}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1401830672"
 
 [maps.kz_cdr_slash_final]
 mappers = [{name = "Dunk", steamid64 = 76561197987174004}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1391789057"
 
 [maps.kz_celestial]
 mappers = [{name = "mjb", steamid64 = 76561198093921774}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2059174492"
 
 [maps.kz_cellblock_go2]
 mappers = [{name = "Millet", steamid64 = 76561197965115815}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=156058850"
 
 [maps.kz_cereal]
 mappers = [{name = "Tatska", steamid64 = 76561198433558585}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2176136694"
 
 [maps.kz_cf_axis]
 mappers = [{name = "C5", steamid64 = 76561198311393574}]
@@ -797,6 +969,7 @@ mappers = [
     {name = "InseN"},
     {name = "UNKNOWN:(", steamid64 = 76561198140867695},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=688171253"
 
 [maps.kz_cg_lighthops]
 mappers = [
@@ -806,6 +979,7 @@ mappers = [
 
 [maps.kz_cheese]
 mappers = [{name = "Tatska", steamid64 = 76561198433558585}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2204525929"
 
 [maps.kz_cheetos_fix]
 mappers = [
@@ -815,48 +989,60 @@ mappers = [
 
 [maps.kz_chessblock]
 mappers = [{name = "aFlyingGuru", steamid64 = 76561198047792076}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=576215645"
 
 [maps.kz_chillin]
 mappers = [{name = "kARKo", steamid64 = 76561198846255522}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2792775035"
 
 [maps.kz_chinablock]
 mappers = [
     {name = "Lehmann"},
     {name = "SinFuL", steamid64 = 76561197970838363},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=279166189"
 
 [maps.kz_chloroplast]
 mappers = [{name = "Plastyc", steamid64 = 76561199024218227}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2194393186"
 
 [maps.kz_choka_fix]
 mappers = [{name = "JJ", steamid64 = 76561198167125526}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1933623975"
 
 [maps.kz_chopchop]
 mappers = [{name = "Sehk", steamid64 = 76561198037724970}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2187656713"
 
 [maps.kz_christmas_fix]
 mappers = [
     {name = "s0liD", steamid64 = 76561197980460370},
     {name = "geryuganshoop", steamid64 = 76561198068278361},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=669198796"
 
 [maps.kz_chrysoprase]
 mappers = [{name = "Michael", steamid64 = 76561198004229810}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2237697111"
 
 [maps.kz_chunky_peanut_butter]
 mappers = [{name = "rov", steamid64 = 76561198132236283}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2259665094"
 
 [maps.kz_citadel]
 mappers = [{name = "aleiux", steamid64 = 76561198090798444}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1546644939"
 
 [maps.kz_civilizations]
 mappers = [{name = "Rush2sk8", steamid64 = 76561198082904691}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2034478444"
 
 [maps.kz_cliffhanger_go_global]
 mappers = [{name = "Blind", steamid64 = 76561198152317855}]
 
 [maps.kz_climb]
 mappers = [{name = "nykaN", steamid64 = 76561198014491259}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2968426732"
 
 [maps.kz_coastline_fix]
 mappers = [
@@ -866,24 +1052,30 @@ mappers = [
 
 [maps.kz_colorado]
 mappers = [{name = "Amandin", steamid64 = 76561198199678186}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3416730842"
 
 [maps.kz_colorcode]
 mappers = [{name = "schm0ftie", steamid64 = 76561197983561860}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=528597060"
 
 [maps.kz_colors_v2]
 mappers = [{name = "Wally", steamid64 = 76561197967777192}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=325027910"
 
 [maps.kz_combohop_c02]
 mappers = [{name = "zPrince", steamid64 = 76561198047032125}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=519498732"
 
 [maps.kz_comboking7k]
 mappers = [
     {name = "winterNebs", steamid64 = 76561198040798967},
     {name = "sinnes7k", steamid64 = 76561197994813936},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2939591316"
 
 [maps.kz_comboya]
 mappers = [{name = "xq", steamid64 = 76561198094382485}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2505809427"
 
 [maps.kz_communityblock]
 mappers = [
@@ -966,51 +1158,65 @@ mappers = [
     {name = "vay", steamid64 = 76561198131632059},
     {name = ".yuka"},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=659804813"
 
 [maps.kz_comp_2022]
 mappers = [{name = "sinnes7k", steamid64 = 76561197994813936}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2723064461"
 
 [maps.kz_comp_global]
 mappers = [{name = "ella", steamid64 = 76561198069465729}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=406053614"
 
 [maps.kz_complex]
 mappers = [
     {name = "teh_grave", steamid64 = 76561197992255649},
     {name = "DropInMilk", steamid64 = 76561198033385282},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=386875795"
 
 [maps.kz_concept]
 mappers = [{name = "ρ", steamid64 = 76561198002830622}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=903732207"
 
 [maps.kz_concretejungle]
 mappers = [{name = "rev", steamid64 = 76561197981308142}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=506427184"
 
 [maps.kz_conrun_mq]
 mappers = [{name = "masque", steamid64 = 76561197979436335}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=381648804"
 
 [maps.kz_conrun_scrub]
 mappers = [{name = "masque", steamid64 = 76561197979436335}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=382262763"
 
 [maps.kz_conspiracy]
 mappers = [{name = "Jakobe", steamid64 = 76561198072850237}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=896555313"
 
 [maps.kz_construction]
 mappers = [{name = "finckelton", steamid64 = 76561198039388458}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=499184114"
 
 [maps.kz_continuum]
 mappers = [{name = "Crash", steamid64 = 76561197981212562}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1464119184"
 
 [maps.kz_coronado_fix]
 mappers = [{name = "Cyclo", steamid64 = 76561198024466262}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1381132298"
 
 [maps.kz_correguachin_reisido]
 mappers = [{name = "Shendal", steamid64 = 76561198225775664}]
 
 [maps.kz_cousucks]
 mappers = [{name = "Krushed", steamid64 = 76561197966948458}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1241648205"
 
 [maps.kz_cranking_the_hog]
 mappers = [{name = "rov", steamid64 = 76561198132236283}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2381788599"
 
 [maps.kz_crash_fix]
 mappers = [
@@ -1023,21 +1229,27 @@ mappers = [
     {name = "SoUlFaThEr", steamid64 = 76561197965266419},
     {name = "zPrince", steamid64 = 76561198047032125},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=491405849"
 
 [maps.kz_cratespeed]
 mappers = [{name = "ruben", steamid64 = 76561198100183392}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=689965741"
 
 [maps.kz_crypt_final]
 mappers = [{name = "Ryborg", steamid64 = 76561198101913104}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=528128872"
 
 [maps.kz_crysis]
 mappers = [{name = "Blixx", steamid64 = 76561198017413484}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=387238555"
 
 [maps.kz_cthulhu]
 mappers = [{name = "Cthulhu", steamid64 = 76561198059388228}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2805243835"
 
 [maps.kz_cuberunfast]
 mappers = [{name = "DannyE", steamid64 = 76561198178232629}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2420438992"
 
 [maps.kz_cyb_adrenaline_fix]
 mappers = [
@@ -1045,75 +1257,93 @@ mappers = [
     {name = "masque", steamid64 = 76561197979436335},
     {name = "victoria248", steamid64 = 76561198026839022},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1780391218"
 
 [maps.kz_cybersand]
 mappers = [{name = "Charon", steamid64 = 76561197979938663}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2902018186"
 
 [maps.kz_d_decompile]
 mappers = [{name = "da0lang", steamid64 = 76561198814294487}]
 
 [maps.kz_dabitu_fix2]
 mappers = [{name = "Lele", steamid64 = 76561198306730538}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2793195299"
 
 [maps.kz_dakow]
 mappers = [{name = "xq", steamid64 = 76561198094382485}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2505808293"
 
 [maps.kz_dale]
 mappers = [
     {name = "FoF", steamid64 = 76561197991832101},
     {name = "ρ", steamid64 = 76561198002830622},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1627116834"
 
 [maps.kz_dam_fix]
 mappers = [
     {name = "pr3da", steamid64 = 76561198021246024},
     {name = "shoon", steamid64 = 76561199609840850},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3664823998"
 
 [maps.kz_daniel]
 mappers = [{name = "Khaleese", steamid64 = 76561198123676539}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=416827844"
 
 [maps.kz_dank_stacks]
 mappers = [{name = "DankD", steamid64 = 76561198039728576}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2075152351"
 
 [maps.kz_dark_fury]
 mappers = [
     {name = "sn00p", steamid64 = 76561197997437900},
     {name = "ρ", steamid64 = 76561198002830622},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2380315439"
 
 [maps.kz_date2]
 mappers = [
     {name = "s0liD", steamid64 = 76561197980460370},
     {name = "DropInMilk", steamid64 = 76561198033385282},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=406439108"
 
 [maps.kz_de_bhop]
 mappers = [{name = "Mawulichka", steamid64 = 76561198064635983}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=509624659"
 
 [maps.kz_default]
 mappers = [{name = "DropInMilk", steamid64 = 76561198033385282}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=382377001"
 
 [maps.kz_dejavu]
 mappers = [{name = "Fnugz", steamid64 = 76561198012891563}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1539800895"
 
 [maps.kz_delirium]
 mappers = [{name = "8DD", steamid64 = 76561198113837673}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2862134660"
 
 [maps.kz_delivery]
 mappers = [{name = "nutsdoodle", steamid64 = 76561198150143219}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3481659992"
 
 [maps.kz_delphinium]
 mappers = [{name = "Michael", steamid64 = 76561198004229810}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2145751608"
 
 [maps.kz_demonhours]
 mappers = [{name = "Latty", steamid64 = 76561198281527717}]
 bonuses.1 = [{name = "rov", steamid64 = 76561198132236283}]
 bonuses.2 = [{name = "kARKo", steamid64 = 76561198846255522}]
 bonuses.3 = [{name = "nobody", steamid64 = 76561198384799621}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2802645047"
 
 [maps.kz_depot]
 mappers = [{name = "f3vo", steamid64 = 76561198040677227}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=738046973"
 
 [maps.kz_design]
 mappers = [
@@ -1121,96 +1351,124 @@ mappers = [
     {name = "NEMRUDE", steamid64 = 76561199001426618},
     {name = "jakke", steamid64 = 76561197981712950},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3499867760"
 
 [maps.kz_desolate]
 mappers = [{name = "Reeed", steamid64 = 76561199067702427}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2887152988"
 
 [maps.kz_dethroned]
 mappers = [{name = "Cyclo", steamid64 = 76561198024466262}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1295359223"
 
 [maps.kz_devon]
 mappers = [{name = "benZ", steamid64 = 76561198423770290}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2821281985"
 
 [maps.kz_diajonal]
 mappers = [{name = "Rush2sk8", steamid64 = 76561198082904691}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1626046474"
 
 [maps.kz_difficultas_discendi]
 mappers = [
     {name = "Dogwar", steamid64 = 76561198043334569},
     {name = "Jak", steamid64 = 76561198051108171},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2782524502"
 
 [maps.kz_dimensions_v1]
 mappers = [{name = "zPrince", steamid64 = 76561198047032125}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=491411804"
 
 [maps.kz_diryaviy_cotow]
 mappers = [{name = "trolgo", steamid64 = 76561199231843399}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3473837685"
 
 [maps.kz_dishonest]
 mappers = [{name = "8DD", steamid64 = 76561198113837673}]
 bonuses.1 = [{name = "vlm", steamid64 = 76561198132761269}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2744056488"
 
 [maps.kz_district_d01]
 mappers = [{name = "zPrince", steamid64 = 76561198047032125}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=421427380"
 
 [maps.kz_divert]
 mappers = [{name = "benZ", steamid64 = 76561198423770290}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2932601643"
 
 [maps.kz_divided]
 mappers = [{name = "J3wDice", steamid64 = 76561198208729343}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2330433609"
 
 [maps.kz_dontjump]
 mappers = [{name = "Emzatin", steamid64 = 76561198393292046}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2276652300"
 
 [maps.kz_doubletake]
 mappers = [{name = "BeastF", steamid64 = 76561197992587981}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=491377297"
 
 [maps.kz_doveen]
 mappers = [{name = "DoveeN", steamid64 = 76561198033299991}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=391996291"
 
 [maps.kz_downfall]
 mappers = [{name = "Amandin", steamid64 = 76561198199678186}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3413764326"
 
 [maps.kz_drops_od]
 mappers = [{name = "Overdose", steamid64 = 76561198142809343}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=631559848"
 
 [maps.kz_drunkards]
 mappers = [{name = "Plastyc", steamid64 = 76561199024218227}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2422272884"
 
 [maps.kz_dryness]
 mappers = [{name = "pr3da", steamid64 = 76561198021246024}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=611091154"
 
 [maps.kz_duality_v2]
 mappers = [
     {name = "VVoodchip", steamid64 = 76561198061948302},
     {name = "Zach47", steamid64 = 76561197983014207},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1851066208"
 
 [maps.kz_dungeon]
 mappers = [{name = "Ryborg", steamid64 = 76561198101913104}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=515635506"
 
 [maps.kz_dust]
 mappers = [{name = "L1nus", steamid64 = 76561198835361052}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2187288428"
 
 [maps.kz_dvn_cube_fixed]
 mappers = [{name = "DoveeN", steamid64 = 76561198033299991}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=498765580"
 
 [maps.kz_dvn_dull]
 mappers = [{name = "DoveeN", steamid64 = 76561198033299991}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=483073135"
 
 [maps.kz_dvn_redcarpet]
 mappers = [{name = "DoveeN", steamid64 = 76561198033299991}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=605822998"
 
 [maps.kz_dystopia_h]
 mappers = [{name = "gosh", steamid64 = 76561198292029626}]
 bonuses.1 = [{name = "talshemen", steamid64 = 76561198248643710}]
 bonuses.2 = [{name = "talshemen", steamid64 = 76561198248643710}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2968616938"
 
 [maps.kz_dzy_beyond_v2]
 mappers = [{name = "DanZay", steamid64 = 76561197989817982}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=454227310"
 
 [maps.kz_dzy_reach_v2]
 mappers = [{name = "DanZay", steamid64 = 76561197989817982}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=673887976"
 
 [maps.kz_ea_beneath]
 mappers = [
@@ -1220,15 +1478,19 @@ mappers = [
 
 [maps.kz_echo]
 mappers = [{name = "mjb", steamid64 = 76561198093921774}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2259659098"
 
 [maps.kz_edifice]
 mappers = [{name = "crixzzi", steamid64 = 76561198046307458}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=930321498"
 
 [maps.kz_edp445]
 mappers = [{name = "victoria248", steamid64 = 76561198026839022}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1755737510"
 
 [maps.kz_egyptianbox]
 mappers = [{name = "ρ", steamid64 = 76561198002830622}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1576706552"
 
 [maps.kz_egyptmap]
 mappers = [
@@ -1239,33 +1501,40 @@ mappers = [
 # "by no aim" in the map, probably tupo
 [maps.kz_ehcivec]
 mappers = [{name = "tupo", steamid64 = 76561198175383698}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2968550156"
 
 [maps.kz_eilrahc]
 mappers = [{name = "gosh", steamid64 = 76561198292029626}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2968563328"
 
 [maps.kz_eimeristzurueck]
 mappers = [{name = "house", steamid64 = 76561197998230716}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2565302878"
 
 [maps.kz_elysian]
 mappers = [
     {name = "Jony", steamid64 = 76561198000829729},
     {name = "lars", steamid64 = 76561198375491605},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3499236360"
 
 [maps.kz_emblem]
 mappers = [
     {name = "Timmycakes", steamid64 = 76561197996471054},
     {name = "SinFuL", steamid64 = 76561197970838363},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=489591399"
 
 [maps.kz_emblem_bonus]
 mappers = [
     {name = "Timmycakes", steamid64 = 76561197996471054},
     {name = "SinFuL", steamid64 = 76561197970838363},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=491412109"
 
 [maps.kz_emptiness]
 mappers = [{name = "SneakY", steamid64 = 76561198251129150}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2203626680"
 
 [maps.kz_envy]
 mappers = [
@@ -1275,132 +1544,170 @@ mappers = [
 
 [maps.kz_ephemeral]
 mappers = [{name = "Tapzie", steamid64 = 76561198122678894}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=692077375"
 
 [maps.kz_epiphany_v2]
 mappers = [{name = "Cyclo", steamid64 = 76561198024466262}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1386147078"
 
 [maps.kz_epusbridge]
 mappers = [{name = "Deepus", steamid64 = 76561197976153012}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=303863578"
 
 [maps.kz_erbajerb]
 mappers = [{name = "iBUYFL0WER Birgit", steamid64 = 76561198078014747}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2304761102"
 
 [maps.kz_erinome]
 mappers = [{name = "Orbit", steamid64 = 76561198057269402}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=568096729"
 
 [maps.kz_eros_v2]
 mappers = [
     {name = "finckelton", steamid64 = 76561198039388458},
     {name = "Kiwi", steamid64 = 76561198077353609},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=791910412"
 
 [maps.kz_erratum_v2]
 mappers = [{name = "xq", steamid64 = 76561198094382485}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2505812060"
 
 [maps.kz_euclide_illusionary]
 mappers = [{name = "J3wDice", steamid64 = 76561198208729343}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2930672856"
 
 [maps.kz_eudora]
 mappers = [{name = "nowimime", steamid64 = 76561198077383803}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2312833379"
 
 [maps.kz_eventide]
 mappers = [{name = "xq", steamid64 = 76561198094382485}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2505806289"
 
 [maps.kz_everything]
 mappers = [{name = "Rush2sk8", steamid64 = 76561198082904691}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2069925634"
 
 [maps.kz_evilcorp]
 mappers = [{name = "Magier", steamid64 = 76561198103471850}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1904796339"
 
 [maps.kz_excape]
 mappers = [{name = "winterNebs", steamid64 = 76561198040798967}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=406079956"
 
 [maps.kz_excavate_b]
 mappers = [{name = "Badges", steamid64 = 76561197983438223}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1440554662"
 
 [maps.kz_exemplum_fix]
 mappers = [{name = "Makis", steamid64 = 76561198201492663}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2228100176"
 
 [maps.kz_exoteric]
 mappers = [{name = "Energy", steamid64 = 76561198084022373}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=380505617"
 
 [maps.kz_experiment]
 mappers = [{name = "TheWhaleMan", steamid64 = 76561198064508818}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=398489890"
 
 [maps.kz_exps_cursedjourney]
 mappers = [{name = "SinFuL", steamid64 = 76561197970838363}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=525288912"
 
 [maps.kz_ext_bblocks]
 mappers = [{name = "Extremerz", steamid64 = 76561197965479288}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=352448183"
 
 [maps.kz_f_salted_banana]
 mappers = [{name = "y3f", steamid64 = 76561198063386904}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2425357326"
 
 [maps.kz_fabrik]
 mappers = [{name = "Snorres", steamid64 = 76561197986556153}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=221328962"
 
 [maps.kz_failed_fastrun_rt]
 mappers = [
     {name = "OnlyFart", steamid64 = 76561198014969050},
     {name = "Rainbow", steamid64 = 76561197963066386},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=688361058"
 
 [maps.kz_fast2map]
 mappers = [
     {name = "Samuel", steamid64 = 76561198191875674},
     {name = "GameChaos", steamid64 = 76561198165203332},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3464554931"
 
 [maps.kz_fastcombomap]
 mappers = [{name = "ρ", steamid64 = 76561198002830622}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=760052560"
 
 [maps.kz_fastcombowombo_v2]
 mappers = [{name = "ρ", steamid64 = 76561198002830622}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2669986434"
 
 [maps.kz_fastmap]
 mappers = [{name = "Samuel", steamid64 = 76561198191875674}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1448528308"
 
 [maps.kz_fatigue_v2]
 mappers = [{name = "Energy", steamid64 = 76561198084022373}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=375133191"
 
 [maps.kz_fikablock]
 mappers = [{name = "Jmonsted", steamid64 = 76561198071182150}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=674086581"
 
 [maps.kz_final_ascension]
 mappers = [{name = "zPrince", steamid64 = 76561198047032125}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=551807622"
 
 [maps.kz_flabbergast]
 mappers = [{name = "Cyclo", steamid64 = 76561198024466262}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1770987028"
 
 [maps.kz_floatingislands]
 mappers = [{name = "Lillen", steamid64 = 76561198077858937}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=738956347"
 
 [maps.kz_flying_rabbits]
 mappers = [
     {name = "FoF", steamid64 = 76561197991832101},
     {name = "ρ", steamid64 = 76561198002830622},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1627117444"
 
 [maps.kz_foggywarehouse_v2]
 mappers = [{name = "pb", steamid64 = 76561197971221508}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=387995227"
 
 [maps.kz_forchi]
 mappers = [{name = "ρ", steamid64 = 76561198002830622}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1860299808"
 
 [maps.kz_forestrace_go]
 mappers = [
     {name = "h1m1"},
     {name = "OldHead", steamid64 = 76561198009989298},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=337879628"
 
 [maps.kz_forgettable]
 mappers = [{name = "River", steamid64 = 76561198054436805}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1399481815"
 
 [maps.kz_forgotten_fix]
 mappers = [{name = "Orbit", steamid64 = 76561198057269402}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1213870327"
 
 [maps.kz_free_ahful]
 mappers = [{name = "persona", steamid64 = 76561198143205331}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1167761258"
 
 [maps.kz_freezing_ridge]
 mappers = [
@@ -1410,45 +1717,56 @@ mappers = [
 
 [maps.kz_frenzy]
 mappers = [{name = "_max", steamid64 = 76561198083065598}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2931430610"
 
 [maps.kz_frozen_go]
 mappers = [
     {name = "SoUlFaThEr", steamid64 = 76561197965266419},
     {name = "SinFuL", steamid64 = 76561197970838363},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=156066122"
 
 [maps.kz_func_detail_v2]
 mappers = [{name = "da0lang", steamid64 = 76561198814294487}]
 
 [maps.kz_fury]
 mappers = [{name = "_max", steamid64 = 76561198083065598}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2224298709"
 
 [maps.kz_fused]
 mappers = [{name = "mjb", steamid64 = 76561198093921774}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1715598348"
 
 [maps.kz_futureblock]
 mappers = [{name = "masque", steamid64 = 76561197979436335}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=320897168"
 
 [maps.kz_galaxy_go2]
 mappers = [{name = "Woozie"}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=156066234"
 
 [maps.kz_gallus]
 mappers = [
     {name = "Diesel", steamid64 = 76561198099241969},
     {name = "Karo", steamid64 = 76561198059165508},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=890259285"
 
 [maps.kz_garish]
 mappers = [{name = "Sodawater", steamid64 = 76561198180483758}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3493251902"
 
 [maps.kz_gary]
 mappers = [{name = "kARKo", steamid64 = 76561198846255522}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2280509631"
 
 [maps.kz_gemischte_gefuehlslagen]
 mappers = [{name = "Heinzelboss", steamid64 = 76561198155043164}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1280314788"
 
 [maps.kz_generic]
 mappers = [{name = "Rush2sk8", steamid64 = 76561198082904691}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2047349909"
 
 [maps.kz_genesis]
 mappers = [
@@ -1458,33 +1776,41 @@ mappers = [
 
 [maps.kz_genotype]
 mappers = [{name = "leetly", steamid64 = 76561198065571501}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3495428917"
 
 [maps.kz_gfy_blueberry]
 mappers = [{name = "Wally", steamid64 = 76561197967777192}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=336069751"
 
 [maps.kz_gfy_devcastle]
 mappers = [{name = "winterNebs", steamid64 = 76561198040798967}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=399926903"
 
 [maps.kz_gfy_final]
 mappers = [{name = "winterNebs", steamid64 = 76561198040798967}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=438483912"
 
 [maps.kz_gfy_fortroca]
 mappers = [
     {name = "winterNebs", steamid64 = 76561198040798967},
     {name = "Jak", steamid64 = 76561198051108171},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2729599841"
 
 [maps.kz_gfy_limit_sct2]
 mappers = [
     {name = "winterNebs", steamid64 = 76561198040798967},
     {name = "pr3da", steamid64 = 76561198021246024},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2923580482"
 
 [maps.kz_gfy_strawberry_]
 mappers = [{name = "winterNebs", steamid64 = 76561198040798967}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=352456857"
 
 [maps.kz_gfy_tech]
 mappers = [{name = "winterNebs", steamid64 = 76561198040798967}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=409983599"
 
 [maps.kz_ggsh]
 mappers = [
@@ -1503,24 +1829,29 @@ mappers = [
     {name = "FoF", steamid64 = 76561197991832101},
     {name = "ρ", steamid64 = 76561198002830622},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1627118013"
 
 [maps.kz_ghs]
 mappers = [{name = "Ap", steamid64 = 76561198331631430}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2880115484"
 
 [maps.kz_giantbean]
 mappers = [
     {name = "Kreedz"},
     {name = "SinFuL", steamid64 = 76561197970838363},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=156066438"
 
 [maps.kz_gigablock_go]
 mappers = [
     {name = "Kreedz"},
     {name = "Spherix", steamid64 = 76561198016516359},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=219883470"
 
 [maps.kz_gitgud_final]
 mappers = [{name = "Vypur", steamid64 = 76561198027553039}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=370366679"
 
 [maps.kz_gkd_v2]
 mappers = [
@@ -1530,15 +1861,19 @@ mappers = [
 
 [maps.kz_glassesospa_v1]
 mappers = [{name = "Ospa", steamid64 = 76561197992548863}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=212501969"
 
 [maps.kz_glide]
 mappers = [{name = "DanZay", steamid64 = 76561197989817982}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1816942862"
 
 [maps.kz_gloom]
 mappers = [{name = "archon", steamid64 = 76561198034601835}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1747028736"
 
 [maps.kz_glow]
 mappers = [{name = "Jde", steamid64 = 76561198049220903}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2878798211"
 
 [maps.kz_gluttony]
 mappers = [
@@ -1551,45 +1886,56 @@ mappers = [
     {name = "J4BEE", steamid64 = 76561198168982111},
     {name = "persona", steamid64 = 76561198143205331},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1458270387"
 
 [maps.kz_goldenroad]
 mappers = [
     {name = "Ospa", steamid64 = 76561197992548863},
     {name = "Al2x", steamid64 = 76561198037766292},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=227198727"
 
 [maps.kz_goldentabby]
 mappers = [{name = "ShadowBladeXtrm", steamid64 = 76561198044055747}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1742520143"
 
 [maps.kz_gonbe]
 mappers = [{name = "skitty", steamid64 = 76561198031452487}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=388981512"
 
 [maps.kz_goodluck_p]
 mappers = [{name = "masque", steamid64 = 76561197979436335}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=315108801"
 
 [maps.kz_goquicklol_v2]
 mappers = [{name = "Mark", steamid64 = 76561198045869085}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1674495693"
 
 [maps.kz_grass_hard]
 mappers = [{name = "Extremerz", steamid64 = 76561197965479288}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=491359087"
 
 [maps.kz_green]
 mappers = [{name = "Piu", steamid64 = 76561198014009703}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=425209295"
 
 [maps.kz_greyorgray]
 mappers = [{name = "leto", steamid64 = 76561198133582718}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2810171899"
 
 [maps.kz_gus_sct2]
 mappers = [{name = "Crolfhym", steamid64 = 76561198281893727}]
 
 [maps.kz_gy_agitation]
 mappers = [{name = "Gemayue", steamid64 = 76561198019909186}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=444123619"
 
 [maps.kz_haki_v2]
 mappers = [
     {name = "a$ce"},
     {name = "SinFuL", steamid64 = 76561197970838363},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=156066638"
 
 [maps.kz_halicarnassus_fs]
 mappers = [
@@ -1597,136 +1943,173 @@ mappers = [
     {name = "SinFuL", steamid64 = 76561197970838363},
     {name = "persona", steamid64 = 76561198143205331},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2080802644"
 
 [maps.kz_hammer]
 mappers = [{name = "Makis", steamid64 = 76561198201492663}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2133476426"
 
 [maps.kz_haste]
 mappers = [{name = "Dillon", steamid64 = 76561198120868833}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1877331884"
 
 [maps.kz_hate]
 mappers = [{name = "Yams", steamid64 = 76561198348576275}]
 
 [maps.kz_hb_3kliksphilip]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2624843014"
 
 [maps.kz_hb_anduu]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2437175873"
 
 [maps.kz_hb_bacon]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2448450290"
 
 [maps.kz_hb_fafnir]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2583997529"
 
 [maps.kz_hb_fyksen]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2437177561"
 
 [maps.kz_hb_lowlita]
 mappers = [
     {name = "Spider1", steamid64 = 76561198042146961},
     {name = "Lami", steamid64 = 76561198118841233},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2545279568"
 
 [maps.kz_hb_lrs]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2437174335"
 
 [maps.kz_hb_smieszneznaczki]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2483768784"
 
 [maps.kz_heatvents_mq]
 mappers = [{name = "masque", steamid64 = 76561197979436335}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=459351652"
 
 [maps.kz_heaven_od]
 mappers = [{name = "Overdose", steamid64 = 76561198142809343}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1705891534"
 
 [maps.kz_hek]
 mappers = [{name = "Pigeon", steamid64 = 76561198164405482}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2175513019"
 
 [maps.kz_hellinashop]
 mappers = [
     {name = "8Ball1", steamid64 = 76561197983037348},
     {name = "SinFuL", steamid64 = 76561197970838363},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=515649978"
 
 [maps.kz_hemochromatosis]
 mappers = [{name = "rov", steamid64 = 76561198132236283}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2044616297"
 
 [maps.kz_hideous]
 mappers = [{name = "vlm", steamid64 = 76561198132761269}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2884851042"
 
 [maps.kz_highland]
 mappers = [{name = "Orbit", steamid64 = 76561198057269402}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=656212893"
 
 [maps.kz_hikari_od]
 mappers = [{name = "Overdose", steamid64 = 76561198142809343}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=884785011"
 
 [maps.kz_hillside]
 mappers = [
     {name = "s0liD", steamid64 = 76561197980460370},
     {name = "DropInMilk", steamid64 = 76561198033385282},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=414544226"
 
 [maps.kz_hitech]
 mappers = [{name = "nykaN", steamid64 = 76561198014491259}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2002217295"
 
 [maps.kz_hoist_fix]
 mappers = [{name = "benZ", steamid64 = 76561198423770290}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2911343669"
 
 [maps.kz_holdmyhand]
 mappers = [{name = "Nooral", steamid64 = 76561197965541518}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2446109675"
 
 [maps.kz_holmu1]
 mappers = [{name = "pr3da", steamid64 = 76561198021246024}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2471394610"
 
 [maps.kz_holyspace]
 mappers = [{name = "Sodawater", steamid64 = 76561198180483758}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1771753813"
 
 [maps.kz_hope]
 mappers = [{name = "Kebab 101", steamid64 = 76561198980370890}]
 bonuses.5 = [{name = "jakke", steamid64 = 76561197981712950}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2949507458"
 
 [maps.kz_house]
 mappers = [
     {name = "Tatska", steamid64 = 76561198433558585},
     {name = "NEMRUDE", steamid64 = 76561199001426618},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3498930058"
 
 [maps.kz_how2slide_fix]
 mappers = [{name = "dima", steamid64 = 76561198198062889}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2166904834"
 
 [maps.kz_huber]
 mappers = [
     {name = "Durox", steamid64 = 76561198072521803},
     {name = "persona", steamid64 = 76561198143205331},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1702853550"
 
 [maps.kz_hydromancy]
 mappers = [{name = "Nooral", steamid64 = 76561197965541518}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2531563214"
 
 [maps.kz_hypothermia]
 mappers = [{name = "Makis", steamid64 = 76561198201492663}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2833300630"
 
 [maps.kz_hyroblock]
 mappers = [
     {name = "Szwagi", steamid64 = 76561198857828380},
     {name = "Kreedz"},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2572915563"
 
 [maps.kz_ickkck]
 mappers = [{name = "Rosquilla Guy", steamid64 = 76561198102575797}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=822776276"
 
 [maps.kz_igneous]
 mappers = [{name = "neon", steamid64 = 76561198194803245}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2884130812"
 
 [maps.kz_illusion_gfix]
 mappers = [{name = "schm0ftie", steamid64 = 76561197983561860}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1939577141"
 
 [maps.kz_iluvprok_global]
 mappers = [{name = "Nitekillr", steamid64 = 76561197987002717}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=406053852"
 
 [maps.kz_imaginary_final]
 mappers = [{name = "Jony", steamid64 = 76561198000829729}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=843659203"
 
 [maps.kz_innit]
 mappers = [
@@ -1734,45 +2117,56 @@ mappers = [
     {name = "GameChaos", steamid64 = 76561198165203332},
     {name = "Danvari", steamid64 = 76561198038388449},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1209786787"
 
 [maps.kz_insomnia_fix]
 mappers = [{name = "Orbit", steamid64 = 76561198057269402}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=594168198"
 
 [maps.kz_inspired]
 mappers = [{name = "kaldren.", steamid64 = 76561197972347749}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=370117755"
 
 [maps."kz_intercourse!"]
 mappers = [{name = "stz", steamid64 = 76561198261992780}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2207574101"
 
 [maps.kz_internatus]
 mappers = [{name = "Deepus", steamid64 = 76561197976153012}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=551443219"
 
 [maps.kz_invision]
 mappers = [
     {name = "Orbit", steamid64 = 76561198057269402},
     {name = "Jak", steamid64 = 76561198051108171},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2505568567"
 
 [maps.kz_island]
 mappers = [{name = "JimBoO", steamid64 = 76561198132626116}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=357579568"
 
 [maps.kz_itz_transcendent]
 mappers = [{name = "iTz", steamid64 = 76561198104765796}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2373968399"
 
 [maps.kz_itz_updown]
 mappers = [{name = "iTz", steamid64 = 76561198104765796}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2056183588"
 
 [maps.kz_j2s_cupblock_go_fix2]
 mappers = [
     {name = "s0liD", steamid64 = 76561197980460370},
     {name = "Spherix", steamid64 = 76561198016516359},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=156908740"
 
 [maps.kz_j2s_tetris_go]
 mappers = [
     {name = "s0liD", steamid64 = 76561197980460370},
     {name = "fl0w", steamid64 = 76561197991750093},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=279998195"
 
 [maps.kz_j2s_westbl0ck]
 mappers = [
@@ -1780,36 +2174,45 @@ mappers = [
     {name = "fl0w", steamid64 = 76561197991750093},
     {name = "DanZay", steamid64 = 76561197989817982},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=625392149"
 
 [maps.kz_janpu_final_fix]
 mappers = [{name = "Verifyy", steamid64 = 76561197995535364}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=357085110"
 
 [maps.kz_jg_ditch]
 mappers = [{name = "ticK!", steamid64 = 76561198171545305}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=367347758"
 
 [maps.kz_johndoe]
 mappers = [{name = "Bolo", steamid64 = 76561198297512910}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2015357272"
 
 [maps.kz_jump_n_run]
 mappers = [{name = "Smex", steamid64 = 76561197961558198}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=629040765"
 
 [maps.kz_kareful]
 mappers = [{name = "J3wDice", steamid64 = 76561198208729343}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2443403224"
 
 [maps.kz_kat_colorblind]
 mappers = [
     {name = "katz", steamid64 = 76561198067576863},
     {name = "Rush2sk8", steamid64 = 76561198082904691},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2277557067"
 
 [maps.kz_kays]
 mappers = [{name = "rov", steamid64 = 76561198132236283}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2823846804"
 
 [maps.kz_kiwi_cod]
 mappers = [
     {name = "Kiwi", steamid64 = 76561198077353609},
     {name = "kARKo", steamid64 = 76561198846255522},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2256093157"
 
 [maps.kz_kiwi_hym]
 mappers = [
@@ -1822,273 +2225,361 @@ mappers = [
     {name = "Kiwi", steamid64 = 76561198077353609},
     {name = "lars", steamid64 = 76561198375491605},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2457427747"
 
 [maps.kz_kiwi_trol]
 mappers = [
     {name = "trolgo", steamid64 = 76561199231843399},
     {name = "Kiwi", steamid64 = 76561198077353609},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3453055816"
 
 [maps.kz_kiwibridge]
 mappers = [{name = "Kiwi", steamid64 = 76561198077353609}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3435958254"
 
 [maps.kz_kiwichthonic]
 mappers = [{name = "Kiwi", steamid64 = 76561198077353609}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3770463979"
 
 [maps.kz_kiwiconsecration]
 mappers = [{name = "Kiwi", steamid64 = 76561198077353609}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3646628933"
 
 [maps.kz_kiwideath]
 mappers = [{name = "Kiwi", steamid64 = 76561198077353609}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2586763714"
 
 [maps.kz_kiwidesecration]
 mappers = [{name = "Kiwi", steamid64 = 76561198077353609}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3667994753"
 
 [maps.kz_kiwiexophoric]
 mappers = [{name = "Kiwi", steamid64 = 76561198077353609}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2963440846"
 
 [maps.kz_kiwiexultation]
 mappers = [{name = "Kiwi", steamid64 = 76561198077353609}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2415258457"
 
 [maps.kz_kiwifactory]
 mappers = [{name = "Kiwi", steamid64 = 76561198077353609}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2479634057"
 
 [maps.kz_kiwifrozen]
 mappers = [{name = "Kiwi", steamid64 = 76561198077353609}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3716949738"
 
 [maps.kz_kiwimind]
 mappers = [{name = "Kiwi", steamid64 = 76561198077353609}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2804227764"
 
 [maps.kz_kiwimirific]
 mappers = [{name = "Kiwi", steamid64 = 76561198077353609}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2639763129"
 
 [maps.kz_kiwinoumena]
 mappers = [{name = "Kiwi", steamid64 = 76561198077353609}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3664037750"
 
 [maps.kz_kiwionerous]
 mappers = [{name = "Kiwi", steamid64 = 76561198077353609}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2626393749"
 
 [maps.kz_kiwiparadise]
 mappers = [{name = "Kiwi", steamid64 = 76561198077353609}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3435959338"
 
 [maps.kz_kiwipsychosis]
 mappers = [{name = "Kiwi", steamid64 = 76561198077353609}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2837077711"
 
 [maps.kz_kiwiqualia]
 mappers = [{name = "Kiwi", steamid64 = 76561198077353609}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2837073727"
 
 [maps.kz_kiwislide]
 mappers = [{name = "Kiwi", steamid64 = 76561198077353609}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2849914173"
 
 [maps.kz_kiwislop]
 mappers = [{name = "Kiwi", steamid64 = 76561198077353609}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3715619800"
 
 [maps.kz_kiwispin]
 mappers = [{name = "Kiwi", steamid64 = 76561198077353609}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3435958755"
 
 [maps.kz_kiwitech]
 mappers = [{name = "Kiwi", steamid64 = 76561198077353609}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2229046768"
 
 [maps.kz_kiwiterror]
 mappers = [{name = "Kiwi", steamid64 = 76561198077353609}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2413286682"
 
 [maps.kz_kiwitown]
 mappers = [{name = "Kiwi", steamid64 = 76561198077353609}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2274186833"
 
 [maps.kz_kiwivision]
 mappers = [{name = "Kiwi", steamid64 = 76561198077353609}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3435959701"
 
 [maps.kz_kogamaostry]
 mappers = [{name = "Szwagi", steamid64 = 76561198857828380}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2961792622"
 
 [maps.kz_kohze_sucks]
 mappers = [{name = "Krushed", steamid64 = 76561197966948458}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2130097882"
 
 [maps.kz_kukkojapallokidutus]
 mappers = [{name = "vlm", steamid64 = 76561198132761269}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2809008845"
 
 [maps.kz_kzinga_fixed]
 mappers = [{name = "finckelton", steamid64 = 76561198039388458}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=455178914"
 
 [maps.kz_kzra_bars]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1901874741"
 
 [maps.kz_kzra_cliffy]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1912922798"
 
 [maps.kz_kzra_coast]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2422539963"
 
 [maps.kz_kzra_fustcaves]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2432348038"
 
 [maps.kz_kzra_greycliff]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2425366753"
 
 [maps.kz_kzra_hohum]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1877338856"
 
 [maps.kz_kzra_morath]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1761949860"
 
 [maps.kz_kzra_oddland]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2105252723"
 
 [maps.kz_kzra_rockloy]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2435019219"
 
 [maps.kz_kzra_rocky]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2430000624"
 
 [maps.kz_kzra_shortclimb_v2]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1753701773"
 
 [maps.kz_kzra_skaxis]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1846345249"
 
 [maps.kz_kzra_slidely]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1816052873"
 
 [maps.kz_kzra_slidepuf]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1824161798"
 
 [maps.kz_kzra_stonebhop]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2429389657"
 
 [maps.kz_kzra_stoneishbhop]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2207370784"
 
 [maps.kz_kzra_suhu]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2518327302"
 
 [maps.kz_kzra_undercastle]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2426183570"
 
 [maps.kz_kzra_voovblock]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1795477339"
 
 [maps.kz_kzra_whitesquare]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1793270481"
 
 [maps.kz_kzro_2boxes1room]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2429392401"
 
 [maps.kz_kzro_basalt]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2435018302"
 
 [maps.kz_kzro_beknowater]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2392049508"
 
 [maps.kz_kzro_brickstgrass_v2]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2235348857"
 
 [maps.kz_kzro_bronea]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2237646194"
 
 [maps.kz_kzro_cavehole]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2429391134"
 
 [maps.kz_kzro_cavernste_v2]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2364901876"
 
 [maps.kz_kzro_chairs]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2502861980"
 
 [maps.kz_kzro_cryscosrun]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2429974708"
 
 [maps.kz_kzro_darkhole]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2423924517"
 
 [maps.kz_kzro_excitedbhop]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2423007592"
 
 [maps.kz_kzro_fastcliff]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2425561448"
 
 [maps.kz_kzro_gohome]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2117028264"
 
 [maps.kz_kzro_greybrickbhop]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2544978501"
 
 [maps.kz_kzro_hardhoodoo]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2454247553"
 
 [maps.kz_kzro_hexonay]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2425206631"
 
 [maps.kz_kzro_jaashs]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2430477071"
 
 [maps.kz_kzro_justgrab]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2673087210"
 
 [maps.kz_kzro_mountainbhop]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2118958853"
 
 [maps.kz_kzro_mountainhaya]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2428179962"
 
 [maps.kz_kzro_mountainroad]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2517852754"
 
 [maps.kz_kzro_mountainsein]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2207874525"
 
 [maps.kz_kzro_mountainsnow]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2230533130"
 
 [maps.kz_kzro_sekiseibhop]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2432273295"
 
 [maps.kz_kzro_shima_v2]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2561093802"
 
 [maps.kz_kzro_skyrocks]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2523059343"
 
 [maps.kz_kzro_slidesmear]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2239093087"
 
 [maps.kz_kzro_smallcanyon]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2425559523"
 
 [maps.kz_kzro_speedcavescape]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2436521771"
 
 [maps.kz_kzro_sunmountainset]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2222540470"
 
 [maps.kz_kzro_syotiles]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2423611695"
 
 [maps.kz_kzro_tamlair]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2670974706"
 
 [maps.kz_kzro_wallblocks]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2678227256"
 
 [maps.kz_kzro_whiterock]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2353200473"
 
 [maps.kz_kzro_yaruna]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2426290613"
 
 [maps.kz_kzse_aztectemple]
 mappers = [
     {name = "aegget"},
     {name = "SinFuL", steamid64 = 76561197970838363},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=302894093"
 
 [maps.kz_ladderall]
 mappers = [{name = "Cou", steamid64 = 76561198007928944}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2124189658"
 
 [maps.kz_ladderdespair]
 mappers = [{name = "_max", steamid64 = 76561198083065598}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2191784508"
 
 [maps.kz_ladderhell_fix]
 mappers = [{name = "_max", steamid64 = 76561198083065598}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2034623068"
 
 [maps.kz_ladderhorror]
 mappers = [
@@ -2096,9 +2587,11 @@ mappers = [
     {name = "Kiwi", steamid64 = 76561198077353609},
     {name = "Waff1eDonut", steamid64 = 76561198119029559},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2818587776"
 
 [maps.kz_laddermayhem_fix]
 mappers = [{name = "_max", steamid64 = 76561198083065598}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3738224440"
 
 [maps.kz_lair]
 mappers = [
@@ -2108,39 +2601,51 @@ mappers = [
 
 [maps.kz_lastwork_p1]
 mappers = [{name = "Johnny.R", steamid64 = 76561198154561859}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2419672895"
 
 [maps.kz_lastwork_p2]
 mappers = [{name = "Johnny.R", steamid64 = 76561198154561859}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2659336504"
 
 [maps.kz_lavablock_global]
 mappers = [{name = "ProAqua", steamid64 = 76561198051496034}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=406054554"
+original = "https://gamebanana.com/mods/80930"
 
 [maps.kz_layercake]
 mappers = [{name = "Downie2K", steamid64 = 76561197981037626}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2255773578"
 
 [maps.kz_lazy]
 mappers = [
     {name = "Michael", steamid64 = 76561198004229810},
     {name = "Haakz", steamid64 = 76561197990350366},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2105506029"
 
 [maps.kz_lego]
 mappers = [{name = "DutchSnowman", steamid64 = 76561198027507070}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=351298054"
 
 [maps.kz_lego_two_redux_v3]
 mappers = [{name = "DutchSnowman", steamid64 = 76561198027507070}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=515550870"
 
 [maps.kz_legoland]
 mappers = [{name = "traz", steamid64 = 76561198039266977}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2483639075"
 
 [maps.kz_leto_v2]
 mappers = [{name = "leto", steamid64 = 76561198133582718}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2770345581"
 
 [maps.kz_levels]
 mappers = [{name = "Jurkelis", steamid64 = 76561198071655291}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=635973918"
 
 [maps.kz_life_final]
 mappers = [{name = "Chaosangel", steamid64 = 76561198078333036}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=683576131"
 
 [maps.kz_linoleum]
 mappers = [
@@ -2154,66 +2659,81 @@ mappers = [
     {name = "iBUYFL0WER Birgit", steamid64 = 76561198078014747},
     {name = "Szwagi", steamid64 = 76561198857828380},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2420807980"
 
 [maps.kz_lionheart]
 mappers = [
     {name = "iBUYFL0WER Birgit", steamid64 = 76561198078014747},
     {name = "nutsdoodle", steamid64 = 76561198150143219},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1805200433"
 
 [maps.kz_list_gnida_v2]
 mappers = [{name = "DeadRote", steamid64 = 76561198034507626}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=630032870"
 
 [maps.kz_littlerock_v2]
 mappers = [{name = "Surion"}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=156067138"
 
 [maps.kz_lmn]
 mappers = [
     {name = "rov", steamid64 = 76561198132236283},
     {name = "starling", steamid64 = 76561198166880983},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2884045291"
 
 [maps.kz_loathe]
 mappers = [{name = "JJ", steamid64 = 76561198167125526}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1961922598"
 
 [maps.kz_loftroofs]
 mappers = [{name = "pr3da", steamid64 = 76561198021246024}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2644887471"
 
 [maps.kz_longjumps_easy]
 mappers = [{name = "Extremerz", steamid64 = 76561197965479288}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=409720195"
 
 [maps.kz_longjumps_space]
 mappers = [
     {name = "Jony", steamid64 = 76561198000829729},
     {name = "Cyclo", steamid64 = 76561198024466262},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=637925784"
 
 [maps.kz_lookout]
 mappers = [{name = "_max", steamid64 = 76561198083065598}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2245294640"
 
 [maps.kz_lost_marketplace_gfix]
 mappers = [
     {name = "Jony", steamid64 = 76561198000829729},
     {name = "Rosquilla Guy", steamid64 = 76561198102575797},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1939577604"
 
 [maps.kz_lovely]
 mappers = [{name = "Makis", steamid64 = 76561198201492663}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2227118054"
 
 [maps.kz_lovesick]
 mappers = [{name = "sinnes7k", steamid64 = 76561197994813936}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2830737566"
 
 [maps.kz_lowtiercat]
 mappers = [
     {name = "Schrødna", steamid64 = 76561198067192262},
     {name = "NEMRUDE", steamid64 = 76561199001426618},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3499964013"
 
 [maps.kz_ltt]
 mappers = [{name = "Crolfhym", steamid64 = 76561198281893727}]
 
 [maps.kz_lume]
 mappers = [{name = "VVoodchip", steamid64 = 76561198061948302}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=717341154"
 
 [maps.kz_lust]
 mappers = [
@@ -2223,18 +2743,23 @@ mappers = [
 
 [maps.kz_luv_less]
 mappers = [{name = "J3wDice", steamid64 = 76561198208729343}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2350173887"
 
 [maps.kz_mac]
 mappers = [{name = "mac", steamid64 = 76561198056335207}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=336084898"
 
 [maps.kz_machinery]
 mappers = [{name = "iBUYFL0WER Birgit", steamid64 = 76561198078014747}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1921655838"
 
 [maps.kz_magus]
 mappers = [{name = "DoveeN", steamid64 = 76561198033299991}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=401088222"
 
 [maps.kz_makeiteasy]
 mappers = [{name = "Nooral", steamid64 = 76561197965541518}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3065733154"
 
 [maps.kz_malignom_short]
 mappers = [{name = "jens", steamid64 = 76561198110357840}]
@@ -2245,33 +2770,42 @@ mappers = [
     {name = "Spherix", steamid64 = 76561198016516359},
     {name = "GnargarN", steamid64 = 76561198009902429},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1098716930"
 
 [maps.kz_mandelbrot]
 mappers = [{name = "Chichin", steamid64 = 76561197991555455}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2259048305"
 
 [maps.kz_mast]
 mappers = [{name = "nuoony", steamid64 = 76561199093909182}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3643600079"
 
 [maps.kz_matilda_np]
 mappers = [
     {name = "Matilda", steamid64 = 76561197999312081},
     {name = "persona", steamid64 = 76561198143205331},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1442293882"
 
 [maps.kz_maxine]
 mappers = [{name = "Reeed", steamid64 = 76561199067702427}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2930798940"
 
 [maps.kz_maya]
 mappers = [{name = "pr3da", steamid64 = 76561198021246024}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2672912919"
 
 [maps.kz_mazemerized]
 mappers = [{name = "Reeed", steamid64 = 76561199067702427}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2874636762"
 
 [maps.kz_meander]
 mappers = [{name = "archon", steamid64 = 76561198034601835}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1657680583"
 
 [maps.kz_mediumcastle]
 mappers = [{name = "kARKo", steamid64 = 76561198846255522}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2930926269"
 
 [maps.kz_megabhop_v2]
 mappers = [
@@ -2280,81 +2814,106 @@ mappers = [
     {name = "Chuli"},
     {name = "Zach47", steamid64 = 76561197983014207},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1667953480"
 
 [maps.kz_megalodon]
 mappers = [{name = "nykaN", steamid64 = 76561198014491259}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1184142056"
 
 [maps.kz_memento]
 mappers = [{name = "Downie2K", steamid64 = 76561197981037626}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2226685570"
 
 [maps.kz_mescaline_f]
 mappers = [{name = "Mark", steamid64 = 76561198045869085}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1704411752"
 
 [maps.kz_mess]
 mappers = [{name = "Temmie", steamid64 = 76561198137502865}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2727338042"
 
 [maps.kz_metalrun_global]
 mappers = [{name = "Witchhowl", steamid64 = 76561198027343851}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=406054781"
 
 [maps.kz_micro_bad]
 mappers = [{name = "jakke", steamid64 = 76561197981712950}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3497681330"
 
 [maps.kz_micropenis]
 mappers = [{name = "Cou", steamid64 = 76561198007928944}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2274722735"
 
 [maps.kz_microwave]
 mappers = [{name = "Tatska", steamid64 = 76561198433558585}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2259353310"
 
 [maps.kz_mieszaneuczucia]
 mappers = [{name = "nutsdoodle", steamid64 = 76561198150143219}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2168009794"
 
 [maps.kz_mike_v4]
 mappers = [{name = "MikeChas", steamid64 = 76561198033854242}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=352438024"
 
 [maps.kz_milehigh]
 mappers = [{name = "_max", steamid64 = 76561198083065598}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2081487108"
 
 [maps.kz_minimal_combo]
 mappers = [{name = "UNKNOWN:(", steamid64 = 76561198140867695}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=688173479"
 
 [maps.kz_minimalism]
 mappers = [
     {name = "Badges", steamid64 = 76561197983438223},
     {name = "ρ", steamid64 = 76561198002830622},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=784686492"
 
 [maps.kz_minimountain_f]
 mappers = [{name = "finckelton", steamid64 = 76561198039388458}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1819270715"
 
 [maps.kz_modernvomit]
 mappers = [{name = "Evanstep", steamid64 = 76561198067339661}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1387010348"
 
 [maps.kz_module]
 mappers = [{name = "DanZay", steamid64 = 76561197989817982}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=531121171"
 
 [maps.kz_monstrosity]
 mappers = [{name = "vlm", steamid64 = 76561198132761269}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2890693332"
 
 [maps.kz_moon_fix]
 mappers = [{name = "Blacky", steamid64 = 76561198091592005}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2649472971"
 
 [maps.kz_moonlight]
 mappers = [{name = "Jurkelis", steamid64 = 76561198071655291}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=653958895"
 
 [maps.kz_moorerutan]
 mappers = [{name = "Rumme", steamid64 = 76561198112936613}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1538928192"
 
 [maps.kz_moorish]
 mappers = [{name = "Tatska", steamid64 = 76561198433558585}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2491917574"
 
 [maps.kz_morebricks_msq]
 mappers = [{name = "masque", steamid64 = 76561197979436335}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=624692501"
 
 [maps.kz_morestairs_msq]
 mappers = [{name = "masque", steamid64 = 76561197979436335}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1370543054"
 
 [maps.kz_motivated]
 mappers = [{name = "Drinka", steamid64 = 76561198100929785}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=504145143"
 
 [maps.kz_msp_comatose]
 mappers = [
@@ -2362,27 +2921,33 @@ mappers = [
     {name = "masque", steamid64 = 76561197979436335},
     {name = "skitty", steamid64 = 76561198031452487},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=418089472"
 
 [maps.kz_mushrruption_v8]
 mappers = [{name = "Sehk", steamid64 = 76561198037724970}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2280643029"
 
 [maps.kz_mz]
 mappers = [
     {name = "Zach47", steamid64 = 76561197983014207},
     {name = "nykaN", steamid64 = 76561198014491259},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1988044539"
 
 [maps.kz_nassau]
 mappers = [{name = "Chichin", steamid64 = 76561197991555455}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2096632231"
 
 [maps.kz_nature_remaster]
 mappers = [{name = "Chichin", steamid64 = 76561197991555455}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2534918172"
 
 [maps.kz_natureblock_scte]
 mappers = [
     {name = "Chichin", steamid64 = 76561197991555455},
     {name = "pr3da", steamid64 = 76561198021246024},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2111399696"
 
 [maps.kz_nb_final]
 mappers = [{name = "da0lang", steamid64 = 76561198814294487}]
@@ -2392,149 +2957,190 @@ mappers = [
     {name = "nobody", steamid64 = 76561198384799621},
     {name = "Waff1eDonut", steamid64 = 76561198119029559},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2968543739"
 
 [maps.kz_nebula]
 mappers = [{name = "8DD", steamid64 = 76561198113837673}]
 bonuses.1 = [{name = "adgeus"}]
 bonuses.2 = [{name = "vlm", steamid64 = 76561198132761269}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2786639658"
 
 [maps.kz_neon_portal]
 mappers = [{name = "therapysession", steamid64 = 76561198012265008}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=427001332"
 
 [maps.kz_neoncity_z]
 mappers = [{name = "_Z", steamid64 = 76561198365448333}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2260637520"
 
 [maps.kz_nieh]
 mappers = [{name = "S1lic", steamid64 = 76561198874435443}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2128027875"
 
 [maps.kz_nightcastle]
 mappers = [{name = "Petter", steamid64 = 76561198416084167}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2143021601"
 
 [maps.kz_nightfall]
 mappers = [
     {name = "Pebi", steamid64 = 76561198077530872},
     {name = "Danvari", steamid64 = 76561198038388449},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2073457452"
 
 [maps.kz_nightmare_v2]
 mappers = [
     {name = "m-tet"},
     {name = "DropInMilk", steamid64 = 76561198033385282},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=386548794"
 
 [maps.kz_nix_od]
 mappers = [{name = "Overdose", steamid64 = 76561198142809343}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1773124335"
 
 [maps.kz_nomibo]
 mappers = [{name = "Crolfhym", steamid64 = 76561198281893727}]
 
 [maps.kz_noobfort]
 mappers = [{name = "Lux", steamid64 = 76561198055771460}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2128202621"
 
 [maps.kz_notes]
 mappers = [{name = "shimshar", steamid64 = 76561198041722308}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3498073777"
 
 [maps.kz_nuclear]
 mappers = [{name = "Tatska", steamid64 = 76561198433558585}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2455248065"
 
 [maps.kz_nx_deciduous]
 mappers = [
     {name = "Nonexistent", steamid64 = 76561199545647913},
     {name = "BlueFootChicken", steamid64 = 76561198297786648},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3493349597"
 
 [maps.kz_nyc_v1]
 mappers = [{name = "Vypur", steamid64 = 76561198027553039}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=498308628"
 
 [maps.kz_nymph]
 mappers = [{name = "Cyclo", steamid64 = 76561198024466262}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1522652767"
 
 [maps.kz_oasis]
 mappers = [{name = "Pebi", steamid64 = 76561198077530872}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=650371940"
 
 [maps.kz_obsidian]
 mappers = [{name = "SinFuL", steamid64 = 76561197970838363}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=418449564"
 
 [maps.kz_okaychamp]
 mappers = [{name = "Chichin", steamid64 = 76561197991555455}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1881193335"
 
 [maps.kz_oldstuff]
 mappers = [{name = "DannyE", steamid64 = 76561198178232629}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=491404667"
 
 [maps.kz_oloramasa]
 mappers = [{name = "Alves", steamid64 = 76561198063573203}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1282978596"
 
 [maps.kz_olympus]
 mappers = [{name = "KingGambit", steamid64 = 76561198023829871}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=171110248"
 
 [maps.kz_ominous2]
 mappers = [{name = "Orbit", steamid64 = 76561198057269402}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=782868988"
 
 [maps.kz_openspace]
 mappers = [{name = "Lazovsky", steamid64 = 76561198003859123}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1685172182"
 
 [maps.kz_opus]
 mappers = [{name = "Aeoff", steamid64 = 76561198195253673}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2055890567"
 
 [maps.kz_orangejuice_v2]
 mappers = [
     {name = "masque", steamid64 = 76561197979436335},
     {name = "DanZay", steamid64 = 76561197989817982},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=813837226"
 
 [maps.kz_orbolution_v2]
 mappers = [{name = "Orbit", steamid64 = 76561198057269402}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=644224500"
 
 [maps.kz_otakuroom]
 mappers = [
     {name = "Gemayue", steamid64 = 76561198019909186},
     {name = "Lillen", steamid64 = 76561198077858937},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2106385628"
 
 [maps.kz_overencumbered_fix]
 mappers = [{name = "_max", steamid64 = 76561198083065598}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2787814765"
 
 [maps.kz_overgrowth]
 mappers = [{name = "stz", steamid64 = 76561198261992780}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1092513702"
 
 [maps.kz_overjoyed]
 mappers = [{name = "Gamzky", steamid64 = 76561198262673963}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1465826915"
 
 [maps.kz_owtetad]
 mappers = [{name = "Krushed", steamid64 = 76561197966948458}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2190664967"
 
 [maps.kz_p1]
 mappers = [{name = "Jony", steamid64 = 76561198000829729}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1684028086"
 
 [maps.kz_paintball_tv_fix]
 mappers = [
     {name = "pb", steamid64 = 76561197971221508},
     {name = "victoria248", steamid64 = 76561198026839022},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1717536029"
 
 [maps.kz_pamxul_wip]
 mappers = [{name = "Lux", steamid64 = 76561198055771460}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2085124881"
 
 [maps.kz_pantheism_p02]
 mappers = [{name = "zPrince", steamid64 = 76561198047032125}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=519500089"
 
 [maps.kz_paradise]
 mappers = [{name = "pr3da", steamid64 = 76561198021246024}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=636580309"
 
 [maps.kz_peak_global]
 mappers = [{name = "PHQ", steamid64 = 76561197981825703}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=419054557"
 
 [maps.kz_pendulum]
 mappers = [{name = "JJ", steamid64 = 76561198167125526}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1937590263"
 
 [maps.kz_perf_darkcave]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2431373926"
 
 [maps.kz_perfunctory]
 mappers = [{name = "Tatska", steamid64 = 76561198433558585}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2253427267"
 
 [maps.kz_perplexity_v2]
 mappers = [{name = "Plastyc", steamid64 = 76561199024218227}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2835946372"
 
 [maps.kz_persona_is_a_dictator]
 mappers = [
@@ -2547,43 +3153,54 @@ mappers = [
     {name = "_Z", steamid64 = 76561198365448333},
     {name = "3dou"},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2869054209"
 
 [maps.kz_phamous]
 mappers = [{name = "Phinx", steamid64 = 76561198023207107}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=404322417"
 
 [maps.kz_pharaoh_csgo]
 mappers = [
     {name = "Daniel_Lyness"},
     {name = "DropInMilk", steamid64 = 76561198033385282},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=377402121"
 
 [maps.kz_pharos_fix]
 mappers = [{name = "crixzzi", steamid64 = 76561198046307458}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2274441302"
 
 [maps.kz_phaztec]
 mappers = [{name = "Phinx", steamid64 = 76561198023207107}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=399418936"
 
 [maps.kz_pianoclimb_go]
 mappers = [
     {name = "DyleT2"},
     {name = "fl0w", steamid64 = 76561197991750093},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=230274161"
 
 [maps.kz_pineforest_v2]
 mappers = [{name = "Lillen", steamid64 = 76561198077858937}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=778556068"
 
 [maps.kz_pixelrun_v2]
 mappers = [{name = "TheWhaleMan", steamid64 = 76561198064508818}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=782827606"
 
 [maps.kz_plains]
 mappers = [{name = "Shire", steamid64 = 76561198104341799}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=747076334"
 
 [maps.kz_pollution]
 mappers = [{name = "pr3da", steamid64 = 76561198021246024}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=633854360"
 
 [maps.kz_porridge]
 mappers = [{name = "Diesel", steamid64 = 76561198099241969}]
 bonuses.1 = [{name = "Ocelot"}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1533494110"
 
 [maps.kz_portal_fix]
 mappers = [
@@ -2593,51 +3210,64 @@ mappers = [
 
 [maps.kz_portalclimb]
 mappers = [{name = "Temmie", steamid64 = 76561198137502865}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2481765214"
 
 [maps.kz_prefix_cliche]
 mappers = [{name = "Makis", steamid64 = 76561198201492663}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2471594475"
 
 [maps.kz_prekeeper]
 mappers = [{name = "xq", steamid64 = 76561198094382485}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2505805304"
 
 [maps.kz_prima]
 mappers = [{name = "Cobrex", steamid64 = 76561198060634245}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=896453952"
 
 [maps.kz_prismus]
 mappers = [{name = "Deepus", steamid64 = 76561197976153012}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=406080437"
 
 [maps.kz_procrastination_f]
 mappers = [{name = "lenny", steamid64 = 76561198145963095}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2370566385"
 
 [maps.kz_progressive]
 mappers = [
     {name = "Orbit", steamid64 = 76561198057269402},
     {name = "Jak", steamid64 = 76561198051108171},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2421910892"
 
 [maps.kz_project]
 mappers = [{name = "Isk", steamid64 = 76561198195095059}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=656536301"
 
 [maps.kz_prolific]
 mappers = [{name = "jord", steamid64 = 76561198066952826}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2091137824"
 
 [maps.kz_prototype]
 mappers = [{name = "Smex", steamid64 = 76561197961558198}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=520364028"
 
 [maps.kz_psychosomatic]
 mappers = [
     {name = "Plastyc", steamid64 = 76561199024218227},
     {name = "Raunox", steamid64 = 76561198254175551},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2422388657"
 
 [maps.kz_psyk]
 mappers = [
     {name = "G O A", steamid64 = 76561197990887735},
     {name = "persona", steamid64 = 76561198143205331},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2030706198"
 
 [maps.kz_psytime_go]
 mappers = [{name = "ρ", steamid64 = 76561198002830622}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=623887144"
 
 [maps.kz_purgatory]
 mappers = [
@@ -2645,133 +3275,170 @@ mappers = [
     {name = "GameChaos", steamid64 = 76561198165203332},
     {name = "Cyclo", steamid64 = 76561198024466262},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1943903062"
 
 [maps.kz_pyromancy]
 mappers = [{name = "Nooral", steamid64 = 76561197965541518}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2559520070"
 
 [maps.kz_quadrablock]
 mappers = [
     {name = "Pix"},
     {name = "SinFuL", steamid64 = 76561197970838363},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=156068013"
 
 [maps.kz_quadrant_fix]
 mappers = [{name = "River", steamid64 = 76561198054436805}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1369715256"
 
 [maps.kz_question]
 mappers = [{name = "AsqueN", steamid64 = 76561198078944621}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2742221980"
 
 [maps.kz_quick7_v2]
 mappers = [{name = "murray", steamid64 = 76561198019551123}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=562956061"
 
 [maps.kz_quicksand]
 mappers = [{name = "Sisms(?)", steamid64 = 76561198166999579}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1579335691"
 
 [maps.kz_quickshot]
 mappers = [{name = "Blixx", steamid64 = 76561198017413484}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=437195052"
 
 [maps.kz_quixotic]
 mappers = [{name = "Matilda", steamid64 = 76561197999312081}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=581076797"
 
 [maps.kz_railings]
 mappers = [{name = "masque", steamid64 = 76561197979436335}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=301219724"
 
 [maps.kz_rainrun_kn_f]
 mappers = [{name = "Knove", steamid64 = 76561198109227174}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=509126081"
 
 [maps.kz_rarkovosis]
 mappers = [
     {name = "rov", steamid64 = 76561198132236283},
     {name = "kARKo", steamid64 = 76561198846255522},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2779320418"
 
 [maps.kz_rc_safflower]
 mappers = [{name = "rc", steamid64 = 76561198798073763}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3391097143"
 
 [maps.kz_rcn_impermanence]
 mappers = [{name = "archon", steamid64 = 76561198034601835}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1235824121"
 
 [maps.kz_rcn_optimisery]
 mappers = [{name = "archon", steamid64 = 76561198034601835}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1228153185"
 
 [maps.kz_reach_v2]
 mappers = [{name = "DanZay", steamid64 = 76561197989817982}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=421596934"
 
 [maps.kz_rectangle]
 mappers = [{name = "Michael", steamid64 = 76561198004229810}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2127477792"
 
 [maps.kz_redemption_csgo]
 mappers = [
     {name = "Tipii", steamid64 = 76561197960292250},
     {name = "fl0w", steamid64 = 76561197991750093},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=269756340"
 
 [maps.kz_redline]
 mappers = [{name = "Extremerz", steamid64 = 76561197965479288}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=366676291"
 
 [maps.kz_refract]
 mappers = [{name = "_max", steamid64 = 76561198083065598}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2054929131"
 
 [maps.kz_refuge]
 mappers = [{name = "nykaN", steamid64 = 76561198014491259}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2260756501"
 
 # "by botsito" in the map, maybe tupo
 [maps.kz_refurinfunflay]
 mappers = [{name = "tupo", steamid64 = 76561198175383698}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3467507089"
 
 [maps.kz_remedy_v2]
 mappers = [{name = "Piu", steamid64 = 76561198014009703}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=458847658"
 
 [maps.kz_research]
 mappers = [{name = "Fafnir", steamid64 = 76561198072210646}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1233676255"
 
 [maps.kz_retreat]
 mappers = [{name = "kARKo", steamid64 = 76561198846255522}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2458481597"
 
 [maps.kz_retribution_v2_final]
 mappers = [{name = "Flux", steamid64 = 76561198040691989}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=535037159"
 
 [maps.kz_return]
 mappers = [{name = "DanZay", steamid64 = 76561197989817982}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=610279618"
 
 [maps.kz_reverse]
 mappers = [
     {name = "Temmie", steamid64 = 76561198137502865},
     {name = "da0lang", steamid64 = 76561198814294487},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2261076218"
 
 [maps.kz_rise]
 mappers = [{name = "schm0ftie", steamid64 = 76561197983561860}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=661509726"
 
 [maps.kz_rlk]
 mappers = [{name = "kARKo", steamid64 = 76561198846255522}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2807660320"
 
 [maps.kz_rockclimb]
 mappers = [{name = "masque", steamid64 = 76561197979436335}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=294354248"
 
 [maps.kz_rockjungle_v2]
 mappers = [{name = "GWB", steamid64 = 76561198010817168}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=706798826"
 
 [maps.kz_rocks_global]
 mappers = [
     {name = "keyuu", steamid64 = 76561198003202977},
     {name = "shock"},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1728344964"
 
 [maps.kz_roman]
 mappers = [{name = "Ori", steamid64 = 76561198157565655}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2071759440"
 
 [maps.kz_rompenutrias_asheglado]
 mappers = [{name = "Shendal", steamid64 = 76561198225775664}]
 
 [maps.kz_ronja]
 mappers = [{name = "alcoholvarine", steamid64 = 76561198070472475}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2796111597"
 
 [maps.kz_rumzor]
 mappers = [{name = "Rumme", steamid64 = 76561198112936613}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1157701765"
 
 [maps.kz_rush2sk8]
 mappers = [{name = "Rush2sk8", steamid64 = 76561198082904691}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2212481749"
 
 [maps.kz_rush2suck]
 mappers = [
@@ -2783,60 +3450,76 @@ mappers = [
 [maps.kz_sage]
 mappers = [{name = "aster", steamid64 = 76561199021607245}]
 bonuses.3 = [{name = "BlueFootChicken", steamid64 = 76561198297786648}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3690516412"
 
 [maps.kz_sakhalin]
 mappers = [{name = "Snake", steamid64 = 76561198188237007}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3453820309"
 
 [maps.kz_sanctuary]
 mappers = [
     {name = "a$ce"},
     {name = "DropInMilk", steamid64 = 76561198033385282},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=387095066"
 
 [maps.kz_sandbox]
 mappers = [{name = "nutsdoodle", steamid64 = 76561198150143219}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2875119915"
 
 [maps.kz_sandstone_mq]
 mappers = [{name = "masque", steamid64 = 76561197979436335}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=318255698"
 
 [maps.kz_sandstorm_ez]
 mappers = [{name = "DropInMilk", steamid64 = 76561198033385282}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=399829430"
 
 [maps.kz_sandyhill_hoc]
 mappers = [
     {name = "Kangaroo", steamid64 = 76561197977056063},
     {name = "SinFuL", steamid64 = 76561197970838363},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=156068273"
 
 [maps.kz_sanguine]
 mappers = [{name = "Amandin", steamid64 = 76561198199678186}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3438089154"
 
 [maps.kz_sc_collapsed]
 mappers = [{name = "Hoshimiya_Eiji", steamid64 = 76561198162325464}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3737924092"
 
 [maps.kz_sc_ruins]
 mappers = [{name = "Hoshimiya_Eiji", steamid64 = 76561198162325464}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2727826957"
 
 [maps.kz_sc_surf]
 mappers = [{name = "Hoshimiya_Eiji", steamid64 = 76561198162325464}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2727847044"
 
 [maps.kz_schizophrenia]
 mappers = [
     {name = "NEMRUDE", steamid64 = 76561199001426618},
     {name = "Reactor", steamid64 = 76561198000906741},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3472302456"
 
 [maps.kz_scicret]
 mappers = [{name = "Lele", steamid64 = 76561198306730538}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2808319630"
 
 [maps.kz_scum]
 mappers = [{name = "Dillon", steamid64 = 76561198120868833}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2262738254"
 
 [maps.kz_sendhelp_final]
 mappers = [{name = "Blixx", steamid64 = 76561198017413484}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=414276208"
 
 [maps.kz_serenity]
 mappers = [{name = "UnderhellCS", steamid64 = 76561198071769233}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=564068433"
 
 [maps.kz_shaft_fix]
 mappers = [
@@ -2846,42 +3529,53 @@ mappers = [
 
 [maps.kz_shark]
 mappers = [{name = "nykaN", steamid64 = 76561198014491259}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=770686793"
 
 [maps.kz_shell]
 mappers = [{name = "xq", steamid64 = 76561198094382485}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2505799803"
 
 [maps.kz_shortcut_tx]
 mappers = [{name = "Elem", steamid64 = 76561199023877609}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2059971679"
 
 [maps.kz_signs_v2]
 mappers = [{name = "Guta", steamid64 = 76561198000799482}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=570362293"
 
 [maps.kz_silk_e]
 mappers = [
     {name = "rov", steamid64 = 76561198132236283},
     {name = "kARKo", steamid64 = 76561198846255522},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3453282890"
 
 [maps.kz_simple_sp]
 mappers = [{name = "saicho91", steamid64 = 76561197995141366}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1995891136"
 
 [maps.kz_simplejourney]
 mappers = [{name = "ρ", steamid64 = 76561198002830622}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1842969271"
 
 [maps.kz_simplicity_v2]
 mappers = [{name = "Netcode", steamid64 = 76561198083399596}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=596881274"
 
 [maps.kz_simplyhard]
 mappers = [{name = "Crolfhym", steamid64 = 76561198281893727}]
 
 [maps.kz_sky_lake]
 mappers = [{name = "xq", steamid64 = 76561198094382485}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2505807520"
 
 [maps.kz_skybridge]
 mappers = [{name = "Aquilla", steamid64 = 76561198337861414}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2170006392"
 
 [maps.kz_skyhotel]
 mappers = [{name = "Flux", steamid64 = 76561198040691989}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=508852626"
 
 [maps.kz_skytower]
 mappers = [
@@ -2891,6 +3585,7 @@ mappers = [
 
 [maps.kz_slate]
 mappers = [{name = "Orbit", steamid64 = 76561198057269402}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=871544753"
 
 [maps.kz_slide_0x7_n1m0]
 mappers = [
@@ -2900,52 +3595,66 @@ mappers = [
 
 [maps.kz_slide_alleycat]
 mappers = [{name = "retoid", steamid64 = 76561197975724376}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3687421829"
 
 [maps.kz_slide_arid]
 mappers = [{name = "kARKo", steamid64 = 76561198846255522}]
 bonuses.1 = [{name = "Kiwi", steamid64 = 76561198077353609}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2606852841"
 
 [maps.kz_slide_bozo]
 mappers = [{name = "leto", steamid64 = 76561198133582718}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2802900434"
 
 [maps.kz_slide_cave]
 mappers = [{name = "Temmie", steamid64 = 76561198137502865}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2727336029"
 
 [maps.kz_slide_concrete]
 mappers = [{name = "_max", steamid64 = 76561198083065598}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2356803567"
 
 [maps.kz_slide_deee]
 mappers = [{name = "dima", steamid64 = 76561198198062889}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2016401059"
 
 [maps.kz_slide_dydanhomon]
 mappers = [
     {name = "dydka", steamid64 = 76561198010747369},
     {name = "Cyclo", steamid64 = 76561198024466262},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1586833508"
 
 [maps.kz_slide_era]
 mappers = [{name = "leto", steamid64 = 76561198133582718}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2831110976"
 
 [maps.kz_slide_kissa]
 mappers = [{name = "Tatska", steamid64 = 76561198433558585}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2081916777"
 
 [maps.kz_slide_koira]
 mappers = [{name = "Tatska", steamid64 = 76561198433558585}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2010190400"
 
 [maps.kz_slide_leto]
 mappers = [{name = "leto", steamid64 = 76561198133582718}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2820867309"
 
 [maps.kz_slide_or_dont]
 mappers = [{name = "Tatska", steamid64 = 76561198433558585}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2463261691"
 
 [maps.kz_slide_pallokala]
 mappers = [{name = "Tatska", steamid64 = 76561198433558585}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2288332530"
 
 [maps.kz_slide_pisauva]
 mappers = [{name = "Shendal", steamid64 = 76561198225775664}]
 
 [maps.kz_slide_piss]
 mappers = [{name = "Latty", steamid64 = 76561198281527717}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2807060134"
 
 [maps.kz_slide_purple_x]
 mappers = [
@@ -2953,42 +3662,51 @@ mappers = [
     {name = "PreFect", steamid64 = 76561198070700788},
     {name = "Cyclo", steamid64 = 76561198024466262},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1842176999"
 
 [maps.kz_slide_red]
 mappers = [{name = "vlm", steamid64 = 76561198132761269}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2864621400"
 
 [maps.kz_slide_rovod]
 mappers = [
     {name = "rov", steamid64 = 76561198132236283},
     {name = "Overdose", steamid64 = 76561198142809343},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2418190102"
 
 [maps.kz_slide_svn_extreme]
 mappers = [
     {name = "SilverNinja", steamid64 = 76561197963713381},
     {name = "Cyclo", steamid64 = 76561198024466262},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1545821165"
 
 [maps.kz_slide_svn_temple]
 mappers = [
     {name = "SilverNinja", steamid64 = 76561197963713381},
     {name = "Cyclo", steamid64 = 76561198024466262},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1866612534"
 
 [maps.kz_slide_vaahtera]
 mappers = [{name = "Tatska", steamid64 = 76561198433558585}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2184236748"
 
 [maps.kz_slide_wasteland]
 mappers = [{name = "Reeed", steamid64 = 76561199067702427}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2811655534"
 
 [maps.kz_slidebober]
 mappers = [{name = "Slyph", steamid64 = 76561198109898043}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1825259311"
 
 [maps.kz_slidemap_fix]
 mappers = [
     {name = "Samuel", steamid64 = 76561198191875674},
     {name = "Makis", steamid64 = 76561198201492663},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2451914307"
 
 [maps.kz_sloth]
 mappers = [
@@ -3001,21 +3719,27 @@ mappers = [
     {name = "nobody", steamid64 = 76561198384799621},
     {name = "cnc3ep1", steamid64 = 76561198143741877},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2818815755"
 
 [maps.kz_slowrun_global_fix]
 mappers = [{name = "cnc3ep1", steamid64 = 76561198143741877}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1355920261"
 
 [maps.kz_slumpfrageous]
 mappers = [{name = "victoria248", steamid64 = 76561198026839022}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1741709684"
 
 [maps.kz_smallcastle]
 mappers = [{name = "kARKo", steamid64 = 76561198846255522}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2025955407"
 
 [maps.kz_smallmap]
 mappers = [{name = "Samuel", steamid64 = 76561198191875674}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1339159026"
 
 [maps.kz_smb]
 mappers = [{name = "rov", steamid64 = 76561198132236283}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2808624377"
 
 [maps.kz_sn_desert]
 mappers = [
@@ -3025,15 +3749,19 @@ mappers = [
 
 [maps.kz_sneaky_slide]
 mappers = [{name = "trolgo", steamid64 = 76561199231843399}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3574164243"
 
 [maps.kz_snowman_v2]
 mappers = [{name = "DutchSnowman", steamid64 = 76561198027507070}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=337956674"
 
 [maps.kz_solidarity_v2]
 mappers = [{name = "Orbit", steamid64 = 76561198057269402}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=580922647"
 
 [maps.kz_something]
 mappers = [{name = "oyesteverseen", steamid64 = 76561199096177681}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2861164520"
 
 [maps.kz_sonder]
 mappers = [{name = "Dillon", steamid64 = 76561198120868833}]
@@ -3049,6 +3777,7 @@ bonuses.4 = [
     {name = "kARKo", steamid64 = 76561198846255522},
     {name = "Dillon", steamid64 = 76561198120868833},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2385596806"
 
 [maps.kz_souljaboy]
 mappers = [{name = "C5", steamid64 = 76561198311393574}]
@@ -3061,102 +3790,135 @@ mappers = [
 
 [maps.kz_sp1_aoirobhop]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2517172016"
 
 [maps.kz_sp1_behold]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2540167284"
 
 [maps.kz_sp1_bloodyljs_v2]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2606898245"
 
 [maps.kz_sp1_blueconcrete]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2533665410"
 
 [maps.kz_sp1_candles]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2243496277"
 
 [maps.kz_sp1_castaway]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2283294555"
 
 [maps.kz_sp1_driedblocks]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2519312128"
 
 [maps.kz_sp1_greenconcrete]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2533666514"
 
 [maps.kz_sp1_greyconcrete]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2533664424"
 
 [maps.kz_sp1_greyhollowrock]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2681713627"
 
 [maps.kz_sp1_hallwaybhop]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2305555371"
 
 [maps.kz_sp1_hiragana]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2210394074"
 
 [maps.kz_sp1_icecave]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2482344679"
 
 [maps.kz_sp1_inverseblocks]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2623607637"
 
 [maps.kz_sp1_kansopyon]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2671761632"
 
 [maps.kz_sp1_katakana]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2381711985"
 
 [maps.kz_sp1_kyuubisroom]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2428204565"
 
 [maps.kz_sp1_parallelblocks]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2674208497"
 
 [maps.kz_sp1_perf2win]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2322149205"
 
 [maps.kz_sp1_purpose]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2434193341"
 
 [maps.kz_sp1_redbrickbhop]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2520408690"
 
 [maps.kz_sp1_redconcrete]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2533663208"
 
 [maps.kz_sp1_rengapyon]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2681709816"
 
 [maps.kz_sp1_rockcanyonblocks]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2681712564"
 
 [maps.kz_sp1_saishuu]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2963007117"
 
 [maps.kz_sp1_shouryokou]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2698479926"
 
 [maps.kz_sp1_siedlungclimb]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2437555522"
 
 [maps.kz_sp1_spreadblocks]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2695506390"
 
 [maps.kz_sp1_strafechampion]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2604412457"
 
 [maps.kz_sp1_uchuunookuheki]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2698478156"
 
 [maps.kz_sp1_vines]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2678225129"
 
 [maps.kz_sp1_whiteblocks]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2609622627"
 
 [maps.kz_sp1_xmas2021]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2651439611"
 
 [maps.kz_spaceladders_v2]
 mappers = [{name = "cybur", steamid64 = 76561198062384407}]
@@ -3166,6 +3928,7 @@ mappers = [
     {name = "Eightb0", steamid64 = 76561198010762038},
     {name = "bainz", steamid64 = 76561198183817078},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=685184665"
 
 [maps.kz_spacemario_xt]
 mappers = [
@@ -3178,18 +3941,21 @@ mappers = [
     {name = "Deepus", steamid64 = 76561197976153012},
     {name = "Hawk", steamid64 = 76561198218057127},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=522846216"
 
 [maps.kz_spire]
 mappers = [
     {name = "RZL", steamid64 = 76561197985774978},
     {name = "Fnugz", steamid64 = 76561198012891563},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2205432051"
 
 [maps.kz_spiritblockv2]
 mappers = [
     {name = "jYue", steamid64 = 76561197966976272},
     {name = "SoUlFaThEr", steamid64 = 76561197965266419},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=156068550"
 
 [maps.kz_splifff]
 mappers = [
@@ -3199,39 +3965,48 @@ mappers = [
 
 [maps.kz_splopkopsc_loverick]
 mappers = [{name = "stz", steamid64 = 76561198261992780}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1126798978"
 
 [maps.kz_sqrdsucks]
 mappers = [{name = "Krushed", steamid64 = 76561197966948458}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=870091342"
 
 [maps.kz_stepblock]
 mappers = [{name = "crixzzi", steamid64 = 76561198046307458}]
 
 [maps.kz_stepup]
 mappers = [{name = "Emzatin", steamid64 = 76561198393292046}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2378820376"
 
 [maps.kz_strafehop_fix]
 mappers = [{name = "Orbit", steamid64 = 76561198057269402}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=727970399"
 
 [maps.kz_stranded]
 mappers = [
     {name = "nykaN", steamid64 = 76561198014491259},
     {name = "coach", steamid64 = 76561197969061501},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=881021394"
 
 [maps.kz_streetblock]
 mappers = [{name = "s0liD", steamid64 = 76561197980460370}]
 
 [maps.kz_structures]
 mappers = [{name = "colony", steamid64 = 76561198012716104}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=613750240"
 
 [maps.kz_strun_mq]
 mappers = [{name = "masque", steamid64 = 76561197979436335}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=522194087"
 
 [maps.kz_stuff_final]
 mappers = [{name = "Pebi", steamid64 = 76561198077530872}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=397542914"
 
 [maps.kz_submerged]
 mappers = [{name = "Snake", steamid64 = 76561198188237007}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3613425624"
 
 [maps.kz_sukblock_v2_fixed]
 mappers = [
@@ -3239,39 +4014,49 @@ mappers = [
     {name = "SinFuL", steamid64 = 76561197970838363},
     {name = "Flux", steamid64 = 76561198040691989},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=511719435"
 
 [maps.kz_summercliff2_go]
 mappers = [
     {name = "s0liD", steamid64 = 76561197980460370},
     {name = "Spherix", steamid64 = 76561198016516359},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=201718436"
 
 [maps.kz_sunstone]
 mappers = [{name = "pr3da", steamid64 = 76561198021246024}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2672906492"
 
 [maps.kz_suomi]
 mappers = [{name = "Tatska", steamid64 = 76561198433558585}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2030976502"
 
 [maps.kz_superstructure]
 mappers = [{name = "_max", steamid64 = 76561198083065598}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2252104070"
 
 [maps.kz_surf_abaddon]
 mappers = [{name = "Tatska", steamid64 = 76561198433558585}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2896423858"
 
 [maps.kz_surf_ace]
 mappers = [
     {name = "dima", steamid64 = 76561198198062889},
     {name = "Juxtapo", steamid64 = 76561197982874432},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2366218120"
 
 [maps.kz_surf_blue]
 mappers = [{name = "Cyclo", steamid64 = 76561198024466262}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1777661554"
 
 [maps.kz_surf_kim_hana_gl]
 mappers = [{name = "Gull", steamid64 = 76561198137589262}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=846934364"
 
 [maps.kz_surf_larry]
 mappers = [{name = "kARKo", steamid64 = 76561198846255522}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2329271354"
 
 [maps.kz_svtwo]
 mappers = [
@@ -3280,9 +4065,11 @@ mappers = [
     {name = "BlueFootChicken", steamid64 = 76561198297786648},
     {name = "Amandin", steamid64 = 76561198199678186},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3476042547"
 
 [maps.kz_swamped_v3]
 mappers = [{name = "Orbit", steamid64 = 76561198057269402}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=737262158"
 
 [maps.kz_sxb_biewan]
 mappers = [{name = "Crolfhym", steamid64 = 76561198281893727}]
@@ -3292,15 +4079,18 @@ mappers = [{name = "Crolfhym", steamid64 = 76561198281893727}]
 
 [maps.kz_sxb_isbhop]
 mappers = [{name = "Hoshimiya_Eiji", steamid64 = 76561198162325464}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2912314385"
 
 [maps.kz_sxb_makabaka]
 mappers = [
     {name = "Hoshimiya_Eiji", steamid64 = 76561198162325464},
     {name = "Crolfhym", steamid64 = 76561198281893727},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2922345111"
 
 [maps.kz_sxb_onlyslide]
 mappers = [{name = "Lele", steamid64 = 76561198306730538}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2921851695"
 
 [maps.kz_sxb_poi]
 mappers = [{name = "Crolfhym", steamid64 = 76561198281893727}]
@@ -3310,12 +4100,15 @@ mappers = [{name = "Crolfhym", steamid64 = 76561198281893727}]
 
 [maps.kz_sxb_xbcmzl]
 mappers = [{name = "Lele", steamid64 = 76561198306730538}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2921852438"
 
 [maps.kz_symbiosis_final]
 mappers = [{name = "Blixx", steamid64 = 76561198017413484}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=407752167"
 
 [maps.kz_symmetry]
 mappers = [{name = "Lameskydiver", steamid64 = 76561198082880577}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2169425331"
 
 [maps.kz_synergy_ez]
 mappers = [
@@ -3323,6 +4116,7 @@ mappers = [
     {name = "fl0w", steamid64 = 76561197991750093},
     {name = "persona", steamid64 = 76561198143205331},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2030361679"
 
 [maps.kz_synergy_x]
 mappers = [
@@ -3330,27 +4124,34 @@ mappers = [
     {name = "fl0w", steamid64 = 76561197991750093},
     {name = "persona", steamid64 = 76561198143205331},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2030360282"
 
 [maps.kz_synthesis_v2]
 mappers = [{name = "Blixx", steamid64 = 76561198017413484}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=524273901"
 
 [maps.kz_sz_goldenbean]
 mappers = [
     {name = "Kreedz"},
     {name = "SinFuL", steamid64 = 76561197970838363},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=279111456"
 
 [maps.kz_talltreeforest_v3]
 mappers = [{name = "Vypur", steamid64 = 76561198027553039}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=353767057"
 
 [maps.kz_tangent]
 mappers = [{name = "Reeed", steamid64 = 76561199067702427}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2905152953"
 
 [maps.kz_technical_difficulties]
 mappers = [{name = "Chichin", steamid64 = 76561197991555455}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2215677224"
 
 [maps.kz_techtonic_v2_ldr]
 mappers = [{name = "iBUYFL0WER Birgit", steamid64 = 76561198078014747}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1679345238"
 
 [maps.kz_tense]
 mappers = [{name = "C5", steamid64 = 76561198311393574}]
@@ -3360,27 +4161,34 @@ mappers = [
     {name = "Kreedz"},
     {name = "SinFuL", steamid64 = 76561197970838363},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=269563440"
 
 [maps.kz_testsubject_four]
 mappers = [{name = "retoid", steamid64 = 76561197975724376}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3681559680"
 
 [maps.kz_theaquila]
 mappers = [{name = "Aquilla", steamid64 = 76561198337861414}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2183036742"
 
 [maps.kz_thinkblock]
 mappers = [
     {name = "xq", steamid64 = 76561198094382485},
     {name = "GameChaos", steamid64 = 76561198165203332},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2505803573"
 
 [maps.kz_thrombosis]
 mappers = [{name = "rov", steamid64 = 76561198132236283}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1803151428"
 
 [maps.kz_timescape_zero]
 mappers = [{name = "Blixx", steamid64 = 76561198017413484}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=937263331"
 
 [maps.kz_timo_boll]
 mappers = [{name = "noko", steamid64 = 76561198013202660}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3501161042"
 
 [maps.kz_tomb_fix]
 mappers = [
@@ -3388,63 +4196,79 @@ mappers = [
     {name = "Ownkruid", steamid64 = 76561197985107159},
     {name = "GnargarN", steamid64 = 76561198009902429},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1099232235"
 
 [maps.kz_tomorrow]
 mappers = [{name = "BlueFootChicken", steamid64 = 76561198297786648}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3503718958"
 
 [maps.kz_toofar]
 mappers = [{name = "kARKo", steamid64 = 76561198846255522}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3498064241"
 
 [maps.kz_toonadventure_go]
 mappers = [{name = "PHQ", steamid64 = 76561197981825703}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=156068846"
 
 [maps.kz_toonrun_final]
 mappers = [
     {name = "BigBangQuint", steamid64 = 76561197963005466},
     {name = "DropInMilk", steamid64 = 76561198033385282},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=375234842"
 
 [maps.kz_toughluck_fix]
 mappers = [
     {name = "TurboAgent"},
     {name = "DropInMilk", steamid64 = 76561198033385282},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1740708159"
 
 [maps.kz_tour_de_nuke_rt]
 mappers = [{name = "bacUp", steamid64 = 76561197992737822}]
 
 [maps.kz_tq]
 mappers = [{name = "AsqueN", steamid64 = 76561198078944621}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2757520333"
 
 [maps.kz_tradeblock_go]
 mappers = [
     {name = "Millet", steamid64 = 76561197965115815},
     {name = "Blind", steamid64 = 76561198148285339},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=352763435"
 
 [maps.kz_tranquillity]
 mappers = [{name = "Reeed", steamid64 = 76561199067702427}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2824447327"
 
 [maps.kz_trashsurf]
 mappers = [{name = "ticK!", steamid64 = 76561198171545305}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=419954977"
 
 [maps.kz_trazodon_fix]
 mappers = [{name = "Zeldox", steamid64 = 76561197965379945}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2167786919"
 
 [maps.kz_tribute]
 mappers = [{name = "darksy", steamid64 = 76561197985961109}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=771511732"
 
 [maps.kz_tron_global]
 mappers = [{name = "><))'> FISHY"}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=406055395"
 
 [maps.kz_twiivo]
 mappers = [{name = "xq", steamid64 = 76561198094382485}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2505798268"
 
 [maps.kz_twilight_od]
 mappers = [{name = "Overdose", steamid64 = 76561198142809343}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1885058481"
 
 [maps.kz_twister]
 mappers = [{name = "Fksch", steamid64 = 76561198142682783}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2104121795"
 
 [maps.kz_unity_collab]
 mappers = [
@@ -3452,42 +4276,53 @@ mappers = [
     {name = "Magical", steamid64 = 76561197994466910},
     {name = "ρ", steamid64 = 76561198002830622},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=864605202"
 
 [maps.kz_unity_u01]
 mappers = [{name = "zPrince", steamid64 = 76561198047032125}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=519498299"
 
 [maps.kz_unknownspace]
 mappers = [{name = "mjb", steamid64 = 76561198093921774}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1738660683"
 
 [maps.kz_unmake]
 mappers = [{name = "Chichin", steamid64 = 76561197991555455}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2201592299"
 
 [maps.kz_unnamed]
 mappers = [{name = "Temmie", steamid64 = 76561198137502865}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2727339726"
 
 [maps.kz_variety_fix]
 mappers = [{name = "Emzatin", steamid64 = 76561198393292046}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2251584934"
 
 [maps.kz_vci_apprentice]
 mappers = [{name = "VCi", steamid64 = 76561198177716323}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=685276922"
 
 [maps.kz_verv3_gg]
 mappers = [{name = "Greg", steamid64 = 76561198029772319}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=568150287"
 
 [maps.kz_victoria]
 mappers = [
     {name = "Mark", steamid64 = 76561198045869085},
     {name = "lars", steamid64 = 76561198375491605},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2606336386"
 
 [maps.kz_violet_fix]
 mappers = [
     {name = "masque", steamid64 = 76561197979436335},
     {name = "MachineChaos", steamid64 = 76561197994586307},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=603787190"
 
 [maps.kz_vittu_mika_persse]
 mappers = [{name = "victoria248", steamid64 = 76561198026839022}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1735347577"
 
 [maps.kz_vnl_crimdaddy]
 mappers = [
@@ -3495,112 +4330,141 @@ mappers = [
     {name = "Decrypter", steamid64 = 76561198357058449},
 ]
 bonuses.1 = [{name = "Decrypter", steamid64 = 76561198357058449}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2966796149"
 
 [maps.kz_vnl_crimdaughter]
 mappers = [{name = "ReDMooN", steamid64 = 76561198260657129}]
 bonuses.1 = [{name = "Maxwell"}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2858473150"
 
 [maps.kz_vnl_crimson]
 mappers = [
     {name = "ReDMooN", steamid64 = 76561198260657129},
     {name = "sinnes7k", steamid64 = 76561197994813936},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2806652135"
 
 [maps.kz_vnl_crimstmas]
 mappers = [{name = "ReDMooN", steamid64 = 76561198260657129}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2903326571"
 
 [maps.kz_void]
 mappers = [{name = "finckelton", steamid64 = 76561198039388458}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=789833143"
 
 [maps.kz_w1_holiday]
 mappers = [{name = "Waff1eDonut", steamid64 = 76561198119029559}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2890033010"
 
 [maps.kz_wafflehouse_easy]
 mappers = [{name = "Waff1eDonut", steamid64 = 76561198119029559}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2968073595"
 
 [maps.kz_wafflehouse_hard]
 mappers = [{name = "Waff1eDonut", steamid64 = 76561198119029559}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2968095089"
 
 [maps.kz_wafflehouse_x]
 mappers = [{name = "Waff1eDonut", steamid64 = 76561198119029559}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2968088767"
 
 [maps.kz_warehouse]
 mappers = [{name = "Witchhowl", steamid64 = 76561198027343851}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=288587982"
 
 [maps.kz_wasabi]
 mappers = [{name = "nutsdoodle", steamid64 = 76561198150143219}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2406695471"
 
 [maps.kz_waterhole]
 mappers = [{name = "Lazovsky", steamid64 = 76561198003859123}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1656359071"
 
 [maps.kz_weebfactory_censored]
 mappers = [{name = "Mark", steamid64 = 76561198045869085}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2110341385"
 
 [maps.kz_weightless]
 mappers = [{name = "Tatska", steamid64 = 76561198433558585}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2477626260"
 
 [maps.kz_wetbricks]
 mappers = [{name = "Random Eye", steamid64 = 76561197987069371}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1341015034"
 
 [maps.kz_whatever_v2]
 mappers = [{name = "Gemayue", steamid64 = 76561198019909186}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=439146522"
 
 [maps.kz_whereyoufrom]
 mappers = [{name = "Baron_sexy", steamid64 = 76561198071562472}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2200731365"
 
 [maps.kz_why]
 mappers = [
     {name = "archon", steamid64 = 76561198034601835},
     {name = "Overdose", steamid64 = 76561198142809343},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1773239409"
 
 [maps.kz_wintereezee]
 mappers = [
     {name = "pr3da", steamid64 = 76561198021246024},
     {name = "shoon", steamid64 = 76561199609840850},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3788411757"
 
 [maps.kz_winterize]
 mappers = [{name = "pr3da", steamid64 = 76561198021246024}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2651977086"
 
 [maps.kz_woodstock_v2]
 mappers = [{name = "pr3da", steamid64 = 76561198021246024}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=620160091"
 
 [maps.kz_woodstonegrass_final]
 mappers = [{name = "murray", steamid64 = 76561198019551123}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=594369922"
 
 [maps.kz_woodworld]
 mappers = [{name = "masque", steamid64 = 76561197979436335}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=306647639"
 
 [maps.kz_xand]
 mappers = [
     {name = "a$ce"},
     {name = "DropInMilk", steamid64 = 76561198033385282},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=387908744"
 
 [maps.kz_xiaobitu]
 mappers = [{name = "Lele", steamid64 = 76561198306730538}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2717700617"
 
 [maps.kz_xmas2008]
 mappers = [
     {name = "FoF", steamid64 = 76561197991832101},
     {name = "ρ", steamid64 = 76561198002830622},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1627118382"
 
 [maps.kz_xmas2009]
 mappers = [
     {name = "FoF", steamid64 = 76561197991832101},
     {name = "ρ", steamid64 = 76561198002830622},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1627118842"
 
 [maps.kz_xmas2020]
 mappers = [{name = "Tatska", steamid64 = 76561198433558585}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2224396057"
 
 [maps.kz_xtremeblock_v2]
 mappers = [
     {name = "Chrizzy", steamid64 = 76561197975929287},
     {name = "s0liD", steamid64 = 76561197980460370},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=156069128"
 
 [maps.kz_yanse]
 mappers = [
@@ -3613,54 +4477,69 @@ mappers = [
 
 [maps.kz_yes]
 mappers = [{name = "oyesteverseen", steamid64 = 76561199096177681}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2511397598"
 
 [maps.kz_za_tileblock]
 mappers = [{name = "masque", steamid64 = 76561197979436335}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=406080925"
 
 [maps.kz_zaloopazxc]
 mappers = [{name = "downeel", steamid64 = 76561198160259346}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1918571009"
 
 [maps.kz_zhongbitu]
 mappers = [{name = "Lele", steamid64 = 76561198306730538}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2921850681"
 
 [maps.kz_zhop_freestyle]
 mappers = [{name = "zPrince", steamid64 = 76561198047032125}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=685863435"
 
 [maps.kz_zhop_function3]
 mappers = [{name = "zPrince", steamid64 = 76561198047032125}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=606199162"
 
 [maps.kz_zhop_son_fix]
 mappers = [{name = "zPrince", steamid64 = 76561198047032125}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=580178806"
 
 [maps.kz_ziggurath_final]
 mappers = [{name = "burny", steamid64 = 76561197989457424}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=684097443"
 
 [maps.kz_zoomer_fix]
 mappers = [{name = "kARKo", steamid64 = 76561198846255522}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1996270299"
 
 [maps.kz_zxp_final4]
 mappers = [{name = "zPrince", steamid64 = 76561198047032125}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=632673660"
 
 [maps.kz_zxp_interstellar_v2]
 mappers = [
     {name = "zPrince", steamid64 = 76561198047032125},
     {name = "Zach47", steamid64 = 76561197983014207},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1667954510"
 
 [maps.kz_zxp_undia]
 mappers = [{name = "zPrince", steamid64 = 76561198047032125}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=639874816"
 
 [maps.kzpro_concrete_c02]
 mappers = [{name = "zPrince", steamid64 = 76561198047032125}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=519499196"
 
 [maps.kzpro_gull_pidr_reborn]
 mappers = [
     {name = "OnlyFart", steamid64 = 76561198014969050},
     {name = "Gull", steamid64 = 76561198137589262},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=642418824"
 
 [maps.kzpro_justrun_sp]
 mappers = [{name = "saicho91", steamid64 = 76561197995141366}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1982407165"
 
 [maps.kzpro_psilocybin]
 mappers = [
@@ -3676,15 +4555,18 @@ mappers = [
 
 [maps.skz_bananaysoda_2]
 mappers = [{name = "Jony", steamid64 = 76561198000829729}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1200744110"
 
 [maps.skz_map]
 mappers = [{name = "Rush2sk8", steamid64 = 76561198082904691}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2257677246"
 
 [maps.skz_odious_v2]
 mappers = [
     {name = "xq", steamid64 = 76561198094382485},
     {name = "Danvari", steamid64 = 76561198038388449},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2001125206"
 
 [maps.skz_pride]
 mappers = [
@@ -3694,18 +4576,23 @@ mappers = [
 
 [maps.skz_sati]
 mappers = [{name = "xq", steamid64 = 76561198094382485}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2505810676"
 
 [maps.skz_sequence_shot]
 mappers = [{name = "lenny", steamid64 = 76561198145963095}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2263251231"
 
 [maps.vnl_cat]
 mappers = [{name = "Schrødna", steamid64 = 76561198067192262}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1594689613"
 
 [maps.vnl_caverun]
 mappers = [{name = "Nooral", steamid64 = 76561197965541518}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2967091109"
 
 [maps.vnl_farewell_fix]
 mappers = [{name = "oyesteverseen", steamid64 = 76561199096177681}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2891185804"
 
 [maps.vnl_hopkinsgym]
 mappers = [
@@ -3713,117 +4600,145 @@ mappers = [
     {name = "Sodawater", steamid64 = 76561198180483758},
     {name = "shoon", steamid64 = 76561199609840850},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3761753678"
 
 [maps.vnl_invasion]
 mappers = [{name = "iBUYFL0WER Birgit", steamid64 = 76561198078014747}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2027995295"
 
 [maps.vnl_lea]
 mappers = [
     {name = "kARKo", steamid64 = 76561198846255522},
     {name = "ReDMooN", steamid64 = 76561198260657129},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2968547312"
 
 [maps.vnl_limelemon]
 mappers = [{name = "sv1", steamid64 = 76561199042744450}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3646881079"
 
 [maps.vnl_ll_nuke]
 mappers = [
     {name = "Edwinn"},
     {name = "LLNuke", steamid64 = 76561198304022023},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2968568955"
 
 [maps.vnl_oy_lj]
 mappers = [
     {name = "oyesteverseen", steamid64 = 76561199096177681},
     {name = "Raunox", steamid64 = 76561198254175551},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2483017928"
 
 [maps.vnl_sewer]
 mappers = [
     {name = "Raunox", steamid64 = 76561198254175551},
     {name = "Dyalite", steamid64 = 76561198199390651},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3466312653"
 
 [maps.vnl_simplebrickrooms]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2689320117"
 
 [maps.vnl_slidegarden]
 mappers = [{name = "_max", steamid64 = 76561198083065598}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2419365923"
 
 [maps.vnl_undefined]
 mappers = [{name = "oyesteverseen", steamid64 = 76561199096177681}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2609524753"
 
 [maps.vnl_whiterun]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2209883717"
 
 [maps.xc_alt_nephilim]
 mappers = [
     {name = "G O A", steamid64 = 76561197990887735},
     {name = "fucker", steamid64 = 76561198243661942},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2072370967"
 
 [maps.xc_cliffjump_fix]
 mappers = [{name = "Tatska", steamid64 = 76561198433558585}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2215515724"
 
 [maps.xc_dreamland2]
 mappers = [
     {name = "ProAqua", steamid64 = 76561198051496034},
     {name = "persona", steamid64 = 76561198143205331},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1287723058"
 
 [maps.xc_dtt_nasty_go]
 mappers = [
     {name = "Dogers", steamid64 = 76561197986747461},
     {name = "ρ", steamid64 = 76561198002830622},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1257230741"
 
 [maps.xc_fox_shrine_japan_fr]
 mappers = [
     {name = "incAming"},
     {name = "persona", steamid64 = 76561198143205331},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1279693156"
 
 [maps.xc_karo4]
 mappers = [
     {name = "ProAqua", steamid64 = 76561198051496034},
     {name = "persona", steamid64 = 76561198143205331},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1193986481"
 
 [maps.xc_lucid_global]
 mappers = [{name = "G O A", steamid64 = 76561197990887735}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=406056737"
 
 [maps.xc_minecraft2_global]
 mappers = [{name = "ProAqua", steamid64 = 76561198051496034}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=419053494"
 
 [maps.xc_minecraft3_global]
 mappers = [{name = "ProAqua", steamid64 = 76561198051496034}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=406057063"
 
 [maps.xc_minecraft4]
 mappers = [{name = "ProAqua", steamid64 = 76561198051496034}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2025541839"
 
 [maps.xc_nephilim]
 mappers = [{name = "G O A", steamid64 = 76561197990887735}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=320752458"
+original = "https://gamebanana.com/mods/123764"
 
 [maps.xc_powerblock_rc1]
 mappers = [{name = "RZL", steamid64 = 76561197985774978}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=156206701"
 
 [maps.xc_secret_valley_global_fix]
 mappers = [
     {name = "Sodan Tok", steamid64 = 76561198041171878},
     {name = "MachineChaos", steamid64 = 76561197994586307},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=451014834"
 
 [maps.xc_skycastle]
 mappers = [
     {name = "Bendix"},
     {name = "victoria248", steamid64 = 76561198026839022},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1660023848"
 
 [maps.xc_supermario_go_gfix]
 mappers = [
     {name = "SinFuL", steamid64 = 76561197970838363},
     {name = "Iconic"},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1939578036"
 
 [maps.xc_umbrella_global]
 mappers = [{name = "ProAqua", steamid64 = 76561198051496034}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=419054050"
