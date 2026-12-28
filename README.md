@@ -92,7 +92,8 @@ CS:GO mappers are listed in `kzkitty/data/maps.toml`, since the API doesn't
 have them. Each map's main mapper comes first, and bonuses made by someone else
 are listed by number. `/mapper` also finds people by the other names listed
 under `aliases`. Changes are loaded the next time the bot starts. The file also
-lists release dates, and deglobaled and replaced maps, which the bot ignores.
+lists release dates, the maps that ports are based on, and deglobaled and
+replaced maps, which the bot ignores.
 
 `KZKITTY_REFRESH_DB_HOURS` can optionally be used to control how frequently
 the map cache is updated from the global APIs. The default is 24 hours.

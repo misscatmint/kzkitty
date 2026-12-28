@@ -1,8 +1,10 @@
 # CS:GO maps and who made them, with the main mapper first.
 #
 # Bonuses are only listed, by number, if someone else made them. Links to the
-# workshop are left out if the page is gone, and original links to the map in
-# another game or version that this one is based on.
+# workshop are left out if the page is gone.
+#
+# Originals are the maps that a map is a port, remake, or compilation of. They
+# have no link if they are listed in this file or no page was found for them.
 #
 # Release dates are when a map went global under that name, from map release
 # announcements or else the global API. The API started on 2018-01-09, so maps
@@ -52,10 +54,20 @@ mappers = [
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1986459033"
 released = 2020-02-11
 
+[[maps.bkz_apricity_v3.originals]]
+game = "CS:S"
+name = "bhop_apricity"
+link = "https://gamebanana.com/mods/124457"
+
 [maps.bkz_blackrockshooter_vzp]
 mappers = [{name = "Reborn", steamid64 = 76561197992700411}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=491358151"
 released = 2018-01-09
+
+[[maps.bkz_blackrockshooter_vzp.originals]]
+game = "CS:S"
+name = "bhop_blackrockshooter"
+link = "https://gamebanana.com/mods/124566"
 
 [maps.bkz_bonus_z1]
 mappers = [{name = "zPrince", steamid64 = 76561198047032125}]
@@ -84,6 +96,11 @@ mappers = [
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=395902107"
 released = 2018-01-09
 
+[[maps.bkz_caves_go.originals]]
+game = "CS:S"
+name = "bhop_caves_original"
+link = "https://gamebanana.com/mods/124634"
+
 [maps.bkz_cg_coldbhop]
 mappers = [
     {name = "DaMp", steamid64 = 76561197966962616},
@@ -92,6 +109,11 @@ mappers = [
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=346170878"
 released = 2018-01-09
 
+[[maps.bkz_cg_coldbhop.originals]]
+game = "CS 1.6"
+name = "cg_coldbhop_v2"
+link = "https://kreedz.com/record/cg_coldbhop_v2"
+
 [maps.bkz_chillhop_go]
 mappers = [
     {name = "FoF", steamid64 = 76561197991832101},
@@ -99,6 +121,11 @@ mappers = [
 ]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=418435525"
 released = 2018-01-09
+
+[[maps.bkz_chillhop_go.originals]]
+game = "CS 1.6"
+name = "fof_chillbhop"
+link = "https://kreedz.com/record/fof_chillbhop"
 
 [maps.bkz_dontstop]
 mappers = [{name = "Blixx", steamid64 = 76561198017413484}]
@@ -118,8 +145,12 @@ released = 2017-11-15
 [maps.bkz_fapzor]
 mappers = [{name = "ρ", steamid64 = 76561198002830622}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1304605829"
-original = "https://gamebanana.com/mods/124993"
 released = 2018-04-20
+
+[[maps.bkz_fapzor.originals]]
+game = "CS:S"
+name = "bhop_fapzor_strafe"
+link = "https://gamebanana.com/mods/124993"
 
 [maps.bkz_fear4]
 mappers = [{name = "Gull", steamid64 = 76561198137589262}]
@@ -134,6 +165,11 @@ mappers = [
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=245286254"
 released = 2018-01-09
 
+[[maps.bkz_goldbhop_csgo.originals]]
+game = "CS 1.6"
+name = "bkz_goldbhop"
+link = "https://kreedz.com/record/bkz_goldbhop"
+
 [maps.bkz_goldbhop_v2go]
 mappers = [
     {name = "Sprite", steamid64 = 76561197996878728},
@@ -141,6 +177,11 @@ mappers = [
 ]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=343824673"
 released = 2018-01-09
+
+[[maps.bkz_goldbhop_v2go.originals]]
+game = "CS 1.6"
+name = "bkz_goldbhop"
+link = "https://kreedz.com/record/bkz_goldbhop"
 
 [maps.bkz_greed]
 mappers = [
@@ -157,6 +198,11 @@ mappers = [
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=688361403"
 released = 2018-01-09
 
+[[maps.bkz_hellokitty_v2.originals]]
+game = "CS:S"
+name = "bhop_hellokitty"
+link = "https://gamebanana.com/mods/125201"
+
 [maps.bkz_impulse]
 mappers = [
     {name = "Chichin", steamid64 = 76561197991555455},
@@ -164,6 +210,11 @@ mappers = [
 ]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=418436480"
 released = 2018-01-09
+
+[[maps.bkz_impulse.originals]]
+game = "CS:S"
+name = "bhop_impulse"
+link = "https://gamebanana.com/mods/125264"
 
 [maps.bkz_iota_v3]
 mappers = [{name = "_max", steamid64 = 76561198083065598}]
@@ -224,6 +275,11 @@ mappers = [
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=491359928"
 released = 2018-01-09
 
+[[maps.bkz_underground_crypt_v3.originals]]
+game = "CS:S"
+name = "bhop_underground_crypt"
+link = "https://gamebanana.com/mods/126281"
+
 [maps.bkz_uninspired_trash]
 mappers = [{name = "Felicienne"}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=406053096"
@@ -237,6 +293,11 @@ mappers = [
 ]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=868101976"
 released = 2018-01-09
+
+[[maps.bkz_volcanohop.originals]]
+game = "CS 1.6"
+name = "bkz_volcanobhop"
+link = "https://kreedz.com/record/bkz_volcanobhop"
 
 [maps.bkz_zephyr_v2]
 mappers = [
@@ -305,6 +366,11 @@ mappers = [
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1667950835"
 released = 2019-02-27
 
+[[maps.kz_7in1.originals]]
+game = "CS:S"
+name = "xc_7in1"
+link = "https://gamebanana.com/mods/123666"
+
 [maps.kz_8b1_brickngrass]
 mappers = [
     {name = "8Ball1", steamid64 = 76561197983037348},
@@ -312,6 +378,11 @@ mappers = [
     {name = "nopey"},
 ]
 released = 2020-10-30
+
+[[maps.kz_8b1_brickngrass.originals]]
+game = "CS 1.6"
+name = "8b1_brickngrass"
+link = "https://kreedz.com/record/8b1_brickngrass"
 
 [maps.kz_aaaa]
 mappers = [{name = "Tatska", steamid64 = 76561198433558585}]
@@ -345,6 +416,16 @@ released = 2021-06-05
 mappers = [{name = "SinFuL", steamid64 = 76561197970838363}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=248583000"
 released = 2018-01-09
+
+[[maps.kz_adv_cursedjourney.originals]]
+game = "CS 1.6"
+name = "kz_sandblock2"
+link = "https://kreedz.com/record/kz_sandblock2"
+
+[[maps.kz_adv_cursedjourney.originals]]
+game = "CS 1.6"
+name = "kzro_dahnajourney"
+link = "https://kreedz.com/record/kzro_dahnajourney"
 
 [maps.kz_adventure_v2]
 mappers = [
@@ -380,6 +461,11 @@ released = 2018-01-09
 [maps.kz_akrh_warehouse_v3]
 mappers = [{name = "AssKicR"}]
 released = 2021-08-05
+
+[[maps.kz_akrh_warehouse_v3.originals]]
+game = "CS 1.6"
+name = "ak_rh_warehouse_ns"
+link = "https://kreedz.com/record/ak_rh_warehouse_ns"
 
 [maps.kz_alfama]
 mappers = [{name = "Rush2sk8", steamid64 = 76561198082904691}]
@@ -571,6 +657,11 @@ mappers = [{name = "Badges", steamid64 = 76561197983438223}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=509624370"
 released = 2017-11-14
 
+[[maps.kz_autobadges.originals]]
+game = "CS:S"
+name = "bhop_autobadges"
+link = "https://gamebanana.com/mods/124497"
+
 [maps.kz_automata]
 mappers = [{name = "Nooral", steamid64 = 76561197965541518}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2937336185"
@@ -600,6 +691,11 @@ released = 2017-11-15
 mappers = [{name = "SinFuL", steamid64 = 76561197970838363}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=156057488"
 released = 2018-01-09
+
+[[maps.kz_aztec.originals]]
+game = "CS:S"
+name = "xc_azteclimb"
+link = "https://gamebanana.com/mods/123669"
 
 [maps.kz_azure]
 mappers = [{name = "masque", steamid64 = 76561197979436335}]
@@ -678,14 +774,23 @@ mappers = [
 ]
 released = 2022-04-09
 
+[[maps.kz_bhop_algetic.originals]]
+game = "CS:S"
+name = "kz_bhop_algetic_fix"
+link = "https://gamebanana.com/mods/126441"
+
 [maps.kz_bhop_badges2]
 mappers = [
     {name = "Badges", steamid64 = 76561197983438223},
     {name = "ρ", steamid64 = 76561198002830622},
 ]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1899371128"
-original = "https://gamebanana.com/maps/176651"
 released = 2020-11-28
+
+[[maps.kz_bhop_badges2.originals]]
+game = "CS:S"
+name = "bhop_badges2"
+link = "https://gamebanana.com/mods/124525"
 
 [maps.kz_bhop_badges3]
 mappers = [
@@ -693,8 +798,12 @@ mappers = [
     {name = "ρ", steamid64 = 76561198002830622},
 ]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1726813996"
-original = "https://gamebanana.com/maps/182803"
 released = 2020-02-11
+
+[[maps.kz_bhop_badges3.originals]]
+game = "CS:S"
+name = "kz_bhop_badg3s"
+link = "https://gamebanana.com/mods/126445"
 
 [maps.kz_bhop_benchmark]
 mappers = [
@@ -702,8 +811,12 @@ mappers = [
     {name = "ρ", steamid64 = 76561198002830622},
 ]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1776449850"
-original = "https://gamebanana.com/maps/163727"
 released = 2019-11-23
+
+[[maps.kz_bhop_benchmark.originals]]
+game = "CS:S"
+name = "kz_bhop_benchmark"
+link = "https://gamebanana.com/mods/126446"
 
 [maps.kz_bhop_composure_f]
 mappers = [
@@ -721,6 +834,11 @@ mappers = [
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1617628780"
 released = 2019-01-18
 
+[[maps.kz_bhop_dusk_go.originals]]
+game = "CS:S"
+name = "kz_bhop_dusk"
+link = "https://gamebanana.com/mods/126453"
+
 [maps.kz_bhop_essence]
 mappers = [
     {name = "vay", steamid64 = 76561198131632059},
@@ -729,15 +847,43 @@ mappers = [
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=788665755"
 released = 2018-01-09
 
+[[maps.kz_bhop_essence.originals]]
+game = "CS:S"
+name = "kz_bhop_essence"
+link = "https://gamebanana.com/mods/126455"
+
 [maps.kz_bhop_exodus]
 mappers = [{name = "ρ", steamid64 = 76561198002830622}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2062204426"
 released = 2023-05-07
 
+[[maps.kz_bhop_exodus.originals]]
+game = "CS:S"
+name = "bhop_exodus"
+link = "https://gamebanana.com/mods/124977"
+
 [maps.kz_bhop_horseshit_9]
-mappers = [{name = "ρ", steamid64 = 76561198002830622}]
+mappers = [
+    {name = "Badges", steamid64 = 76561197983438223},
+    {name = "ρ", steamid64 = 76561198002830622},
+]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2409564309"
 released = 2022-05-07
+
+[[maps.kz_bhop_horseshit_9.originals]]
+game = "CS:S"
+name = "bhop_horse_9"
+link = "https://gamebanana.com/mods/125232"
+
+[[maps.kz_bhop_horseshit_9.originals]]
+game = "CS:S"
+name = "bhop_horse_13"
+link = "https://gamebanana.com/mods/125229"
+
+[[maps.kz_bhop_horseshit_9.originals]]
+game = "CS:S"
+name = "bhop_horse_11"
+link = "https://gamebanana.com/mods/125227"
 
 [maps.kz_bhop_koki_niwa]
 mappers = [{name = "noko", steamid64 = 76561198013202660}]
@@ -748,10 +894,20 @@ released = 2020-11-28
 mappers = [{name = "Tony Montana"}]
 released = 2021-12-10
 
+[[maps.kz_bhop_lego.originals]]
+game = "CS:S"
+name = "bhop_lego"
+link = "https://gamebanana.com/mods/125406"
+
 [maps.kz_bhop_lj]
 mappers = [{name = "Badges", steamid64 = 76561197983438223}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=406077055"
 released = 2018-01-09
+
+[[maps.kz_bhop_lj.originals]]
+game = "CS:S"
+name = "kz_bhop_lj"
+link = "https://gamebanana.com/mods/126472"
 
 [maps.kz_bhop_lucid]
 mappers = [
@@ -759,8 +915,12 @@ mappers = [
     {name = "ρ", steamid64 = 76561198002830622},
 ]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1871085547"
-original = "https://gamebanana.com/maps/177480"
 released = 2020-03-01
+
+[[maps.kz_bhop_lucid.originals]]
+game = "CS:S"
+name = "kz_bhop_lucid"
+link = "https://gamebanana.com/mods/126473"
 
 [maps.kz_bhop_mentalism]
 mappers = [{name = "Temmie", steamid64 = 76561198137502865}]
@@ -782,6 +942,11 @@ mappers = [{name = "ρ", steamid64 = 76561198002830622}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1204096299"
 released = 2018-03-13
 
+[[maps.kz_bhop_nothing_go.originals]]
+game = "CS:S"
+name = "kz_bhop_nothing"
+link = "https://gamebanana.com/mods/126477"
+
 [maps.kz_bhop_proxy_null]
 mappers = [
     {name = "Proxychains", steamid64 = 76561198001578923},
@@ -789,6 +954,11 @@ mappers = [
 ]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2659908590"
 released = 2022-08-06
+
+[[maps.kz_bhop_proxy_null.originals]]
+game = "CS:S"
+name = "kz_bhop_proxy_null"
+link = "https://gamebanana.com/mods/126480"
 
 [maps.kz_bhop_rotebal3]
 mappers = [{name = "Rem", steamid64 = 76561198072336874}]
@@ -803,8 +973,12 @@ mappers = [
     {name = "persona", steamid64 = 76561198143205331},
 ]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2124488428"
-original = "https://gamebanana.com/mods/126483"
 released = 2020-07-05
+
+[[maps.kz_bhop_sakura.originals]]
+game = "CS:S"
+name = "kz_bhop_sakura"
+link = "https://gamebanana.com/mods/126483"
 
 [maps.kz_bhop_skyworld_go]
 mappers = [
@@ -813,6 +987,11 @@ mappers = [
 ]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=678315907"
 released = 2018-01-09
+
+[[maps.kz_bhop_skyworld_go.originals]]
+game = "CS:S"
+name = "kz_bhop_skyworld"
+link = "https://gamebanana.com/mods/126488"
 
 [maps.kz_bhop_slide]
 mappers = [{name = "da0lang", steamid64 = 76561198814294487}]
@@ -911,6 +1090,11 @@ mappers = [{name = "Makis", steamid64 = 76561198201492663}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2169096895"
 released = 2020-08-28
 
+[[maps.kz_bloodline.originals]]
+game = "CS:GO"
+name = "dm_bloodline"
+link = "https://steamcommunity.com/sharedfiles/filedetails/?id=2112785597"
+
 [maps.kz_bloodlust]
 mappers = [{name = "nuoony", steamid64 = 76561199093909182}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3685809505"
@@ -928,6 +1112,11 @@ mappers = [
 ]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1667952586"
 released = 2019-02-27
+
+[[maps.kz_bluerace_v2.originals]]
+game = "CS:S"
+name = "bhop_bluerace"
+link = "https://gamebanana.com/mods/124305"
 
 [maps.kz_bluuu]
 mappers = [{name = "kARKo", steamid64 = 76561198846255522}]
@@ -1031,6 +1220,11 @@ mappers = [
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=279210694"
 released = 2020-07-05
 
+[[maps.kz_cargo.originals]]
+game = "CS 1.6"
+name = "kz_cargo"
+link = "https://kreedz.com/record/kz_cargo"
+
 [maps.kz_carp_v2]
 mappers = [
     {name = "Andi", steamid64 = 76561198156668976},
@@ -1108,6 +1302,11 @@ mappers = [{name = "Millet", steamid64 = 76561197965115815}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=156058850"
 released = 2018-01-09
 
+[[maps.kz_cellblock_go2.originals]]
+game = "CS 1.6"
+name = "kz_cellblock"
+link = "https://kreedz.com/record/kz_cellblock"
+
 [maps.kz_cereal]
 mappers = [{name = "Tatska", steamid64 = 76561198433558585}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2176136694"
@@ -1169,12 +1368,22 @@ mappers = [
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=688171253"
 released = 2018-01-09
 
+[[maps.kz_cg_brick_rmk.originals]]
+game = "CS 1.6"
+name = "cg_brick"
+link = "https://kreedz.com/record/cg_brick"
+
 [maps.kz_cg_lighthops]
 mappers = [
     {name = "Mentalo"},
     {name = "OldHead", steamid64 = 76561198009989298},
 ]
 released = 2021-08-05
+
+[[maps.kz_cg_lighthops.originals]]
+game = "CS 1.6"
+name = "cg_lighthops"
+link = "https://kreedz.com/record/cg_lighthops"
 
 [maps.kz_cheese]
 mappers = [{name = "Tatska", steamid64 = 76561198433558585}]
@@ -1206,6 +1415,11 @@ mappers = [
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=279166189"
 released = 2018-01-09
 
+[[maps.kz_chinablock.originals]]
+game = "CS 1.6"
+name = "kz_chinabl0ck"
+link = "https://kreedz.com/record/kz_chinabl0ck"
+
 [maps.kz_chloroplast]
 mappers = [{name = "Plastyc", steamid64 = 76561199024218227}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2194393186"
@@ -1228,6 +1442,11 @@ mappers = [
 ]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=669198796"
 released = 2018-01-09
+
+[[maps.kz_christmas_fix.originals]]
+game = "CS 1.6"
+name = "kz_christmas"
+link = "https://kreedz.com/record/kz_christmas"
 
 [maps.kz_chrysoprase]
 mappers = [{name = "Michael", steamid64 = 76561198004229810}]
@@ -1381,8 +1600,12 @@ mappers = [
     {name = ".yuka"},
 ]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=659804813"
-original = "https://gamebanana.com/mods/126447"
 released = 2018-01-09
+
+[[maps.kz_communityjump3.originals]]
+game = "CS:S"
+name = "kz_bhop_communityjump3_v2"
+link = "https://gamebanana.com/mods/126447"
 
 [maps.kz_comp_2022]
 mappers = [{name = "sinnes7k", steamid64 = 76561197994813936}]
@@ -1401,6 +1624,11 @@ mappers = [
 ]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=386875795"
 released = 2018-01-09
+
+[[maps.kz_complex.originals]]
+game = "CS:S"
+name = "xc_complex"
+link = "https://gamebanana.com/mods/123692"
 
 [maps.kz_concept]
 mappers = [{name = "ρ", steamid64 = 76561198002830622}]
@@ -1557,6 +1785,11 @@ mappers = [
 ]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2380315439"
 released = 2021-03-04
+
+[[maps.kz_dark_fury.originals]]
+game = "CS 1.6"
+name = "kzro_darkfury"
+link = "https://kreedz.com/record/kzro_darkfury"
 
 [maps.kz_date2]
 mappers = [
@@ -1769,6 +2002,11 @@ mappers = [
 ]
 released = 2021-08-05
 
+[[maps.kz_ea_beneath.originals]]
+game = "CS 1.6"
+name = "kz_ea_beneath"
+link = "https://kreedz.com/record/kz_ea_beneath"
+
 [maps.kz_echo]
 mappers = [{name = "mjb", steamid64 = 76561198093921774}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2259659098"
@@ -1828,6 +2066,11 @@ mappers = [
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=489591399"
 released = 2018-01-09
 
+[[maps.kz_emblem.originals]]
+game = "CS 1.6"
+name = "kz_emblem"
+link = "https://kreedz.com/record/kz_emblem"
+
 [maps.kz_emblem_bonus]
 mappers = [
     {name = "Timmycakes", steamid64 = 76561197996471054},
@@ -1835,6 +2078,11 @@ mappers = [
 ]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=491412109"
 released = 2018-01-09
+
+[[maps.kz_emblem_bonus.originals]]
+game = "CS 1.6"
+name = "kz_emblem"
+link = "https://kreedz.com/record/kz_emblem"
 
 [maps.kz_emptiness]
 mappers = [{name = "SneakY", steamid64 = 76561198251129150}]
@@ -1921,6 +2169,11 @@ mappers = [{name = "Badges", steamid64 = 76561197983438223}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1440554662"
 released = 2018-07-23
 
+[[maps.kz_excavate_b.originals]]
+game = "CS:S"
+name = "kz_excavate"
+link = "https://gamebanana.com/mods/123639"
+
 [maps.kz_exemplum_fix]
 mappers = [{name = "Makis", steamid64 = 76561198201492663}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2228100176"
@@ -1976,6 +2229,11 @@ released = 2026-02-06
 mappers = [{name = "ρ", steamid64 = 76561198002830622}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=760052560"
 released = 2018-01-09
+
+[[maps.kz_fastcombomap.originals]]
+game = "CS:S"
+name = "bhop_p06"
+link = "https://gamebanana.com/mods/125698"
 
 [maps.kz_fastcombowombo_v2]
 mappers = [{name = "ρ", steamid64 = 76561198002830622}]
@@ -2038,6 +2296,11 @@ mappers = [
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=337879628"
 released = 2018-01-09
 
+[[maps.kz_forestrace_go.originals]]
+game = "CS 1.6"
+name = "bkz_forestrace"
+link = "https://kreedz.com/record/bkz_forestrace"
+
 [maps.kz_forgettable]
 mappers = [{name = "River", steamid64 = 76561198054436805}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1399481815"
@@ -2096,6 +2359,11 @@ released = 2018-01-09
 mappers = [{name = "Woozie"}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=156066234"
 released = 2018-01-09
+
+[[maps.kz_galaxy_go2.originals]]
+game = "CS:S"
+name = "xc_galaxy"
+link = "https://gamebanana.com/mods/123727"
 
 [maps.kz_gallus]
 mappers = [
@@ -2200,6 +2468,11 @@ mappers = [
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1627118013"
 released = 2019-01-18
 
+[[maps.kz_ghat.originals]]
+game = "CS 1.6"
+name = "kz_ghat"
+link = "https://kreedz.com/record/kz_ghat"
+
 [maps.kz_ghs]
 mappers = [{name = "Ap", steamid64 = 76561198331631430}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2880115484"
@@ -2213,6 +2486,11 @@ mappers = [
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=156066438"
 released = 2018-01-09
 
+[[maps.kz_giantbean.originals]]
+game = "CS 1.6"
+name = "kz_giantbean_b15"
+link = "https://kreedz.com/record/kz_giantbean_b15"
+
 [maps.kz_gigablock_go]
 mappers = [
     {name = "Kreedz"},
@@ -2220,6 +2498,11 @@ mappers = [
 ]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=219883470"
 released = 2018-01-09
+
+[[maps.kz_gigablock_go.originals]]
+game = "CS 1.6"
+name = "kz_ep_gigablock_b01"
+link = "https://kreedz.com/record/kz_ep_gigablock_b01"
 
 [maps.kz_gitgud_final]
 mappers = [{name = "Vypur", steamid64 = 76561198027553039}]
@@ -2328,6 +2611,11 @@ mappers = [
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=156066638"
 released = 2018-01-09
 
+[[maps.kz_haki_v2.originals]]
+game = "CS:S"
+name = "xc_haki"
+link = "https://gamebanana.com/mods/123732"
+
 [maps.kz_halicarnassus_fs]
 mappers = [
     {name = "Zengal"},
@@ -2336,6 +2624,11 @@ mappers = [
 ]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2080802644"
 released = 2020-05-04
+
+[[maps.kz_halicarnassus_fs.originals]]
+game = "CS 1.6"
+name = "kz_halicarnassus"
+link = "https://kreedz.com/record/kz_halicarnassus"
 
 [maps.kz_hammer]
 mappers = [{name = "Makis", steamid64 = 76561198201492663}]
@@ -2376,6 +2669,11 @@ mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2437177561"
 released = 2021-06-05
 
+[[maps.kz_hb_fyksen.originals]]
+game = "CS 1.6"
+name = "kz_hb_fykseN"
+link = "https://kreedz.com/record/kz_hb_fykseN"
+
 [maps.kz_hb_lowlita]
 mappers = [
     {name = "Spider1", steamid64 = 76561198042146961},
@@ -2388,6 +2686,11 @@ released = 2021-08-05
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2437174335"
 released = 2021-06-05
+
+[[maps.kz_hb_lrs.originals]]
+game = "CS 1.6"
+name = "hb_lrs"
+link = "https://kreedz.com/record/hb_lrs"
 
 [maps.kz_hb_smieszneznaczki]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
@@ -2416,6 +2719,11 @@ mappers = [
 ]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=515649978"
 released = 2018-01-09
+
+[[maps.kz_hellinashop.originals]]
+game = "CS 1.6"
+name = "8b1_hellinashop"
+link = "https://kreedz.com/record/8b1_hellinashop"
 
 [maps.kz_hemochromatosis]
 mappers = [{name = "rov", steamid64 = 76561198132236283}]
@@ -2600,6 +2908,11 @@ mappers = [
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=156908740"
 released = 2018-01-09
 
+[[maps.kz_j2s_cupblock_go_fix2.originals]]
+game = "CS 1.6"
+name = "kz_j2s_cupblock"
+link = "https://kreedz.com/record/kz_j2s_cupblock"
+
 [maps.kz_j2s_tetris_go]
 mappers = [
     {name = "s0liD", steamid64 = 76561197980460370},
@@ -2607,6 +2920,11 @@ mappers = [
 ]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=279998195"
 released = 2018-01-09
+
+[[maps.kz_j2s_tetris_go.originals]]
+game = "CS 1.6"
+name = "kz_j2s_tetris"
+link = "https://kreedz.com/record/kz_j2s_tetris"
 
 [maps.kz_j2s_westbl0ck]
 mappers = [
@@ -2616,6 +2934,11 @@ mappers = [
 ]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=625392149"
 released = 2018-01-09
+
+[[maps.kz_j2s_westbl0ck.originals]]
+game = "CS 1.6"
+name = "j2s_westbl0ck"
+link = "https://kreedz.com/record/j2s_westbl0ck"
 
 [maps.kz_janpu_final_fix]
 mappers = [{name = "Verifyy", steamid64 = 76561197995535364}]
@@ -2836,6 +3159,11 @@ mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2422539963"
 released = 2021-05-03
 
+[[maps.kz_kzra_coast.originals]]
+game = "CS 1.6"
+name = "kzra_coast"
+link = "https://kreedz.com/record/kzra_coast"
+
 [maps.kz_kzra_fustcaves]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2432348038"
@@ -2866,10 +3194,20 @@ mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2435019219"
 released = 2021-05-03
 
+[[maps.kz_kzra_rockloy.originals]]
+game = "CS 1.6"
+name = "kzra_axn_rockloy"
+link = "https://kreedz.com/record/kzra_axn_rockloy"
+
 [maps.kz_kzra_rocky]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2430000624"
 released = 2021-05-03
+
+[[maps.kz_kzra_rocky.originals]]
+game = "CS 1.6"
+name = "kzra_rocky"
+link = "https://kreedz.com/record/kzra_rocky"
 
 [maps.kz_kzra_shortclimb_v2]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
@@ -2891,6 +3229,11 @@ mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1824161798"
 released = 2020-11-28
 
+[[maps.kz_kzra_slidepuf.originals]]
+game = "CS 1.6"
+name = "kzra_slidepuf"
+link = "https://kreedz.com/record/kzra_slidepuf"
+
 [maps.kz_kzra_stonebhop]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2429389657"
@@ -2910,6 +3253,11 @@ released = 2021-08-05
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2426183570"
 released = 2021-05-03
+
+[[maps.kz_kzra_undercastle.originals]]
+game = "CS 1.6"
+name = "kzra_undercastle"
+link = "https://kreedz.com/record/kzra_undercastle"
 
 [maps.kz_kzra_voovblock]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
@@ -2966,25 +3314,50 @@ mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2429974708"
 released = 2021-05-03
 
+[[maps.kz_kzro_cryscosrun.originals]]
+game = "CS 1.6"
+name = "kzro_cryscosrun"
+link = "https://kreedz.com/record/kzro_cryscosrun"
+
 [maps.kz_kzro_darkhole]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2423924517"
 released = 2021-05-03
+
+[[maps.kz_kzro_darkhole.originals]]
+game = "CS 1.6"
+name = "kzro_darkhole"
+link = "https://kreedz.com/record/kzro_darkhole"
 
 [maps.kz_kzro_excitedbhop]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2423007592"
 released = 2021-05-03
 
+[[maps.kz_kzro_excitedbhop.originals]]
+game = "CS 1.6"
+name = "kzro_excitedbhop"
+link = "https://kreedz.com/record/kzro_excitedbhop"
+
 [maps.kz_kzro_fastcliff]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2425561448"
 released = 2021-05-03
 
+[[maps.kz_kzro_fastcliff.originals]]
+game = "CS 1.6"
+name = "kzro_fastcliff"
+link = "https://kreedz.com/record/kzro_fastcliff"
+
 [maps.kz_kzro_gohome]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2117028264"
 released = 2020-07-31
+
+[[maps.kz_kzro_gohome.originals]]
+game = "CS 1.6"
+name = "kzro_gohome"
+link = "https://kreedz.com/record/kzro_gohome"
 
 [maps.kz_kzro_greybrickbhop]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
@@ -3000,6 +3373,11 @@ released = 2021-08-05
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2425206631"
 released = 2021-05-03
+
+[[maps.kz_kzro_hexonay.originals]]
+game = "CS 1.6"
+name = "kzro_hexonay"
+link = "https://kreedz.com/record/kzro_hexonay"
 
 [maps.kz_kzro_jaashs]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
@@ -3031,10 +3409,20 @@ mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2207874525"
 released = 2020-11-28
 
+[[maps.kz_kzro_mountainsein.originals]]
+game = "CS 1.6"
+name = "kzro_mountainsein"
+link = "https://kreedz.com/record/kzro_mountainsein"
+
 [maps.kz_kzro_mountainsnow]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2230533130"
 released = 2020-11-28
+
+[[maps.kz_kzro_mountainsnow.originals]]
+game = "CS 1.6"
+name = "kzro_mountainsnow"
+link = "https://kreedz.com/record/kzro_mountainsnow"
 
 [maps.kz_kzro_sekiseibhop]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
@@ -3045,6 +3433,10 @@ released = 2021-05-03
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2561093802"
 released = 2021-08-05
+
+[[maps.kz_kzro_shima_v2.originals]]
+game = "CS 1.6"
+name = "kzro_island"
 
 [maps.kz_kzro_skyrocks]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
@@ -3066,6 +3458,11 @@ mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2436521771"
 released = 2021-05-03
 
+[[maps.kz_kzro_speedcavescape.originals]]
+game = "CS 1.6"
+name = "kzro_speedcavescape"
+link = "https://kreedz.com/record/kzro_speedcavescape"
+
 [maps.kz_kzro_sunmountainset]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2222540470"
@@ -3080,6 +3477,11 @@ released = 2021-05-03
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2670974706"
 released = 2022-02-16
+
+[[maps.kz_kzro_tamlair.originals]]
+game = "CS 1.6"
+name = "kzra_axn_tamlair"
+link = "https://kreedz.com/record/kzra_axn_tamlair"
 
 [maps.kz_kzro_wallblocks]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
@@ -3103,6 +3505,11 @@ mappers = [
 ]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=302894093"
 released = 2018-01-09
+
+[[maps.kz_kzse_aztectemple.originals]]
+game = "CS 1.6"
+name = "kz_kzse_aztectemple"
+link = "https://kreedz.com/record/kz_kzse_aztectemple"
 
 [maps.kz_ladderall]
 mappers = [{name = "Cou", steamid64 = 76561198007928944}]
@@ -3153,8 +3560,12 @@ released = 2022-08-06
 [maps.kz_lavablock_global]
 mappers = [{name = "ProAqua", steamid64 = 76561198051496034}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=406054554"
-original = "https://gamebanana.com/mods/80930"
 released = 2018-01-09
+
+[[maps.kz_lavablock_global.originals]]
+game = "CS:GO"
+name = "kz_lavablock"
+link = "https://gamebanana.com/mods/80930"
 
 [maps.kz_layercake]
 mappers = [{name = "Downie2K", steamid64 = 76561197981037626}]
@@ -3349,6 +3760,11 @@ mappers = [
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1098716930"
 released = 2017-09-11
 
+[[maps.kz_man_everest_go_fix.originals]]
+game = "CS 1.6"
+name = "kz_man_everest"
+link = "https://kreedz.com/record/kz_man_everest"
+
 [maps.kz_mandelbrot]
 mappers = [{name = "Chichin", steamid64 = 76561197991555455}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2259048305"
@@ -3401,6 +3817,11 @@ mappers = [
 ]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1667953480"
 released = 2019-02-27
+
+[[maps.kz_megabhop_v2.originals]]
+game = "CS:S"
+name = "xc_megabhop"
+link = "https://gamebanana.com/mods/123756"
 
 [maps.kz_megalodon]
 mappers = [{name = "nykaN", steamid64 = 76561198014491259}]
@@ -3471,9 +3892,17 @@ workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=784686492"
 released = 2017-11-15
 
 [maps.kz_minimountain_f]
-mappers = [{name = "finckelton", steamid64 = 76561198039388458}]
+mappers = [
+    {name = "-ovi-"},
+    {name = "finckelton", steamid64 = 76561198039388458},
+]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1819270715"
 released = 2019-09-19
+
+[[maps.kz_minimountain_f.originals]]
+game = "CS 1.6"
+name = "kz_minimountain"
+link = "https://kreedz.com/record/kz_minimountain"
 
 [maps.kz_modernvomit]
 mappers = [{name = "Evanstep", steamid64 = 76561198067339661}]
@@ -3557,6 +3986,11 @@ mappers = [{name = "Chichin", steamid64 = 76561197991555455}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2534918172"
 released = 2021-10-01
 
+[[maps.kz_nature_remaster.originals]]
+game = "CS:S"
+name = "xc_nature"
+link = "https://gamebanana.com/mods/123762"
+
 [maps.kz_natureblock_scte]
 mappers = [
     {name = "Chichin", steamid64 = 76561197991555455},
@@ -3564,6 +3998,11 @@ mappers = [
 ]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2111399696"
 released = 2020-06-01
+
+[[maps.kz_natureblock_scte.originals]]
+game = "CS:S"
+name = "xc_natureblock"
+link = "https://gamebanana.com/mods/123763"
 
 [maps.kz_nb_final]
 mappers = [{name = "da0lang", steamid64 = 76561198814294487}]
@@ -3576,6 +4015,18 @@ mappers = [
 ]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2968543739"
 released = 2023-05-07
+
+[[maps.kz_nbdy_maps.originals]]
+game = "CS:GO"
+name = "kz_nobody"
+
+[[maps.kz_nbdy_maps.originals]]
+game = "CS:GO"
+name = "kz_nbdy_lost"
+
+[[maps.kz_nbdy_maps.originals]]
+game = "CS:GO"
+name = "kz_sb"
 
 [maps.kz_nebula]
 mappers = [{name = "8DD", steamid64 = 76561198113837673}]
@@ -3619,6 +4070,11 @@ mappers = [
 ]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=386548794"
 released = 2018-01-09
+
+[[maps.kz_nightmare_v2.originals]]
+game = "CS:S"
+name = "xc_nightmare_v2"
+link = "https://gamebanana.com/mods/123766"
 
 [maps.kz_nix_od]
 mappers = [{name = "Overdose", steamid64 = 76561198142809343}]
@@ -3671,6 +4127,11 @@ released = 2018-01-09
 mappers = [{name = "SinFuL", steamid64 = 76561197970838363}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=418449564"
 released = 2018-01-09
+
+[[maps.kz_obsidian.originals]]
+game = "CS:S"
+name = "xc_obsidian"
+link = "https://gamebanana.com/mods/123769"
 
 [maps.kz_okaychamp]
 mappers = [{name = "Chichin", steamid64 = 76561197991555455}]
@@ -3748,6 +4209,10 @@ mappers = [{name = "Krushed", steamid64 = 76561197966948458}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2190664967"
 released = 2020-09-07
 
+[[maps.kz_owtetad.originals]]
+game = "CS:GO"
+name = "kz_date2"
+
 [maps.kz_p1]
 mappers = [{name = "Jony", steamid64 = 76561198000829729}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1684028086"
@@ -3780,6 +4245,11 @@ released = 2018-01-09
 mappers = [{name = "PHQ", steamid64 = 76561197981825703}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=419054557"
 released = 2018-01-09
+
+[[maps.kz_peak_global.originals]]
+game = "CS:S"
+name = "xc_peak"
+link = "https://gamebanana.com/mods/123773"
 
 [maps.kz_pendulum]
 mappers = [{name = "JJ", steamid64 = 76561198167125526}]
@@ -3829,6 +4299,11 @@ mappers = [
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=377402121"
 released = 2018-01-09
 
+[[maps.kz_pharaoh_csgo.originals]]
+game = "CS:S"
+name = "xc_Pharaoh_v2"
+link = "https://gamebanana.com/mods/123775"
+
 [maps.kz_pharos_fix]
 mappers = [{name = "crixzzi", steamid64 = 76561198046307458}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2274441302"
@@ -3846,6 +4321,11 @@ mappers = [
 ]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=230274161"
 released = 2018-01-09
+
+[[maps.kz_pianoclimb_go.originals]]
+game = "CS 1.6"
+name = "kz_cg_pianoclimb"
+link = "https://kreedz.com/record/kz_cg_pianoclimb"
 
 [maps.kz_pineforest_v2]
 mappers = [{name = "Lillen", steamid64 = 76561198077858937}]
@@ -3949,6 +4429,11 @@ mappers = [
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2030706198"
 released = 2020-07-05
 
+[[maps.kz_psyk.originals]]
+game = "CS:S"
+name = "kz_psyk"
+link = "https://gamebanana.com/mods/123650"
+
 [maps.kz_psytime_go]
 mappers = [{name = "ρ", steamid64 = 76561198002830622}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=623887144"
@@ -3975,6 +4460,11 @@ mappers = [
 ]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=156068013"
 released = 2018-01-09
+
+[[maps.kz_quadrablock.originals]]
+game = "CS 1.6"
+name = "kz_adv_quadrablock"
+link = "https://kreedz.com/record/kz_adv_quadrablock"
 
 [maps.kz_quadrant_fix]
 mappers = [{name = "River", steamid64 = 76561198054436805}]
@@ -4139,6 +4629,11 @@ mappers = [
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1728344964"
 released = 2018-01-09
 
+[[maps.kz_rocks_global.originals]]
+game = "CS:S"
+name = "xc_rocks"
+link = "https://gamebanana.com/mods/123791"
+
 [maps.kz_roman]
 mappers = [{name = "Ori", steamid64 = 76561198157565655}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2071759440"
@@ -4189,6 +4684,11 @@ mappers = [
 ]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=387095066"
 released = 2018-01-09
+
+[[maps.kz_sanctuary.originals]]
+game = "CS:S"
+name = "xc_sanctuary"
+link = "https://gamebanana.com/mods/123794"
 
 [maps.kz_sandbox]
 mappers = [{name = "nutsdoodle", steamid64 = 76561198150143219}]
@@ -4388,6 +4888,10 @@ mappers = [
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1586833508"
 released = 2019-01-18
 
+[[maps.kz_slide_dydanhomon.originals]]
+game = "CS 1.6"
+name = "slide_dyd_dydanhomon"
+
 [maps.kz_slide_era]
 mappers = [{name = "leto", steamid64 = 76561198133582718}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2831110976"
@@ -4436,6 +4940,10 @@ mappers = [
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1842176999"
 released = 2019-11-23
 
+[[maps.kz_slide_purple_x.originals]]
+game = "CS 1.6"
+name = "slide_purple_x"
+
 [maps.kz_slide_red]
 mappers = [{name = "vlm", steamid64 = 76561198132761269}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2864621400"
@@ -4457,6 +4965,10 @@ mappers = [
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1545821165"
 released = 2018-11-28
 
+[[maps.kz_slide_svn_extreme.originals]]
+game = "CS 1.6"
+name = "slide_svn_extreme"
+
 [maps.kz_slide_svn_temple]
 mappers = [
     {name = "SilverNinja", steamid64 = 76561197963713381},
@@ -4464,6 +4976,10 @@ mappers = [
 ]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1866612534"
 released = 2019-11-23
+
+[[maps.kz_slide_svn_temple.originals]]
+game = "CS 1.6"
+name = "kz-endo_slide_svn_temple"
 
 [maps.kz_slide_vaahtera]
 mappers = [{name = "Tatska", steamid64 = 76561198433558585}]
@@ -4718,6 +5234,11 @@ mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2437555522"
 released = 2021-06-05
 
+[[maps.kz_sp1_siedlungclimb.originals]]
+game = "CS 1.6"
+name = "kz_siedlungclimb"
+link = "https://kreedz.com/record/kz_siedlungclimb"
+
 [maps.kz_sp1_spreadblocks]
 mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2695506390"
@@ -4834,6 +5355,11 @@ released = 2018-01-09
 mappers = [{name = "s0liD", steamid64 = 76561197980460370}]
 released = 2021-08-05
 
+[[maps.kz_streetblock.originals]]
+game = "CS 1.6"
+name = "kz_streetbl0ck"
+link = "https://kreedz.com/record/kz_streetbl0ck"
+
 [maps.kz_structures]
 mappers = [{name = "colony", steamid64 = 76561198012716104}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=613750240"
@@ -4870,6 +5396,11 @@ mappers = [
 ]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=201718436"
 released = 2018-01-09
+
+[[maps.kz_summercliff2_go.originals]]
+game = "CS 1.6"
+name = "kz_summercliff2"
+link = "https://kreedz.com/record/kz_summercliff2"
 
 [maps.kz_sunstone]
 mappers = [{name = "pr3da", steamid64 = 76561198021246024}]
@@ -4981,11 +5512,17 @@ released = 2020-09-07
 [maps.kz_synergy_ez]
 mappers = [
     {name = "pLANE", steamid64 = 76561197969425557},
+    {name = "dropsys"},
     {name = "fl0w", steamid64 = 76561197991750093},
     {name = "persona", steamid64 = 76561198143205331},
 ]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2030361679"
 released = 2020-04-06
+
+[[maps.kz_synergy_ez.originals]]
+game = "CS 1.6"
+name = "kz_synergy"
+link = "https://kreedz.com/record/kz_synergy"
 
 [maps.kz_synergy_x]
 mappers = [
@@ -4995,6 +5532,11 @@ mappers = [
 ]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2030360282"
 released = 2020-04-06
+
+[[maps.kz_synergy_x.originals]]
+game = "CS 1.6"
+name = "kz_synergy_x"
+link = "https://kreedz.com/record/kz_synergy_x"
 
 [maps.kz_synthesis_v2]
 mappers = [{name = "Blixx", steamid64 = 76561198017413484}]
@@ -5008,6 +5550,11 @@ mappers = [
 ]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=279111456"
 released = 2017-11-14
+
+[[maps.kz_sz_goldenbean.originals]]
+game = "CS 1.6"
+name = "kz_goldenbean_200401"
+link = "https://kreedz.com/record/kz_goldenbean_200401"
 
 [maps.kz_talltreeforest_v3]
 mappers = [{name = "Vypur", steamid64 = 76561198027553039}]
@@ -5083,6 +5630,11 @@ mappers = [
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1099232235"
 released = 2017-10-08
 
+[[maps.kz_tomb_fix.originals]]
+game = "CS:S"
+name = "kz_tomb"
+link = "https://gamebanana.com/mods/123656"
+
 [maps.kz_tomorrow]
 mappers = [{name = "BlueFootChicken", steamid64 = 76561198297786648}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3503718958"
@@ -5106,6 +5658,11 @@ mappers = [
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=375234842"
 released = 2018-01-09
 
+[[maps.kz_toonrun_final.originals]]
+game = "CS:S"
+name = "xc_toonrun3"
+link = "https://gamebanana.com/mods/123820"
+
 [maps.kz_toughluck_fix]
 mappers = [
     {name = "TurboAgent"},
@@ -5113,6 +5670,11 @@ mappers = [
 ]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1740708159"
 released = 2019-07-04
+
+[[maps.kz_toughluck_fix.originals]]
+game = "CS:S"
+name = "xc_toughluck"
+link = "https://gamebanana.com/mods/123822"
 
 [maps.kz_tour_de_nuke_rt]
 mappers = [{name = "bacUp", steamid64 = 76561197992737822}]
@@ -5179,6 +5741,11 @@ mappers = [
 ]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=864605202"
 released = 2020-11-28
+
+[[maps.kz_unity_collab.originals]]
+game = "CS:S"
+name = "kz_unity"
+link = "https://gamebanana.com/mods/123658"
 
 [maps.kz_unity_u01]
 mappers = [{name = "zPrince", steamid64 = 76561198047032125}]
@@ -5373,6 +5940,11 @@ mappers = [
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=387908744"
 released = 2018-01-09
 
+[[maps.kz_xand.originals]]
+game = "CS:S"
+name = "xc_xand"
+link = "https://gamebanana.com/mods/123841"
+
 [maps.kz_xiaobitu]
 mappers = [{name = "Lele", steamid64 = 76561198306730538}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2717700617"
@@ -5406,6 +5978,11 @@ mappers = [
 ]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=156069128"
 released = 2018-01-09
+
+[[maps.kz_xtremeblock_v2.originals]]
+game = "CS 1.6"
+name = "kzno_xtremeblock"
+link = "https://kreedz.com/record/kzno_xtremeblock"
 
 [maps.kz_yanse]
 mappers = [
@@ -5641,6 +6218,11 @@ mappers = [
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2072370967"
 released = 2020-06-01
 
+[[maps.xc_alt_nephilim.originals]]
+game = "CS:S"
+name = "xc_nephilim"
+link = "https://gamebanana.com/mods/123764"
+
 [maps.xc_cliffjump_fix]
 mappers = [{name = "Tatska", steamid64 = 76561198433558585}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2215515724"
@@ -5654,6 +6236,11 @@ mappers = [
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1287723058"
 released = 2018-07-23
 
+[[maps.xc_dreamland2.originals]]
+game = "CS:S"
+name = "xc_dreamland2"
+link = "https://gamebanana.com/mods/123703"
+
 [maps.xc_dtt_nasty_go]
 mappers = [
     {name = "Dogers", steamid64 = 76561197986747461},
@@ -5662,6 +6249,11 @@ mappers = [
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1257230741"
 released = 2018-04-20
 
+[[maps.xc_dtt_nasty_go.originals]]
+game = "CS:S"
+name = "xc_dtt_nasty"
+link = "https://gamebanana.com/mods/123709"
+
 [maps.xc_fox_shrine_japan_fr]
 mappers = [
     {name = "incAming"},
@@ -5669,6 +6261,11 @@ mappers = [
 ]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1279693156"
 released = 2018-09-27
+
+[[maps.xc_fox_shrine_japan_fr.originals]]
+game = "CS:S"
+name = "xc_fox_shrine_japan_v1"
+link = "https://gamebanana.com/mods/123722"
 
 [maps.xc_karo4]
 mappers = [
@@ -5683,15 +6280,30 @@ mappers = [{name = "G O A", steamid64 = 76561197990887735}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=406056737"
 released = 2018-01-09
 
+[[maps.xc_lucid_global.originals]]
+game = "CS:S"
+name = "xc_lucid"
+link = "https://gamebanana.com/mods/123748"
+
 [maps.xc_minecraft2_global]
 mappers = [{name = "ProAqua", steamid64 = 76561198051496034}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=419053494"
 released = 2018-01-09
 
+[[maps.xc_minecraft2_global.originals]]
+game = "CS:S"
+name = "xc_minecraft2"
+link = "https://gamebanana.com/mods/123759"
+
 [maps.xc_minecraft3_global]
 mappers = [{name = "ProAqua", steamid64 = 76561198051496034}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=406057063"
 released = 2018-01-09
+
+[[maps.xc_minecraft3_global.originals]]
+game = "CS:S"
+name = "xc_minecraft3"
+link = "https://gamebanana.com/mods/123760"
 
 [maps.xc_minecraft4]
 mappers = [{name = "ProAqua", steamid64 = 76561198051496034}]
@@ -5701,8 +6313,12 @@ released = 2020-04-06
 [maps.xc_nephilim]
 mappers = [{name = "G O A", steamid64 = 76561197990887735}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=320752458"
-original = "https://gamebanana.com/mods/123764"
 released = 2018-01-09
+
+[[maps.xc_nephilim.originals]]
+game = "CS:S"
+name = "xc_nephilim"
+link = "https://gamebanana.com/mods/123764"
 
 [maps.xc_powerblock_rc1]
 mappers = [{name = "RZL", steamid64 = 76561197985774978}]
@@ -5717,6 +6333,11 @@ mappers = [
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=451014834"
 released = 2018-01-09
 
+[[maps.xc_secret_valley_global_fix.originals]]
+game = "CS:S"
+name = "xc_secret_valley"
+link = "https://gamebanana.com/mods/123796"
+
 [maps.xc_skycastle]
 mappers = [
     {name = "Bendix"},
@@ -5724,6 +6345,11 @@ mappers = [
 ]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1660023848"
 released = 2018-01-09
+
+[[maps.xc_skycastle.originals]]
+game = "CS:S"
+name = "xc_skycastle"
+link = "https://gamebanana.com/mods/123799"
 
 [maps.xc_supermario_go_gfix]
 mappers = [
@@ -5733,10 +6359,20 @@ mappers = [
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1939578036"
 released = 2019-12-21
 
+[[maps.xc_supermario_go_gfix.originals]]
+game = "CS:S"
+name = "xc_supermario"
+link = "https://gamebanana.com/mods/123808"
+
 [maps.xc_umbrella_global]
 mappers = [{name = "ProAqua", steamid64 = 76561198051496034}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=419054050"
 released = 2018-01-09
+
+[[maps.xc_umbrella_global.originals]]
+game = "CS:S"
+name = "xc_umbrella"
+link = "https://gamebanana.com/mods/123829"
 
 # Maps that were taken off the global API and not replaced, and why if known.
 # Some of their mappers are unknown.
@@ -5749,6 +6385,11 @@ released = 2019-01-18
 mappers = [{name = "easy bot"}]
 reason = "Mapper's request"
 released = 2019-09-19
+
+[[deglobaled.bkz_sahara.originals]]
+game = "CS:S"
+name = "bhop_sahara"
+link = "https://gamebanana.com/mods/125894"
 
 [deglobaled.kz_11342]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1155205561"
@@ -5763,6 +6404,7 @@ reason = "Mapper's request"
 released = 2020-07-05
 
 [deglobaled.kz_angina_x]
+mappers = [{name = "da0lang", steamid64 = 76561198814294487}]
 reason = "Large unintended skip"
 released = 2026-09-08
 
@@ -5775,14 +6417,28 @@ workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2275579584"
 reason = "Mapper's request"
 released = 2021-01-29
 
+[[deglobaled.kz_antiquity.originals]]
+game = "CS 1.6"
+name = "kz_antiquity"
+link = "https://kreedz.com/record/kz_antiquity"
+
 [deglobaled.kz_betapmaps]
 mappers = [{name = "ρ", steamid64 = 76561198002830622}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2325269071"
 released = 2021-01-29
 
 [deglobaled.kz_bhop_monsterjam]
+mappers = [
+    {name = "Aoki"},
+    {name = "GameChaos", steamid64 = 76561198165203332},
+]
 reason = "Mapper's request"
 released = 2021-03-04
+
+[[deglobaled.kz_bhop_monsterjam.originals]]
+game = "CS:S"
+name = "bhop_monster_jam"
+link = "https://gamebanana.com/mods/125558"
 
 [deglobaled.kz_byrem]
 mappers = [{name = "Rem", steamid64 = 76561198072336874}]
@@ -5790,6 +6446,7 @@ workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2327576026"
 released = 2021-01-29
 
 [deglobaled.kz_checkmate]
+mappers = [{name = "GameChaos", steamid64 = 76561198165203332}]
 reason = "Mapper's request"
 released = 2019-01-18
 
@@ -5827,6 +6484,11 @@ mappers = [
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2012561467"
 released = 2020-11-28
 
+[[deglobaled.kz_fly_lovers.originals]]
+game = "CS:S"
+name = "bhop_fly_lovers"
+link = "https://gamebanana.com/mods/125041"
+
 [deglobaled.kz_grate]
 reason = "Mapper's request"
 released = 2018-03-13
@@ -5860,16 +6522,29 @@ workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2215405289"
 released = 2020-10-30
 
 [deglobaled.kz_luonto]
+mappers = [
+    {name = "Jan^^"},
+    {name = "GameChaos", steamid64 = 76561198165203332},
+]
 reason = "Mapper's request"
 released = 2017-12-23
+
+[[deglobaled.kz_luonto.originals]]
+game = "CS 1.6"
+name = "kz_luonto"
+link = "https://kreedz.com/record/kz_luonto"
 
 [deglobaled.kz_marblewalls_fixed]
 released = 2018-01-09
 
 [deglobaled.kz_northkorean_censorship]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2382813554"
-original = "https://steamcommunity.com/sharedfiles/filedetails/?id=2369705405"
 released = 2021-03-04
+
+[[deglobaled.kz_northkorean_censorship.originals]]
+game = "CS:GO"
+name = "kz_slide_pokimane_feet_mmmmmmmmm"
+link = "https://steamcommunity.com/sharedfiles/filedetails/?id=2369705405"
 
 [deglobaled.kz_pamehcilc]
 reason = "Mapper's request"
@@ -5905,6 +6580,11 @@ mappers = [{name = "G O A", steamid64 = 76561197990887735}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=418447771"
 reason = "Large unintended skip"
 released = 2017-11-14
+
+[[deglobaled.kz_spores_go.originals]]
+game = "CS:S"
+name = "xc_spores"
+link = "https://gamebanana.com/mods/123806"
 
 [deglobaled.kz_sxb_misato]
 reason = "Large unintended skip"
