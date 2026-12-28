@@ -10694,7 +10694,7 @@ mappers = [{name = "talshemen", steamid64 = 76561198248643710}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2162651101"
 
 [nonglobal.kz_spacelab]
-mappers = [{name = "Coot"}]
+mappers = [{name = "Coot", steamid64 = 76561198797599883}]
 
 [nonglobal.kz_spaceladders]
 mappers = [{name = "cybur", steamid64 = 76561198062384407}]
