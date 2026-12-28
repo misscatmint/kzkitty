@@ -6495,7 +6495,6 @@ name = "xc_umbrella"
 link = "https://gamebanana.com/mods/123829"
 
 # Maps that were taken off the global API and not replaced, and why if known.
-# Some of their mappers are unknown.
 
 [deglobaled.bkz_cakewalk]
 mappers = [{name = "GameChaos", steamid64 = 76561198165203332}]
@@ -6640,6 +6639,7 @@ name = "bhop_fly_lovers"
 link = "https://gamebanana.com/mods/125041"
 
 [deglobaled.kz_grate]
+mappers = [{name = "stz", steamid64 = 76561198261992780}]
 reason = "Mapper's request"
 released = 2018-03-13
 
@@ -6707,6 +6707,7 @@ reason = "Mapper's request"
 released = 2023-05-07
 
 [deglobaled.kz_piranha]
+mappers = [{name = "GameChaos", steamid64 = 76561198165203332}]
 reason = "Mapper's request"
 released = 2017-12-23
 
