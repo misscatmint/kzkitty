@@ -557,6 +557,21 @@ async def test_mapper() -> None:
             '**Tier 4**: [kz_grotto]'
             '(https://cs2kz.org/maps/kz_grotto?course=Garden) (Garden)')
 
+@pytest.mark.parametrize(('name', 'steamid64', 'alias'), [
+    ('C5', 76561198311393574, 'Kahelsey'),
+    ('Daniel_Lyness', None, 'XenoX'),
+])
+async def test_mapper_alias(name: str, steamid64: int | None, alias: str
+                            ) -> None:
+    async with _running() as bot:
+        if steamid64 is not None:
+            _serve_profile(bot, steamid64)
+        await _add_mapper(name, steamid64=steamid64)
+        reply = await bot.command('mapper', {'name': alias.upper()})
+        assert f'\n-# Also listed as {alias}\n' in reply.text
+        assert await bot.autocomplete_choices('mapper', 'name', alias) == {
+            f'{alias} (1 map)': str(steamid64 or name)}
+
 async def test_mapper_of_main_cs2_course() -> None:
     async with _running() as bot:
         await _add_mapper('Cat', 2, 1, is_cs2=True)

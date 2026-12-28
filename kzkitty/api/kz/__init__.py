@@ -5,14 +5,15 @@ from kzkitty.api.kz._base import (API, APICourse, APIDataError, APIError,
                                   APIMapError, APIMapNotFoundError, APIMapper,
                                   APIUninitializedError, Profile, Rank,
                                   Record, Server, ShallowRecord)
-from kzkitty.api.kz.csgo import CSGOAPI
+from kzkitty.api.kz.csgo import CSGOAPI, get_mapper_aliases
 from kzkitty.api.kz.cs2 import CS2API
 from kzkitty.models import Game, Mode
 
 __all__ = ['API', 'APICourse', 'APIDataError', 'APIError', 'APIHTTPError',
            'APIMap', 'APIMapAmbiguousError', 'APIMapError',
            'APIMapNotFoundError', 'APIMapper', 'Profile', 'Rank', 'Record',
-           'Server', 'ShallowRecord', 'api_for_game', 'api_for_mode']
+           'Server', 'ShallowRecord', 'api_for_game', 'api_for_mode',
+           'get_mapper_aliases']
 
 _csgo_api: CSGOAPI | None = None
 _cs2_api: CS2API | None = None

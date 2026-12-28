@@ -72,7 +72,13 @@ class _MapEntry(BaseModel):
     mappers: list[_Mapper]
     bonuses: dict[int, list[_Mapper]] = {}
 
+class _MapperAliases(BaseModel, extra='forbid'):
+    name: str
+    steamid64: int | None = None
+    aliases: list[str]
+
 class _MapperList(BaseModel):
+    aliases: list[_MapperAliases]
     maps: dict[str, _MapEntry]
 
 _APIMapResult: TypeAdapter[_APIMap | None] = TypeAdapter(_APIMap | None)
@@ -143,6 +149,11 @@ def _to_map(api_map: _APIMap, vnl_tiers: tuple[int | None, int | None],
 def _load_mappers() -> _MapperList:
     """Load the mappers of each map, which the API doesn't have"""
     return _MapperList.model_validate(tomllib.loads(_MAPPERS.read_text()))
+
+def get_mapper_aliases() -> dict[int | str, list[str]]:
+    """Get the other names that mappers have used, by Steam ID, or else by
+    name"""
+    return {a.steamid64 or a.name: a.aliases for a in _load_mappers().aliases}
 
 def _to_mappers(map_id: int, entry: _MapEntry | None
                 ) -> list[Mapper]:

@@ -9,7 +9,8 @@ from typing import TYPE_CHECKING, cast
 
 from kzkitty.api.a2s import QueryAppID, QueryGame
 from kzkitty.api.kz import (API, APIError, APIHTTPError, APIMap,
-                            APIMapNotFoundError, api_for_game, api_for_mode)
+                            APIMapNotFoundError, api_for_game, api_for_mode,
+                            get_mapper_aliases)
 from kzkitty.cache import ttl_cache
 from kzkitty.dns import InvalidAddressError, resolve_address
 from kzkitty.models import Game, Map, Mapper, Mode
@@ -31,9 +32,13 @@ def init_links(public_url: str | None) -> None:
     _public_url = public_url
 
 def mapper_names(courses: list[Mapper]) -> list[str]:
-    """Get the names that someone is listed under, the most used one first"""
+    """Get the names that someone is listed under, the most used one first, and
+    then their aliases"""
+    listed = [n for n, _ in Counter(c.name for c in courses).most_common()]
+    aliases = get_mapper_aliases().get(courses[0].steamid64 or courses[0].name,
+                                       [])
     names: dict[str, str] = {}
-    for name, _ in Counter(c.name for c in courses).most_common():
+    for name in listed + aliases:
         names.setdefault(name.casefold(), name)
     return list(names.values())
 

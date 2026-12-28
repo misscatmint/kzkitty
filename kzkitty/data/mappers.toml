@@ -2,6 +2,42 @@
 #
 # Bonuses are only listed, by number, if someone else made them.
 
+# Other names that mappers have gone by
+
+[[aliases]]
+name = "C5"
+steamid64 = 76561198311393574
+aliases = ["Kahelsey"]
+
+[[aliases]]
+name = "Daniel_Lyness"
+aliases = ["XenoX"]
+
+[[aliases]]
+name = "J4BEE"
+steamid64 = 76561198168982111
+aliases = ["Ethan"]
+
+[[aliases]]
+name = "kARKo"
+steamid64 = 76561198846255522
+aliases = ["CoD KiD", "CoD"]
+
+[[aliases]]
+name = "Samuel"
+steamid64 = 76561198191875674
+aliases = ["Jeremyiah"]
+
+[[aliases]]
+name = "SinFuL"
+steamid64 = 76561197970838363
+aliases = ["Disturbed"]
+
+[[aliases]]
+name = "stz"
+steamid64 = 76561198261992780
+aliases = ["Steez"]
+
 [maps.bkz_apricity_v3]
 mappers = [
     {name = "Badges", steamid64 = 76561197983438223},
@@ -1200,6 +1236,7 @@ mappers = [
     {name = "nopey"},
 ]
 
+# "by no aim" in the map, probably tupo
 [maps.kz_ehcivec]
 mappers = [{name = "tupo", steamid64 = 76561198175383698}]
 
@@ -2678,6 +2715,7 @@ mappers = [{name = "_max", steamid64 = 76561198083065598}]
 [maps.kz_refuge]
 mappers = [{name = "nykaN", steamid64 = 76561198014491259}]
 
+# "by botsito" in the map, maybe tupo
 [maps.kz_refurinfunflay]
 mappers = [{name = "tupo", steamid64 = 76561198175383698}]
 
