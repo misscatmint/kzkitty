@@ -6489,6 +6489,7 @@ link = "https://gamebanana.com/mods/123829"
 # Some of their mappers are unknown.
 
 [deglobaled.bkz_cakewalk]
+mappers = [{name = "GameChaos", steamid64 = 76561198165203332}]
 reason = "Mapper's request"
 released = 2019-01-18
 
@@ -6506,17 +6507,31 @@ name = "bhop_sahara"
 link = "https://gamebanana.com/mods/125894"
 
 [deglobaled.kz_11342]
+mappers = [
+    {name = "persona", steamid64 = 76561198143205331},
+    {name = "GameChaos", steamid64 = 76561198165203332},
+]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1155205561"
 reason = "Mapper's request"
 released = 2018-03-13
 
 [deglobaled.kz_agility_v2_fix]
+mappers = [{name = "aMo"}]
 reason = "Unavailable on the workshop"
 released = 2018-01-09
 
 [deglobaled.kz_alt_cargo]
+mappers = [
+    {name = "eiRa", steamid64 = 76561197977069783},
+    {name = "GameChaos", steamid64 = 76561198165203332},
+]
 reason = "Mapper's request"
 released = 2020-07-05
+
+[[deglobaled.kz_alt_cargo.originals]]
+game = "CS 1.6"
+name = "kz_cargo"
+link = "https://kreedz.com/record/kz_cargo"
 
 [deglobaled.kz_angina_x]
 mappers = [{name = "da0lang", steamid64 = 76561198814294487}]
@@ -6566,10 +6581,12 @@ reason = "Mapper's request"
 released = 2019-01-18
 
 [deglobaled.kz_combobreaker]
+mappers = [{name = "GameChaos", steamid64 = 76561198165203332}]
 reason = "Mapper's request"
 released = 2018-01-09
 
 [deglobaled.kz_conifer]
+mappers = [{name = "GameChaos", steamid64 = 76561198165203332}]
 reason = "Mapper's request"
 released = 2019-05-17
 
@@ -6593,6 +6610,10 @@ name = "dyd_ladderjumps"
 link = "https://kz-rush.ru/en/maps/cs16/dyd_ladderjumps"
 
 [deglobaled.kz_farm_v2]
+mappers = [
+    {name = "Chris", steamid64 = 76561198044472964},
+    {name = "GameChaos", steamid64 = 76561198165203332},
+]
 reason = "Mapper's request"
 released = 2020-02-11
 
@@ -6614,6 +6635,7 @@ reason = "Mapper's request"
 released = 2018-03-13
 
 [deglobaled.kz_grey]
+mappers = [{name = "stz", steamid64 = 76561198261992780}]
 reason = "Mapper's request"
 released = 2018-03-13
 
@@ -6633,6 +6655,7 @@ reason = "Mapper's request"
 released = 2020-02-11
 
 [deglobaled.kz_kingsbay_v2]
+mappers = [{name = "caja"}]
 reason = "Mapper's request"
 released = 2018-01-09
 
@@ -6655,10 +6678,12 @@ name = "kz_luonto"
 link = "https://kreedz.com/record/kz_luonto"
 
 [deglobaled.kz_marblewalls_fixed]
+mappers = [{name = "aMo"}]
 reason = "Unavailable on the workshop"
 released = 2018-01-09
 
 [deglobaled.kz_northkorean_censorship]
+mappers = [{name = "rov", steamid64 = 76561198132236283}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2382813554"
 released = 2021-03-04
 
@@ -6668,6 +6693,7 @@ name = "kz_slide_pokimane_feet_mmmmmmmmm"
 link = "https://steamcommunity.com/sharedfiles/filedetails/?id=2369705405"
 
 [deglobaled.kz_pamehcilc]
+mappers = [{name = "GameChaos", steamid64 = 76561198165203332}]
 reason = "Mapper's request"
 released = 2023-05-07
 
@@ -6687,13 +6713,19 @@ reason = "Large unintended skip"
 released = 2021-03-04
 
 [deglobaled.kz_snowcastle_sp]
+mappers = [{name = "saicho91", steamid64 = 76561197995141366}]
 released = 2020-03-01
 
 [deglobaled.kz_snowtrain_fix]
+mappers = [
+    {name = "kaldren.", steamid64 = 76561197972347749},
+    {name = "victoria248", steamid64 = 76561198026839022},
+]
 reason = "Mapper's request"
 released = 2019-09-19
 
 [deglobaled.kz_solace]
+mappers = [{name = "Ryborg", steamid64 = 76561198101913104}]
 released = 2022-02-16
 
 [deglobaled.kz_spores_go]
@@ -6724,10 +6756,15 @@ workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2780549254"
 released = 2025-04-15
 
 [deglobaled.kz_tmnf_e05]
+mappers = [{name = "GameChaos", steamid64 = 76561198165203332}]
 reason = "Mapper's request"
 released = 2023-05-07
 
 [deglobaled.kz_village]
+mappers = [
+    {name = "biql", steamid64 = 76561198146445979},
+    {name = "GameChaos", steamid64 = 76561198165203332},
+]
 reason = "Mapper's request"
 released = 2019-01-18
 
@@ -6738,6 +6775,7 @@ reason = "Large unintended skip"
 released = 2022-03-12
 
 [deglobaled.kz_xmas2022]
+mappers = [{name = "GameChaos", steamid64 = 76561198165203332}]
 reason = "Mapper's request"
 released = 2022-12-25
 
