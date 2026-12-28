@@ -199,6 +199,7 @@ mappers = [
     {name = "iBUYFL0WER Birgit", steamid64 = 76561198078014747},
     {name = "nopey"},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2236035673"
 released = 2022-03-12
 
 [maps.bkz_hellokitty_v2]
@@ -2053,6 +2054,7 @@ mappers = [
     {name = "Mark", steamid64 = 76561198045869085},
     {name = "nopey"},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2260730592"
 released = 2021-10-01
 
 # "by no aim" in the map, probably tupo
@@ -2115,6 +2117,7 @@ mappers = [
     {name = "iBUYFL0WER Birgit", steamid64 = 76561198078014747},
     {name = "nopey"},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2304759609"
 released = 2022-03-12
 
 [maps.kz_ephemeral]
@@ -2562,6 +2565,7 @@ mappers = [
     {name = "iBUYFL0WER Birgit", steamid64 = 76561198078014747},
     {name = "nopey"},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2265515397"
 released = 2022-03-12
 
 [maps.kz_gobbledygook]
@@ -3647,6 +3651,7 @@ mappers = [
     {name = "crixzzi", steamid64 = 76561198046307458},
     {name = "nopey"},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=949267415"
 released = 2021-09-04
 
 [maps.kz_lastwork_p1]
@@ -3822,6 +3827,7 @@ mappers = [
     {name = "iBUYFL0WER Birgit", steamid64 = 76561198078014747},
     {name = "nopey"},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2236039151"
 released = 2022-03-12
 
 [maps.kz_luv_less]
@@ -5115,6 +5121,7 @@ mappers = [
     {name = "iBUYFL0WER Birgit", steamid64 = 76561198078014747},
     {name = "nopey"},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2236033510"
 released = 2022-03-12
 
 [maps.kz_slowerrun]
@@ -5442,6 +5449,7 @@ released = 2018-01-09
 
 [maps.kz_stepblock]
 mappers = [{name = "crixzzi", steamid64 = 76561198046307458}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1134610303"
 released = 2020-10-03
 
 [maps.kz_stepup]
@@ -6107,6 +6115,7 @@ mappers = [
     {name = "Schrødna", steamid64 = 76561198067192262},
     {name = "nopey"},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2099239353"
 released = 2021-09-04
 
 [maps.kz_yes]
@@ -6202,6 +6211,7 @@ mappers = [
     {name = "iBUYFL0WER Birgit", steamid64 = 76561198078014747},
     {name = "nopey"},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2343884510"
 released = 2022-03-12
 
 [maps.skz_bananaysoda_2]
@@ -6227,6 +6237,7 @@ mappers = [
     {name = "iBUYFL0WER Birgit", steamid64 = 76561198078014747},
     {name = "nopey"},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2363156211"
 released = 2022-03-12
 
 [maps.skz_sati]
@@ -6670,6 +6681,7 @@ released = 2020-02-11
 
 [deglobaled.kz_kingsbay_v2]
 mappers = [{name = "caja", steamid64 = 76561198068278361}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=653576717"
 reason = "Mapper's request"
 released = 2018-01-09
 
@@ -6736,6 +6748,7 @@ mappers = [
     {name = "kaldren.", steamid64 = 76561197972347749},
     {name = "victoria248", steamid64 = 76561198026839022},
 ]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1740737017"
 reason = "Mapper's request"
 released = 2019-09-19
 
@@ -8325,6 +8338,7 @@ mappers = [{name = "leto", steamid64 = 76561198133582718}]
 mappers = [{name = "nutsdoodle", steamid64 = 76561198150143219}]
 
 [nonglobal.kz_literally_the_best_map_ever]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2353528126"
 
 [nonglobal.kz_lob_boredom]
 
