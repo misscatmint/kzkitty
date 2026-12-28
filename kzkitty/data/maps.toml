@@ -6494,7 +6494,7 @@ game = "CS:S"
 name = "xc_umbrella"
 link = "https://gamebanana.com/mods/123829"
 
-# Maps that were taken off the global API and not replaced, and why if known.
+# Maps that stopped being global and weren't replaced, and why if known.
 
 [deglobaled.bkz_cakewalk]
 mappers = [{name = "GameChaos", steamid64 = 76561198165203332}]
@@ -6603,6 +6603,11 @@ mappers = [{name = "xq", steamid64 = 76561198094382485}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2505812866"
 reason = "Mapper's request"
 released = 2017-12-10
+
+[deglobaled.kz_dft_weirdcastle]
+mappers = [{name = "dr.FALOS", steamid64 = 76561197997308934}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=283875163"
+released = 2017-11-14
 
 [deglobaled.kz_dyd_ladderjumps]
 mappers = [
@@ -7912,10 +7917,6 @@ workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2404254928"
 [nonglobal.kz_dft_trap]
 mappers = [{name = "dr.FALOS", steamid64 = 76561197997308934}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=289924918"
-
-[nonglobal.kz_dft_weirdcastle]
-mappers = [{name = "dr.FALOS", steamid64 = 76561197997308934}]
-workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=283875163"
 
 [nonglobal.kz_didnt_ask]
 mappers = [{name = "Coastae", steamid64 = 76561198163170562}]
