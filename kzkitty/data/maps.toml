@@ -33,6 +33,11 @@ steamid64 = 76561198846255522
 aliases = ["CoD KiD", "CoD"]
 
 [[aliases]]
+name = "noko"
+steamid64 = 76561198013202660
+aliases = ["easy bot"]
+
+[[aliases]]
 name = "Samuel"
 steamid64 = 76561198191875674
 aliases = ["Jeremyiah"]
@@ -6458,7 +6463,10 @@ reason = "Mapper's request"
 released = 2019-01-18
 
 [deglobaled.bkz_sahara]
-mappers = [{name = "easy bot"}]
+mappers = [
+    {name = "noko", steamid64 = 76561198013202660},
+    {name = "GameChaos", steamid64 = 76561198165203332},
+]
 reason = "Mapper's request"
 released = 2019-09-19
 
@@ -6668,6 +6676,7 @@ name = "xc_spores"
 link = "https://gamebanana.com/mods/123806"
 
 [deglobaled.kz_sxb_misato]
+mappers = [{name = "Crolfhym", steamid64 = 76561198281893727}]
 reason = "Large unintended skip"
 released = 2023-05-07
 
