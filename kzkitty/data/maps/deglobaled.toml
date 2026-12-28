@@ -1,0 +1,334 @@
+# Maps that stopped being global and weren't replaced, and why if known. The
+# rest is written as in global.toml.
+
+[csgo.bkz_cakewalk]
+mappers = [{name = "GameChaos", steamid64 = 76561198165203332}]
+reason = "Mapper's request"
+released = 2019-01-18
+
+[csgo.bkz_sahara]
+mappers = [
+    {name = "noko", steamid64 = 76561198013202660},
+    {name = "GameChaos", steamid64 = 76561198165203332},
+]
+reason = "Mapper's request"
+released = 2019-09-19
+
+[[csgo.bkz_sahara.originals]]
+game = "CS:S"
+name = "bhop_sahara"
+link = "https://gamebanana.com/mods/125894"
+
+[csgo.kz_11342]
+mappers = [
+    {name = "persona", steamid64 = 76561198143205331},
+    {name = "GameChaos", steamid64 = 76561198165203332},
+]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1155205561"
+reason = "Mapper's request"
+released = 2018-03-13
+
+[csgo.kz_agility_v2_fix]
+mappers = [{name = "aMo"}]
+reason = "Unavailable on the workshop"
+released = 2018-01-09
+
+[csgo.kz_alt_cargo]
+mappers = [
+    {name = "eiRa", steamid64 = 76561197977069783},
+    {name = "GameChaos", steamid64 = 76561198165203332},
+]
+reason = "Mapper's request"
+released = 2020-07-05
+
+[[csgo.kz_alt_cargo.originals]]
+game = "CS 1.6"
+name = "kz_cargo"
+link = "https://kreedz.com/record/kz_cargo"
+
+[csgo.kz_angina_x]
+mappers = [{name = "da0lang", steamid64 = 76561198814294487}]
+reason = "Large unintended skip"
+released = 2026-09-08
+
+[csgo.kz_antiquity]
+mappers = [
+    {name = "JustErroR^"},
+    {name = "GameChaos", steamid64 = 76561198165203332},
+]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2275579584"
+reason = "Mapper's request"
+released = 2021-01-29
+
+[[csgo.kz_antiquity.originals]]
+game = "CS 1.6"
+name = "kz_antiquity"
+link = "https://kreedz.com/record/kz_antiquity"
+
+[csgo.kz_betapmaps]
+mappers = [{name = "ρ", steamid64 = 76561198002830622}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2325269071"
+released = 2021-01-29
+
+[csgo.kz_bhop_monsterjam]
+mappers = [
+    {name = "Aoki"},
+    {name = "GameChaos", steamid64 = 76561198165203332},
+]
+reason = "Mapper's request"
+released = 2021-03-04
+
+[[csgo.kz_bhop_monsterjam.originals]]
+game = "CS:S"
+name = "bhop_monster_jam"
+link = "https://gamebanana.com/mods/125558"
+
+[csgo.kz_byrem]
+mappers = [{name = "Rem", steamid64 = 76561198072336874}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2327576026"
+released = 2021-01-29
+
+[csgo.kz_checkmate]
+mappers = [{name = "GameChaos", steamid64 = 76561198165203332}]
+reason = "Mapper's request"
+released = 2019-01-18
+
+[csgo.kz_combobreaker]
+mappers = [{name = "GameChaos", steamid64 = 76561198165203332}]
+reason = "Mapper's request"
+released = 2018-01-09
+
+[csgo.kz_conifer]
+mappers = [{name = "GameChaos", steamid64 = 76561198165203332}]
+reason = "Mapper's request"
+released = 2019-05-17
+
+[csgo.kz_custos]
+mappers = [{name = "xq", steamid64 = 76561198094382485}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2505812866"
+reason = "Mapper's request"
+released = 2017-12-10
+
+[csgo.kz_dft_weirdcastle]
+mappers = [{name = "dr.FALOS", steamid64 = 76561197997308934}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=283875163"
+released = 2017-11-14
+
+[csgo.kz_dyd_ladderjumps]
+mappers = [
+    {name = "dydka", steamid64 = 76561198010747369},
+    {name = "GameChaos", steamid64 = 76561198165203332},
+]
+reason = "Mapper's request"
+released = 2020-02-11
+
+[[csgo.kz_dyd_ladderjumps.originals]]
+game = "CS 1.6"
+name = "dyd_ladderjumps"
+link = "https://kz-rush.ru/en/maps/cs16/dyd_ladderjumps"
+
+[csgo.kz_farm_v2]
+mappers = [
+    {name = "Chris", steamid64 = 76561198044472964},
+    {name = "GameChaos", steamid64 = 76561198165203332},
+]
+reason = "Mapper's request"
+released = 2020-02-11
+
+[csgo.kz_fly_lovers]
+mappers = [
+    {name = "deppy"},
+    {name = "persona", steamid64 = 76561198143205331},
+]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2012561467"
+released = 2020-11-28
+
+[[csgo.kz_fly_lovers.originals]]
+game = "CS:S"
+name = "bhop_fly_lovers"
+link = "https://gamebanana.com/mods/125041"
+
+[csgo.kz_grate]
+mappers = [{name = "stz", steamid64 = 76561198261992780}]
+reason = "Mapper's request"
+released = 2018-03-13
+
+[csgo.kz_grey]
+mappers = [{name = "stz", steamid64 = 76561198261992780}]
+reason = "Mapper's request"
+released = 2018-03-13
+
+[csgo.kz_headbongo]
+mappers = [{name = "Kiwijord", steamid64 = 76561198107801800}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2538857356"
+reason = "Large unintended skip"
+released = 2021-09-04
+
+[csgo.kz_high_socks]
+mappers = [
+    {name = "Samuel", steamid64 = 76561198191875674},
+    {name = "GameChaos", steamid64 = 76561198165203332},
+]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1984921434"
+reason = "Mapper's request"
+released = 2020-02-11
+
+[csgo.kz_kingsbay_v2]
+mappers = [{name = "caja", steamid64 = 76561198068278361}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=653576717"
+reason = "Mapper's request"
+released = 2018-01-09
+
+[csgo.kz_kzro_hardvalley]
+mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2215405289"
+released = 2020-10-30
+
+[csgo.kz_luonto]
+mappers = [
+    {name = "Jan^^"},
+    {name = "GameChaos", steamid64 = 76561198165203332},
+]
+reason = "Mapper's request"
+released = 2017-12-23
+
+[[csgo.kz_luonto.originals]]
+game = "CS 1.6"
+name = "kz_luonto"
+link = "https://kreedz.com/record/kz_luonto"
+
+[csgo.kz_marblewalls_fixed]
+mappers = [{name = "aMo"}]
+reason = "Unavailable on the workshop"
+released = 2018-01-09
+
+[csgo.kz_northkorean_censorship]
+mappers = [{name = "rov", steamid64 = 76561198132236283}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2382813554"
+released = 2021-03-04
+
+[[csgo.kz_northkorean_censorship.originals]]
+game = "CS:GO"
+name = "kz_slide_pokimane_feet_mmmmmmmmm"
+link = "https://steamcommunity.com/sharedfiles/filedetails/?id=2369705405"
+
+[csgo.kz_pamehcilc]
+mappers = [{name = "GameChaos", steamid64 = 76561198165203332}]
+reason = "Mapper's request"
+released = 2023-05-07
+
+[csgo.kz_piranha]
+mappers = [{name = "GameChaos", steamid64 = 76561198165203332}]
+reason = "Mapper's request"
+released = 2017-12-23
+
+[csgo.kz_slide_isnt_kz_f]
+mappers = [{name = "kARKo", steamid64 = 76561198846255522}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2425170637"
+released = 2025-04-15
+
+[csgo.kz_slide_rawr_xdeee]
+mappers = [{name = "dima", steamid64 = 76561198198062889}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2190416060"
+reason = "Large unintended skip"
+released = 2021-03-04
+
+[csgo.kz_snowcastle_sp]
+mappers = [{name = "saicho91", steamid64 = 76561197995141366}]
+released = 2020-03-01
+
+[csgo.kz_snowtrain_fix]
+mappers = [
+    {name = "kaldren.", steamid64 = 76561197972347749},
+    {name = "victoria248", steamid64 = 76561198026839022},
+]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1740737017"
+reason = "Mapper's request"
+released = 2019-09-19
+
+[csgo.kz_solace]
+mappers = [{name = "Ryborg", steamid64 = 76561198101913104}]
+released = 2022-02-16
+
+[csgo.kz_spores_go]
+mappers = [{name = "G O A", steamid64 = 76561197990887735}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=418447771"
+reason = "Large unintended skip"
+released = 2017-11-14
+
+[[csgo.kz_spores_go.originals]]
+game = "CS:S"
+name = "xc_spores"
+link = "https://gamebanana.com/mods/123806"
+
+[csgo.kz_sxb_misato]
+mappers = [{name = "Crolfhym", steamid64 = 76561198281893727}]
+reason = "Large unintended skip"
+released = 2023-05-07
+
+[csgo.kz_talmaniac]
+mappers = [{name = "AREDONE", steamid64 = 76561198082306844}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=875664112"
+reason = "Mapper's request"
+released = 2018-01-09
+
+[csgo.kz_thps4_london]
+mappers = [{name = "Syuks", steamid64 = 76561198267993933}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2780549254"
+released = 2025-04-15
+
+[csgo.kz_tmnf_e05]
+mappers = [{name = "GameChaos", steamid64 = 76561198165203332}]
+reason = "Mapper's request"
+released = 2023-05-07
+
+[csgo.kz_village]
+mappers = [
+    {name = "biql", steamid64 = 76561198146445979},
+    {name = "GameChaos", steamid64 = 76561198165203332},
+]
+reason = "Mapper's request"
+released = 2019-01-18
+
+[csgo.kz_visralzxc_]
+mappers = [{name = "downeel", steamid64 = 76561198160259346}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2593394349"
+reason = "Large unintended skip"
+released = 2022-03-12
+
+[csgo.kz_xmas2022]
+mappers = [{name = "GameChaos", steamid64 = 76561198165203332}]
+reason = "Mapper's request"
+released = 2022-12-25
+
+[csgo.kz_yoink]
+mappers = [{name = "bainz", steamid64 = 76561198183817078}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1308906365"
+reason = "Mapper's request"
+released = 2018-05-21
+
+[csgo.skz_malaka]
+mappers = [{name = "GameChaos", steamid64 = 76561198165203332}]
+reason = "Mapper's request"
+released = 2025-01-22
+
+[cs2.kz_checkmate]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3070194623"
+
+[[cs2.kz_checkmate.originals]]
+game = "CS:GO"
+name = "kz_checkmate"
+
+[cs2.kz_sp1_strafechampion]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3603657658"
+
+[[cs2.kz_sp1_strafechampion.originals]]
+game = "CS:GO"
+name = "kz_sp1_strafechampion"
+
+[cs2.kz_victoria]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3086304337"
+
+[[cs2.kz_victoria.originals]]
+game = "CS:GO"
+name = "kz_victoria"

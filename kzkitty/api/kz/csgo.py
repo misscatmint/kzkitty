@@ -20,7 +20,7 @@ from kzkitty.api.kz._base import (API, APICourse, APIDataError, APIError,
                                   ShallowRecord, mappers_of)
 from kzkitty.models import Game, Map, Mapper, Mode, Type
 
-_MAPS = Path(__file__).parents[2] / 'data' / 'maps.toml'
+_MAPS = Path(__file__).parents[2] / 'data' / 'maps'
 
 _logger = logging.getLogger('kzkitty.api.kz.csgo')
 
@@ -77,9 +77,11 @@ class _MapperAliases(BaseModel, extra='forbid'):
     steamid64: int | None = None
     aliases: list[str]
 
-class _MapperList(BaseModel):
+class _MapperAliasList(BaseModel):
     aliases: list[_MapperAliases]
-    maps: dict[str, _MapEntry]
+
+class _GlobalMaps(BaseModel):
+    csgo: dict[str, _MapEntry]
 
 _APIMapResult: TypeAdapter[_APIMap | None] = TypeAdapter(_APIMap | None)
 _APIMapList = TypeAdapter(list[_APIMap])
@@ -146,14 +148,18 @@ def _to_map(api_map: _APIMap, vnl_tiers: tuple[int | None, int | None],
                skz_possible=skz_possible)
 
 @cache
-def _load_mappers() -> _MapperList:
+def _load_mappers() -> dict[str, _MapEntry]:
     """Load the mappers of each map, which the API doesn't have"""
-    return _MapperList.model_validate(tomllib.loads(_MAPS.read_text()))
+    text = (_MAPS / 'global.toml').read_text()
+    return _GlobalMaps.model_validate(tomllib.loads(text)).csgo
 
+@cache
 def get_mapper_aliases() -> dict[int | str, list[str]]:
     """Get the other names that mappers have used, by Steam ID, or else by
     name"""
-    return {a.steamid64 or a.name: a.aliases for a in _load_mappers().aliases}
+    text = (_MAPS / 'aliases.toml').read_text()
+    entries = _MapperAliasList.model_validate(tomllib.loads(text)).aliases
+    return {a.steamid64 or a.name: a.aliases for a in entries}
 
 def _to_mappers(map_id: int, entry: _MapEntry | None
                 ) -> list[Mapper]:
@@ -285,7 +291,7 @@ class CSGOAPI(API):
         except APIError:
             _logger.exception("Couldn't get VNL map tiers")
 
-        entries = _load_mappers().maps
+        entries = _load_mappers()
         unknown = entries.keys() - {m.name for m in api_maps}
         if unknown:
             _logger.warning('Mappers listed for unknown maps: %s',
@@ -495,7 +501,7 @@ class CSGOAPI(API):
         db_map = _to_map(api_map, (None, None),
                          await self._skz_possible(api_map.id))
         return db_map, _to_mappers(api_map.id,
-                                   _load_mappers().maps.get(api_map.name))
+                                   _load_mappers().get(api_map.name))
 
     async def _tiers(self, found: Map, mode: Mode
                      ) -> tuple[int | None, int | None]:

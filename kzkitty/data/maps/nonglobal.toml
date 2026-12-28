@@ -1,0 +1,3816 @@
+# Maps that aren't known to have been global, going by the global API and map
+# release announcements. Some are unfinished or test versions, and the mappers
+# of some are unknown. The rest is written as in global.toml.
+
+[csgo.bkz_7ds_greed]
+mappers = [{name = "iBUYFL0WER Birgit", steamid64 = 76561198078014747}]
+
+[csgo.bkz_absurd]
+mappers = [{name = "vesq_", steamid64 = 76561198067033036}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1258709936"
+
+[csgo.bkz_aztec_global]
+mappers = [{name = "MachineChaos", steamid64 = 76561197994586307}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=450138992"
+
+[csgo.bkz_bhop_nuke]
+mappers = [{name = "bob", steamid64 = 76561199016843446}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2732795206"
+
+[csgo.bkz_bhop_nuke_rework]
+mappers = [{name = "bob", steamid64 = 76561199016843446}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2773218819"
+
+[csgo.bkz_bhop_nuke_v2]
+mappers = [{name = "bob", steamid64 = 76561199016843446}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2741407156"
+
+[csgo.bkz_cyclone]
+mappers = [{name = "J4BEE", steamid64 = 76561198168982111}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1688199894"
+
+[[csgo.bkz_cyclone.originals]]
+game = "CS:GO"
+name = "bhop_cyclone"
+link = "https://steamcommunity.com/sharedfiles/filedetails/?id=849883856"
+
+[csgo.bkz_desert_v1]
+mappers = [{name = "Snorix", steamid64 = 76561197996538878}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=701972267"
+
+[csgo.bkz_desert_v2]
+mappers = [{name = "Snorix", steamid64 = 76561197996538878}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=702287485"
+
+[csgo.bkz_fuckingwork_beta]
+mappers = [{name = "pb", steamid64 = 76561197971221508}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=390154129"
+
+[csgo.bkz_goldbhop_css]
+mappers = [
+    {name = "Sprite", steamid64 = 76561197996878728},
+    {name = "kdee", steamid64 = 76561199092105691},
+]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2795214990"
+
+[[csgo.bkz_goldbhop_css.originals]]
+game = "CS 1.6"
+name = "bkz_goldbhop"
+link = "https://kreedz.com/record/bkz_goldbhop"
+
+[csgo.bkz_kurouchbhop]
+mappers = [{name = "GameChaos", steamid64 = 76561198165203332}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1100180194"
+
+[csgo.bkz_microwave]
+mappers = [{name = "epic", steamid64 = 76561198028317188}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1516037629"
+
+[csgo.bkz_minimalism]
+mappers = [
+    {name = "Badges", steamid64 = 76561197983438223},
+    {name = "ρ", steamid64 = 76561198002830622},
+]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=784551496"
+
+[csgo.bkz_paavo]
+mappers = [{name = "olli", steamid64 = 76561198313724094}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2000539925"
+
+[csgo.bkz_rc_wang]
+mappers = [{name = "rc", steamid64 = 76561198798073763}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2957042697"
+
+[csgo.bkz_roskiia]
+mappers = [{name = "Rosquilla Guy", steamid64 = 76561198102575797}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=653446011"
+
+[csgo.bkz_sabzi]
+mappers = [{name = "DrunkenYoda", steamid64 = 76561198003141738}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1702176479"
+
+[csgo.bkz_sakura_inspired_go]
+mappers = [
+    {name = ".yuka"},
+    {name = "TheIceTiger", steamid64 = 76561198022081031},
+    {name = "murray", steamid64 = 76561198019551123},
+]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=611740957"
+
+[[csgo.bkz_sakura_inspired_go.originals]]
+game = "CS:S"
+name = "kz_bhop_sakura"
+link = "https://gamebanana.com/mods/126483"
+
+[csgo.bkz_volcanohop_go_fix]
+mappers = [
+    {name = "Sprite", steamid64 = 76561197996878728},
+    {name = "Blind", steamid64 = 76561198148285339},
+]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=337491628"
+
+[[csgo.bkz_volcanohop_go_fix.originals]]
+game = "CS 1.6"
+name = "bkz_volcanobhop"
+link = "https://kreedz.com/record/bkz_volcanobhop"
+
+[csgo.bkz_wolfenstein_v1]
+mappers = [{name = "SKoF^", steamid64 = 76561198019948309}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=575082777"
+
+[csgo.bkz_zephyr]
+mappers = [{name = "crixzzi", steamid64 = 76561198046307458}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1087657927"
+
+[csgo.kz_1247398300]
+
+[csgo.kz_14in2]
+mappers = [{name = "fucker", steamid64 = 76561198243661942}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2060468125"
+
+[csgo.kz_1stmap]
+mappers = [{name = "dima", steamid64 = 76561198198062889}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2245568789"
+
+[csgo.kz_2022_global_submission]
+mappers = [{name = "iBUYFL0WER Birgit", steamid64 = 76561198078014747}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2821066020"
+
+[csgo.kz_20to25formanslaughter]
+mappers = [{name = "rov", steamid64 = 76561198132236283}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2800665156"
+
+[csgo.kz_22]
+mappers = [{name = "BATYA", steamid64 = 76561198076514366}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=638857107"
+
+[csgo.kz_290_block]
+mappers = [{name = "Rush2sk8", steamid64 = 76561198082904691}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2251696729"
+
+[csgo.kz_2d_runner]
+
+[csgo.kz_45block]
+mappers = [{name = "iBUYFL0WER Birgit", steamid64 = 76561198078014747}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2250862004"
+
+[csgo.kz_4t8]
+mappers = [{name = "kARKo", steamid64 = 76561198846255522}]
+
+[csgo.kz_5454]
+mappers = [{name = "kARKo", steamid64 = 76561198846255522}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2907023375"
+
+[csgo.kz_64]
+mappers = [{name = "Samuel", steamid64 = 76561198191875674}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1804202074"
+
+[csgo.kz_7ds_gluttony]
+mappers = [{name = "iBUYFL0WER Birgit", steamid64 = 76561198078014747}]
+
+[[csgo.kz_7ds_gluttony.originals]]
+game = "CS:GO"
+name = "kz_gluttony"
+
+[csgo.kz_7ds_lust]
+mappers = [{name = "iBUYFL0WER Birgit", steamid64 = 76561198078014747}]
+
+[csgo.kz_7ds_sloth]
+mappers = [{name = "iBUYFL0WER Birgit", steamid64 = 76561198078014747}]
+
+[csgo."kz_a random kz map"]
+mappers = [{name = "owen608", steamid64 = 76561198439272360}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2812016052"
+
+[csgo.kz_aard_v4_rk]
+mappers = [{name = "Espoon", steamid64 = 76561198055373574}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1616100698"
+
+[csgo.kz_abridged]
+mappers = [{name = "Tealkine", steamid64 = 76561198057466008}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=399076083"
+
+[csgo.kz_acadia]
+mappers = [{name = "aster", steamid64 = 76561199021607245}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3782523679"
+
+[csgo.kz_acceleration]
+mappers = [{name = "Sockerkorn", steamid64 = 76561197965330380}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2220875709"
+
+[csgo.kz_acceleration_beta1]
+mappers = [{name = "cnc3ep1", steamid64 = 76561198143741877}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1274007136"
+
+[csgo.kz_acceleration_h_beta2]
+mappers = [{name = "cnc3ep1", steamid64 = 76561198143741877}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1715535750"
+
+[csgo.kz_adderallbhop_zzzzz]
+mappers = [{name = "Mark", steamid64 = 76561198045869085}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1528238974"
+
+[csgo.kz_adrenaline]
+mappers = [{name = "cybur", steamid64 = 76561198062384407}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=575957047"
+
+[csgo.kz_ae]
+mappers = [{name = "BATYA", steamid64 = 76561198076514366}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=627487474"
+
+[csgo.kz_after_agitation_fix]
+mappers = [
+    {name = "Gemayue", steamid64 = 76561198019909186},
+    {name = "Lillen", steamid64 = 76561198077858937},
+]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=793416060"
+
+[csgo.kz_after_neon_surf]
+
+[csgo.kz_after_neon_surf_final]
+
+[csgo.kz_agglutination]
+mappers = [{name = "CK_man", steamid64 = 76561198247097484}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2753887376"
+
+[csgo.kz_agi_snowfinale]
+mappers = [{name = "Jet", steamid64 = 76561198213339572}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=797370177"
+
+[csgo.kz_ahugwouldbenice]
+mappers = [{name = "Makis", steamid64 = 76561198201492663}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2603988432"
+
+[csgo.kz_alco]
+mappers = [{name = "alcoholvarine", steamid64 = 76561198070472475}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2323100703"
+
+[csgo.kz_alleyways]
+mappers = [{name = "Chappiemwoan", steamid64 = 76561199027803962}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2646828673"
+
+[csgo.kz_alouette]
+mappers = [{name = "Alouette", steamid64 = 76561198044981479}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=219666511"
+
+[csgo.kz_amazingmap]
+mappers = [{name = "kARKo", steamid64 = 76561198846255522}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2811181236"
+
+[csgo.kz_ambulate]
+mappers = [{name = "Makis", steamid64 = 76561198201492663}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2540268012"
+
+[csgo.kz_amosmess_v2]
+
+[csgo.kz_ancient_v2]
+mappers = [{name = "Verifyy", steamid64 = 76561197995535364}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=356656620"
+
+[csgo.kz_angina_fix]
+mappers = [
+    {name = "da0lang", steamid64 = 76561198814294487},
+    {name = "Temmie", steamid64 = 76561198137502865},
+]
+
+[csgo.kz_anna]
+mappers = [{name = "alcoholvarine", steamid64 = 76561198070472475}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2895828507"
+
+[csgo.kz_annoyance_b1]
+mappers = [{name = "Cpt. Hopi", steamid64 = 76561197983385726}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1129101532"
+
+[csgo.kz_another_one]
+
+[csgo.kz_anotherclimbmap_v3]
+mappers = [{name = "therapysession", steamid64 = 76561198012265008}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=394483545"
+
+[csgo.kz_anotherwallmap_finale]
+
+[csgo.kz_antibhop_hard]
+
+[csgo.kz_apex]
+mappers = [{name = "Steelo", steamid64 = 76561198279205361}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1126593512"
+
+[csgo.kz_apricity_v32]
+mappers = [{name = "GameChaos", steamid64 = 76561198165203332}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1202137283"
+
+[csgo.kz_arbitrary_words_eggs]
+mappers = [{name = "Samuel", steamid64 = 76561198191875674}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1745770871"
+
+[csgo.kz_arcane]
+mappers = [{name = "Espoon", steamid64 = 76561198055373574}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1766699143"
+
+[csgo.kz_archaic]
+mappers = [{name = "Espoon", steamid64 = 76561198055373574}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1948770558"
+
+[csgo.kz_artfuk]
+mappers = [{name = "Tickle", steamid64 = 76561198071233450}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=719976054"
+
+[csgo.kz_artfuk_test]
+mappers = [{name = "Tickle", steamid64 = 76561198071233450}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=726130627"
+
+[csgo.kz_artful]
+mappers = [{name = "epic", steamid64 = 76561198028317188}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=454293795"
+
+[csgo.kz_artherus]
+mappers = [{name = "Ogzd", steamid64 = 76561198353516937}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1798561447"
+
+[csgo.kz_atrophy_final]
+mappers = [{name = "bowsr", steamid64 = 76561198047682808}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=636220059"
+
+[csgo.kz_bainz_zig]
+
+[csgo.kz_bambooclimb]
+mappers = [{name = "alcoholvarine", steamid64 = 76561198070472475}]
+
+[csgo.kz_bambooclimbs]
+mappers = [{name = "alcoholvarine", steamid64 = 76561198070472475}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2333139810"
+
+[csgo.kz_basic_diam0ndz]
+mappers = [{name = "Diam0ndz", steamid64 = 76561198163478338}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1429031003"
+
+[csgo.kz_basicskills]
+mappers = [{name = "DannyE", steamid64 = 76561198178232629}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=483333352"
+
+[csgo.kz_bathroom]
+mappers = [{name = "king", steamid64 = 76561198065414384}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=676159722"
+
+[csgo.kz_battle]
+mappers = [{name = "Чіпка", steamid64 = 76561198045828627}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2451601377"
+
+[csgo.kz_bb]
+mappers = [{name = "BATYA", steamid64 = 76561198076514366}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=635807084"
+
+[csgo.kz_beachblock]
+mappers = [{name = "STUPIDDUMBASS", steamid64 = 76561198123808040}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3566776853"
+
+[csgo.kz_beanguy]
+mappers = [{name = "shnart", steamid64 = 76561198045654331}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1835111560"
+
+[csgo.kz_benzoylmethylecgonine]
+mappers = [{name = "Mark", steamid64 = 76561198045869085}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2309047651"
+
+[csgo.kz_betapmaps_v177]
+mappers = [
+    {name = "ρ", steamid64 = 76561198002830622},
+    {name = "Twix", steamid64 = 76561199526495821},
+]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3858730296"
+
+[csgo.kz_betarall]
+mappers = [{name = "Mark", steamid64 = 76561198045869085}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1528228671"
+
+[csgo.kz_bhop_agartha]
+mappers = [
+    {name = "M4dara"},
+    {name = "GAMMA CASE"},
+]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2391718301"
+
+[[csgo.kz_bhop_agartha.originals]]
+game = "CS:S"
+name = "kz_bhop_agartha"
+link = "https://gamebanana.com/mods/126440"
+
+[csgo.kz_bhop_algetic_v2]
+mappers = [{name = "Proxychains", steamid64 = 76561198001578923}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2485657307"
+
+[[csgo.kz_bhop_algetic_v2.originals]]
+game = "CS:S"
+name = "kz_bhop_algetic_fix"
+link = "https://gamebanana.com/mods/126441"
+
+[csgo.kz_bhop_awake_fix_go]
+mappers = [{name = "Proxychains", steamid64 = 76561198001578923}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2253617744"
+
+[[csgo.kz_bhop_awake_fix_go.originals]]
+game = "CS:S"
+name = "kz_bhop_awake_fix"
+link = "https://gamebanana.com/mods/126444"
+
+[csgo.kz_bhop_eazy]
+
+[csgo.kz_bhop_global]
+mappers = [
+    {name = "Serz"},
+    {name = "arceneaux", steamid64 = 76561198164923347},
+]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2349628180"
+
+[[csgo.kz_bhop_global.originals]]
+game = "CS:S"
+name = "kz_bhop_global"
+link = "https://gamebanana.com/mods/126458"
+
+[csgo.kz_bhop_heritage]
+mappers = [
+    {name = "M4dara"},
+    {name = "CraizZ", steamid64 = 76561197993271570},
+    {name = "arceneaux", steamid64 = 76561198164923347},
+]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2355804313"
+
+[[csgo.kz_bhop_heritage.originals]]
+game = "CS:S"
+name = "kz_bhop_heritage_fix"
+link = "https://gamebanana.com/mods/126459"
+
+[csgo.kz_bhop_izanami]
+mappers = [
+    {name = "M4dara"},
+    {name = "arceneaux", steamid64 = 76561198164923347},
+]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2387585360"
+
+[[csgo.kz_bhop_izanami.originals]]
+game = "CS:S"
+name = "kz_bhop_izanami"
+link = "https://gamebanana.com/mods/126465"
+
+[csgo.kz_bhop_lj_fix]
+mappers = [
+    {name = "Badges", steamid64 = 76561197983438223},
+    {name = "umbrella"},
+    {name = "nuoony", steamid64 = 76561199093909182},
+]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3800235110"
+
+[[csgo.kz_bhop_lj_fix.originals]]
+game = "CS:S"
+name = "kz_bhop_lj"
+link = "https://gamebanana.com/mods/126472"
+
+[csgo.kz_bhop_m4dara]
+mappers = [
+    {name = "M4dara"},
+    {name = "persona", steamid64 = 76561198143205331},
+]
+
+[[csgo.kz_bhop_m4dara.originals]]
+game = "CS:S"
+name = "kz_bhop_m4dara"
+link = "https://gamebanana.com/mods/126474"
+
+[csgo.kz_bhop_mc]
+mappers = [{name = "Industrial Wall", steamid64 = 76561197998445826}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1997714264"
+
+[csgo.kz_bhop_minimal]
+mappers = [
+    {name = "M4dara"},
+    {name = "arceneaux", steamid64 = 76561198164923347},
+]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2373734029"
+
+[[csgo.kz_bhop_minimal.originals]]
+game = "CS:S"
+name = "kz_bhop_minimal"
+link = "https://gamebanana.com/mods/126475"
+
+[csgo.kz_bhop_nemesis_go]
+mappers = [{name = "FunuSage"}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2294253250"
+
+[[csgo.kz_bhop_nemesis_go.originals]]
+game = "CS:S"
+name = "kz_bhop_nemesis"
+link = "https://gamebanana.com/mods/126476"
+
+[csgo.kz_bhop_peaceful]
+mappers = [
+    {name = "M4dara"},
+    {name = "da0lang", steamid64 = 76561198814294487},
+]
+
+[csgo.kz_bhop_rome]
+mappers = [{name = "CK_man", steamid64 = 76561198247097484}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2724273891"
+
+[csgo.kz_bhop_strafe_reborn]
+mappers = [
+    {name = "M4dara"},
+    {name = "persona", steamid64 = 76561198143205331},
+]
+
+[[csgo.kz_bhop_strafe_reborn.originals]]
+game = "CS:S"
+name = "kz_bhop_strafe_reborn"
+link = "https://gamebanana.com/mods/126491"
+
+[csgo.kz_bhop_waterwood]
+mappers = [{name = "Serz"}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2376832904"
+
+[[csgo.kz_bhop_waterwood.originals]]
+game = "CS:S"
+name = "kz_bhop_waterwood"
+link = "https://gamebanana.com/mods/126495"
+
+[csgo.kz_bhop_yonkoma]
+mappers = [{name = "Aoki"}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=378726991"
+
+[[csgo.kz_bhop_yonkoma.originals]]
+game = "CS:S"
+name = "kz_bhop_yonkoma"
+link = "https://gamebanana.com/mods/126499"
+
+[csgo.kz_bhopboss_v1]
+mappers = [{name = "cnc3ep1", steamid64 = 76561198143741877}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2263189997"
+
+[csgo.kz_bifenkarten]
+mappers = [{name = "gavin barbell", steamid64 = 76561198091088072}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=477166475"
+
+[csgo.kz_billet_doux]
+mappers = [{name = "Reeed", steamid64 = 76561199067702427}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2801718649"
+
+[csgo.kz_binseebak_fix]
+mappers = [{name = "L1nus", steamid64 = 76561198835361052}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2115982692"
+
+[csgo.kz_black_and_white]
+mappers = [{name = "skipper", steamid64 = 76561198272103642}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1441489268"
+
+[csgo.kz_blacknwhite]
+mappers = [{name = "Gull", steamid64 = 76561198137589262}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1252388093"
+
+[csgo.kz_blackrock]
+mappers = [{name = "rain", steamid64 = 76561198042112207}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1531468777"
+
+[csgo.kz_blindcity_easy_final]
+mappers = [{name = "Gemayue", steamid64 = 76561198019909186}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=451175609"
+
+[csgo.kz_blk_first]
+mappers = [{name = "kBlankii", steamid64 = 76561198044506382}]
+
+[csgo.kz_blk_first_v4]
+mappers = [{name = "kBlankii", steamid64 = 76561198044506382}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=662712855"
+
+[csgo.kz_blocc]
+
+[csgo.kz_blockeasy]
+mappers = [
+    {name = "pr3da", steamid64 = 76561198021246024},
+    {name = "Fafnir", steamid64 = 76561198072210646},
+]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1232291678"
+
+[csgo.kz_blockhardy]
+mappers = [{name = "pr3da", steamid64 = 76561198021246024}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=637884733"
+
+[csgo.kz_bluebrick]
+mappers = [{name = "Tatt", steamid64 = 76561198051262379}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1950252249"
+
+[csgo.kz_blueprint]
+mappers = [{name = "Endro", steamid64 = 76561198110232228}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2223136024"
+
+[csgo.kz_bn_cf]
+mappers = [{name = "boy Nikita", steamid64 = 76561199185093722}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3551044185"
+
+[csgo.kz_bn_hym]
+mappers = [{name = "boy Nikita", steamid64 = 76561199185093722}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3054675952"
+
+[csgo.kz_bonsaibirchforest]
+mappers = [{name = "Tatt", steamid64 = 76561198051262379}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2165645102"
+
+[csgo.kz_boomers]
+mappers = [
+    {name = "noko", steamid64 = 76561198013202660},
+    {name = "Chichin", steamid64 = 76561197991555455},
+]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2271278214"
+
+[csgo.kz_boomtown_bhop]
+mappers = [{name = "ice", steamid64 = 76561198050702782}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=456283828"
+
+[csgo.kz_boredom]
+mappers = [{name = "fucker", steamid64 = 76561198243661942}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1974421708"
+
+[csgo.kz_boris]
+mappers = [
+    {name = "BorisXIV"},
+    {name = "_max", steamid64 = 76561198083065598},
+]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1702517465"
+
+[csgo.kz_boxdin_final]
+mappers = [{name = "DannyE-DayZ", steamid64 = 76561198122086887}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=402668007"
+
+[csgo.kz_boxdinv1_re]
+mappers = [{name = "DannyE", steamid64 = 76561198178232629}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=456408510"
+
+[csgo.kz_brickclimb_b1]
+mappers = [{name = "Temmie", steamid64 = 76561198137502865}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2094847252"
+
+[csgo.kz_brickngrass]
+mappers = [
+    {name = "8Ball1", steamid64 = 76561197983037348},
+    {name = "Fenikzz", steamid64 = 76561198152002232},
+]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=951913357"
+
+[[csgo.kz_brickngrass.originals]]
+game = "CS 1.6"
+name = "8b1_brickngrass"
+link = "https://kreedz.com/record/8b1_brickngrass"
+
+[csgo.kz_brickz]
+mappers = [{name = "Tosia", steamid64 = 76561198071428733}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=495817035"
+
+[csgo.kz_bridge17]
+mappers = [{name = "pr3da", steamid64 = 76561198021246024}]
+
+[csgo.kz_bridge17_v3]
+mappers = [{name = "pr3da", steamid64 = 76561198021246024}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=576842716"
+
+[csgo.kz_brightblock_b1]
+mappers = [{name = "gamer21", steamid64 = 76561198142100858}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=652598242"
+
+[csgo.kz_bruv]
+mappers = [{name = "Eeyos", steamid64 = 76561198194517170}]
+
+[csgo.kz_bruv_v4]
+mappers = [{name = "Eeyos", steamid64 = 76561198194517170}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=454325510"
+
+[csgo.kz_buildings_v1]
+mappers = [{name = "Vypur", steamid64 = 76561198027553039}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=343459337"
+
+[csgo.kz_by_caja_and_persona]
+mappers = [
+    {name = "caja", steamid64 = 76561198068278361},
+    {name = "persona", steamid64 = 76561198143205331},
+]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1699794696"
+
+[csgo.kz_cachet]
+mappers = [{name = "cnc3ep1", steamid64 = 76561198143741877}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1198755299"
+
+[csgo.kz_cachet_v307]
+mappers = [{name = "cnc3ep1", steamid64 = 76561198143741877}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1229446694"
+
+[csgo.kz_cadenza]
+mappers = [{name = "cnc3ep1", steamid64 = 76561198143741877}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2840127052"
+
+[csgo.kz_cadenza_beta42]
+mappers = [{name = "cnc3ep1", steamid64 = 76561198143741877}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1257151766"
+
+[csgo.kz_canada_high_tech]
+mappers = [{name = "GWB", steamid64 = 76561198010817168}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=717309126"
+
+[[csgo.kz_canada_high_tech.originals]]
+game = "CS:GO"
+name = "kz_high_tech"
+
+[csgo.kz_cannabis_qq]
+mappers = [{name = "typhades", steamid64 = 76561198044256303}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=474808665"
+
+[csgo.kz_capsized]
+mappers = [{name = "kARKo", steamid64 = 76561198846255522}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2011781670"
+
+[csgo.kz_cardbox]
+mappers = [{name = "DropInMilk", steamid64 = 76561198033385282}]
+
+[csgo.kz_cardbox_v2]
+mappers = [{name = "DropInMilk", steamid64 = 76561198033385282}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=379408474"
+
+[csgo.kz_castillito]
+
+[csgo.kz_catharsis]
+mappers = [{name = "kaldren.", steamid64 = 76561197972347749}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=349987904"
+
+[csgo.kz_cats]
+mappers = [{name = "sepler", steamid64 = 76561198020842787}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=386199952"
+
+[csgo.kz_caverns_deep_go]
+mappers = [
+    {name = "SoUlFaThEr", steamid64 = 76561197965266419},
+    {name = "fl0w", steamid64 = 76561197991750093},
+]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=256748761"
+
+[[csgo.kz_caverns_deep_go.originals]]
+game = "CS:S"
+name = "kz_caverns_deep"
+
+[csgo.kz_caves]
+mappers = [{name = "orec", steamid64 = 76561198149505442}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1481047820"
+
+[csgo.kz_cbt]
+mappers = [{name = "Rush2sk8", steamid64 = 76561198082904691}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2175750699"
+
+[csgo.kz_cdr_notnamedyet]
+mappers = [{name = "A", steamid64 = 76561198268224683}]
+
+[csgo.kz_cdr_notnamedyet012847]
+mappers = [{name = "A", steamid64 = 76561198268224683}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1570714101"
+
+[csgo.kz_cement_city_f2]
+mappers = [{name = "da0lang", steamid64 = 76561198814294487}]
+
+[csgo.kz_chedder]
+
+[csgo.kz_chicken]
+mappers = [{name = "Hagribb", steamid64 = 76561198050366353}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=483767934"
+
+[csgo.kz_christmas]
+mappers = [
+    {name = "s0liD", steamid64 = 76561197980460370},
+    {name = "Spherix", steamid64 = 76561198016516359},
+]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=203495319"
+
+[[csgo.kz_christmas.originals]]
+game = "CS 1.6"
+name = "kz_christmas"
+link = "https://kreedz.com/record/kz_christmas"
+
+[csgo.kz_circular]
+mappers = [{name = "Tatska", steamid64 = 76561198433558585}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2023436343"
+
+[csgo.kz_claustrophobia]
+mappers = [{name = "nobody", steamid64 = 76561198384799621}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2828021181"
+
+[csgo.kz_cljmb]
+
+[csgo.kz_clouds_od]
+mappers = [{name = "Overdose", steamid64 = 76561198142809343}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1628554293"
+
+[csgo.kz_clusterfuck]
+mappers = [{name = "_max", steamid64 = 76561198083065598}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1642138162"
+
+[csgo.kz_coastline]
+mappers = [{name = "Steelo", steamid64 = 76561198279205361}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1498250147"
+
+[csgo.kz_coastline_v1]
+mappers = [{name = "Steelo", steamid64 = 76561198279205361}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1813763540"
+
+[csgo.kz_coldcliff]
+mappers = [{name = "kARKo", steamid64 = 76561198846255522}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2874254362"
+
+[csgo.kz_collab]
+
+[csgo.kz_collab1]
+mappers = [{name = "pound.", steamid64 = 76561197993049457}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=614809623"
+
+[csgo.kz_colorblind]
+mappers = [{name = "Rush2sk8", steamid64 = 76561198082904691}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1620899324"
+
+[csgo.kz_colors_ez]
+mappers = [
+    {name = "Wally", steamid64 = 76561197967777192},
+    {name = "Fafnir", steamid64 = 76561198072210646},
+]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2532565384"
+
+[[csgo.kz_colors_ez.originals]]
+game = "CS:GO"
+name = "kz_colors_v2"
+
+[csgo.kz_colour_final]
+mappers = [{name = "Child from hell", steamid64 = 76561198176196823}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=539694230"
+
+[csgo.kz_combodelano2]
+mappers = [{name = "Shendal", steamid64 = 76561198225775664}]
+
+[csgo.kz_common_ucg]
+
+[csgo.kz_communityjump3_ad]
+mappers = [
+    {name = "george.", steamid64 = 76561197975854215},
+    {name = "Frosties", steamid64 = 76561198115220426},
+    {name = "Aimerr"},
+    {name = "Altic"},
+    {name = "Aux"},
+    {name = "Avetixz"},
+    {name = "awful"},
+    {name = "Azaza"},
+    {name = "bhop_alex"},
+    {name = "BLEND"},
+    {name = "casool"},
+    {name = "Dign"},
+    {name = "Eiri"},
+    {name = "Fabio"},
+    {name = "FunuSage"},
+    {name = "Highquality"},
+    {name = "Hoover"},
+    {name = "J0N3S"},
+    {name = "Juxtapo", steamid64 = 76561197982874432},
+    {name = "keyuu", steamid64 = 76561198003202977},
+    {name = "mellowed"},
+    {name = "Nallieheai"},
+    {name = "Nishi"},
+    {name = "Pcpie"},
+    {name = "Prolix"},
+    {name = "Pytch"},
+    {name = "sexy_but_not_trying"},
+    {name = "Shell"},
+    {name = "Struppi"},
+    {name = "Tony Montana", steamid64 = 76561197969050296},
+    {name = "Torouxi"},
+    {name = "tuxxi"},
+    {name = "tyna"},
+    {name = "Tyrni"},
+    {name = "vay", steamid64 = 76561198131632059},
+    {name = ".yuka"},
+    {name = "Fafnir", steamid64 = 76561198072210646},
+]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2532568539"
+
+[csgo.kz_comp]
+mappers = [{name = "ella", steamid64 = 76561198069465729}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=241182134"
+
+[csgo.kz_compjumps]
+mappers = [{name = "LIVET", steamid64 = 76561197989562045}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1576876551"
+
+[csgo.kz_computer]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=509298402"
+
+[csgo.kz_compv2]
+mappers = [{name = "That's playing to win", steamid64 = 76561198202419460}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1937833942"
+
+[csgo.kz_concise_finall]
+mappers = [{name = "gamer21", steamid64 = 76561198142100858}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=597830723"
+
+[csgo.kz_consistency]
+mappers = [{name = "cnc3ep1", steamid64 = 76561198143741877}]
+
+[csgo.kz_consistency_beta1]
+mappers = [{name = "cnc3ep1", steamid64 = 76561198143741877}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1275390043"
+
+[csgo.kz_consong]
+mappers = [{name = "Lux", steamid64 = 76561198055771460}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2110888985"
+
+[csgo.kz_continent]
+mappers = [{name = "Lux", steamid64 = 76561198055771460}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2176195424"
+
+[csgo.kz_cookclimbers_final]
+mappers = [{name = "Fafnir", steamid64 = 76561198072210646}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2532594464"
+
+[[csgo.kz_cookclimbers_final.originals]]
+game = "KZMod"
+name = "kz_cookbook"
+
+[csgo.kz_cookclimbers_hard]
+mappers = [{name = "Fafnir", steamid64 = 76561198072210646}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2532595521"
+
+[csgo.kz_coolspace]
+mappers = [{name = "Tatska", steamid64 = 76561198433558585}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1915827106"
+
+[csgo.kz_crash]
+mappers = [{name = "Alouette", steamid64 = 76561198044981479}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=226455666"
+
+[csgo.kz_crazy]
+mappers = [{name = "NoName", steamid64 = 76561198837866279}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2441857679"
+
+[csgo.kz_csm_v1]
+mappers = [{name = "Sweau", steamid64 = 76561198872698434}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2917212097"
+
+[csgo.kz_cuberunfast_v1]
+mappers = [{name = "DannyE", steamid64 = 76561198178232629}]
+
+[csgo.kz_cup_unforgiving]
+mappers = [{name = "Fafnir", steamid64 = 76561198072210646}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2532578283"
+
+[csgo.kz_cursedjourney]
+mappers = [{name = "SinFuL", steamid64 = 76561197970838363}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=406078242"
+
+[csgo.kz_cyberhop]
+
+[csgo.kz_cypher]
+mappers = [{name = "Rush2sk8", steamid64 = 76561198082904691}]
+
+[csgo.kz_d0v0r]
+mappers = [{name = "Funkadelic", steamid64 = 76561198360920931}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2595387214"
+
+[csgo.kz_dam_old]
+mappers = [{name = "pr3da", steamid64 = 76561198021246024}]
+
+[csgo.kz_dang_v3]
+mappers = [{name = "当乱", steamid64 = 76561198287372285}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2126760425"
+
+[csgo.kz_deadrote_zashkvar]
+
+[csgo.kz_deathblock]
+mappers = [{name = "DrunkenYoda", steamid64 = 76561198003141738}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1743488690"
+
+[csgo.kz_deception]
+mappers = [{name = "Plastyc", steamid64 = 76561199024218227}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2446090848"
+
+[csgo.kz_deepgray_final]
+mappers = [{name = "灵空", steamid64 = 76561198929823666}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2006481274"
+
+[csgo.kz_defrost]
+mappers = [{name = "jord", steamid64 = 76561198066952826}]
+
+[csgo.kz_deko]
+
+[csgo.kz_delight]
+mappers = [{name = "Gamzky", steamid64 = 76561198262673963}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1532129915"
+
+[csgo.kz_depth]
+mappers = [{name = "Rem", steamid64 = 76561198072336874}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2866568440"
+
+[csgo.kz_desert]
+mappers = [{name = "Snorix", steamid64 = 76561197996538878}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=705488780"
+
+[csgo.kz_devslide]
+mappers = [{name = "<>_<>", steamid64 = 76561198109648363}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2404254928"
+
+[csgo.kz_devtech_wip]
+mappers = [{name = "Paulix", steamid64 = 76561197987950871}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=760954200"
+
+[csgo.kz_devzoo]
+mappers = [{name = "DanZay", steamid64 = 76561197989817982}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=631525378"
+
+[csgo.kz_dft_trap]
+mappers = [{name = "dr.FALOS", steamid64 = 76561197997308934}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=289924918"
+
+[csgo.kz_didnt_ask]
+mappers = [{name = "Coastae", steamid64 = 76561198163170562}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2363280195"
+
+[csgo.kz_dine]
+mappers = [{name = "skipper", steamid64 = 76561198272103642}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1609067440"
+
+[csgo.kz_dinosaur]
+mappers = [{name = "Aeoff", steamid64 = 76561198195253673}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2682658145"
+
+[csgo.kz_distance_ladderjump]
+mappers = [{name = "J4BEE", steamid64 = 76561198168982111}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=831664372"
+
+[csgo.kz_dl_math]
+mappers = [{name = "当乱", steamid64 = 76561198287372285}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2157548251"
+
+[csgo.kz_doubletake_v2_wip]
+mappers = [{name = "BeastF", steamid64 = 76561197992587981}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2210736961"
+
+[csgo.kz_dream_sea_wip]
+mappers = [{name = "ninja", steamid64 = 76561198246007884}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2135440230"
+
+[csgo.kz_dungeonv2]
+mappers = [{name = "quiklix", steamid64 = 76561198295014252}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1463142250"
+
+[csgo.kz_duskblock]
+mappers = [{name = "STUPIDDUMBASS", steamid64 = 76561198123808040}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3563369776"
+
+[csgo.kz_dust45deg]
+mappers = [{name = "L1nus", steamid64 = 76561198835361052}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2222331855"
+
+[csgo.kz_dusty_hard]
+mappers = [{name = "space wizard", steamid64 = 76561198030917312}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2446284764"
+
+[csgo.kz_dzy_shark_b1]
+mappers = [{name = "DanZay", steamid64 = 76561197989817982}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2009246770"
+
+[csgo.kz_eblock]
+mappers = [{name = "Mark", steamid64 = 76561198045869085}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2887886538"
+
+[csgo.kz_effortless]
+
+[csgo.kz_ego]
+mappers = [
+    {name = "trolgo", steamid64 = 76561199231843399},
+    {name = "Luf"},
+]
+
+[csgo.kz_elysian_fix]
+mappers = [
+    {name = "Jony", steamid64 = 76561198000829729},
+    {name = "fucker", steamid64 = 76561198243661942},
+]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2552886626"
+
+[csgo.kz_emmt_hard]
+
+[csgo.kz_epsteindidntkillhimself]
+mappers = [{name = "persona", steamid64 = 76561198143205331}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1901733001"
+
+[csgo.kz_equinox]
+mappers = [{name = "rrrbruce", steamid64 = 76561197996331990}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=906680033"
+
+[csgo.kz_ernie]
+mappers = [{name = "Lug13", steamid64 = 76561198009580295}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=874423471"
+
+[csgo.kz_everybodylj_v3]
+mappers = [{name = "cnc3ep1", steamid64 = 76561198143741877}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2532583655"
+
+[csgo.kz_exp_cursedjourney]
+mappers = [{name = "SinFuL", steamid64 = 76561197970838363}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=495777614"
+
+[csgo.kz_extraterrestrial]
+mappers = [{name = "Snake", steamid64 = 76561198188237007}]
+
+[csgo.kz_ez]
+mappers = [{name = "Чіпка", steamid64 = 76561198045828627}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2445313986"
+
+[csgo.kz_f_medhard]
+mappers = [{name = "y3f", steamid64 = 76561198063386904}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2036596443"
+
+[csgo.kz_faded]
+mappers = [{name = "leetly", steamid64 = 76561198065571501}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2955778449"
+
+[csgo.kz_failed_fastrun]
+mappers = [{name = "OnlyFart", steamid64 = 76561198014969050}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=478145275"
+
+[csgo.kz_farcry]
+mappers = [{name = "Rush2sk8", steamid64 = 76561198082904691}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2108191881"
+
+[csgo.kz_faste]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2275569866"
+
+[csgo.kz_fatigue]
+mappers = [{name = "Energy", steamid64 = 76561198084022373}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=374766152"
+
+[csgo.kz_faycefinal2]
+mappers = [{name = "ClutchBucket", steamid64 = 76561198154413013}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=365485023"
+
+[csgo.kz_feeblez_v1]
+
+[csgo.kz_fennu]
+mappers = [{name = "Mark", steamid64 = 76561198045869085}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2138904961"
+
+[csgo.kz_fervens]
+mappers = [{name = "Cookim", steamid64 = 76561198177164385}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1491455319"
+
+[csgo.kz_fireskies]
+mappers = [{name = "pr0te", steamid64 = 76561197979295042}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2045502577"
+
+[csgo.kz_first]
+mappers = [{name = "skipper", steamid64 = 76561198272103642}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1463462244"
+
+[csgo.kz_firstclimbfinal2]
+mappers = [{name = "ClutchBucket", steamid64 = 76561198154413013}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=365488946"
+
+[csgo.kz_firstmap]
+mappers = [{name = "interdesting critter", steamid64 = 76561198001566848}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=303803683"
+
+[csgo.kz_firstmap_global]
+
+[csgo.kz_fisherking]
+mappers = [{name = "Samuel", steamid64 = 76561198191875674}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1397350297"
+
+[csgo.kz_flatland]
+mappers = [{name = "noko", steamid64 = 76561198013202660}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2412230891"
+
+[csgo.kz_flip_retribution_v2_final]
+mappers = [{name = "Flux", steamid64 = 76561198040691989}]
+
+[[csgo.kz_flip_retribution_v2_final.originals]]
+game = "CS:GO"
+name = "kz_retribution_v2_final"
+
+[csgo.kz_flip_spacemario_h]
+mappers = [{name = "Eightb0", steamid64 = 76561198010762038}]
+
+[csgo.kz_fofmania_go]
+mappers = [
+    {name = "FoF", steamid64 = 76561197991832101},
+    {name = "ρ", steamid64 = 76561198002830622},
+]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=678860299"
+
+[csgo.kz_fontasia]
+mappers = [{name = "nuoony", steamid64 = 76561199093909182}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3592157006"
+
+[csgo.kz_fr_3buildings_fix]
+mappers = [{name = "Fafnir", steamid64 = 76561198072210646}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2532551633"
+
+[csgo.kz_fr_concrete]
+mappers = [{name = "Fafnir", steamid64 = 76561198072210646}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2532554403"
+
+[csgo.kz_fr_desert]
+mappers = [{name = "Fafnir", steamid64 = 76561198072210646}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1374281202"
+
+[csgo.kz_fr_drytower_ez]
+mappers = [{name = "Fafnir", steamid64 = 76561198072210646}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2532558041"
+
+[csgo.kz_fr_drytower_h]
+mappers = [{name = "Fafnir", steamid64 = 76561198072210646}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1714876059"
+
+[csgo.kz_fr_drytower_m]
+mappers = [{name = "Fafnir", steamid64 = 76561198072210646}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2532560963"
+
+[csgo.kz_fr_drytower_n]
+mappers = [{name = "Fafnir", steamid64 = 76561198072210646}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2532559651"
+
+[csgo.kz_fr_drytower_s]
+mappers = [{name = "Fafnir", steamid64 = 76561198072210646}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2532556888"
+
+[csgo.kz_fr_fafmania]
+mappers = [{name = "Fafnir", steamid64 = 76561198072210646}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2532545568"
+
+[csgo.kz_fr_ljrun]
+mappers = [{name = "Fafnir", steamid64 = 76561198072210646}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2532555901"
+
+[csgo.kz_fr_mountez]
+mappers = [{name = "Fafnir", steamid64 = 76561198072210646}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1398428774"
+
+[csgo.kz_fr_one1]
+mappers = [{name = "Fafnir", steamid64 = 76561198072210646}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1807454574"
+
+[csgo.kz_fr_phrbq]
+mappers = [{name = "Fafnir", steamid64 = 76561198072210646}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1714876781"
+
+[csgo.kz_fr_relay]
+mappers = [{name = "Fafnir", steamid64 = 76561198072210646}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2141200311"
+
+[csgo.kz_fr_sandblock]
+mappers = [{name = "Fafnir", steamid64 = 76561198072210646}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2532543134"
+
+[csgo.kz_fr_toughmetal]
+mappers = [{name = "Fafnir", steamid64 = 76561198072210646}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2532561979"
+
+[csgo.kz_fr_winterspeed]
+mappers = [{name = "Fafnir", steamid64 = 76561198072210646}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2532562771"
+
+[csgo.kz_free_zane]
+mappers = [{name = "persona", steamid64 = 76561198143205331}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2165294323"
+
+[csgo.kz_freestyle]
+mappers = [{name = "Wolve", steamid64 = 76561198143592523}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2059074759"
+
+[csgo.kz_freezingridge_go]
+mappers = [
+    {name = "SoUlFaThEr", steamid64 = 76561197965266419},
+    {name = "7thMarchen", steamid64 = 76561198024167241},
+]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=156065949"
+
+[csgo.kz_freezingridge_go_fix_v4]
+mappers = [
+    {name = "SoUlFaThEr", steamid64 = 76561197965266419},
+    {name = "7thMarchen", steamid64 = 76561198024167241},
+    {name = "Netcode", steamid64 = 76561198083399596},
+]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=614618322"
+
+[csgo.kz_fromjb_v2]
+mappers = [{name = "Skeff", steamid64 = 76561197977651036}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1666999555"
+
+[csgo.kz_frpt_annals]
+mappers = [{name = "Fafnir", steamid64 = 76561198072210646}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2532538813"
+
+[[csgo.kz_frpt_annals.originals]]
+game = "CS 1.6"
+name = "kz_kzsca_oasis"
+link = "https://kreedz.com/record/kz_kzsca_oasis"
+
+[[csgo.kz_frpt_annals.originals]]
+game = "CS 1.6"
+name = "skitz_bean_valley"
+link = "https://kreedz.com/record/skitz_bean_valley"
+
+[[csgo.kz_frpt_annals.originals]]
+game = "CS 1.6"
+name = "clintmo_bhopwarehouse"
+link = "https://kreedz.com/record/clintmo_bhopwarehouse"
+
+[[csgo.kz_frpt_annals.originals]]
+game = "KZMod"
+name = "kz_datatransfer"
+
+[[csgo.kz_frpt_annals.originals]]
+game = "CS 1.6"
+name = "kz_cfl_brickblock"
+
+[[csgo.kz_frpt_annals.originals]]
+game = "CS 1.6"
+name = "kz_deanhawkins_b01"
+link = "https://kreedz.com/record/kz_deanhawkins_b01"
+
+[[csgo.kz_frpt_annals.originals]]
+game = "CS 1.6"
+name = "cg_strafejumpZ"
+link = "https://kreedz.com/record/cg_strafejumpZ"
+
+[[csgo.kz_frpt_annals.originals]]
+game = "CS 1.6"
+name = "nfs_longjumps"
+
+[[csgo.kz_frpt_annals.originals]]
+game = "CS 1.6"
+name = "kz_xj_doubleblock"
+link = "https://kreedz.com/record/kz_xj_doubleblock"
+
+[csgo.kz_frpt_bhop_agartha_f]
+mappers = [
+    {name = "M4dara"},
+    {name = "Fafnir", steamid64 = 76561198072210646},
+]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2532610236"
+
+[[csgo.kz_frpt_bhop_agartha_f.originals]]
+game = "CS:S"
+name = "kz_bhop_agartha"
+link = "https://gamebanana.com/mods/126440"
+
+[csgo.kz_frpt_bhop_peaceful]
+mappers = [
+    {name = "M4dara"},
+    {name = "Fafnir", steamid64 = 76561198072210646},
+]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2532604081"
+
+[csgo.kz_frpt_bhop_proxynull_f]
+mappers = [
+    {name = "Proxychains", steamid64 = 76561198001578923},
+    {name = "Fafnir", steamid64 = 76561198072210646},
+]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2532605854"
+
+[[csgo.kz_frpt_bhop_proxynull_f.originals]]
+game = "CS:S"
+name = "kz_bhop_proxy_null"
+link = "https://gamebanana.com/mods/126480"
+
+[csgo.kz_frpt_journey_f]
+mappers = [{name = "Fafnir", steamid64 = 76561198072210646}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2532529437"
+
+[[csgo.kz_frpt_journey_f.originals]]
+game = "KZMod"
+name = "kz_cg_wigbl0ck"
+
+[[csgo.kz_frpt_journey_f.originals]]
+game = "KZMod"
+name = "bla_basementblock"
+
+[[csgo.kz_frpt_journey_f.originals]]
+game = "KZMod"
+name = "chip_bhopnoob"
+
+[[csgo.kz_frpt_journey_f.originals]]
+game = "KZMod"
+name = "kz_linejump"
+
+[[csgo.kz_frpt_journey_f.originals]]
+game = "KZMod"
+name = "kz_mix_etherealmovement"
+
+[[csgo.kz_frpt_journey_f.originals]]
+game = "KZMod"
+name = "kz_marble"
+
+[[csgo.kz_frpt_journey_f.originals]]
+game = "KZMod"
+name = "kz_bhop_coldbhops_v2"
+
+[[csgo.kz_frpt_journey_f.originals]]
+game = "KZMod"
+name = "kz_bhop_dementia"
+
+[csgo.kz_frpt_rutces]
+mappers = [
+    {name = "Spider1", steamid64 = 76561198042146961},
+    {name = "Fafnir", steamid64 = 76561198072210646},
+]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2093220741"
+
+[[csgo.kz_frpt_rutces.originals]]
+game = "KZMod"
+name = "kz_rutces"
+
+[csgo.kz_frpt_trip]
+mappers = [{name = "Fafnir", steamid64 = 76561198072210646}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1834719392"
+
+[[csgo.kz_frpt_trip.originals]]
+game = "KZMod"
+name = "kz_extreme"
+
+[[csgo.kz_frpt_trip.originals]]
+game = "KZMod"
+name = "kz_dirtblock"
+
+[csgo.kz_fuckvictoria_real]
+mappers = [{name = "Mark", steamid64 = 76561198045869085}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1755734988"
+
+[csgo.kz_funkblock]
+mappers = [{name = "GameChaos", steamid64 = 76561198165203332}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1096310120"
+
+[csgo.kz_fusion]
+mappers = [{name = "nutsdoodle", steamid64 = 76561198150143219}]
+
+[csgo.kz_g8d_multiple_z4]
+mappers = [{name = "奈奈生♪", steamid64 = 76561198868892682}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2876741791"
+
+[csgo.kz_gambol]
+mappers = [{name = "rrrbruce", steamid64 = 76561197996331990}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=911572217"
+
+[csgo.kz_gc_testmap]
+mappers = [{name = "GameChaos", steamid64 = 76561198165203332}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=558821975"
+
+[csgo.kz_georgehop_b4]
+mappers = [{name = "GOCCO", steamid64 = 76561198028609318}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=826745632"
+
+[csgo.kz_gghs]
+mappers = [
+    {name = "Ap", steamid64 = 76561198331631430},
+    {name = "Crolfhym", steamid64 = 76561198281893727},
+]
+
+[csgo.kz_giantbean_pg]
+mappers = [{name = "Fusion", steamid64 = 76561198144292691}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1126753668"
+
+[csgo.kz_gkd]
+mappers = [{name = "Ap", steamid64 = 76561198331631430}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2013793236"
+
+[csgo.kz_gnamecnhaos]
+mappers = [{name = "GameChaos", steamid64 = 76561198165203332}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2191198630"
+
+[csgo.kz_gobbledygook_fix]
+mappers = [{name = "J4BEE", steamid64 = 76561198168982111}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=895872526"
+
+[csgo.kz_goddamn_right]
+mappers = [{name = "lenny", steamid64 = 76561198145963095}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2120306993"
+
+[csgo.kz_goeu_wip]
+mappers = [{name = "dnes je krásný den", steamid64 = 76561198062691847}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2971819507"
+
+[csgo.kz_goldenbean]
+mappers = [
+    {name = "Kreedz"},
+    {name = "SinFuL", steamid64 = 76561197970838363},
+]
+
+[[csgo.kz_goldenbean.originals]]
+game = "CS 1.6"
+name = "kz_goldenbean_200401"
+link = "https://kreedz.com/record/kz_goldenbean_200401"
+
+[csgo.kz_goquicklol_pls]
+mappers = [{name = "Mark", steamid64 = 76561198045869085}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1545894929"
+
+[csgo.kz_grassblock]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1536772379"
+
+[csgo.kz_grassclimb_b4]
+mappers = [{name = "Temmie", steamid64 = 76561198137502865}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2116425028"
+
+[csgo.kz_grassmap]
+mappers = [{name = "bob l'éponge", steamid64 = 76561198033763194}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1301831173"
+
+[csgo.kz_gravitation]
+mappers = [{name = "archon", steamid64 = 76561198034601835}]
+
+[csgo.kz_graybox]
+mappers = [{name = "ty3zend", steamid64 = 76561199086417782}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2783214695"
+
+[csgo.kz_great_wall_alpha]
+
+[csgo.kz_greatbu]
+mappers = [{name = "T.w² | Satan", steamid64 = 76561198304203885}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=803629364"
+
+[csgo."kz_greenlight+"]
+mappers = [{name = "stz", steamid64 = 76561198261992780}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2175050739"
+
+[csgo.kz_greenornot_v2]
+
+[csgo.kz_groundzero]
+mappers = [{name = "impulselelele", steamid64 = 76561198020082788}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=434636614"
+
+[csgo.kz_gull_pidr_v2]
+mappers = [{name = "OnlyFart", steamid64 = 76561198014969050}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=452668389"
+
+[csgo.kz_gunslingah]
+mappers = [{name = "Zack On The Crack", steamid64 = 76561198060015516}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=327507239"
+
+[csgo.kz_haze]
+
+[csgo.kz_hb_coot]
+mappers = [{name = "BlueFootChicken", steamid64 = 76561198297786648}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3651155512"
+
+[csgo.kz_hb_fafnir_ez]
+mappers = [
+    {name = "Spider1", steamid64 = 76561198042146961},
+    {name = "Fafnir", steamid64 = 76561198072210646},
+]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2872312793"
+
+[[csgo.kz_hb_fafnir_ez.originals]]
+game = "CS:GO"
+name = "kz_hb_fafnir"
+
+[csgo.kz_hb_rj_2023]
+mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+
+[csgo.kz_headbangers]
+mappers = [{name = "GameChaos", steamid64 = 76561198165203332}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1862879140"
+
+[csgo.kz_headbongo_v04]
+mappers = [
+    {name = "Kiwijord", steamid64 = 76561198107801800},
+    {name = "Twix", steamid64 = 76561199526495821},
+]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3864232311"
+
+[csgo.kz_hongkong_finale]
+mappers = [{name = "Gemayue", steamid64 = 76561198019909186}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2000796170"
+
+[csgo.kz_hophop]
+mappers = [{name = "Tosia", steamid64 = 76561198071428733}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=495581211"
+
+[csgo.kz_hopi_caged_b1]
+mappers = [{name = "Cpt. Hopi", steamid64 = 76561197983385726}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=546653221"
+
+[csgo.kz_hopkinsgym]
+mappers = [
+    {name = "Amandin", steamid64 = 76561198199678186},
+    {name = "Sodawater", steamid64 = 76561198180483758},
+    {name = "shoon", steamid64 = 76561199609840850},
+]
+
+[csgo.kz_htc_havefun]
+mappers = [{name = "HtC^w"}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=417925780"
+
+[csgo.kz_htc_purgatory_b1]
+mappers = [{name = "Rebmaa", steamid64 = 76561197970776455}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=609390945"
+
+[csgo.kz_i_will_name_this_later]
+mappers = [{name = "Chappiemwoan", steamid64 = 76561199027803962}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2638990157"
+
+[csgo.kz_ice_map]
+mappers = [{name = "kARKo", steamid64 = 76561198846255522}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2851017119"
+
+[csgo.kz_ico_i_id]
+mappers = [{name = "archon", steamid64 = 76561198034601835}]
+
+[csgo.kz_idfk]
+mappers = [{name = "Makis", steamid64 = 76561198201492663}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2213073785"
+
+[csgo.kz_idiot]
+mappers = [{name = "pe", steamid64 = 76561198212205417}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1352317458"
+
+[csgo.kz_idk]
+mappers = [{name = "Kebab 101", steamid64 = 76561198980370890}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2883072617"
+
+[csgo.kz_idktbh]
+mappers = [{name = "fucker", steamid64 = 76561198243661942}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1906645736"
+
+[csgo.kz_idontknowwhattonamethis]
+mappers = [{name = "Rush2sk8", steamid64 = 76561198082904691}]
+
+[csgo.kz_ifuckgirls]
+mappers = [{name = "Mark", steamid64 = 76561198045869085}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2215969893"
+
+[csgo.kz_imao_final]
+mappers = [{name = "Fafnir", steamid64 = 76561198072210646}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2532597397"
+
+[csgo.kz_industrie]
+mappers = [{name = "pro gamer", steamid64 = 76561198074625779}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=896816006"
+
+[csgo.kz_inesculent]
+mappers = [{name = "fucker", steamid64 = 76561198243661942}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2096033376"
+
+[csgo.kz_intense]
+mappers = [{name = "berlín", steamid64 = 76561198095637877}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2176587979"
+
+[csgo.kz_internatus_n]
+mappers = [
+    {name = "Deepus", steamid64 = 76561197976153012},
+    {name = "Fafnir", steamid64 = 76561198072210646},
+]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2532570245"
+
+[csgo.kz_invictus_gg]
+mappers = [{name = "typhades", steamid64 = 76561198044256303}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=439695423"
+
+[csgo.kz_isead]
+mappers = [{name = "Mark", steamid64 = 76561198045869085}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1587154816"
+
+[csgo.kz_islands]
+mappers = [{name = "Rush2sk8", steamid64 = 76561198082904691}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1772576885"
+
+[csgo.kz_itz_ancient]
+mappers = [{name = "iTz", steamid64 = 76561198104765796}]
+
+[csgo.kz_itz_animal_eins]
+mappers = [{name = "iTz", steamid64 = 76561198104765796}]
+
+[csgo.kz_itz_ferocity]
+mappers = [{name = "iTz", steamid64 = 76561198104765796}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2194528073"
+
+[csgo.kz_itz_fibonacciwave_gen]
+mappers = [{name = "iTz", steamid64 = 76561198104765796}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2213386956"
+
+[csgo.kz_itz_gen_totoro]
+mappers = [{name = "iTz", steamid64 = 76561198104765796}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2419730716"
+
+[csgo.kz_itz_sparta]
+mappers = [{name = "iTz", steamid64 = 76561198104765796}]
+
+[csgo.kz_itz_squared]
+mappers = [{name = "iTz", steamid64 = 76561198104765796}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2453545586"
+
+[csgo.kz_itz_widepeepohappy]
+mappers = [{name = "iTz", steamid64 = 76561198104765796}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2239593877"
+
+[csgo.kz_iyw01]
+mappers = [{name = "IsaYang", steamid64 = 76561198254537287}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1920688503"
+
+[csgo.kz_iyw02]
+mappers = [{name = "IsaYang", steamid64 = 76561198254537287}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1920810865"
+
+[csgo.kz_izk]
+mappers = [{name = "Ish Ya Boi NoLoGGic", steamid64 = 76561198192562438}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=575677095"
+
+[csgo.kz_j2s_cupblock_go]
+mappers = [
+    {name = "s0liD", steamid64 = 76561197980460370},
+    {name = "Spherix", steamid64 = 76561198016516359},
+]
+
+[[csgo.kz_j2s_cupblock_go.originals]]
+game = "CS 1.6"
+name = "kz_j2s_cupblock"
+link = "https://kreedz.com/record/kz_j2s_cupblock"
+
+[csgo.kz_j2s_westbl0ck_go]
+mappers = [
+    {name = "s0liD", steamid64 = 76561197980460370},
+    {name = "fl0w", steamid64 = 76561197991750093},
+]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=227205061"
+
+[[csgo.kz_j2s_westbl0ck_go.originals]]
+game = "CS 1.6"
+name = "j2s_westbl0ck"
+link = "https://kreedz.com/record/j2s_westbl0ck"
+
+[csgo.kz_jahy]
+mappers = [{name = "Miiii", steamid64 = 76561198170435721}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1964864359"
+
+[csgo.kz_jakkes_dream]
+mappers = [
+    {name = "DeadRote", steamid64 = 76561198034507626},
+    {name = "Nero", steamid64 = 76561197990987311},
+]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2427587275"
+
+[[csgo.kz_jakkes_dream.originals]]
+game = "CS:GO"
+name = "kz_list_gnida_v2"
+
+[csgo.kz_janpu_final]
+mappers = [{name = "Verifyy", steamid64 = 76561197995535364}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=354780354"
+
+[csgo.kz_japan1]
+mappers = [{name = "Tickle", steamid64 = 76561198071233450}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=782544725"
+
+[csgo.kz_jieshi]
+mappers = [{name = "Mark", steamid64 = 76561198045869085}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2136596143"
+
+[csgo.kz_jman_v1]
+mappers = [{name = "jman", steamid64 = 76561198186909791}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1805502120"
+
+[csgo.kz_joke]
+mappers = [{name = "Blacky", steamid64 = 76561198091592005}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2303500915"
+
+[csgo.kz_jr_slidecloud]
+
+[csgo.kz_jrd_spriggan]
+mappers = [{name = "jord", steamid64 = 76561198066952826}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1761054252"
+
+[csgo.kz_jrd_untitledv2]
+mappers = [{name = "jord", steamid64 = 76561198066952826}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2017957476"
+
+[csgo.kz_jumpbugtest]
+mappers = [{name = "y3f", steamid64 = 76561198063386904}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2039388370"
+
+[csgo.kz_jumprun]
+mappers = [
+    {name = "kayne"},
+    {name = "persona", steamid64 = 76561198143205331},
+]
+
+[[csgo.kz_jumprun.originals]]
+game = "CS:S"
+name = "kz_jumprun"
+link = "https://gamebanana.com/mods/123644"
+
+[csgo.kz_jumpspace_easy]
+mappers = [{name = "DannyE", steamid64 = 76561198178232629}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=459365356"
+
+[csgo.kz_jung3le_final]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2275574713"
+
+[csgo.kz_jungler]
+mappers = [{name = "MrChzy", steamid64 = 76561197990550761}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2566178584"
+
+[csgo.kz_jzgd_kn]
+mappers = [{name = "Knove", steamid64 = 76561198109227174}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2793395984"
+
+[csgo.kz_kalyakamalyaka]
+mappers = [{name = "Rem", steamid64 = 76561198072336874}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2994888842"
+
+[csgo.kz_kanic]
+mappers = [{name = "peaceful glory", steamid64 = 76561198047153219}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=411584500"
+
+[csgo.kz_killmeplease]
+mappers = [{name = "Mark", steamid64 = 76561198045869085}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=637307894"
+
+[csgo.kz_kiwi_final]
+
+[csgo.kz_kiwiconsecration_alpha4]
+mappers = [{name = "Kiwi", steamid64 = 76561198077353609}]
+
+[csgo.kz_kiwiconvolution_finale5]
+mappers = [{name = "Kiwi", steamid64 = 76561198077353609}]
+
+[csgo.kz_kiwidrop]
+mappers = [
+    {name = "trolgo", steamid64 = 76561199231843399},
+    {name = "Luf"},
+]
+
+[csgo.kz_kiwimind_beta]
+mappers = [{name = "Kiwi", steamid64 = 76561198077353609}]
+
+[csgo.kz_kiwislide_trolgo]
+mappers = [
+    {name = "Kiwi", steamid64 = 76561198077353609},
+    {name = "trolgo", steamid64 = 76561199231843399},
+]
+
+[csgo.kz_kiwiterror_prac]
+mappers = [{name = "Kiwi", steamid64 = 76561198077353609}]
+
+[csgo.kz_kiwivoid]
+mappers = [{name = "Kiwi", steamid64 = 76561198077353609}]
+
+[csgo.kz_kj]
+mappers = [{name = "jord", steamid64 = 76561198066952826}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2482868311"
+
+[csgo.kz_klyve_v3]
+mappers = [{name = "DanZay", steamid64 = 76561197989817982}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=676308104"
+
+[csgo.kz_koki_niwa]
+mappers = [{name = "noko", steamid64 = 76561198013202660}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2268746378"
+
+[csgo.kz_konst]
+mappers = [{name = "Kaison", steamid64 = 76561197997081218}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=631733343"
+
+[csgo.kz_korvalhupe]
+mappers = [{name = "space wizard", steamid64 = 76561198030917312}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2436481752"
+
+[csgo.kz_ksh_powder_beta]
+
+[csgo.kz_kuu]
+
+[csgo.kz_kz_global]
+
+[csgo.kz_kz_kz]
+mappers = [{name = "Chichin", steamid64 = 76561197991555455}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2296391771"
+
+[csgo.kz_kzu_jz]
+mappers = [{name = "Joshua", steamid64 = 76561198050496295}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=565685504"
+
+[csgo.kz_kzu_sleep_v4]
+mappers = [{name = "Joshua", steamid64 = 76561198050496295}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=578007764"
+
+[csgo.kz_ladderfunc_u]
+mappers = [{name = "Funkadelic", steamid64 = 76561198360920931}]
+
+[csgo.kz_ladderfunk_u]
+mappers = [{name = "Funkadelic", steamid64 = 76561198360920931}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2450164643"
+
+[csgo.kz_ladderkauhu]
+mappers = [
+    {name = "NEMRUDE", steamid64 = 76561199001426618},
+    {name = "Reactor", steamid64 = 76561198000906741},
+]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3162674558"
+
+[[csgo.kz_ladderkauhu.originals]]
+game = "CS:GO"
+name = "kz_ladderfunc_u"
+
+[csgo.kz_ladders_1024]
+mappers = [{name = "Johnny.R", steamid64 = 76561198154561859}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2530610933"
+
+[csgo.kz_laptop]
+
+[csgo.kz_larrysbackyard]
+mappers = [{name = "aster", steamid64 = 76561199021607245}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3862738996"
+
+[csgo.kz_lasonas]
+mappers = [{name = "Kozzer", steamid64 = 76561198139408154}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=720631946"
+
+[csgo.kz_lastrun_dp1]
+mappers = [{name = "bYdamag3", steamid64 = 76561198121101428}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=889155897"
+
+[csgo.kz_lavablock]
+mappers = [{name = "ProAqua", steamid64 = 76561198051496034}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=261622919"
+
+[csgo.kz_leanworld]
+mappers = [{name = "ƒinna", steamid64 = 76561198081560318}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1188449178"
+
+[csgo.kz_lego_two]
+mappers = [{name = "DutchSnowman", steamid64 = 76561198027507070}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=438613037"
+
+[csgo.kz_lenny]
+mappers = [{name = "Tosia", steamid64 = 76561198071428733}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=507842146"
+
+[csgo.kz_leto_v1]
+mappers = [{name = "leto", steamid64 = 76561198133582718}]
+
+[csgo.kz_levelbone]
+
+[csgo.kz_levelboneway]
+mappers = [{name = "GOCCO", steamid64 = 76561198028609318}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=916046565"
+
+[csgo.kz_limit]
+mappers = [{name = "winterNebs", steamid64 = 76561198040798967}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=281727281"
+
+[csgo.kz_limit_global]
+mappers = [{name = "winterNebs", steamid64 = 76561198040798967}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=406054683"
+
+[csgo.kz_lioneasier]
+mappers = [{name = "nutsdoodle", steamid64 = 76561198150143219}]
+
+[csgo.kz_literally_the_best_map_ever]
+mappers = [{name = "GameChaos", steamid64 = 76561198165203332}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2353528126"
+
+[csgo.kz_lj200_v1]
+mappers = [{name = "cnc3ep1", steamid64 = 76561198143741877}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2532587301"
+
+[csgo.kz_lob_boredom]
+
+[csgo.kz_lob_jumpstats]
+
+[csgo.kz_lob_project_wammu]
+
+[csgo.kz_lob_seaofthieves]
+
+[csgo.kz_lob_space]
+mappers = [{name = "talshemen", steamid64 = 76561198248643710}]
+
+[csgo.kz_lob_vacant]
+
+[csgo.kz_longjump_journey_hard]
+mappers = [{name = "NoName", steamid64 = 76561198837866279}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2133370488"
+
+[csgo.kz_longjumps_ascension]
+mappers = [{name = "Splaggaddahbaggaddah", steamid64 = 76561198028564726}]
+
+[csgo.kz_longjumps_ascensionv2_1]
+mappers = [{name = "Splaggaddahbaggaddah", steamid64 = 76561198028564726}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=625491641"
+
+[csgo.kz_longjumps_go11]
+mappers = [
+    {name = "Draw"},
+    {name = "THEBUGUSER"},
+    {name = "badgec", steamid64 = 76561198114972095},
+]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=249444895"
+
+[csgo.kz_longjumps_hard]
+mappers = [{name = "Extremerz", steamid64 = 76561197965479288}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=409720380"
+
+[csgo.kz_longjumps_medium]
+mappers = [{name = "Smex", steamid64 = 76561197961558198}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=629751007"
+
+[csgo.kz_longjumps_v1024]
+mappers = [{name = "GameChaos", steamid64 = 76561198165203332}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1133232635"
+
+[csgo.kz_longjumps_v4096]
+mappers = [{name = "GameChaos", steamid64 = 76561198165203332}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1707360214"
+
+[csgo.kz_lost]
+mappers = [
+    {name = "m-tet"},
+    {name = "DropInMilk", steamid64 = 76561198033385282},
+]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=389221851"
+
+[[csgo.kz_lost.originals]]
+game = "CS:S"
+name = "xc_Lost"
+link = "https://gamebanana.com/mods/123746"
+
+[csgo.kz_lost_final]
+mappers = [{name = "m-tet"}]
+
+[[csgo.kz_lost_final.originals]]
+game = "CS:S"
+name = "xc_Lost2"
+link = "https://gamebanana.com/mods/123747"
+
+[csgo.kz_luonto_go]
+mappers = [
+    {name = "Jan^^"},
+    {name = "fl0w", steamid64 = 76561197991750093},
+]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=278367350"
+
+[[csgo.kz_luonto_go.originals]]
+game = "CS 1.6"
+name = "kz_luonto"
+link = "https://kreedz.com/record/kz_luonto"
+
+[csgo.kz_makkara]
+mappers = [{name = "Tatska", steamid64 = 76561198433558585}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1923807193"
+
+[csgo.kz_malesnotfinish]
+mappers = [{name = "vanitas", steamid64 = 76561198143093263}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2011090082"
+
+[csgo.kz_man_everest_go]
+mappers = [
+    {name = "Kreedz"},
+    {name = "Spherix", steamid64 = 76561198016516359},
+]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=166858512"
+
+[[csgo.kz_man_everest_go.originals]]
+game = "CS 1.6"
+name = "kz_man_everest"
+link = "https://kreedz.com/record/kz_man_everest"
+
+[csgo.kz_map]
+mappers = [{name = "persona", steamid64 = 76561198143205331}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1883933781"
+
+[csgo.kz_mapping_api]
+
+[csgo.kz_math]
+mappers = [{name = "redka", steamid64 = 76561197988159841}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2938059112"
+
+[csgo.kz_meh]
+mappers = [{name = "Kingga", steamid64 = 76561198124791743}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=716144761"
+
+[csgo.kz_merimetso]
+mappers = [
+    {name = "Altic"},
+    {name = "arceneaux", steamid64 = 76561198164923347},
+]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2360297893"
+
+[[csgo.kz_merimetso.originals]]
+game = "CS:S"
+name = "kz_merimetso"
+link = "https://gamebanana.com/mods/123647"
+
+[csgo.kz_messverfahren]
+mappers = [{name = "schneemann", steamid64 = 76561198091919014}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=746205361"
+
+[csgo.kz_meta]
+mappers = [{name = "BeastF", steamid64 = 76561197992587981}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=619503966"
+
+[csgo.kz_meta_final]
+mappers = [{name = "BeastF", steamid64 = 76561197992587981}]
+
+[csgo.kz_metal]
+mappers = [{name = "infinite amethyst", steamid64 = 76561198301410439}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2088822863"
+
+[csgo.kz_metalrun_beta]
+mappers = [{name = "Witchhowl", steamid64 = 76561198027343851}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=264635086"
+
+[csgo.kz_mevolution_dw1]
+mappers = [{name = "Dogwar", steamid64 = 76561198043334569}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=657659412"
+
+[csgo.kz_mevolution_dw3]
+mappers = [{name = "Dogwar", steamid64 = 76561198043334569}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1355768017"
+
+[csgo.kz_mexwsucks]
+mappers = [{name = "ash", steamid64 = 76561198125825177}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2207552736"
+
+[csgo.kz_michelangelo]
+mappers = [{name = "ste :D", steamid64 = 76561199033512126}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2882076569"
+
+[csgo.kz_microcastle]
+mappers = [{name = "kARKo", steamid64 = 76561198846255522}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2819938923"
+
+[csgo.kz_midbar_early]
+mappers = [{name = "clear"}]
+
+[csgo.kz_milk_and_jumps]
+mappers = [{name = "DropInMilk", steamid64 = 76561198033385282}]
+
+[csgo.kz_milk_and_jumps_d]
+mappers = [{name = "DropInMilk", steamid64 = 76561198033385282}]
+
+[csgo.kz_minecraft_k5]
+mappers = [{name = "Krxnlid", steamid64 = 76561198059859675}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=896054652"
+
+[csgo.kz_minimountain_fix]
+mappers = [
+    {name = "-ovi-"},
+    {name = "Spherix", steamid64 = 76561198016516359},
+    {name = "MachineChaos", steamid64 = 76561197994586307},
+]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=542014819"
+
+[[csgo.kz_minimountain_fix.originals]]
+game = "CS 1.6"
+name = "kz_minimountain"
+link = "https://kreedz.com/record/kz_minimountain"
+
+[csgo.kz_minimountain_global]
+mappers = [
+    {name = "-ovi-"},
+    {name = "Spherix", steamid64 = 76561198016516359},
+]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=406054906"
+
+[[csgo.kz_minimountain_global.originals]]
+game = "CS 1.6"
+name = "kz_minimountain"
+link = "https://kreedz.com/record/kz_minimountain"
+
+[csgo.kz_minimountain_go]
+mappers = [
+    {name = "-ovi-"},
+    {name = "Spherix", steamid64 = 76561198016516359},
+]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=155129619"
+
+[[csgo.kz_minimountain_go.originals]]
+game = "CS 1.6"
+name = "kz_minimountain"
+link = "https://kreedz.com/record/kz_minimountain"
+
+[csgo.kz_misaka]
+mappers = [{name = "小御坂", steamid64 = 76561198990609173}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2986108429"
+
+[csgo.kz_mix_journeys]
+mappers = [
+    {name = "SoUlFaThEr", steamid64 = 76561197965266419},
+    {name = "_max", steamid64 = 76561198083065598},
+]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2382617367"
+
+[[csgo.kz_mix_journeys.originals]]
+game = "KZMod"
+name = "kz_mix_journeys"
+
+[csgo.kz_mmxx_fixed]
+mappers = [{name = "Blacky", steamid64 = 76561198091592005}]
+
+[csgo.kz_mmxx_v2]
+mappers = [{name = "Blacky", steamid64 = 76561198091592005}]
+
+[csgo.kz_moreladders]
+mappers = [{name = "Samuel", steamid64 = 76561198191875674}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1448423237"
+
+[csgo.kz_mosspit]
+mappers = [{name = "vesq_", steamid64 = 76561198067033036}]
+
+[csgo.kz_mosspit_test]
+mappers = [{name = "vesq_", steamid64 = 76561198067033036}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=805408759"
+
+[csgo.kz_mousehouse_a]
+mappers = [{name = "stz", steamid64 = 76561198261992780}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2216784006"
+
+[csgo.kz_movement_training]
+mappers = [{name = "Mr. Sandman", steamid64 = 76561198161871806}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1408106861"
+
+[csgo.kz_my_first_time]
+mappers = [{name = "Nooral", steamid64 = 76561197965541518}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3494158172"
+
+[csgo.kz_myra_4]
+
+[csgo.kz_n1m]
+mappers = [{name = "aaaaaaaaaaaaaaaaaaaaaaaaa", steamid64 = 76561198311726757}]
+
+[csgo.kz_narf]
+mappers = [{name = "Rosquilla Guy", steamid64 = 76561198102575797}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=621946374"
+
+[csgo.kz_nascarock]
+mappers = [{name = "rov", steamid64 = 76561198132236283}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2819069471"
+
+[csgo.kz_naujas_v5]
+mappers = [{name = "CRACKER", steamid64 = 76561197993314546}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=874832690"
+
+[csgo.kz_nb_beta]
+mappers = [{name = "da0lang", steamid64 = 76561198814294487}]
+
+[csgo.kz_ne_grill_a]
+mappers = [{name = "dima", steamid64 = 76561198198062889}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2590253146"
+
+[csgo.kz_neon_rider]
+mappers = [{name = "dead000000"}]
+
+[csgo.kz_neoplasie]
+mappers = [{name = "jens", steamid64 = 76561198110357840}]
+
+[csgo.kz_nerdneck]
+mappers = [{name = "rov", steamid64 = 76561198132236283}]
+
+[csgo.kz_new]
+mappers = [{name = "Fantesticles", steamid64 = 76561198354083568}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2791158884"
+
+[csgo.kz_new1]
+
+[csgo.kz_newone]
+mappers = [{name = "Sweau", steamid64 = 76561198872698434}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2919328779"
+
+[csgo.kz_newstuff]
+mappers = [{name = "Makis", steamid64 = 76561198201492663}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2301808064"
+
+[csgo.kz_next_level]
+mappers = [{name = "xy", steamid64 = 76561197963446908}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=268319145"
+
+[csgo.kz_ngrpss]
+mappers = [{name = "BATYA", steamid64 = 76561198076514366}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=626639743"
+
+[csgo.kz_nibba]
+mappers = [{name = "Unoriginal and Unfunny", steamid64 = 76561198045973228}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=883777288"
+
+[csgo.kz_night]
+mappers = [{name = "Tatt", steamid64 = 76561198051262379}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2049371886"
+
+[csgo.kz_noia]
+mappers = [{name = "pr0te", steamid64 = 76561197979295042}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1533084194"
+
+[csgo.kz_noidea]
+mappers = [{name = "Patros", steamid64 = 76561198041733589}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1816909994"
+
+[csgo.kz_nojumplol]
+mappers = [{name = "Mark", steamid64 = 76561198045869085}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1547296039"
+
+[csgo.kz_nostatslongjump_v1]
+mappers = [{name = "cnc3ep1", steamid64 = 76561198143741877}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2532585255"
+
+[csgo.kz_notkzt]
+mappers = [{name = "Nooral", steamid64 = 76561197965541518}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2835296444"
+
+[csgo.kz_notriggers]
+mappers = [{name = "vlm", steamid64 = 76561198132761269}]
+
+[csgo.kz_nuckfoobs_n01]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=491359467"
+
+[csgo.kz_nuke]
+mappers = [{name = "Kaff4ine"}]
+
+[csgo.kz_numb]
+mappers = [{name = "DropInMilk", steamid64 = 76561198033385282}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=418438011"
+
+[[csgo.kz_numb.originals]]
+game = "CS:S"
+name = "xc_numb_b1"
+
+[csgo.kz_nykan]
+mappers = [{name = "Rush2sk8", steamid64 = 76561198082904691}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1648302240"
+
+[csgo.kz_nykant_xd]
+mappers = [{name = "Szwagi", steamid64 = 76561198857828380}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2800561977"
+
+[csgo.kz_obligation]
+mappers = [{name = "Ogzd", steamid64 = 76561198353516937}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1914628245"
+
+[csgo.kz_obras_cumbres]
+mappers = [{name = "lenny", steamid64 = 76561198145963095}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2462117414"
+
+[csgo.kz_obscured]
+
+[csgo.kz_odious]
+mappers = [{name = "xq", steamid64 = 76561198094382485}]
+
+[csgo.kz_oeoa]
+mappers = [{name = "jens", steamid64 = 76561198110357840}]
+
+[csgo.kz_oldman_retribution]
+mappers = [
+    {name = "Flux", steamid64 = 76561198040691989},
+    {name = "GameChaos", steamid64 = 76561198165203332},
+]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1220771121"
+
+[[csgo.kz_oldman_retribution.originals]]
+game = "CS:GO"
+name = "skz_retribution"
+
+[csgo.kz_omerta]
+mappers = [{name = "rov", steamid64 = 76561198132236283}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2146481072"
+
+[csgo.kz_omgthisisnotkz]
+mappers = [{name = "Lui-G", steamid64 = 76561198004823822}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=441059235"
+
+[csgo.kz_one3]
+mappers = [{name = "y3f", steamid64 = 76561198063386904}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1360699989"
+
+[csgo.kz_oney0]
+mappers = [{name = "y3f", steamid64 = 76561198063386904}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1361537721"
+
+[csgo.kz_ookoo]
+mappers = [{name = "Tatska", steamid64 = 76561198433558585}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1912790494"
+
+[csgo.kz_opticks_v29]
+mappers = [{name = "Twix", steamid64 = 76561199526495821}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3858138288"
+
+[csgo.kz_orangejuice_fix]
+mappers = [{name = "masque", steamid64 = 76561197979436335}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=406080300"
+
+[csgo.kz_orionsbelt_lj]
+mappers = [{name = "ρ", steamid64 = 76561198002830622}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=682422479"
+
+[[csgo.kz_orionsbelt_lj.originals]]
+game = "CS:S"
+name = "bhop_orionsbelt_lj"
+
+[csgo.kz_orz_easy_2_kn]
+mappers = [{name = "Knove", steamid64 = 76561198109227174}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=557467953"
+
+[csgo.kz_orz_kn1]
+mappers = [{name = "Knove", steamid64 = 76561198109227174}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2532573362"
+
+[csgo.kz_orz_rotate]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2532575391"
+
+[csgo.kz_orz_skyscraper]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2532574475"
+
+[csgo.kz_otakuroom_v3]
+mappers = [{name = "Gemayue", steamid64 = 76561198019909186}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=435161646"
+
+[csgo.kz_overtuned]
+mappers = [{name = "fucker", steamid64 = 76561198243661942}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1968500074"
+
+[csgo.kz_overworld_a2]
+mappers = [{name = "DanZay", steamid64 = 76561197989817982}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=710494186"
+
+[csgo.kz_paintball_tv]
+mappers = [{name = "pb", steamid64 = 76561197971221508}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=387033725"
+
+[csgo.kz_painthop]
+mappers = [{name = "GOCCO", steamid64 = 76561198028609318}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=877229367"
+
+[csgo.kz_painthop_linear]
+mappers = [{name = "GOCCO", steamid64 = 76561198028609318}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1440445873"
+
+[csgo.kz_panda]
+mappers = [{name = "Panda", steamid64 = 76561198004491689}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=400818612"
+
+[csgo.kz_pandacastle]
+mappers = [{name = "GnargarN", steamid64 = 76561198009902429}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1260538479"
+
+[csgo.kz_paper_v2_global]
+mappers = [{name = "HeartStuff", steamid64 = 76561197976189856}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=437075826"
+
+[csgo.kz_particles]
+mappers = [{name = "PayThePro", steamid64 = 76561198070130117}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1539013986"
+
+[csgo.kz_passage]
+mappers = [{name = "cnc3ep1", steamid64 = 76561198143741877}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2840129071"
+
+[csgo.kz_passage_beta10]
+mappers = [{name = "cnc3ep1", steamid64 = 76561198143741877}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1228461845"
+
+[csgo.kz_passage_h_beta1]
+mappers = [{name = "cnc3ep1", steamid64 = 76561198143741877}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1361173716"
+
+[csgo.kz_pasta]
+mappers = [{name = "drastic", steamid64 = 76561198025778150}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=873948848"
+
+[csgo.kz_pastel]
+mappers = [{name = "kARKo", steamid64 = 76561198846255522}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2220897038"
+
+[csgo.kz_paxingalla]
+mappers = [{name = "GameChaos", steamid64 = 76561198165203332}]
+
+[csgo.kz_peachcanyon]
+mappers = [{name = "jord", steamid64 = 76561198066952826}]
+
+[csgo.kz_peachcanyon_wip_d]
+mappers = [{name = "jord", steamid64 = 76561198066952826}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2788031044"
+
+[csgo.kz_peak]
+mappers = [{name = "PHQ", steamid64 = 76561197981825703}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=156067647"
+
+[[csgo.kz_peak.originals]]
+game = "CS:S"
+name = "xc_peak"
+link = "https://gamebanana.com/mods/123773"
+
+[csgo.kz_peakcsgokz]
+mappers = [{name = "GnargarN", steamid64 = 76561198009902429}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1392390144"
+
+[csgo.kz_pepega]
+mappers = [{name = "Zhall", steamid64 = 76561198067817101}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1749031931"
+
+[csgo.kz_perfblocks]
+mappers = [{name = "Nooral", steamid64 = 76561197965541518}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2499708750"
+
+[csgo.kz_perplexity_perfection]
+
+[csgo.kz_petablock_beta5]
+mappers = [{name = "Cou", steamid64 = 76561198007928944}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2228943734"
+
+[csgo.kz_pillar]
+mappers = [{name = "kARKo", steamid64 = 76561198846255522}]
+
+[csgo.kz_pipeline]
+mappers = [{name = "cnc3ep1", steamid64 = 76561198143741877}]
+
+[csgo.kz_pipeline_beta2]
+mappers = [{name = "cnc3ep1", steamid64 = 76561198143741877}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1529445541"
+
+[csgo.kz_pivo]
+mappers = [
+    {name = "trolgo", steamid64 = 76561199231843399},
+    {name = "Kiwi", steamid64 = 76561198077353609},
+]
+
+[csgo.kz_placeholder]
+mappers = [{name = "Makis", steamid64 = 76561198201492663}]
+
+[csgo.kz_poop]
+mappers = [{name = "Aeoff", steamid64 = 76561198195253673}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=842694219"
+
+[csgo.kz_poop2]
+mappers = [{name = "Aeoff", steamid64 = 76561198195253673}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=855771366"
+
+[csgo.kz_pop]
+mappers = [{name = "Unoriginal and Unfunny", steamid64 = 76561198045973228}]
+
+[csgo.kz_pop1]
+mappers = [{name = "Unoriginal and Unfunny", steamid64 = 76561198045973228}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=882636026"
+
+[csgo.kz_portal_1]
+mappers = [{name = "epic", steamid64 = 76561198028317188}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=471584986"
+
+[csgo.kz_powdery]
+mappers = [{name = "lars", steamid64 = 76561198375491605}]
+
+[csgo.kz_power_racer]
+mappers = [{name = "chmilk", steamid64 = 76561198068783124}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1427936453"
+
+[csgo.kz_priority]
+
+[csgo.kz_prodigy]
+mappers = [{name = "Chief", steamid64 = 76561198211438104}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=648578734"
+
+[csgo.kz_project_wammu]
+mappers = [{name = "Random Eye", steamid64 = 76561197987069371}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1847032424"
+
+[csgo.kz_propsdemierda]
+mappers = [{name = "aaaaaaaaaaaaaaaaaaaaaaaaa", steamid64 = 76561198311726757}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2325341464"
+
+[csgo.kz_protein]
+mappers = [{name = "Raunox", steamid64 = 76561198254175551}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2327673618"
+
+[csgo.kz_psychedelic_colors]
+mappers = [{name = "bYdamag3", steamid64 = 76561198121101428}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=899366104"
+
+[csgo.kz_qck_forbid]
+mappers = [{name = "Mark", steamid64 = 76561198045869085}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1577321432"
+
+[csgo.kz_qck_phenylalanine]
+mappers = [{name = "Mark", steamid64 = 76561198045869085}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1570733057"
+
+[csgo.kz_quaked]
+mappers = [{name = "PayThePro", steamid64 = 76561198070130117}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2049737974"
+
+[csgo.kz_quarantine]
+mappers = [{name = "kaldren.", steamid64 = 76561197972347749}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=654381060"
+
+[csgo.kz_rainbowbuilding_lv2]
+mappers = [{name = "Johnny.R", steamid64 = 76561198154561859}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2618056850"
+
+[csgo.kz_rainytemple]
+mappers = [{name = "N1uddey", steamid64 = 76561198120621502}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2169293673"
+
+[csgo.kz_randomnamegenerator]
+mappers = [{name = "Kingga", steamid64 = 76561198124791743}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=696957155"
+
+[csgo.kz_rat_kitchen]
+mappers = [
+    {name = "PrawnLovesPorn"},
+    {name = "DropInMilk", steamid64 = 76561198033385282},
+]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=386876682"
+
+[[csgo.kz_rat_kitchen.originals]]
+game = "CS:S"
+name = "xc_rat_kit_v2"
+link = "https://gamebanana.com/mods/123786"
+
+[csgo.kz_raven]
+mappers = [{name = "ShadowBladeXtrm", steamid64 = 76561198044055747}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1921751536"
+
+[csgo.kz_rc_bolognese]
+mappers = [{name = "rc", steamid64 = 76561198798073763}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2959434844"
+
+[csgo.kz_rc_genesis]
+mappers = [{name = "rc", steamid64 = 76561198798073763}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2947741582"
+
+[csgo.kz_recargo_hard]
+mappers = [{name = "Mark", steamid64 = 76561198045869085}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1565898598"
+
+[csgo.kz_redbox]
+mappers = [{name = "Paulo", steamid64 = 76561198994355575}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2162593718"
+
+[csgo.kz_redline_fix]
+mappers = [
+    {name = "Extremerz", steamid64 = 76561197965479288},
+    {name = "Bubble", steamid64 = 76561198393407980},
+]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1136234127"
+
+[csgo.kz_rednwhite]
+mappers = [{name = "BeastF", steamid64 = 76561197992587981}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=711993651"
+
+[csgo.kz_retard_____6]
+mappers = [{name = "mitch", steamid64 = 76561198161799322}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1540951728"
+
+[csgo.kz_retribution66_beta]
+
+[csgo.kz_rgbcity_v0]
+mappers = [{name = "WorldspawN"}]
+
+[csgo.kz_riffraff]
+
+[csgo.kz_rockcave_v1]
+mappers = [{name = "drastic", steamid64 = 76561198025778150}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=884354701"
+
+[csgo.kz_rockjungle_rt]
+mappers = [
+    {name = "GWB", steamid64 = 76561198010817168},
+    {name = "nykaN", steamid64 = 76561198014491259},
+]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=904335258"
+
+[csgo.kz_rooftopsrt]
+mappers = [{name = "chas", steamid64 = 76561198271952986}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=626631315"
+
+[csgo.kz_rooms]
+mappers = [{name = "AnGeLo", steamid64 = 76561198245303910}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2338056595"
+
+[csgo.kz_rosy_clouds]
+
+[csgo.kz_rud_concrete]
+mappers = [{name = "NEMRUDE", steamid64 = 76561199001426618}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3017057198"
+
+[[csgo.kz_rud_concrete.originals]]
+game = "CS:GO"
+name = "kz_sky_lake"
+
+[csgo.kz_rundowns]
+mappers = [{name = "Johnny Gat", steamid64 = 76561198383220290}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1350941769"
+
+[csgo.kz_ryanwelch]
+mappers = [{name = "Lux", steamid64 = 76561198055771460}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2180728239"
+
+[csgo.kz_sagfasdf]
+mappers = [{name = "Mark", steamid64 = 76561198045869085}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2019618771"
+
+[csgo.kz_sahara_v08]
+mappers = [
+    {name = "noko", steamid64 = 76561198013202660},
+    {name = "BlueFootChicken", steamid64 = 76561198297786648},
+    {name = "Twix", steamid64 = 76561199526495821},
+]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3861546221"
+
+[[csgo.kz_sahara_v08.originals]]
+game = "CS:GO"
+name = "bkz_sahara"
+
+[csgo.kz_sakura_r5]
+mappers = [
+    {name = ".yuka"},
+    {name = "TheIceTiger", steamid64 = 76561198022081031},
+    {name = "murray", steamid64 = 76561198019551123},
+]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=699085888"
+
+[[csgo.kz_sakura_r5.originals]]
+game = "CS:S"
+name = "kz_bhop_sakura"
+link = "https://gamebanana.com/mods/126483"
+
+[csgo.kz_samblock]
+mappers = [{name = "persona", steamid64 = 76561198143205331}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2260767450"
+
+[csgo.kz_samuel]
+mappers = [{name = "Rem", steamid64 = 76561198072336874}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2798433509"
+
+[csgo.kz_sand]
+mappers = [{name = "L1nus", steamid64 = 76561198835361052}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2172629150"
+
+[csgo.kz_sand_dune]
+mappers = [{name = "Bushwookie", steamid64 = 76561198048925798}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=501803578"
+
+[csgo.kz_sand_final]
+
+[csgo.kz_sandcastle]
+mappers = [
+    {name = "Snake", steamid64 = 76561198188237007},
+    {name = "sv1", steamid64 = 76561199042744450},
+]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3614421134"
+
+[csgo.kz_sander]
+mappers = [{name = "L1nus", steamid64 = 76561198835361052}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2177456324"
+
+[csgo.kz_sandgarden]
+mappers = [{name = "jord", steamid64 = 76561198066952826}]
+
+[csgo.kz_sandgarden_wip]
+mappers = [{name = "jord", steamid64 = 76561198066952826}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2125151647"
+
+[csgo.kz_sanjo]
+mappers = [{name = "nykaN", steamid64 = 76561198014491259}]
+
+[csgo.kz_sara]
+mappers = [{name = "alcoholvarine", steamid64 = 76561198070472475}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2904464543"
+
+[csgo.kz_saratov]
+mappers = [{name = "Snake", steamid64 = 76561198188237007}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3742158699"
+
+[csgo.kz_sbevesmap]
+mappers = [{name = "Sbeve"}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2716525636"
+
+[csgo.kz_sc_combo]
+mappers = [{name = "Hoshimiya_Eiji", steamid64 = 76561198162325464}]
+
+[csgo.kz_sc_combo_v2]
+mappers = [{name = "Hoshimiya_Eiji", steamid64 = 76561198162325464}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2216324920"
+
+[csgo.kz_sc_mess]
+mappers = [{name = "Temmie", steamid64 = 76561198137502865}]
+
+[[csgo.kz_sc_mess.originals]]
+game = "CS:GO"
+name = "kz_mess"
+
+[csgo.kz_scetch]
+
+[csgo.kz_scrotum37246]
+mappers = [{name = "rov", steamid64 = 76561198132236283}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2463469616"
+
+[csgo.kz_seaofthieves]
+mappers = [{name = "king", steamid64 = 76561198065414384}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1365548866"
+
+[csgo.kz_season]
+
+[csgo.kz_seasons_go_v2]
+mappers = [{name = "Justice For Charlie Kirk", steamid64 = 76561197991220635}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=299995127"
+
+[csgo.kz_secret_v1]
+mappers = [{name = "DannyE", steamid64 = 76561198178232629}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=481673928"
+
+[csgo.kz_sewer]
+mappers = [{name = "Steen", steamid64 = 76561198182675222}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=573583554"
+
+[csgo.kz_sewerv2]
+mappers = [{name = "quiklix", steamid64 = 76561198295014252}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1441496008"
+
+[csgo.kz_shaft]
+mappers = [{name = "Beikenost", steamid64 = 76561198117002699}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1197980617"
+
+[csgo.kz_sharded]
+mappers = [{name = "Chichin", steamid64 = 76561197991555455}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2394618504"
+
+[csgo.kz_shell_v2]
+mappers = [
+    {name = "xq", steamid64 = 76561198094382485},
+    {name = "Danvari", steamid64 = 76561198038388449},
+]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2004259994"
+
+[csgo.kz_shit_packed]
+mappers = [
+    {name = "cfbee4bdfc08b123bed1400edb134811", steamid64 = 76561198110354287},
+]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1709186130"
+
+[csgo.kz_shitestmap]
+mappers = [{name = "Makis", steamid64 = 76561198201492663}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2827898287"
+
+[csgo.kz_shortbonus]
+mappers = [{name = "dima", steamid64 = 76561198198062889}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2143976574"
+
+[csgo.kz_shortcut_prefinal]
+mappers = [{name = "Elem", steamid64 = 76561199023877609}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2058900021"
+
+[csgo.kz_shortcut_textured_prefinal]
+mappers = [{name = "Elem", steamid64 = 76561199023877609}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2059617850"
+
+[csgo.kz_shrek]
+mappers = [{name = "Rush2sk8", steamid64 = 76561198082904691}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2808147348"
+
+[csgo.kz_sick]
+mappers = [{name = "PayThePro", steamid64 = 76561198070130117}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1534605910"
+
+[csgo.kz_silica_wip]
+mappers = [{name = "archon", steamid64 = 76561198034601835}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3482993658"
+
+[csgo.kz_sillyfort_beta_v5]
+mappers = [{name = "George", steamid64 = 76561198048053522}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=484536121"
+
+[csgo.kz_simple_climb]
+mappers = [{name = "gee", steamid64 = 76561197999373606}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1784588792"
+
+[csgo.kz_simpsons]
+mappers = [{name = "low cortisol", steamid64 = 76561198941396911}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2442428417"
+
+[csgo.kz_sinds]
+mappers = [{name = "Alse", steamid64 = 76561198032724531}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1539894666"
+
+[csgo.kz_sint4xe_beta]
+mappers = [{name = "mae de dois principes", steamid64 = 76561198069389671}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=654462251"
+
+[csgo.kz_skill_issue]
+mappers = [{name = "redka", steamid64 = 76561197988159841}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2817101244"
+
+[csgo.kz_skyfall]
+
+[csgo.kz_skyjump_final]
+mappers = [{name = "Johnny.R", steamid64 = 76561198154561859}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2609202583"
+
+[csgo.kz_skyline]
+mappers = [{name = "Makis", steamid64 = 76561198201492663}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2407191985"
+
+[[csgo.kz_skyline.originals]]
+game = "CS:GO"
+name = "kz_pipeline"
+
+[csgo.kz_skz_gc_death_map_alpha_v_0_2]
+mappers = [{name = "GameChaos", steamid64 = 76561198165203332}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1065490382"
+
+[csgo.kz_slide_bastion]
+mappers = [{name = "Crusty Body Pillow", steamid64 = 76561198042376959}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2603849393"
+
+[csgo.kz_slide_nostalgia]
+mappers = [{name = "Sehk", steamid64 = 76561198037724970}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2247673224"
+
+[csgo.kz_slide_pokemon]
+mappers = [{name = "Makis", steamid64 = 76561198201492663}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2809755236"
+
+[csgo.kz_slide_pokimane_feet_mmmmmmmmm]
+mappers = [{name = "rov", steamid64 = 76561198132236283}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2369705405"
+
+[csgo.kz_slide_rawr_xdeeee]
+mappers = [{name = "dima", steamid64 = 76561198198062889}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2869496179"
+
+[csgo.kz_slide_retro]
+mappers = [{name = "kARKo", steamid64 = 76561198846255522}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2884014531"
+
+[csgo.kz_slide_slide_slide]
+mappers = [{name = "Mark", steamid64 = 76561198045869085}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2409972189"
+
+[csgo.kz_slide_space]
+mappers = [{name = "lars", steamid64 = 76561198375491605}]
+
+[csgo.kz_slide_temple]
+mappers = [{name = "Cyclo", steamid64 = 76561198024466262}]
+
+[csgo.kz_slidebober_h]
+mappers = [
+    {name = "Slyph", steamid64 = 76561198109898043},
+    {name = "boy Nikita", steamid64 = 76561199185093722},
+]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3421142721"
+
+[csgo.kz_slidehop]
+mappers = [{name = "CK_man", steamid64 = 76561198247097484}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2408982984"
+
+[csgo.kz_slope]
+mappers = [{name = "gee", steamid64 = 76561197999373606}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1805175659"
+
+[csgo.kz_small_temple]
+
+[csgo.kz_sneaky_nfe]
+mappers = [{name = "trolgo", steamid64 = 76561199231843399}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3807824166"
+
+[csgo.kz_snowbird]
+mappers = [{name = "rehn", steamid64 = 76561197968713135}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1081383791"
+
+[csgo.kz_snowcastle_sp_fix]
+mappers = [{name = "saicho91", steamid64 = 76561197995141366}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2074418258"
+
+[csgo.kz_snowtrain]
+mappers = [{name = "kaldren.", steamid64 = 76561197972347749}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=357191416"
+
+[csgo.kz_snowtrain_v2]
+mappers = [{name = "kaldren.", steamid64 = 76561197972347749}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=358720678"
+
+[csgo.kz_snowylego]
+mappers = [{name = "pb", steamid64 = 76561197971221508}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=388026268"
+
+[csgo.kz_solace_v2]
+mappers = [{name = "Ryborg", steamid64 = 76561198101913104}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2830471546"
+
+[csgo.kz_someonesucks]
+
+[csgo.kz_sp1_ballisticsteps]
+mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+
+[csgo.kz_sp1_bhopgroundpassage]
+mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+
+[csgo.kz_sp1_cragclimb]
+mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+
+[csgo.kz_sp1_darknesswallclimb]
+mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+
+[csgo.kz_sp1_madted]
+mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+
+[csgo.kz_sp1_simplerockclimb]
+mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+
+[csgo.kz_sp1_smileyslide]
+mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2698613072"
+
+[csgo.kz_sp1_someblocks]
+mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2298645242"
+
+[csgo.kz_sp1_taneishi]
+mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+
+[csgo.kz_sp1_tf]
+mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2633767851"
+
+[csgo.kz_sp1_woodhop]
+mappers = [{name = "Spider1", steamid64 = 76561198042146961}]
+
+[csgo.kz_space]
+mappers = [{name = "talshemen", steamid64 = 76561198248643710}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2162651101"
+
+[csgo.kz_spacelab]
+mappers = [{name = "Coot", steamid64 = 76561198797599883}]
+
+[csgo.kz_spaceladders]
+mappers = [{name = "cybur", steamid64 = 76561198062384407}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=814835142"
+
+[csgo.kz_spacemario_x]
+mappers = [{name = "Eightb0", steamid64 = 76561198010762038}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=659255510"
+
+[csgo.kz_speed_duel]
+mappers = [{name = "dynosol", steamid64 = 76561198123596355}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2182880859"
+
+[csgo.kz_speedtech]
+mappers = [{name = "Emzatin", steamid64 = 76561198393292046}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2189089615"
+
+[csgo.kz_stansfunhouse]
+mappers = [{name = "Steen", steamid64 = 76561198182675222}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=575630517"
+
+[csgo.kz_startlight_m101]
+mappers = [{name = "pr3da", steamid64 = 76561198021246024}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3008851875"
+
+[csgo.kz_stomp_v1]
+mappers = [{name = "Def_Jr", steamid64 = 76561198015225859}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=494197524"
+
+[csgo.kz_stonga]
+
+[csgo.kz_strafe_hard]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=581076996"
+
+[csgo.kz_strafe_practice]
+mappers = [{name = "JWL", steamid64 = 76561197999982390}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=642747753"
+
+[csgo.kz_stubborn_brush]
+mappers = [{name = "talshemen", steamid64 = 76561198248643710}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2293177510"
+
+[csgo.kz_sugar_dreamland]
+
+[csgo.kz_sukblock_v2]
+mappers = [
+    {name = "SuckY' TearZ"},
+    {name = "SinFuL", steamid64 = 76561197970838363},
+]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=156068714"
+
+[csgo.kz_surf_pravus]
+mappers = [{name = "Mark", steamid64 = 76561198045869085}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1557281316"
+
+[csgo.kz_surfmap_amazing]
+mappers = [{name = "GameChaos", steamid64 = 76561198165203332}]
+
+[csgo."kz_surfmap_amazing!!!"]
+mappers = [{name = "GameChaos", steamid64 = 76561198165203332}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2164086305"
+
+[csgo.kz_swav]
+
+[csgo.kz_sxb_cxz]
+
+[csgo.kz_sxb_dontplay]
+
+[csgo.kz_sxb_surfisnotkz]
+
+[csgo.kz_sxb_zhongbitu]
+mappers = [{name = "Lele", steamid64 = 76561198306730538}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2921793112"
+
+[csgo.kz_talmaniac_hard]
+mappers = [
+    {name = "AREDONE", steamid64 = 76561198082306844},
+    {name = "GameChaos", steamid64 = 76561198165203332},
+]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=906692606"
+
+[csgo.kz_tatiana]
+mappers = [{name = "Reeed", steamid64 = 76561199067702427}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2831720266"
+
+[csgo.kz_teh]
+mappers = [{name = "teh | jamez", steamid64 = 76561197960673141}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=352165347"
+
+[csgo.kz_test1]
+mappers = [{name = "VAC", steamid64 = 76561198176897031}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=664777862"
+
+[csgo.kz_test2]
+mappers = [{name = "Mark", steamid64 = 76561198045869085}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1746649459"
+
+[csgo.kz_testingstuff_a3]
+mappers = [{name = "tomix7", steamid64 = 76561198365122597}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2843370341"
+
+[csgo.kz_testmap1]
+mappers = [{name = "Rödfink", steamid64 = 76561197967836608}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2482669901"
+
+[csgo.kz_testsubject_one]
+mappers = [{name = "retoid", steamid64 = 76561197975724376}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3739934590"
+
+[csgo.kz_theory]
+
+[csgo.kz_theory13]
+mappers = [{name = "TigrFPS", steamid64 = 76561198272205158}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=857855416"
+
+[csgo.kz_theory15]
+mappers = [{name = "TigrFPS", steamid64 = 76561198272205158}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=857958405"
+
+[csgo.kz_thingcopy]
+mappers = [{name = "epic", steamid64 = 76561198028317188}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1506483073"
+
+[csgo.kz_thorne]
+mappers = [{name = "aster", steamid64 = 76561199021607245}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3726313163"
+
+[csgo.kz_thps4_london_v2]
+mappers = [{name = "Syuks", steamid64 = 76561198267993933}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3468708107"
+
+[csgo.kz_through_hole]
+mappers = [{name = "Bird", steamid64 = 76561198061987188}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1923155905"
+
+[csgo.kz_tightbridge]
+mappers = [{name = "Tealkine", steamid64 = 76561198057466008}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=451304255"
+
+[csgo.kz_timedaunstvo]
+mappers = [{name = "trolgo", steamid64 = 76561199231843399}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3639960005"
+
+[csgo.kz_timertech]
+mappers = [{name = "Rush2sk8", steamid64 = 76561198082904691}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1791644215"
+
+[csgo.kz_tirion_tower]
+mappers = [
+    {name = "Tirion"},
+    {name = "muta", steamid64 = 76561198017280473},
+]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2169771648"
+
+[csgo.kz_tmnf_c08]
+mappers = [{name = "GameChaos", steamid64 = 76561198165203332}]
+
+[csgo.kz_tolerance_for_vanila]
+mappers = [{name = "dima", steamid64 = 76561198198062889}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2806435643"
+
+[csgo.kz_tomb]
+mappers = [
+    {name = "MoHaX_cm"},
+    {name = "Ownkruid", steamid64 = 76561197985107159},
+]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=320751717"
+
+[[csgo.kz_tomb.originals]]
+game = "CS:S"
+name = "kz_tomb"
+link = "https://gamebanana.com/mods/123656"
+
+[csgo.kz_toonrun1]
+mappers = [
+    {name = "BigBangQuint", steamid64 = 76561197963005466},
+    {name = "DropInMilk", steamid64 = 76561198033385282},
+]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=379686112"
+
+[[csgo.kz_toonrun1.originals]]
+game = "CS:S"
+name = "xc_toonrun"
+link = "https://gamebanana.com/mods/123818"
+
+[csgo.kz_toonrun1_d]
+mappers = [
+    {name = "BigBangQuint", steamid64 = 76561197963005466},
+    {name = "DropInMilk", steamid64 = 76561198033385282},
+    {name = "Mark", steamid64 = 76561198045869085},
+]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2419129484"
+
+[csgo.kz_toonrun2_v2]
+mappers = [
+    {name = "BigBangQuint", steamid64 = 76561197963005466},
+    {name = "DropInMilk", steamid64 = 76561198033385282},
+]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=379732737"
+
+[[csgo.kz_toonrun2_v2.originals]]
+game = "CS:S"
+name = "xc_toonrun2"
+link = "https://gamebanana.com/mods/123819"
+
+[csgo.kz_tpose]
+mappers = [{name = "Tatska", steamid64 = 76561198433558585}]
+
+[csgo.kz_tpose_d]
+mappers = [{name = "Tatska", steamid64 = 76561198433558585}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1911608565"
+
+[csgo.kz_trepol]
+mappers = [{name = "Molotovski", steamid64 = 76561198007893886}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=669939177"
+
+[csgo.kz_tritium_alpha02]
+mappers = [{name = "NotEagle"}]
+
+[csgo.kz_tryit_v2]
+mappers = [{name = "G O A", steamid64 = 76561197990887735}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=498289944"
+
+[[csgo.kz_tryit_v2.originals]]
+game = "CS:S"
+name = "xc_croak"
+link = "https://gamebanana.com/mods/123694"
+
+[csgo.kz_trynoduckallofthisyouwont]
+mappers = [{name = "Samuel", steamid64 = 76561198191875674}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1918426214"
+
+[csgo.kz_ts_crouck]
+mappers = [{name = "风君", steamid64 = 76561198391790976}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2271087358"
+
+[csgo.kz_tunnels_go]
+mappers = [{name = "Ovi"}]
+
+[csgo.kz_twi_everclimb]
+mappers = [{name = "十枪中九", steamid64 = 76561198195564326}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3038513328"
+
+[csgo.kz_uglyblocks]
+
+[csgo.kz_undergarden]
+mappers = [{name = "ProAqua", steamid64 = 76561198051496034}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=690599851"
+
+[csgo.kz_undergroundinn]
+mappers = [{name = "gamer21", steamid64 = 76561198142100858}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=628181555"
+
+[csgo.kz_undergroundtest]
+mappers = [{name = "ClutchBucket", steamid64 = 76561198154413013}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=367988755"
+
+[csgo.kz_undergroundtesting]
+mappers = [{name = "ClutchBucket", steamid64 = 76561198154413013}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=368229279"
+
+[csgo.kz_underworld]
+mappers = [{name = "Ogzd", steamid64 = 76561198353516937}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1773844943"
+
+[csgo.kz_vacant_d]
+mappers = [{name = "mac", steamid64 = 76561198056335207}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=362058747"
+
+[csgo.kz_variety]
+mappers = [{name = "Emzatin", steamid64 = 76561198393292046}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2071268067"
+
+[csgo.kz_variety_100tick]
+mappers = [{name = "Emzatin", steamid64 = 76561198393292046}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2138172936"
+
+[csgo.kz_veritas_cc]
+
+[csgo.kz_vicious]
+mappers = [{name = "crixzzi", steamid64 = 76561198046307458}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=936935541"
+
+[csgo.kz_vicious_wip_v1]
+mappers = [{name = "TiGrr", steamid64 = 76561198005088929}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2113170531"
+
+[csgo.kz_videogaming]
+mappers = [{name = "Chichin", steamid64 = 76561197991555455}]
+
+[csgo.kz_village_lp]
+mappers = [{name = "biql", steamid64 = 76561198146445979}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=629997895"
+
+[csgo.kz_vinyl]
+mappers = [{name = "Random Eye", steamid64 = 76561197987069371}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1461067793"
+
+[csgo.kz_violet]
+mappers = [{name = "masque", steamid64 = 76561197979436335}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=402967318"
+
+[csgo.kz_vlntzz]
+mappers = [{name = "Shendal", steamid64 = 76561198225775664}]
+
+[csgo.kz_vnl]
+
+[csgo.kz_vnl_xmas2022]
+mappers = [
+    {name = "ReDMooN", steamid64 = 76561198260657129},
+    {name = "GameChaos", steamid64 = 76561198165203332},
+]
+
+[csgo.kz_wafflehouse]
+mappers = [{name = "Waff1eDonut", steamid64 = 76561198119029559}]
+
+[csgo.kz_walk]
+mappers = [{name = "jelly", steamid64 = 76561198965717444}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1927971657"
+
+[csgo.kz_wallstrafetest]
+mappers = [{name = "Random Eye", steamid64 = 76561197987069371}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1521323708"
+
+[csgo.kz_walltech]
+mappers = [{name = "trolgo", steamid64 = 76561199231843399}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3475758689"
+
+[csgo.kz_walpurgisnacht]
+mappers = [{name = "saint of salmonella", steamid64 = 76561197972055496}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=401750932"
+
+[csgo.kz_waterstrafe]
+mappers = [{name = "Mark", steamid64 = 76561198045869085}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2038922358"
+
+[csgo.kz_weebfactory]
+mappers = [{name = "Mark", steamid64 = 76561198045869085}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1706752499"
+
+[csgo.kz_weirdchamp]
+mappers = [{name = "Rush2sk8", steamid64 = 76561198082904691}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2030433025"
+
+[csgo.kz_white_first_checkpoint]
+mappers = [
+    {name = "5hallow"},
+    {name = "pilonopilo"},
+]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2544671928"
+
+[csgo.kz_whiteout]
+mappers = [{name = "Reeed", steamid64 = 76561199067702427}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2834645778"
+
+[csgo.kz_why_fix]
+mappers = [
+    {name = "archon", steamid64 = 76561198034601835},
+    {name = "Overdose", steamid64 = 76561198142809343},
+]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1893230783"
+
+[csgo.kz_wintereezee_08f]
+mappers = [{name = "pr3da", steamid64 = 76561198021246024}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2932469607"
+
+[csgo.kz_wintermemory_easy_v3]
+mappers = [{name = "winter", steamid64 = 76561198294568460}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=806871242"
+
+[csgo.kz_wintermemory_v3]
+mappers = [{name = "winter", steamid64 = 76561198294568460}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=806869442"
+
+[csgo.kz_wintermemory_v6]
+mappers = [{name = "winter", steamid64 = 76561198294568460}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2632529029"
+
+[csgo.kz_winterroom_v1]
+mappers = [{name = "winter", steamid64 = 76561198294568460}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=797205436"
+
+[csgo.kz_woodclimb]
+mappers = [{name = "Temmie", steamid64 = 76561198137502865}]
+
+[csgo.kz_woodclimb_re2]
+mappers = [{name = "Temmie", steamid64 = 76561198137502865}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2207522909"
+
+[csgo.kz_workspace]
+mappers = [{name = "chmilk", steamid64 = 76561198068783124}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=473918535"
+
+[csgo.kz_wsp_mariolandv2]
+mappers = [
+    {name = "BlinkerZ"},
+    {name = "Number 1 fictional polygamy fan", steamid64 = 76561198372060874},
+]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2098417813"
+
+[[csgo.kz_wsp_mariolandv2.originals]]
+game = "CS 1.6"
+name = "kz_wsp_marioland"
+link = "https://kreedz.com/record/kz_wsp_marioland"
+
+[csgo.kz_xd]
+mappers = [{name = "Mark", steamid64 = 76561198045869085}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2469951263"
+
+[csgo.kz_xino]
+mappers = [{name = "Mr_Feebles", steamid64 = 76561198069526794}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1351815974"
+
+[csgo.kz_xmas_v16]
+mappers = [{name = "Twix", steamid64 = 76561199526495821}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3864162299"
+
+[csgo.kz_xodify]
+mappers = [{name = "AREDONE", steamid64 = 76561198082306844}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=913823103"
+
+[csgo.kz_xolotl]
+mappers = [{name = "STUPIDDUMBASS", steamid64 = 76561198123808040}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3573539913"
+
+[csgo.kz_xyovi]
+mappers = [{name = "Snake", steamid64 = 76561198188237007}]
+
+[csgo.kz_yolo]
+mappers = [{name = "Degubi", steamid64 = 76561198165982977}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=823344089"
+
+[csgo.kz_yumpink]
+
+[csgo.kz_yumps]
+
+[csgo.kz_yvne]
+mappers = [{name = "iBUYFL0WER Birgit", steamid64 = 76561198078014747}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2290422750"
+
+[[csgo.kz_yvne.originals]]
+game = "CS:GO"
+name = "kz_envy"
+
+[csgo.kz_za_laddermap]
+mappers = [{name = "Zanxy", steamid64 = 76561198832881336}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2300747195"
+
+[csgo.kz_zaritalcdtm]
+mappers = [{name = "aaaaaaaaaaaaaaaaaaaaaaaaa", steamid64 = 76561198311726757}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2306054126"
+
+[csgo.kz_zeta_z3]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=509296371"
+
+[csgo.kz_zhubitu]
+mappers = [{name = "Lele", steamid64 = 76561198306730538}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2781348889"
+
+[csgo.kz_zig]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1343641289"
+
+[csgo.kz_zk]
+mappers = [{name = "aster", steamid64 = 76561199021607245}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3795744841"
+
+[csgo.kz_zleep]
+mappers = [{name = "kARKo", steamid64 = 76561198846255522}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1860518269"
+
+[csgo.kz_zxp_interstellar]
+mappers = [{name = "zPrince", steamid64 = 76561198047032125}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=761415291"
+
+[csgo.kzpro_adventure_tps]
+mappers = [{name = "Fafnir", steamid64 = 76561198072210646}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2532590761"
+
+[csgo.kzpro_bhop_communityjump2]
+mappers = [
+    {name = "george.", steamid64 = 76561197975854215},
+    {name = "Tony Montana", steamid64 = 76561197969050296},
+]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=945338720"
+
+[[csgo.kzpro_bhop_communityjump2.originals]]
+game = "CS:S"
+name = "kz_bhop_strafe_comjump2_v2"
+link = "https://gamebanana.com/mods/126490"
+
+[csgo.kzpro_cookclimbers_hard_fix]
+mappers = [{name = "Fafnir", steamid64 = 76561198072210646}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2532592028"
+
+[csgo.kzpro_falldamage]
+mappers = [{name = "Nooral", steamid64 = 76561197965541518}]
+
+[csgo.kzpro_m_d]
+mappers = [{name = "fucker", steamid64 = 76561198243661942}]
+
+[csgo.kzpro_psilocybin_pro]
+mappers = [{name = "Mark", steamid64 = 76561198045869085}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2019623893"
+
+[csgo.kzpro_realone]
+mappers = [{name = "kipod"}]
+
+[csgo.kzpro_skatepark]
+mappers = [{name = "Rush2sk8", steamid64 = 76561198082904691}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2081388035"
+
+[csgo.kzpro_skyhigh_a3]
+mappers = [{name = "fLzi", steamid64 = 76561198255580419}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2061312598"
+
+[csgo.redmoonfirstmap]
+
+[csgo.skz_beyblade]
+mappers = [{name = "nykaN", steamid64 = 76561198014491259}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2294956651"
+
+[csgo.skz_dystopia]
+mappers = [{name = "gosh", steamid64 = 76561198292029626}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2869289068"
+
+[csgo.skz_s_nambawan]
+mappers = [{name = "electric spinach", steamid64 = 76561198160328875}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1279483279"
+
+[csgo.skz_tempname_111112_2]
+mappers = [{name = "caja", steamid64 = 76561198068278361}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1399697760"
+
+[csgo.skz_trippy]
+mappers = [{name = "Jony", steamid64 = 76561198000829729}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1596467799"
+
+[csgo.skz_xq]
+mappers = [{name = "Danvari", steamid64 = 76561198038388449}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1363371056"
+
+[csgo.tlake]
+
+[csgo.tourney]
+
+[csgo.trare]
+
+[csgo.vnl_biolab]
+mappers = [
+    {name = "shoon", steamid64 = 76561199609840850},
+    {name = "nuoony", steamid64 = 76561199093909182},
+]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3731415165"
+
+[csgo.vnl_chocolate_cat]
+mappers = [{name = "Schrødna", steamid64 = 76561198067192262}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1822993749"
+
+[csgo.vnl_farewell]
+mappers = [{name = "oyesteverseen", steamid64 = 76561199096177681}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2852230612"
+
+[csgo.vnl_mapcomp]
+mappers = [{name = "Mark", steamid64 = 76561198045869085}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1790809871"
+
+[csgo.vnl_nara]
+
+[csgo.vnl_twizzler]
+mappers = [{name = "Decrypter", steamid64 = 76561198357058449}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2904207354"
+
+[csgo.vnl_yoghurt]
+mappers = [{name = "nuoony", steamid64 = 76561199093909182}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3766638443"
+
+[csgo.wafflex_prac]
+mappers = [{name = "Waff1eDonut", steamid64 = 76561198119029559}]
+
+[csgo.xc_bhop_source_go]
+mappers = [
+    {name = "N!ghtFoX"},
+    {name = "badgec", steamid64 = 76561198114972095},
+]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=278917517"
+
+[[csgo.xc_bhop_source_go.originals]]
+game = "CS:S"
+name = "xc_bhop_source"
+link = "https://gamebanana.com/mods/123674"
+
+[csgo.xc_cityscape]
+mappers = [{name = "w4nder"}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=406053487"
+
+[[csgo.xc_cityscape.originals]]
+game = "CS:S"
+name = "xc_cityscape"
+link = "https://gamebanana.com/mods/123686"
+
+[csgo.xc_dreamland2_csgo]
+mappers = [{name = "ProAqua", steamid64 = 76561198051496034}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=249818362"
+
+[[csgo.xc_dreamland2_csgo.originals]]
+game = "CS:S"
+name = "xc_dreamland2"
+link = "https://gamebanana.com/mods/123703"
+
+[csgo.xc_dreamland_global]
+mappers = [{name = "ProAqua", steamid64 = 76561198051496034}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=406056102"
+
+[csgo.xc_dtt_anthologie3_csgo]
+mappers = [
+    {name = "Dogers", steamid64 = 76561197986747461},
+    {name = "M V K Z", steamid64 = 76561197994697540},
+]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=388621384"
+
+[[csgo.xc_dtt_anthologie3_csgo.originals]]
+game = "CS:S"
+name = "xc_dtt_anthologie3"
+link = "https://gamebanana.com/mods/123704"
+
+[csgo.xc_firstmap]
+mappers = [{name = "RainClouds3", steamid64 = 76561198201215378}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1184393523"
+
+[csgo.xc_fox_shrine_japan_go2]
+mappers = [{name = "incAming"}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=491404731"
+
+[[csgo.xc_fox_shrine_japan_go2.originals]]
+game = "CS:S"
+name = "xc_fox_shrine_japan_v1"
+link = "https://gamebanana.com/mods/123722"
+
+[csgo.xc_funky_csgo]
+mappers = [{name = "soccerball", steamid64 = 76561198259669723}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2623083325"
+
+[csgo.xc_j1nx]
+mappers = [{name = "J1NX"}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2517102398"
+
+[[csgo.xc_j1nx.originals]]
+game = "CS:S"
+name = "xc_j1nx"
+link = "https://gamebanana.com/mods/123737"
+
+[csgo.xc_karo4_global]
+mappers = [{name = "ProAqua", steamid64 = 76561198051496034}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=406056376"
+
+[csgo.xc_minecraft2_csgo]
+mappers = [{name = "ProAqua", steamid64 = 76561198051496034}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=249302507"
+
+[[csgo.xc_minecraft2_csgo.originals]]
+game = "CS:S"
+name = "xc_minecraft2"
+link = "https://gamebanana.com/mods/123759"
+
+[csgo.xc_minecraft3_csgo]
+mappers = [{name = "ProAqua", steamid64 = 76561198051496034}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=156069800"
+
+[[csgo.xc_minecraft3_csgo.originals]]
+game = "CS:S"
+name = "xc_minecraft3"
+link = "https://gamebanana.com/mods/123760"
+
+[csgo.xc_paris_go_v11]
+mappers = [
+    {name = "teh_grave", steamid64 = 76561197992255649},
+    {name = "kERNEL"},
+    {name = "badgec", steamid64 = 76561198114972095},
+]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=259454537"
+
+[[csgo.xc_paris_go_v11.originals]]
+game = "CS:S"
+name = "xc_paris"
+link = "https://gamebanana.com/mods/123772"
+
+[csgo.xc_peak_mg_testing_099]
+mappers = [{name = "Truyn", steamid64 = 76561198038743353}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=634971243"
+
+[csgo.xc_qube]
+mappers = [
+    {name = "Dotty"},
+    {name = "fl0w", steamid64 = 76561197991750093},
+]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=231754234"
+
+[[csgo.xc_qube.originals]]
+game = "CS:S"
+name = "xc_qube"
+link = "https://gamebanana.com/mods/123782"
+
+[csgo.xc_rocks_forcsgo_2]
+mappers = [
+    {name = "keyuu", steamid64 = 76561198003202977},
+    {name = "husk å skru på prime", steamid64 = 76561198045251000},
+]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=278798116"
+
+[[csgo.xc_rocks_forcsgo_2.originals]]
+game = "CS:S"
+name = "xc_rocks"
+link = "https://gamebanana.com/mods/123791"
+
+[csgo.xc_rocks_go]
+mappers = [
+    {name = "keyuu", steamid64 = 76561198003202977},
+    {name = "badgec", steamid64 = 76561198114972095},
+]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=257709362"
+
+[[csgo.xc_rocks_go.originals]]
+game = "CS:S"
+name = "xc_rocks"
+link = "https://gamebanana.com/mods/123791"
+
+[csgo.xc_secret_valley_csgo]
+mappers = [{name = "Sodan Tok", steamid64 = 76561198041171878}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=262660857"
+
+[[csgo.xc_secret_valley_csgo.originals]]
+game = "CS:S"
+name = "xc_secret_valley"
+link = "https://gamebanana.com/mods/123796"
+
+[csgo.xc_tones]
+mappers = [
+    {name = "Aoki"},
+    {name = "Tony Montana", steamid64 = 76561197969050296},
+]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=440422117"
+
+[[csgo.xc_tones.originals]]
+game = "CS:S"
+name = "xc_tones"
+link = "https://gamebanana.com/mods/123816"
+
+[csgo.xc_tones_fix]
+mappers = [
+    {name = "Aoki"},
+    {name = "Tony Montana", steamid64 = 76561197969050296},
+    {name = "_max", steamid64 = 76561198083065598},
+]
+
+[[csgo.xc_tones_fix.originals]]
+game = "CS:S"
+name = "xc_tones"
+link = "https://gamebanana.com/mods/123816"
+
+[csgo.xc_umbrella3]
+mappers = [{name = "ProAqua", steamid64 = 76561198051496034}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=508218516"
+
+[[csgo.xc_umbrella3.originals]]
+game = "CS:S"
+name = "xc_umbrella3_css"
+link = "https://gamebanana.com/mods/123831"
+
+[csgo.xc_umbrella_csgo]
+mappers = [{name = "ProAqua", steamid64 = 76561198051496034}]
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=247501250"
+
+[[csgo.xc_umbrella_csgo.originals]]
+game = "CS:S"
+name = "xc_umbrella"
+link = "https://gamebanana.com/mods/123829"

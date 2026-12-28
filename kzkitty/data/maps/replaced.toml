@@ -1,0 +1,809 @@
+# Maps that were replaced on the global API, mostly by fixed versions, and
+# whether their times were moved to the new map (left out if unknown), going by
+# map release announcements and the dates of runs on the global API.
+
+[csgo.bkz_apricity]
+by = "bkz_apricity_v3"
+times_moved = true
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=408339325"
+released = 2018-01-09
+
+[csgo.bkz_apricity_v2]
+by = "bkz_apricity_v3"
+times_moved = true
+released = 2019-02-27
+
+[csgo.bkz_apricity_v2_gfix]
+by = "bkz_apricity_v3"
+times_moved = true
+released = 2019-12-21
+
+[csgo.bkz_levite_ng]
+by = "bkz_levite_v2"
+times_moved = true
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=440984909"
+released = 2018-01-09
+
+[csgo.bkz_nocturns_blue]
+by = "bkz_nocturns_blue_gfix"
+times_moved = true
+released = 2018-01-09
+
+[csgo.bkz_sahara_v2]
+by = "bkz_sahara"
+times_moved = true
+released = 2018-01-09
+
+[csgo.bkz_synergy_ez]
+by = "kz_synergy_ez"
+times_moved = true
+released = 2018-01-09
+
+[csgo.bkz_synergy_x]
+by = "kz_synergy_x"
+times_moved = true
+released = 2018-01-09
+
+[csgo.kz_7in1_go]
+by = "kz_7in1"
+times_moved = true
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=156057317"
+released = 2018-01-09
+
+[csgo.kz_adventure]
+by = "kz_adventure_v2"
+times_moved = true
+released = 2018-01-09
+
+[csgo.kz_akrh_warehouse]
+by = "kz_akrh_warehouse_v3"
+times_moved = true
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=342409639"
+released = 2018-01-09
+
+[csgo.kz_akrh_warehouse_v2]
+by = "kz_akrh_warehouse_v3"
+times_moved = true
+released = 2019-02-27
+
+[csgo.kz_akrh_warehouse_v2_gfix]
+by = "kz_akrh_warehouse_v3"
+times_moved = true
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1939575987"
+released = 2019-12-21
+
+[csgo.kz_alleviate]
+by = "kz_acores"
+times_moved = false
+released = 2022-12-11
+
+[csgo.kz_ambition]
+by = "kz_ambition_fix"
+times_moved = false
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1765997996"
+released = 2021-11-07
+
+[csgo.kz_anotherclimbmap]
+by = "kz_another_climb_map"
+times_moved = true
+released = 2021-01-29
+
+[csgo.kz_atelectasis]
+by = "kz_atelectasis_sct"
+times_moved = true
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1342730170"
+released = 2018-05-21
+
+[csgo.kz_atlantis_od]
+by = "kz_atlantis_od3"
+times_moved = false
+released = 2020-02-11
+
+[csgo.kz_autumn_valley]
+by = "kz_autumn_valley_fix"
+times_moved = false
+released = 2019-05-17
+
+[csgo.kz_babycat]
+by = "kz_babycat_fix"
+times_moved = true
+released = 2019-07-04
+
+[csgo.kz_bananaysoda]
+by = "kz_bananaysoda_v2"
+times_moved = true
+released = 2017-11-14
+
+[csgo.kz_bananaysoda_fix]
+by = "kz_bananaysoda_v2"
+times_moved = true
+released = 2020-07-05
+
+[csgo.kz_beyond]
+by = "kz_beyond_fix"
+times_moved = true
+released = 2021-08-05
+
+[csgo.kz_beyond_fix]
+by = "kz_beyond_v3"
+times_moved = false
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2589204328"
+released = 2021-09-04
+
+[csgo.kz_bhop_badg3s]
+by = "kz_bhop_badges3"
+times_moved = true
+released = 2019-07-04
+
+[csgo.kz_bhop_composure]
+by = "kz_bhop_composure_f"
+times_moved = true
+released = 2021-11-07
+
+[csgo.kz_bhop_forchi]
+by = "kz_forchi"
+times_moved = true
+released = 2018-01-09
+
+[csgo.kz_bhop_ice_od]
+by = "kz_nix_od"
+times_moved = false
+released = 2019-05-17
+
+[csgo.kz_bhop_icy_od]
+by = "kz_nix_od"
+released = 2019-07-04
+
+[csgo.kz_bhop_monster_jam]
+by = "kz_bhop_monsterjam"
+times_moved = true
+released = 2021-01-29
+
+[csgo.kz_bhop_mosaic_od]
+by = "kz_bhop_mosaic_od2"
+times_moved = false
+released = 2018-01-09
+
+[csgo.kz_bir_dont]
+by = "kz_bir_dont_fix"
+times_moved = false
+released = 2020-02-11
+
+[csgo.kz_birrita]
+by = "kz_birrita_fix"
+times_moved = false
+released = 2020-10-30
+
+[csgo.kz_bluerace_v1]
+by = "kz_bluerace_v2"
+times_moved = true
+released = 2017-11-14
+
+[csgo.kz_bluu]
+by = "kz_bluuu"
+times_moved = true
+released = 2021-03-04
+
+[csgo.kz_cabin]
+by = "kz_cabin_fix"
+times_moved = true
+released = 2019-09-19
+
+[csgo.kz_cakewalk]
+by = "bkz_cakewalk"
+times_moved = true
+released = 2018-01-09
+
+[csgo.kz_carp]
+by = "kz_carp_v2"
+times_moved = true
+released = 2020-10-30
+
+[csgo.kz_cascade_v3]
+by = "kz_cascade_v4"
+times_moved = false
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=638212929"
+released = 2018-01-09
+
+[csgo.kz_castle_hops]
+by = "kz_castlehops_v3"
+times_moved = true
+released = 2019-05-17
+
+[csgo.kz_castlehops]
+by = "kz_castlehops_v3"
+times_moved = true
+released = 2019-01-18
+
+[csgo.kz_castlehops_v2]
+by = "kz_castlehops_v3"
+times_moved = true
+released = 2020-10-03
+
+[csgo.kz_catalyst]
+by = "kz_catalyst_gfix"
+times_moved = true
+released = 2018-01-09
+
+[csgo.kz_cdr_mysterious]
+by = "kz_cdr_myst"
+released = 2018-05-21
+
+[csgo.kz_cdr_slash]
+by = "kz_cdr_slash_final"
+times_moved = true
+released = 2018-05-21
+
+[csgo.kz_cg_lighthops_go]
+by = "kz_cg_lighthops"
+times_moved = true
+released = 2018-01-09
+
+[csgo.kz_cheetos]
+by = "kz_cheetos_fix"
+times_moved = true
+released = 2017-11-15
+
+[csgo.kz_choka]
+by = "kz_choka_fix"
+times_moved = true
+released = 2020-03-01
+
+[csgo.kz_coastline_gl]
+by = "kz_coastline_fix"
+times_moved = true
+released = 2020-08-28
+
+[csgo.kz_coronado]
+by = "kz_coronado_fix"
+times_moved = true
+released = 2018-04-20
+
+[csgo.kz_correguachin_final]
+by = "kz_correguachin_reisido"
+times_moved = true
+released = 2018-11-05
+
+[csgo.kz_cyb_adrenaline]
+by = "kz_cyb_adrenaline_fix"
+times_moved = true
+released = 2018-01-09
+
+[csgo.kz_cyberspace]
+by = "kz_cybersand"
+times_moved = true
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1918137644"
+released = 2020-02-11
+
+[csgo.kz_cyberspace_fix]
+by = "kz_cybersand"
+times_moved = true
+released = 2020-03-01
+
+[csgo.kz_d_decompile_d]
+by = "kz_d_decompile"
+# Announced as transferred, but the API still has them under the old map.
+times_moved = false
+released = 2022-03-12
+
+[csgo.kz_dabitu]
+by = "kz_dabitu_fix2"
+times_moved = true
+
+[csgo.kz_dabitu_fix]
+by = "kz_dabitu_fix2"
+times_moved = true
+released = 2022-04-09
+
+[csgo.kz_dam]
+by = "kz_dam_fix"
+times_moved = true
+released = 2018-01-09
+
+[csgo.kz_darkfury]
+by = "kz_dark_fury"
+times_moved = true
+released = 2021-01-29
+
+[csgo.kz_diryavi_cotow]
+by = "kz_diryaviy_cotow"
+times_moved = false
+released = 2025-04-15
+
+[csgo.kz_drunkards_mental_patch]
+by = "kz_drunkards"
+times_moved = true
+released = 2021-01-29
+
+[csgo.kz_drunkards_mental_patch_v2]
+by = "kz_drunkards"
+times_moved = true
+released = 2021-03-04
+
+[csgo.kz_duality]
+by = "kz_duality_v2"
+times_moved = true
+released = 2018-01-09
+
+[csgo.kz_ea_beneath_go]
+by = "kz_ea_beneath"
+times_moved = true
+released = 2018-01-09
+
+[csgo.kz_epiphany]
+by = "kz_epiphany_v2"
+times_moved = true
+released = 2018-07-23
+
+[csgo.kz_erratum]
+by = "kz_erratum_v2"
+times_moved = true
+released = 2018-03-13
+
+[csgo.kz_excavate]
+by = "kz_excavate_b"
+times_moved = true
+released = 2018-01-09
+
+[csgo.kz_exemplum]
+by = "kz_exemplum_fix"
+times_moved = true
+released = 2020-09-07
+
+[csgo.kz_farm]
+by = "kz_farm_v2"
+times_moved = true
+released = 2019-11-23
+
+[csgo.kz_fas2map]
+by = "kz_fast2map"
+times_moved = false
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1699101066"
+released = 2019-11-23
+
+[csgo.kz_fastcombowombo]
+by = "kz_fastcombowombo_v2"
+times_moved = true
+released = 2021-06-05
+
+[csgo.kz_func_detail]
+by = "kz_func_detail_v2"
+times_moved = true
+released = 2022-03-12
+
+[csgo.kz_gc_shark]
+by = "kz_shark"
+times_moved = true
+released = 2020-07-05
+
+[csgo.kz_genesis_go2]
+by = "kz_genesis"
+times_moved = false
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=491406427"
+released = 2018-01-09
+
+[csgo.kz_gfy_c0mb0king]
+by = "kz_comboking7k"
+times_moved = true
+released = 2018-01-09
+
+[csgo.kz_gfy_fortroca_finallll]
+by = "kz_gfy_fortroca"
+times_moved = true
+released = 2018-01-09
+
+[csgo.kz_gfy_limit]
+by = "kz_gfy_limit_sct2"
+times_moved = true
+released = 2018-01-09
+
+[csgo.kz_goquicklol_f]
+by = "kz_goquicklol_v2"
+times_moved = true
+released = 2019-01-18
+
+[csgo.kz_gurk]
+by = "kz_ggurk"
+times_moved = true
+
+[csgo.kz_gus]
+by = "kz_gus_sct2"
+times_moved = true
+released = 2022-07-03
+
+[csgo.kz_halicarnassus]
+by = "kz_halicarnassus_fs"
+times_moved = true
+released = 2019-02-27
+
+[csgo.kz_high_tech]
+by = "kz_hitech"
+times_moved = true
+released = 2018-01-09
+
+[csgo.kz_hightech]
+by = "kz_hitech"
+times_moved = true
+released = 2020-02-11
+
+[csgo.kz_hoist]
+by = "kz_hoist_fix"
+times_moved = true
+released = 2022-11-06
+
+[csgo.kz_how2slide]
+by = "kz_how2slide_fix"
+times_moved = true
+released = 2020-08-28
+
+[csgo.kz_htc_purgatory]
+by = "kz_purgatory"
+times_moved = false
+released = 2019-01-18
+
+[csgo.kz_ice_od]
+by = "kz_nix_od"
+times_moved = true
+released = 2019-11-23
+
+[csgo.kz_illusion]
+by = "kz_illusion_gfix"
+times_moved = true
+released = 2018-01-09
+
+[csgo.kz_kohzesucks]
+by = "kz_kohze_sucks"
+times_moved = true
+released = 2020-07-31
+
+[csgo.kz_kzra_shortclimb]
+by = "kz_kzra_shortclimb_v2"
+times_moved = true
+released = 2019-07-04
+
+[csgo.kz_kzro_brickstgrass]
+by = "kz_kzro_brickstgrass_v2"
+times_moved = true
+released = 2020-06-01
+
+[csgo.kz_kzro_cavernste]
+by = "kz_kzro_cavernste_v2"
+times_moved = false
+released = 2021-05-03
+
+[csgo.kz_kzro_shima]
+by = "kz_kzro_shima_v2"
+times_moved = true
+released = 2021-05-03
+
+[csgo.kz_laddermayhem]
+by = "kz_laddermayhem_fix"
+times_moved = true
+released = 2026-06-01
+
+[csgo.kz_list_gnida]
+by = "kz_list_gnida_v2"
+times_moved = true
+released = 2020-08-28
+
+[csgo.kz_lost_marketplace]
+by = "kz_lost_marketplace_gfix"
+times_moved = true
+released = 2019-01-18
+
+[csgo.kz_lost_marketplace_v1]
+by = "kz_lost_marketplace_gfix"
+times_moved = false
+released = 2017-11-15
+
+[csgo.kz_matilda_v2]
+by = "kz_matilda_np"
+times_moved = false
+released = 2017-11-14
+
+[csgo.kz_megabhop_ch]
+by = "kz_megabhop_v2"
+times_moved = true
+released = 2017-11-14
+
+[csgo.kz_minimountain]
+by = "kz_minimountain_f"
+times_moved = true
+released = 2018-01-09
+
+[csgo.kz_moon]
+by = "kz_moon_fix"
+times_moved = true
+released = 2021-11-07
+
+[csgo.kz_morestairs]
+by = "kz_morestairs_msq"
+# Announced as reset, but the API kept them.
+times_moved = true
+released = 2018-05-21
+
+[csgo.kz_mushrruption]
+by = "kz_mushrruption_v8"
+times_moved = true
+released = 2020-10-30
+
+[csgo.kz_nature_csgo]
+by = "kz_nature_remaster"
+times_moved = true
+released = 2018-01-09
+
+[csgo.kz_natureblock_go]
+by = "kz_natureblock_scte"
+times_moved = true
+released = 2018-01-09
+
+[csgo.kz_natureblock_sct]
+by = "kz_natureblock_scte"
+times_moved = true
+released = 2020-02-11
+
+[csgo.kz_nightfall_fixed]
+by = "kz_nightfall"
+times_moved = true
+released = 2018-01-09
+
+[csgo.kz_overencumbered]
+by = "kz_overencumbered_fix"
+times_moved = false
+released = 2022-05-07
+
+[csgo.kz_perplexity]
+by = "kz_perplexity_v2"
+# Announced as reset, but the API kept them.
+times_moved = true
+released = 2021-11-07
+
+[csgo.kz_pharos]
+by = "kz_pharos_fix"
+times_moved = true
+released = 2020-10-30
+
+[csgo.kz_portal]
+by = "kz_portal_fix"
+times_moved = true
+released = 2020-07-31
+
+[csgo.kz_procrastination]
+by = "kz_procrastination_f"
+times_moved = true
+released = 2021-03-04
+
+[csgo.kz_psychosomatic_exhaustion]
+by = "kz_psychosomatic"
+times_moved = true
+released = 2021-01-29
+
+[csgo.kz_quadrant]
+by = "kz_quadrant_fix"
+times_moved = true
+released = 2018-01-09
+
+[csgo.kz_rompenutrias]
+by = "kz_rompenutrias_asheglado"
+times_moved = true
+released = 2020-10-30
+
+[csgo.kz_sc_collapse]
+by = "kz_sc_collapsed"
+# Announced as reset, but the API kept them.
+times_moved = true
+released = 2022-03-12
+
+# GameChaos asked for this version to be removed, so nykaN rereleased the
+# original.
+[csgo.kz_shark_gc]
+by = "kz_shark"
+times_moved = true
+released = 2022-02-16
+
+[csgo.kz_silk]
+by = "kz_silk_e"
+times_moved = false
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2888115331"
+released = 2023-03-12
+
+[csgo.kz_simple]
+by = "kz_simple_sp"
+times_moved = true
+released = 2020-02-11
+
+[csgo.kz_skytower_final]
+by = "kz_skytower"
+times_moved = true
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=605347241"
+released = 2018-01-09
+
+[csgo.kz_slide_extreme]
+by = "kz_slide_svn_extreme"
+times_moved = true
+released = 2018-11-05
+
+[csgo.kz_slide_isnt_kz]
+by = "kz_slide_isnt_kz_f"
+times_moved = false
+released = 2021-11-07
+
+[csgo.kz_slide_rov_od]
+by = "kz_slide_rovod"
+times_moved = true
+released = 2020-02-11
+
+[csgo.kz_slide_rov_od_fix]
+by = "kz_slide_rovod"
+times_moved = true
+released = 2020-03-01
+
+[csgo.kz_slide_rov_od_fix_final_v2]
+by = "kz_slide_rovod"
+times_moved = true
+released = 2020-11-05
+
+[csgo.kz_slidemap]
+by = "kz_slidemap_fix"
+times_moved = true
+released = 2020-05-04
+
+[csgo.kz_slidemap_ez]
+by = "kz_slidemap_fix"
+times_moved = true
+released = 2020-03-01
+
+[csgo.kz_slidemap_ez_v2_rmk_final]
+by = "kz_slidemap_fix"
+times_moved = true
+released = 2021-04-05
+
+[csgo.kz_slowrun_global]
+by = "kz_slowrun_global_fix"
+times_moved = true
+released = 2020-08-28
+
+[csgo.kz_sp1_bloodyljs]
+by = "kz_sp1_bloodyljs_v2"
+times_moved = true
+released = 2020-10-03
+
+[csgo.kz_splopkopsc_frickricky_v2]
+by = "kz_splopkopsc_loverick"
+times_moved = true
+released = 2020-07-31
+
+[csgo.kz_splopkopsc_loverick_extreme]
+by = "kz_splopkopsc_loverick"
+times_moved = true
+released = 2020-10-30
+
+[csgo.kz_strafehop]
+by = "kz_strafehop_fix"
+times_moved = false
+released = 2017-11-14
+
+[csgo.kz_streetblock_go]
+by = "kz_streetblock"
+times_moved = true
+released = 2018-01-09
+
+[csgo.kz_sunset_od]
+by = "kz_twilight_od"
+times_moved = true
+released = 2018-01-09
+
+[csgo.kz_sz_halicarnassus]
+by = "kz_halicarnassus_fs"
+times_moved = true
+released = 2018-01-09
+
+[csgo.kz_techtonic]
+by = "kz_techtonic_v2_ldr"
+times_moved = true
+released = 2019-01-18
+
+[csgo.kz_timo]
+by = "kz_timo_boll"
+times_moved = false
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2446642785"
+released = 2021-08-05
+
+[csgo.kz_toughluck_v2]
+by = "kz_toughluck_fix"
+times_moved = false
+released = 2018-01-09
+
+[csgo.kz_tour_de_nuke_global]
+by = "kz_tour_de_nuke_rt"
+times_moved = true
+released = 2018-01-09
+
+[csgo.kz_trazodon]
+by = "kz_trazodon_fix"
+times_moved = true
+released = 2020-07-05
+
+[csgo.kz_variety_100tick_overhaul]
+by = "kz_variety_fix"
+times_moved = true
+released = 2020-10-30
+
+[csgo.kz_visralzxc]
+by = "kz_visralzxc_"
+times_moved = true
+released = 2021-11-07
+
+[csgo.kz_wafflehouse_ez]
+by = "kz_wafflehouse_easy"
+times_moved = true
+released = 2022-08-06
+
+[csgo.kz_wafflehouse_h]
+by = "kz_wafflehouse_hard"
+times_moved = true
+released = 2022-08-06
+
+[csgo.kz_zoomer]
+by = "kz_zoomer_fix"
+times_moved = true
+released = 2020-02-11
+
+[csgo.skz_makalaka]
+by = "skz_malaka"
+times_moved = false
+released = 2018-07-23
+
+[csgo.skz_odious]
+by = "skz_odious_v2"
+times_moved = true
+released = 2019-01-18
+
+[csgo.vnl_sewage]
+by = "vnl_sewers"
+# Announced as transferred, but the API still has them under the old map.
+times_moved = false
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2269740502"
+released = 2022-08-06
+
+[csgo.vnl_sewerage]
+by = "vnl_sewer"
+times_moved = false
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3378509952"
+released = 2025-01-22
+
+[csgo.vnl_sewers]
+by = "vnl_sewerage"
+times_moved = false
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2860451443"
+released = 2022-10-08
+
+[csgo.vnl_sewers_depricated]
+by = "vnl_sewers"
+times_moved = false
+released = 2022-10-01
+
+[csgo.xc_cliffjump]
+by = "xc_cliffjump_fix"
+times_moved = true
+released = 2020-10-03
+
+[csgo.xc_dtt_nasty]
+by = "xc_dtt_nasty_go"
+times_moved = true
+released = 2018-04-20
+
+[csgo.xc_fox_shrine_japan]
+by = "xc_fox_shrine_japan_fr"
+times_moved = true
+released = 2018-04-20
+
+[csgo.xc_skycastle_go_b2]
+by = "xc_skycastle"
+times_moved = true
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=344531966"
+
+[csgo.xc_supermario_go]
+by = "xc_supermario_go_gfix"
+times_moved = true
+released = 2018-01-09
