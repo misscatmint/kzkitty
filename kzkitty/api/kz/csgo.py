@@ -1,6 +1,8 @@
 import logging
 import re
+import tomllib
 from datetime import datetime, timedelta, UTC
+from functools import cache
 from pathlib import Path
 from typing import Annotated, override
 from urllib.parse import quote, quote_plus, urlencode
@@ -18,7 +20,7 @@ from kzkitty.api.kz._base import (API, APICourse, APIDataError, APIError,
                                   ShallowRecord, mappers_of)
 from kzkitty.models import Game, Map, Mapper, Mode, Type
 
-_MAPPERS = Path(__file__).parents[2] / 'data' / 'mappers.json'
+_MAPPERS = Path(__file__).parents[2] / 'data' / 'mappers.toml'
 
 _logger = logging.getLogger('kzkitty.api.kz.csgo')
 
@@ -62,13 +64,16 @@ class _APIPlayerRank(BaseModel):
     points: int
     average: float
 
-class _Mapper(BaseModel):
+class _Mapper(BaseModel, extra='forbid'):
     name: str
-    steamid64: int | None
+    steamid64: int | None = None
 
 class _MapEntry(BaseModel):
     mappers: list[_Mapper]
     bonuses: dict[int, list[_Mapper]] = {}
+
+class _MapperList(BaseModel):
+    maps: dict[str, _MapEntry]
 
 _APIMapResult: TypeAdapter[_APIMap | None] = TypeAdapter(_APIMap | None)
 _APIMapList = TypeAdapter(list[_APIMap])
@@ -77,7 +82,6 @@ _APIMapRecordFilterList = TypeAdapter(list[_APIMapRecordFilter])
 _APIRecordList = TypeAdapter(list[_APIRecord])
 _APIPlayerRankList = TypeAdapter(list[_APIPlayerRank])
 _APIPlace = TypeAdapter(int)
-_MapEntryByName = TypeAdapter(dict[str, _MapEntry])
 
 def _tier_name(tier: int | None, mode: Mode) -> str:
     if mode == Mode.VNL:
@@ -135,9 +139,10 @@ def _to_map(api_map: _APIMap, vnl_tiers: tuple[int | None, int | None],
                vnl_tier=vnl_tier, vnl_pro_tier=vnl_pro_tier,
                skz_possible=skz_possible)
 
-def _load_mappers() -> dict[str, _MapEntry]:
+@cache
+def _load_mappers() -> _MapperList:
     """Load the mappers of each map, which the API doesn't have"""
-    return _MapEntryByName.validate_json(_MAPPERS.read_bytes())
+    return _MapperList.model_validate(tomllib.loads(_MAPPERS.read_text()))
 
 def _to_mappers(map_id: int, entry: _MapEntry | None
                 ) -> list[Mapper]:
@@ -269,7 +274,7 @@ class CSGOAPI(API):
         except APIError:
             _logger.exception("Couldn't get VNL map tiers")
 
-        entries = _load_mappers()
+        entries = _load_mappers().maps
         unknown = entries.keys() - {m.name for m in api_maps}
         if unknown:
             _logger.warning('Mappers listed for unknown maps: %s',
@@ -479,7 +484,7 @@ class CSGOAPI(API):
         db_map = _to_map(api_map, (None, None),
                          await self._skz_possible(api_map.id))
         return db_map, _to_mappers(api_map.id,
-                                   _load_mappers().get(api_map.name))
+                                   _load_mappers().maps.get(api_map.name))
 
     async def _tiers(self, found: Map, mode: Mode
                      ) -> tuple[int | None, int | None]:

@@ -1,6 +1,7 @@
 """Refreshing the map database from the global APIs"""
 
 import json
+import tomllib
 from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import TypedDict, TYPE_CHECKING
@@ -20,7 +21,7 @@ from tests.db import open_db
 from tests.fake_dns import fake_dns
 from tests.web import FakeWeb, fixture, run_fake_web
 
-_MAPPERS = Path(kzkitty.__file__).parent / 'data' / 'mappers.json'
+_MAPPERS = Path(kzkitty.__file__).parent / 'data' / 'mappers.toml'
 _MAPS_URL = 'https://kztimerglobal.com/api/v2.0/maps'
 _FILTERS_URL = 'https://kztimerglobal.com/api/v2.0/record_filters'
 _VNL_URL = 'https://vnlkz.com/api/maps'
@@ -227,8 +228,8 @@ async def test_updates_csgo_mappers() -> None:
 async def test_warns_about_mappers_of_unknown_maps(
         caplog: pytest.LogCaptureFixture) -> None:
     async with _running() as web:
-        names = TypeAdapter(dict[str, JsonValue]).validate_json(
-            _MAPPERS.read_bytes())
+        names = TypeAdapter(dict[str, JsonValue]).validate_python(
+            tomllib.loads(_MAPPERS.read_text())['maps'])
         maps = [{'id': i, 'name': name, 'difficulty': 1, 'validated': False}
                 for i, name in enumerate(names)]
         web.respond(_MAPS_URL, json.dumps(maps))

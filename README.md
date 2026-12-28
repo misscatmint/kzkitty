@@ -88,7 +88,7 @@ database with data first, since SQLite has some limits:
   `unique_together`, so add that back in the migration with
   `ops.RunSQL('CREATE UNIQUE INDEX ...')`.
 
-CS:GO mappers are listed in `kzkitty/data/mappers.json`, since the API doesn't
+CS:GO mappers are listed in `kzkitty/data/mappers.toml`, since the API doesn't
 have them. Each map's main mapper comes first, and bonuses made by someone else
 are listed by number. Changes are loaded the next time the bot starts.
 
