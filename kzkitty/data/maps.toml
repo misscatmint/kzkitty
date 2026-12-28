@@ -1159,6 +1159,7 @@ mappers = [
     {name = ".yuka"},
 ]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=659804813"
+original = "https://gamebanana.com/mods/126447"
 
 [maps.kz_comp_2022]
 mappers = [{name = "sinnes7k", steamid64 = 76561197994813936}]
