@@ -228,7 +228,7 @@ async def test_updates_csgo_mappers() -> None:
 async def test_warns_about_mappers_of_unknown_maps(
         caplog: pytest.LogCaptureFixture) -> None:
     async with _running() as web:
-        names = TypeAdapter(dict[str, JsonValue]).validate_python(
+        names = TypeAdapter(dict[str, object]).validate_python(
             tomllib.loads(_MAPS.read_text())['maps'])
         maps = [{'id': i, 'name': name, 'difficulty': 1, 'validated': False}
                 for i, name in enumerate(names)]
