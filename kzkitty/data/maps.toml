@@ -491,7 +491,10 @@ workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=580309446"
 released = 2018-01-09
 
 [maps.kz_akrh_warehouse_v3]
-mappers = [{name = "AssKicR"}]
+mappers = [
+    {name = "AssKicR"},
+    {name = "OldHead", steamid64 = 76561198009989298},
+]
 released = 2021-08-05
 
 [[maps.kz_akrh_warehouse_v3.originals]]
@@ -6498,6 +6501,8 @@ link = "https://gamebanana.com/mods/123796"
 [maps.xc_skycastle]
 mappers = [
     {name = "Bendix"},
+    {name = "watewer", steamid64 = 76561198007390374},
+    {name = "GameChaos", steamid64 = 76561198165203332},
     {name = "victoria248", steamid64 = 76561198026839022},
 ]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1660023848"
@@ -6850,6 +6855,9 @@ released = 2025-01-22
 
 [replaced.bkz_apricity]
 by = "bkz_apricity_v3"
+times_moved = true
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=408339325"
+released = 2018-01-09
 
 [replaced.bkz_apricity_v2]
 by = "bkz_apricity_v3"
@@ -6860,6 +6868,12 @@ released = 2019-02-27
 by = "bkz_apricity_v3"
 times_moved = true
 released = 2019-12-21
+
+[replaced.bkz_levite_ng]
+by = "bkz_levite_v2"
+times_moved = true
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=440984909"
+released = 2018-01-09
 
 [replaced.bkz_nocturns_blue]
 by = "bkz_nocturns_blue_gfix"
@@ -6881,9 +6895,21 @@ by = "kz_synergy_x"
 times_moved = true
 released = 2018-01-09
 
+[replaced.kz_7in1_go]
+by = "kz_7in1"
+times_moved = true
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=156057317"
+released = 2018-01-09
+
 [replaced.kz_adventure]
 by = "kz_adventure_v2"
 times_moved = true
+released = 2018-01-09
+
+[replaced.kz_akrh_warehouse]
+by = "kz_akrh_warehouse_v3"
+times_moved = true
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=342409639"
 released = 2018-01-09
 
 [replaced.kz_akrh_warehouse_v2]
@@ -7623,6 +7649,11 @@ by = "xc_fox_shrine_japan_fr"
 times_moved = true
 released = 2018-04-20
 
+[replaced.xc_skycastle_go_b2]
+by = "xc_skycastle"
+times_moved = true
+workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=344531966"
+
 [replaced.xc_supermario_go]
 by = "xc_supermario_go_gfix"
 times_moved = true
@@ -7691,10 +7722,6 @@ link = "https://kreedz.com/record/bkz_goldbhop"
 [nonglobal.bkz_kurouchbhop]
 mappers = [{name = "GameChaos", steamid64 = 76561198165203332}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1100180194"
-
-[nonglobal.bkz_levite_ng]
-mappers = [{name = "Levite", steamid64 = 76561198031166668}]
-workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=440984909"
 
 [nonglobal.bkz_microwave]
 mappers = [{name = "epic", steamid64 = 76561198028317188}]
@@ -7812,15 +7839,6 @@ mappers = [{name = "iBUYFL0WER Birgit", steamid64 = 76561198078014747}]
 [nonglobal.kz_7ds_sloth]
 mappers = [{name = "iBUYFL0WER Birgit", steamid64 = 76561198078014747}]
 
-[nonglobal.kz_7in1_go]
-mappers = [{name = "Woozie"}]
-workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=156057317"
-
-[[nonglobal.kz_7in1_go.originals]]
-game = "CS:S"
-name = "xc_7in1"
-link = "https://gamebanana.com/mods/123666"
-
 [nonglobal."kz_a random kz map"]
 mappers = [{name = "owen608", steamid64 = 76561198439272360}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2812016052"
@@ -7883,18 +7901,6 @@ workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=797370177"
 [nonglobal.kz_ahugwouldbenice]
 mappers = [{name = "Makis", steamid64 = 76561198201492663}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2603988432"
-
-[nonglobal.kz_akrh_warehouse]
-mappers = [
-    {name = "AssKicR"},
-    {name = "OldHead", steamid64 = 76561198009989298},
-]
-workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=342409639"
-
-[[nonglobal.kz_akrh_warehouse.originals]]
-game = "CS 1.6"
-name = "ak_rh_warehouse_ns"
-link = "https://kreedz.com/record/ak_rh_warehouse_ns"
 
 [nonglobal.kz_alco]
 mappers = [{name = "alcoholvarine", steamid64 = 76561198070472475}]
@@ -11423,18 +11429,6 @@ workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=262660857"
 game = "CS:S"
 name = "xc_secret_valley"
 link = "https://gamebanana.com/mods/123796"
-
-[nonglobal.xc_skycastle_go_b2]
-mappers = [
-    {name = "Bendix"},
-    {name = "watewer", steamid64 = 76561198007390374},
-]
-workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=344531966"
-
-[[nonglobal.xc_skycastle_go_b2.originals]]
-game = "CS:S"
-name = "xc_skycastle"
-link = "https://gamebanana.com/mods/123799"
 
 [nonglobal.xc_tones]
 mappers = [
