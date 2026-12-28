@@ -6511,6 +6511,7 @@ reason = "Mapper's request"
 released = 2018-03-13
 
 [deglobaled.kz_agility_v2_fix]
+reason = "Unavailable on the workshop"
 released = 2018-01-09
 
 [deglobaled.kz_alt_cargo]
@@ -6654,6 +6655,7 @@ name = "kz_luonto"
 link = "https://kreedz.com/record/kz_luonto"
 
 [deglobaled.kz_marblewalls_fixed]
+reason = "Unavailable on the workshop"
 released = 2018-01-09
 
 [deglobaled.kz_northkorean_censorship]
