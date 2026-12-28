@@ -150,7 +150,7 @@ link = "https://kreedz.com/record/bkz_goldbhop"
 
 [csgo.bkz_greed]
 mappers = [
-    {name = "iBUYFL0WER Birgit", steamid64 = 76561198078014747},
+    {name = "Birgit", steamid64 = 76561198078014747},
     {name = "nopey"},
 ]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2236035673"
@@ -642,7 +642,7 @@ workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2937336185"
 released = 2023-05-07
 
 [csgo.kz_autumn_valley_fix]
-mappers = [{name = "iBUYFL0WER Birgit", steamid64 = 76561198078014747}]
+mappers = [{name = "Birgit", steamid64 = 76561198078014747}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1747171037"
 released = 2019-07-04
 
@@ -2079,7 +2079,7 @@ released = 2020-09-07
 
 [csgo.kz_envy]
 mappers = [
-    {name = "iBUYFL0WER Birgit", steamid64 = 76561198078014747},
+    {name = "Birgit", steamid64 = 76561198078014747},
     {name = "nopey"},
 ]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2304759609"
@@ -2101,7 +2101,7 @@ workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=303863578"
 released = 2018-01-09
 
 [csgo.kz_erbajerb]
-mappers = [{name = "iBUYFL0WER Birgit", steamid64 = 76561198078014747}]
+mappers = [{name = "Birgit", steamid64 = 76561198078014747}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2304761102"
 released = 2021-01-29
 
@@ -2527,7 +2527,7 @@ released = 2022-12-11
 
 [csgo.kz_gluttony]
 mappers = [
-    {name = "iBUYFL0WER Birgit", steamid64 = 76561198078014747},
+    {name = "Birgit", steamid64 = 76561198078014747},
     {name = "nopey"},
 ]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2265515397"
@@ -3696,7 +3696,7 @@ released = 2021-09-04
 
 [csgo.kz_lionharder]
 mappers = [
-    {name = "iBUYFL0WER Birgit", steamid64 = 76561198078014747},
+    {name = "Birgit", steamid64 = 76561198078014747},
     {name = "Szwagi", steamid64 = 76561198857828380},
 ]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2420807980"
@@ -3704,7 +3704,7 @@ released = 2021-06-05
 
 [csgo.kz_lionheart]
 mappers = [
-    {name = "iBUYFL0WER Birgit", steamid64 = 76561198078014747},
+    {name = "Birgit", steamid64 = 76561198078014747},
     {name = "nutsdoodle", steamid64 = 76561198150143219},
 ]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1805200433"
@@ -3793,7 +3793,7 @@ released = 2018-01-09
 
 [csgo.kz_lust]
 mappers = [
-    {name = "iBUYFL0WER Birgit", steamid64 = 76561198078014747},
+    {name = "Birgit", steamid64 = 76561198078014747},
     {name = "nopey"},
 ]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2236039151"
@@ -3810,7 +3810,7 @@ workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=336084898"
 released = 2018-01-09
 
 [csgo.kz_machinery]
-mappers = [{name = "iBUYFL0WER Birgit", steamid64 = 76561198078014747}]
+mappers = [{name = "Birgit", steamid64 = 76561198078014747}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1921655838"
 released = 2020-03-01
 
@@ -5086,7 +5086,7 @@ released = 2021-05-03
 
 [csgo.kz_sloth]
 mappers = [
-    {name = "iBUYFL0WER Birgit", steamid64 = 76561198078014747},
+    {name = "Birgit", steamid64 = 76561198078014747},
     {name = "nopey"},
 ]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2236033510"
@@ -5659,7 +5659,7 @@ workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2215677224"
 released = 2020-10-03
 
 [csgo.kz_techtonic_v2_ldr]
-mappers = [{name = "iBUYFL0WER Birgit", steamid64 = 76561198078014747}]
+mappers = [{name = "Birgit", steamid64 = 76561198078014747}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1679345238"
 released = 2019-05-17
 
@@ -6176,7 +6176,7 @@ released = 2021-09-04
 
 [csgo.kzpro_wrath]
 mappers = [
-    {name = "iBUYFL0WER Birgit", steamid64 = 76561198078014747},
+    {name = "Birgit", steamid64 = 76561198078014747},
     {name = "nopey"},
 ]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2343884510"
@@ -6202,7 +6202,7 @@ released = 2020-03-01
 
 [csgo.skz_pride]
 mappers = [
-    {name = "iBUYFL0WER Birgit", steamid64 = 76561198078014747},
+    {name = "Birgit", steamid64 = 76561198078014747},
     {name = "nopey"},
 ]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2363156211"
@@ -6243,7 +6243,7 @@ workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3761753678"
 released = 2026-09-08
 
 [csgo.vnl_invasion]
-mappers = [{name = "iBUYFL0WER Birgit", steamid64 = 76561198078014747}]
+mappers = [{name = "Birgit", steamid64 = 76561198078014747}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2027995295"
 released = 2020-09-07
 

@@ -3,7 +3,7 @@
 # of some are unknown. The rest is written as in global.toml.
 
 [csgo.bkz_7ds_greed]
-mappers = [{name = "iBUYFL0WER Birgit", steamid64 = 76561198078014747}]
+mappers = [{name = "Birgit", steamid64 = 76561198078014747}]
 
 [csgo.bkz_absurd]
 mappers = [{name = "vesq_", steamid64 = 76561198067033036}]
@@ -133,7 +133,7 @@ mappers = [{name = "dima", steamid64 = 76561198198062889}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2245568789"
 
 [csgo.kz_2022_global_submission]
-mappers = [{name = "iBUYFL0WER Birgit", steamid64 = 76561198078014747}]
+mappers = [{name = "Birgit", steamid64 = 76561198078014747}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2821066020"
 
 [csgo.kz_20to25formanslaughter]
@@ -151,7 +151,7 @@ workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2251696729"
 [csgo.kz_2d_runner]
 
 [csgo.kz_45block]
-mappers = [{name = "iBUYFL0WER Birgit", steamid64 = 76561198078014747}]
+mappers = [{name = "Birgit", steamid64 = 76561198078014747}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2250862004"
 
 [csgo.kz_4t8]
@@ -166,17 +166,17 @@ mappers = [{name = "Samuel", steamid64 = 76561198191875674}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=1804202074"
 
 [csgo.kz_7ds_gluttony]
-mappers = [{name = "iBUYFL0WER Birgit", steamid64 = 76561198078014747}]
+mappers = [{name = "Birgit", steamid64 = 76561198078014747}]
 
 [[csgo.kz_7ds_gluttony.originals]]
 game = "CS:GO"
 name = "kz_gluttony"
 
 [csgo.kz_7ds_lust]
-mappers = [{name = "iBUYFL0WER Birgit", steamid64 = 76561198078014747}]
+mappers = [{name = "Birgit", steamid64 = 76561198078014747}]
 
 [csgo.kz_7ds_sloth]
-mappers = [{name = "iBUYFL0WER Birgit", steamid64 = 76561198078014747}]
+mappers = [{name = "Birgit", steamid64 = 76561198078014747}]
 
 [csgo."kz_a random kz map"]
 mappers = [{name = "owen608", steamid64 = 76561198439272360}]
@@ -3475,7 +3475,7 @@ workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=823344089"
 [csgo.kz_yumps]
 
 [csgo.kz_yvne]
-mappers = [{name = "iBUYFL0WER Birgit", steamid64 = 76561198078014747}]
+mappers = [{name = "Birgit", steamid64 = 76561198078014747}]
 workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=2290422750"
 
 [[csgo.kz_yvne.originals]]
